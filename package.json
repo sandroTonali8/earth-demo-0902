@@ -1,0 +1,51 @@
+{
+  "name": "explorer-demo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@dde-earth/plugin-tiff-loader": "^1.0.1",
+    "@dde-earth/recommend-plugins": "^1.0.1",
+    "@radix-ui/react-slot": "^1.0.2",
+    "cesium": "1.108.0",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.0.0",
+    "dde-earth": "^1.0.0",
+    "lucide-react": "^0.291.0",
+    "moment": "^2.29.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-helmet": "^6.1.0",
+    "swr": "^2.2.0",
+    "tailwind-merge": "^2.0.0",
+    "tailwindcss-animate": "^1.0.7"
+  },
+  "devDependencies": {
+    "@serverless-guru/prettier-plugin-import-order": "^0.4.2",
+    "@types/node": "^20.5.0",
+    "@types/react": "^18.2.18",
+    "@types/react-dom": "^18.2.7",
+    "@types/react-helmet": "^6.1.6",
+    "@typescript-eslint/eslint-plugin": "^6.2.1",
+    "@typescript-eslint/parser": "^6.2.1",
+    "@vitejs/plugin-react": "^4.0.4",
+    "animated-tailwindcss": "^4.0.0",
+    "autoprefixer": "^10.4.14",
+    "eslint": "^8.46.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-prettier": "^5.0.0",
+    "postcss": "^8.4.27",
+    "prettier": "^3.0.3",
+    "tailwindcss": "^3.3.3",
+    "typescript": "^5.0.2",
+    "vite": "^4.4.9",
+    "vite-plugin-cesium": "^1.2.22",
+    "vite-plugin-svgr": "^4.1.0"
+  }
+}

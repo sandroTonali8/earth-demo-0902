@@ -1,0 +1,20 @@
+import react from "@vitejs/plugin-react";
+import path from "path";
+import { defineConfig } from "vite";
+import cesium from "vite-plugin-cesium";
+import svgr from "vite-plugin-svgr";
+
+import type { PluginOption } from "vite";
+
+// https://vitejs.dev/config/
+export default defineConfig(() => {
+  const plugins: PluginOption[] = [react(), svgr(), cesium()];
+  return {
+    plugins,
+    resolve: {
+      alias: {
+        "@": path.resolve(__dirname, "src"),
+      },
+    },
+  };
+});
