@@ -11,14 +11,15 @@ import { useEffect, useState } from "react";
 import { Navigation } from "@/utils/EarthPlugins/Navigation";
 
 import type { Viewer } from "cesium";
+import type { PropsWithChildren } from "react";
 
-import "./index.scss";
+import "./styles/index.scss";
 
 import MeasureTool from "./MeasureTool";
 import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
 
 let earth: Earth | undefined;
-export default function DDEEarth() {
+export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const [viewer, setViewer] = useState<Viewer>();
   useEffect(() => {
     earth = new Earth("earth", {
@@ -55,6 +56,7 @@ export default function DDEEarth() {
           </div>
         )}
       </div>
+      {children}
     </div>
   );
 }

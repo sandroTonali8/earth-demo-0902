@@ -8,30 +8,33 @@ export default function Home() {
 
   return (
     <div className="w-screen h-screen overflow-hidden flex flex-col">
-      <div className="flex-1 overflow-hidden">
-        <DDEEarth />
-      </div>
-      {/* <ScalablePanel position={"top"} /> */}
       <ScalablePanel
-        position={"left"}
-        children={<SubjectTool />}
-        expandedStyle={{
-          width: 220,
-        }}
-        unExpandedStyle={{
-          width: 0,
-        }}
-      />
-      <ScalablePanel
-        position={"top"}
-        expandedStyle={{
-          height: 200,
-        }}
-        unExpandedStyle={{
-          height: 0,
-        }}
+        expandedStyle={{ height: 132 }}
+        unExpandedStyle={{ height: 0 }}
+        position={"bottom"}
+        defaultOpen={false}
       >
-        {t("title")}
+        <div>{t("title")}</div>
+      </ScalablePanel>
+      <div className="flex-1 overflow-hidden">
+        <DDEEarth>
+          <ScalablePanel
+            unExpandedStyle={{
+              transform: "translateX(-100%)",
+            }}
+            className="h-[calc(100%-20px)]"
+            position={"right"}
+          >
+            <SubjectTool />
+          </ScalablePanel>
+        </DDEEarth>
+      </div>
+      <ScalablePanel
+        expandedStyle={{ height: 200 }}
+        unExpandedStyle={{ height: 0 }}
+        position={"top"}
+      >
+        <div>{t("title")}</div>
       </ScalablePanel>
     </div>
   );

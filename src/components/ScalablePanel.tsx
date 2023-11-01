@@ -1,6 +1,5 @@
+import clsx from "clsx";
 import { useMemo, useState } from "react";
-
-import { cn } from "@/utils/shadcn";
 
 import Icons from "./Icons";
 
@@ -8,17 +7,21 @@ import type { PropsWithChildren } from "react";
 
 export interface ScalablePanelProps {
   position: "right" | "left" | "top" | "bottom";
-  expandedStyle: React.CSSProperties;
-  unExpandedStyle: React.CSSProperties;
+  defaultOpen?: boolean;
+  className?: string;
+  expandedStyle?: React.CSSProperties;
+  unExpandedStyle?: React.CSSProperties;
 }
 
 export default function ScalablePanel({
   children,
   position,
+  defaultOpen = true,
+  className,
   expandedStyle,
   unExpandedStyle,
 }: PropsWithChildren<ScalablePanelProps>) {
-  const [isExpanded, setIsExpanded] = useState(true);
+  const [isExpanded, setIsExpanded] = useState(defaultOpen);
 
   const togglePanel = () => {
     setIsExpanded(!isExpanded);
@@ -40,8 +43,8 @@ export default function ScalablePanel({
   };
 
   const rotate = {
-    left: 0,
-    right: 180,
+    left: 180,
+    right: 0,
     top: 270,
     bottom: 90,
   };
@@ -50,55 +53,28 @@ export default function ScalablePanel({
     return (rotate[position] + (isExpanded ? 180 : 0)) % 360;
   }, [isExpanded, position]);
 
-  if (position === "left") {
-    return (
-      <div className="fixed flex left-2 top-6">
-        <div
-          className={cn(
-            "rounded-md border border-gray-200 border-opacity-25 overflow-hidden transition-width duration-300",
-            isExpanded ? "w-auto" : "w-0 border-none",
-          )}
-        >
-          {children}
-        </div>
-        <button
-          className={`absolute rounded-r-md border-gray-200 border-opacity-25 top-1/2 -right-7 w-[26px] h-[38px] bg-slate-800/80 flex items-center justify-center`}
-          onClick={togglePanel}
-        >
-          <div
-            className={`text-white transition-all`}
-            style={{
-              transform: `rotate(${deg}deg)`,
-            }}
-          >
-            <Icons.Expand />
-          </div>
-        </button>
-      </div>
-    );
-  }
-
   return (
     <div
-      className={`transition-all duration-75 ease-in-out`}
+      className={clsx(
+        `relative transition-all duration-75 ease-in-out inline-block z-10`,
+        className,
+      )}
       style={isExpanded ? expandedStyle : unExpandedStyle}
     >
-      <div className="relative">
-        <button
-          className={`absolute ${getPanelPositionClasses()} bg-slate-800/80 flex items-center justify-center`}
-          onClick={togglePanel}
+      <button
+        className={`absolute ${getPanelPositionClasses()} z-10 bg-slate-800/80 flex items-center justify-center`}
+        onClick={togglePanel}
+      >
+        <div
+          className={`text-white transition-all`}
+          style={{
+            transform: `rotate(${deg}deg)`,
+          }}
         >
-          <div
-            className={`text-white transition-all`}
-            style={{
-              transform: `rotate(${deg}deg)`,
-            }}
-          >
-            <Icons.Expand />
-          </div>
-        </button>
-        {children}
-      </div>
+          <Icons.Expand />
+        </div>
+      </button>
+      {children}
     </div>
   );
 }
