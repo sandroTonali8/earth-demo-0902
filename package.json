@@ -20,6 +20,8 @@
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.0.0",
     "dde-earth": "^1.0.0",
+    "echarts": "^5.4.3",
+    "echarts-for-react": "^3.0.2",
     "jotai": "^2.5.0",
     "lucide-react": "^0.291.0",
     "moment": "^2.29.4",

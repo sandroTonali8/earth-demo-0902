@@ -7,7 +7,15 @@ export default function Home() {
       <div className="flex-1 overflow-hidden">
         <DDEEarth />
       </div>
-      <ScalablePanel position={"top"} />
+      <ScalablePanel
+        position={"top"}
+        expandedStyle={{
+          height: 200,
+        }}
+        unExpandedStyle={{
+          height: 0,
+        }}
+      ></ScalablePanel>
     </div>
   );
 }
