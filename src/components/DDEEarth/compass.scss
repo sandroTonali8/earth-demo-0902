@@ -25,6 +25,8 @@ $compass-size: 80px;
     svg {
       width: $compass-size;
       height: $compass-size;
+      border: 0.5px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
     }
   }
 

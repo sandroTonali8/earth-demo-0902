@@ -47,9 +47,9 @@ export default function DDEEarth() {
 
   return (
     <div className="w-full h-full relative" id="earth">
-      <div className="absolute right-5 bottom-28 z-10">
+      <div className="absolute right-5 bottom-[110px] z-10">
         {viewer && (
-          <div className="right-tools rounded-[20px] bg-component-background flex flex-col gap-2 px-0.5 py-2">
+          <div className="right-tools rounded-[20px] bg-component-background flex flex-col gap-2 px-1 py-3 border-[0.5px] border-white/20">
             <ViewerModeSwitchBtn viewer={viewer} />
             <MeasureTool viewer={viewer} />
           </div>
