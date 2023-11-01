@@ -1,0 +1,68 @@
+import { layers } from "./mock/layers";
+
+export async function getDataAtom(params: {
+  keyword: string;
+  subject: string;
+  geologicAge?: [number, number];
+  page?: number;
+  pageSize?: number;
+}): Promise<{
+  list: API.Layer[];
+  total: number;
+}> {
+  const { keyword, subject, geologicAge, page = 1, pageSize = 10 } = params;
+
+  // 进行筛选操作
+  const filteredData = layers.filter((layer) => {
+    const { desc, name, tags, subjects, geologicAge: layerGeologicAge } = layer;
+    const keywordRegex = new RegExp(keyword, "i");
+
+    // 根据关键字筛选 desc、name 和 tags 字段
+    const keywordMatch =
+      keywordRegex.test(desc) ||
+      keywordRegex.test(name) ||
+      keywordRegex.test(tags);
+
+    // 根据 subject 筛选
+    const subjectMatch = subjects?.includes(subject);
+
+    // 根据 geologicAge 筛选
+    const geologicAgeMatch =
+      geologicAge && layerGeologicAge
+        ? layerGeologicAge >= geologicAge[0] &&
+          layerGeologicAge <= geologicAge[1]
+        : true;
+
+    return keywordMatch && subjectMatch && geologicAgeMatch;
+  });
+
+  // 计算总数和分页数据
+  const total = filteredData.length;
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
+  const paginatedData = filteredData.slice(start, end);
+
+  return {
+    list: paginatedData,
+    total: total,
+  };
+}
+
+export async function getGeologicalList() {
+  const list = await fetch(
+    "http://dev.deeptime-engine.com/v1.0/api/data-central/dataset/17c5680a-ce7d-4d27-a01c-dec4de01ebcd/atoms?layered=1&pageSize=1000",
+  )
+    .then((res) => res.json())
+    .then((res) => res.data.list);
+  const res = list.map((item: any) => ({
+    name: item.name,
+    geologicAge: +item.temporal.geologicAge,
+    desc: item.description,
+    method: "tiff",
+    url: `http://47.98.238.104/oss/cog/GDL/${item.temporal.geologicAge}_.tiff`,
+    tags: item.keyword,
+    image: item.browseGraph,
+    subjects: ["Paleogeography"],
+  }));
+  return res;
+}

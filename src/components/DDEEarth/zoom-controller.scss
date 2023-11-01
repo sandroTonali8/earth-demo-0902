@@ -1,0 +1,20 @@
+.cesium-zoom-controller {
+  display: flex;
+  right: 120px;
+  bottom: 20px;
+  top: auto;
+  background: #2a2e39;
+  border-radius: 20px;
+  box-shadow: 0 0 4px #00000040;
+  background: #142428BF;
+  flex-direction: row;
+  .zoom-in,
+  .refresh,
+  .zoom-out {
+    margin-bottom: 5px;
+    border-radius: 14%;
+  }
+  .cesium-button {
+    background: transparent;
+  }
+}
