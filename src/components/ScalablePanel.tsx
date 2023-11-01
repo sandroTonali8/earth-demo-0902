@@ -56,7 +56,7 @@ export default function ScalablePanel({
         <div
           className={cn(
             "rounded-md border border-gray-200 border-opacity-25 overflow-hidden transition-width duration-300",
-            isExpanded ? "w-[220px]" : "w-0 border-none",
+            isExpanded ? "w-auto" : "w-0 border-none",
           )}
         >
           {children}
