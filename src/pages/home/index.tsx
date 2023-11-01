@@ -9,7 +9,25 @@ export default function Home() {
         <DDEEarth />
       </div>
       {/* <ScalablePanel position={"top"} /> */}
-      <ScalablePanel position={"left"} children={<SubjectTool />} />
+      <ScalablePanel
+        position={"left"}
+        children={<SubjectTool />}
+        expandedStyle={{
+          width: 220,
+        }}
+        unExpandedStyle={{
+          width: 0,
+        }}
+      />
+      <ScalablePanel
+        position={"top"}
+        expandedStyle={{
+          height: 200,
+        }}
+        unExpandedStyle={{
+          height: 0,
+        }}
+      ></ScalablePanel>
     </div>
   );
 }

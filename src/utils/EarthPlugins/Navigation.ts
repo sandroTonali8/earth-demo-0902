@@ -1,6 +1,8 @@
 import { Cartesian3 } from "cesium";
-import { Compass, ZoomControl } from "cesium-extends";
+import { ZoomControl } from "cesium-extends";
 import { BasePlugin } from "dde-earth";
+
+import Compass from "../cesiumWidget/Compass";
 
 import type { Earth } from "dde-earth";
 

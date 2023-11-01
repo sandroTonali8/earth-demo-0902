@@ -392,6 +392,34 @@ const Icons = {
       />
     </svg>
   ),
+  arrowLeft: () => (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M3.36249 7.99512L10.3234 13.9092L10.3234 2.08262L3.36249 7.99512Z"
+        fill="white"
+      />
+    </svg>
+  ),
+  arrowRight: () => (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12.6377 8.00488L5.67676 2.09082L5.67676 13.9174L12.6377 8.00488Z"
+        fill="white"
+      />
+    </svg>
+  ),
 };
 
 export default Icons;
