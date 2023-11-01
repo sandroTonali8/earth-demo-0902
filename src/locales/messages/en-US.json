@@ -1,0 +1,13 @@
+{
+  "site": {
+    "title": "Earth Explorer"
+  },
+  "header": {
+    "gohome": "Go home"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  }
+}

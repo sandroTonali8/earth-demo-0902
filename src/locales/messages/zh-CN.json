@@ -1,0 +1,13 @@
+{
+  "site": {
+    "title": "地球浏览器"
+  },
+  "header": {
+    "gohome": "回到首页"
+  },
+  "theme": {
+    "light": "亮色",
+    "dark": "暗色",
+    "system": "系统"
+  }
+}
