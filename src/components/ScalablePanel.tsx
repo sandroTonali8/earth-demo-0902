@@ -40,8 +40,8 @@ export default function ScalablePanel({
   const rotate = {
     left: 180,
     right: 0,
-    top: 90,
-    bottom: 270,
+    top: 270,
+    bottom: 90,
   };
 
   const deg = useMemo(() => {

@@ -9,5 +9,15 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+  "map": {
+    "measure": {
+      "measure": "measure",
+      "area": "Horizontal area",
+      "distance": "Space distance",
+      "surfaceArea": "Surface area",
+      "surfaceDistance": "Surface distance",
+      "tools": "Measure tools"
+    }
   }
 }

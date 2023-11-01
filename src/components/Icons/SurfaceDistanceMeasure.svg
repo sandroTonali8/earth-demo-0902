@@ -1,0 +1,12 @@
+<svg
+    width="1em"
+    height="1em"
+    viewBox="0 0 1024 1024"
+    xmlns="http://www.w3.org/2000/svg"
+    fill="currentColor"
+  >
+    <path
+      d="M96 454.4h832V704H96v-249.6z m32 32V672h768v-185.6H128zM256 544h32v128H256v-128z m160 0h32v128h-32v-128z m160 0h32v128h-32v-128z m160 0h32v128h-32v-128zM96 288h832v32H96V288z"
+      p-id="7052"
+    />
+  </svg>
