@@ -35,7 +35,7 @@ const SubjectTool = () => {
         <Input
           type="search"
           placeholder="搜索学科"
-          className="my-2 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
+          className="my-2 h-8 bg-component-background border border-gray-200 border-opacity-25"
         />
         <div
           className={cn(

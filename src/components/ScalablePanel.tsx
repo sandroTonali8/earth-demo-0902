@@ -40,8 +40,8 @@ export default function ScalablePanel({
   };
 
   const rotate = {
-    left: 180,
-    right: 0,
+    left: 0,
+    right: 180,
     top: 270,
     bottom: 90,
   };

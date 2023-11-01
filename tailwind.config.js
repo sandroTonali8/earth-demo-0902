@@ -17,6 +17,9 @@ module.exports = {
     },
     extend: {
       colors: {
+        component: {
+          background: "var(--component-background)",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
