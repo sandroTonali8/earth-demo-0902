@@ -1,5 +1,7 @@
+import { useAtom } from "jotai";
 import { useMemo, useState } from "react";
 
+import { leftIconStatusAtom } from "@/globals/leftIconStatus";
 import { cn } from "@/utils/shadcn";
 
 import Icons from "./Icons";
@@ -20,7 +22,12 @@ export default function ScalablePanel({
 }: PropsWithChildren<ScalablePanelProps>) {
   const [isExpanded, setIsExpanded] = useState(true);
 
+  const [leftIconStatus, setLeftIconStatus] = useAtom(leftIconStatusAtom);
+
   const togglePanel = () => {
+    if (position === "left") {
+      setLeftIconStatus(isExpanded ? "retract" : "expand");
+    }
     setIsExpanded(!isExpanded);
   };
 
@@ -53,16 +60,9 @@ export default function ScalablePanel({
   if (position === "left") {
     return (
       <div className="fixed flex left-2 top-6">
-        <div
-          className={cn(
-            "rounded-md border border-gray-200 border-opacity-25 overflow-hidden transition-width duration-300",
-            isExpanded ? "w-auto" : "w-0 border-none",
-          )}
-        >
-          {children}
-        </div>
+        <div>{children}</div>
         <button
-          className={`absolute rounded-r-md border-gray-200 border-opacity-25 top-1/2 -right-7 w-[26px] h-[38px] bg-slate-800/80 flex items-center justify-center`}
+          className={`absolute rounded-r-md border-gray-200 border-opacity-25 top-1/2 -right-6 w-[26px] h-[38px] bg-slate-800/80 flex items-center justify-center`}
           onClick={togglePanel}
         >
           <div

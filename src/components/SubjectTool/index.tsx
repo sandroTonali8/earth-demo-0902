@@ -1,29 +1,45 @@
-import { useState } from "react";
+import { useAtom } from "jotai";
+import { useEffect, useMemo, useState } from "react";
 
 import { Input } from "@/components/ui/input";
+import { getLeftIconStatusAtom } from "@/globals/leftIconStatus";
 import { cn } from "@/utils/shadcn";
 
 import Icons from "../UserIcons";
+import ActiveSubject from "./ActiveSubject";
 import SubjectLi from "./SubjectLi";
 import subjectList from "./chore";
 
 const SubjectTool = () => {
   const [currentMode, setCurrentMode] = useState<"list" | "icon">("list");
+  const [currentSubject, setCurrentSubject] = useState<string | null>(null);
+  const [iconStatus] = useAtom(getLeftIconStatusAtom);
 
   const modeChange = () => {
     setCurrentMode(currentMode === "list" ? "icon" : "list");
   };
 
-  const liClick = (name: string) => {
-    console.log("name", name);
+  const liClick = (name: string | null) => {
+    setCurrentSubject(name);
   };
 
+  const currentWidth = useMemo(() => {
+    return currentSubject
+      ? `w-[${currentMode === "list" ? "520px" : "444px"}]`
+      : `w-[${currentMode === "list" ? "220px" : "144px"}]`;
+  }, [currentSubject, currentMode]);
+
   return (
-    <div className="h-[750px]">
+    <div
+      className={cn(
+        "flex overflow-hidden transition-all duration-300 ease-in-out",
+        iconStatus === "expand" ? currentWidth : "w-0 border-none",
+      )}
+    >
       <div
         className={cn(
-          " w-full h-full p-3  bg-opacity-80 bg-[#142428CC]",
-          currentMode === "list" ? "w-[220px]" : "w-[144px]",
+          "rounded-md border border-gray-200 border-opacity-25  p-3  bg-opacity-80 bg-[#142428CC]",
+          currentMode === "list" ? "w-[13.75rem]" : "w-[9rem]",
         )}
       >
         <div className="flex justify-between">
@@ -44,7 +60,12 @@ const SubjectTool = () => {
           )}
         >
           {subjectList.map((item) => (
-            <SubjectLi data={item} key={item.name} />
+            <SubjectLi
+              data={item}
+              currentSubject={currentSubject}
+              liClick={liClick}
+              key={item.name}
+            />
           ))}
         </div>
         <div
@@ -55,11 +76,13 @@ const SubjectTool = () => {
         >
           {subjectList.map((item) => (
             <div
+              key={item.name}
               className={cn(
-                "w-[50px] h-[50px] flex items-center justify-center  rounded-md  cursor-pointer",
+                "w-[50px] h-[50px] transition-all duration-300 flex items-center justify-center  rounded-md  cursor-pointer",
                 item.number === 0 ? "bg-white/[0.08]" : "bg-white/[0.15]",
+                item.name === currentSubject && "bg-[#F05A28]",
               )}
-              onClick={() => liClick(item.name)}
+              onClick={() => liClick(item.number ? item.name : null)}
             >
               {item.icon({
                 style: { opacity: `${item.number === 0 ? 0.4 : 1}` },
@@ -68,9 +91,14 @@ const SubjectTool = () => {
           ))}
         </div>
       </div>
-      {/* <div className="w-[300px]">
-
-      </div> */}
+      <div
+        className={cn(
+          "w-[300px] rounded-md border border-gray-200 border-opacity-25  p-3  bg-opacity-80 bg-[#142428CC]",
+          currentSubject ? "block" : "hidden",
+        )}
+      >
+        <ActiveSubject currentSubject={currentSubject} />
+      </div>
     </div>
   );
 };

@@ -2,19 +2,21 @@ import { cn } from "@/utils/shadcn";
 
 interface LiProps {
   data: { name: string; number: number; icon: (props: any) => JSX.Element };
+  liClick: (name: string | null) => void;
+  currentSubject: string | null;
 }
 
-const SubjectLi = ({ data }: LiProps) => {
+const SubjectLi = ({ data, liClick, currentSubject }: LiProps) => {
   const clickLi = () => {
-    if (!data.number) return;
-    console.log(data.name);
+    liClick(data.number ? data.name : null);
   };
 
   return (
     <div
       className={cn(
-        "rounded-md flex justify-between cursor-pointer items-center px-2 text-white h-8 w-full my-1 bg-white/[.15] ",
+        "rounded-md flex transition-all duration-300 justify-between cursor-pointer items-center px-2 text-white h-8 w-full my-1 bg-white/[.15] ",
         data.number === 0 && "cursor-not-allowed  bg-white/[.04] ",
+        data.name === currentSubject && "bg-[#F05A28]"
       )}
       onClick={clickLi}
     >

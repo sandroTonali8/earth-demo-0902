@@ -2,7 +2,7 @@ import Icons from "../UserIcons";
 
 const subjectList = [
   {
-    name: "Paleontology",
+    name: "Paleogeography",
     number: 109,
     icon: (props: any) => <Icons.PaleontologyIcon {...props} />,
   },
