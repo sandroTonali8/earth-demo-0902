@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 
+import { cn } from "@/utils/shadcn";
+
 import Icons from "./Icons";
 
 import type { PropsWithChildren } from "react";
@@ -47,6 +49,34 @@ export default function ScalablePanel({
   const deg = useMemo(() => {
     return (rotate[position] + (isExpanded ? 180 : 0)) % 360;
   }, [isExpanded, position]);
+
+  if (position === "left") {
+    return (
+      <div className="fixed flex left-2 top-6">
+        <div
+          className={cn(
+            "rounded-md border border-gray-200 border-opacity-25 overflow-hidden transition-width duration-300",
+            isExpanded ? "w-auto" : "w-0 border-none",
+          )}
+        >
+          {children}
+        </div>
+        <button
+          className={`absolute rounded-r-md border-gray-200 border-opacity-25 top-1/2 -right-7 w-[26px] h-[38px] bg-slate-800/80 flex items-center justify-center`}
+          onClick={togglePanel}
+        >
+          <div
+            className={`text-white transition-all`}
+            style={{
+              transform: `rotate(${deg}deg)`,
+            }}
+          >
+            <Icons.Expand />
+          </div>
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div
