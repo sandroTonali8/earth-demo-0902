@@ -2,7 +2,8 @@ import { useAtom } from "jotai";
 import { useMemo, useState } from "react";
 
 import { leftIconStatusAtom } from "@/globals/leftIconStatus";
-import { cn } from "@/utils/shadcn";
+
+import clsx from "clsx";
 
 import Icons from "./Icons";
 
@@ -10,17 +11,21 @@ import type { PropsWithChildren } from "react";
 
 export interface ScalablePanelProps {
   position: "right" | "left" | "top" | "bottom";
-  expandedStyle: React.CSSProperties;
-  unExpandedStyle: React.CSSProperties;
+  defaultOpen?: boolean;
+  className?: string;
+  expandedStyle?: React.CSSProperties;
+  unExpandedStyle?: React.CSSProperties;
 }
 
 export default function ScalablePanel({
   children,
   position,
+  defaultOpen = true,
+  className,
   expandedStyle,
   unExpandedStyle,
 }: PropsWithChildren<ScalablePanelProps>) {
-  const [isExpanded, setIsExpanded] = useState(true);
+  const [isExpanded, setIsExpanded] = useState(defaultOpen);
 
   const [leftIconStatus, setLeftIconStatus] = useAtom(leftIconStatusAtom);
 
@@ -80,25 +85,26 @@ export default function ScalablePanel({
 
   return (
     <div
-      className={`transition-all duration-75 ease-in-out`}
+      className={clsx(
+        `relative transition-all duration-75 ease-in-out inline-block z-10`,
+        className,
+      )}
       style={isExpanded ? expandedStyle : unExpandedStyle}
     >
-      <div className="relative">
-        <button
-          className={`absolute ${getPanelPositionClasses()} bg-slate-800/80 flex items-center justify-center`}
-          onClick={togglePanel}
+      <button
+        className={`absolute ${getPanelPositionClasses()} z-10 bg-slate-800/80 flex items-center justify-center`}
+        onClick={togglePanel}
+      >
+        <div
+          className={`text-white transition-all`}
+          style={{
+            transform: `rotate(${deg}deg)`,
+          }}
         >
-          <div
-            className={`text-white transition-all`}
-            style={{
-              transform: `rotate(${deg}deg)`,
-            }}
-          >
-            <Icons.Expand />
-          </div>
-        </button>
-        {children}
-      </div>
+          <Icons.Expand />
+        </div>
+      </button>
+      {children}
     </div>
   );
 }

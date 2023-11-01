@@ -6,22 +6,21 @@ import {
   UrlTemplateImageryProvider,
 } from "cesium";
 import { Earth } from "dde-earth";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { Navigation } from "@/utils/EarthPlugins/Navigation";
 
 import type { Viewer } from "cesium";
+import type { PropsWithChildren } from "react";
 
-import "./index.scss";
+import "./styles/index.scss";
 
-import { atom, useAtom } from "jotai";
-
+import MeasureTool from "./MeasureTool";
 import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
 
 let earth: Earth | undefined;
-const viewerAtom = atom<Viewer | undefined>(undefined);
-export default function DDEEarth() {
-  const [viewer, setViewer] = useAtom(viewerAtom);
+export default function DDEEarth({ children }: PropsWithChildren<{}>) {
+  const [viewer, setViewer] = useState<Viewer>();
   useEffect(() => {
     earth = new Earth("earth", {
       baseLayer: new ImageryLayer(
@@ -49,13 +48,15 @@ export default function DDEEarth() {
 
   return (
     <div className="w-full h-full relative" id="earth">
-      <div className="absolute right-5 bottom-28 rounded">
+      <div className="absolute right-5 bottom-[110px] z-10">
         {viewer && (
-          <>
+          <div className="right-tools rounded-[20px] bg-component-background flex flex-col gap-2 px-1 py-3 border-[0.5px] border-white/20">
             <ViewerModeSwitchBtn viewer={viewer} />
-          </>
+            <MeasureTool viewer={viewer} />
+          </div>
         )}
       </div>
+      {children}
     </div>
   );
 }

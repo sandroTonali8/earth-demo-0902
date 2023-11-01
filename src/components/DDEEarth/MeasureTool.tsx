@@ -1,15 +1,17 @@
+import { PopoverArrow } from "@radix-ui/react-popover";
 import {
   AreaMeasure,
   AreaSurfaceMeasure,
   DistanceMeasure,
   DistanceSurfaceMeasure,
 } from "cesium-extends";
+import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 
 import useT from "@/hooks/use-t";
 
 import Icons from "../Icons";
-import { Popover } from "../ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 
 import type { Viewer } from "cesium";
 import type { Measure } from "cesium-extends";
@@ -96,14 +98,18 @@ const MeasureTool: React.FC<MeasureToolProps> = (props) => {
   };
 
   const content = (
-    <div className="measure-tools">
+    <div className="flex flex-col gap-1">
       {measureOptions.map((item) => (
         <div
           key={item.key}
           onClick={() => onChangeTool(item.key, item.tool)}
           title={item.label + " " + t("measure")}
+          className={clsx(
+            "flex gap-4 items-center bg-white/10 transition-colors cursor-pointer rounded p-1 hover:bg-primary/80",
+            activeTool === item.key && "bg-primary",
+          )}
         >
-          <div className="icon">{item.icon}</div>
+          <div className="text-2xl">{item.icon}</div>
           <span>{item.label}</span>
         </div>
       ))}
@@ -111,19 +117,24 @@ const MeasureTool: React.FC<MeasureToolProps> = (props) => {
   );
 
   return (
-    <Popover
-      side="left"
-      title={null}
-      content={content}
-      trigger="click"
-      color="#273142d9"
-      open={visible}
-      onOpenChange={setVisible}
-      overlayClassName="measure-pop"
-    >
-      <div title={t("tools")}>
+    <Popover open={visible} onOpenChange={setVisible}>
+      <PopoverTrigger
+        title={t("tools")}
+        className={clsx(
+          "cesium-button",
+          "cesium-toolbar-button",
+          visible && "bg-[#48b]",
+        )}
+      >
         <Icons.Measure />
-      </div>
+      </PopoverTrigger>
+      <PopoverContent
+        side="left"
+        className="bg-component-background text-white border-none w-auto"
+      >
+        {content}
+        <PopoverArrow className="fill-component-background" />
+      </PopoverContent>
     </Popover>
   );
 };
