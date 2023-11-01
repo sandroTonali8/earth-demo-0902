@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { cn } from "@/utils/shadcn";
+
 import type { PropsWithChildren } from "react";
 
 export interface ScalablePanelProps {
@@ -31,13 +33,33 @@ export default function ScalablePanel({
     }
   };
 
+  if (position === "left") {
+    return (
+      <div className="fixed flex left-2 top-6">
+        <div
+          className={cn(
+            "rounded-md border border-gray-200 border-opacity-25 overflow-hidden transition-width duration-300",
+            isExpanded ? "w-[220px]" : "w-0",
+          )}
+        >
+          {children}
+        </div>
+        <button className={`absolute top-1/2 -right-6 w-8 h-6 bg-white`} onClick={togglePanel}>
+          btn
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="relative">
       <button
-        className={`w-8 h-6 absolute ${getPanelPositionClasses()} bg-slate-800/80`}
+        className={`w-8 h-6 absolute ${getPanelPositionClasses()} bg-white`}
         onClick={togglePanel}
       />
-      <div className={`h-[${isExpanded ? "200px" : "0"}] transition-height`}>
+      <div
+        className={cn("transition-height", isExpanded ? "h-[200px]" : "h-0")}
+      >
         {children}
       </div>
     </div>
