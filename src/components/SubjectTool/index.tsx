@@ -1,3 +1,4 @@
+import { debounce } from "lodash";
 import { useState } from "react";
 
 import { Input } from "@/components/ui/input";
@@ -11,6 +12,7 @@ import subjectList from "./chore";
 const SubjectTool = () => {
   const [currentMode, setCurrentMode] = useState<"list" | "icon">("list");
   const [currentSubject, setCurrentSubject] = useState<string | null>(null);
+  const [list, setList] = useState(subjectList);
 
   const modeChange = () => {
     setCurrentMode(currentMode === "list" ? "icon" : "list");
@@ -19,6 +21,14 @@ const SubjectTool = () => {
   const liClick = (name: string | null) => {
     setCurrentSubject(name);
   };
+
+  const searchSubject = debounce((e: any) => {
+    setList(
+      e.target.value
+        ? subjectList.filter((item) => item.name.includes(e.target.value))
+        : subjectList,
+    );
+  }, 300);
 
   return (
     <div
@@ -46,6 +56,7 @@ const SubjectTool = () => {
           type="search"
           placeholder="搜索学科"
           className="my-2 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
+          onChange={searchSubject}
         />
         <div
           className={cn(
@@ -53,7 +64,7 @@ const SubjectTool = () => {
             currentMode === "list" ? "block" : "hidden",
           )}
         >
-          {subjectList.map((item) => (
+          {list.map((item) => (
             <SubjectLi
               data={item}
               currentSubject={currentSubject}
@@ -68,12 +79,14 @@ const SubjectTool = () => {
             currentMode === "icon" ? "grid" : "hidden",
           )}
         >
-          {subjectList.map((item) => (
+          {list.map((item) => (
             <div
               key={item.name}
               className={cn(
                 "w-[50px] h-[50px] transition-all duration-300 flex items-center justify-center  rounded-md  cursor-pointer",
-                item.number === 0 ? "bg-white/[0.08]" : "bg-white/[0.15]",
+                item.number === 0
+                  ? "cursor-not-allowed bg-white/[0.08]"
+                  : "bg-white/[0.15]",
                 item.name === currentSubject && "bg-[#F05A28]",
               )}
               onClick={() => liClick(item.number ? item.name : null)}

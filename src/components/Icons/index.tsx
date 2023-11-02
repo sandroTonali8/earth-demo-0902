@@ -21,7 +21,10 @@ import Expand from "./expand.svg?react";
 import IconMode from "./iconMode.svg?react";
 import ListModeIcon from "./listMode.svg?react";
 import Logo from "./logo.svg?react";
-import PaleontologyIcon from "./paleontologyIcon.svg?react";
+import SubjectIcon1 from "./subjectIcon1.svg?react";
+import SubjectIcon2 from "./subjectIcon2.svg?react";
+import SubjectIcon3 from "./subjectIcon3.svg?react";
+import SubjectIcon4 from "./subjectIcon4.svg?react";
 
 export default {
   Logo,
@@ -33,7 +36,10 @@ export default {
   ListModeIcon,
   AreaMeasure,
   DistanceMeasure,
-  PaleontologyIcon,
+  SubjectIcon1,
+  SubjectIcon2,
+  SubjectIcon3,
+  SubjectIcon4,
   Measure,
   SurfaceAreaMeasure,
   SurfaceDistanceMeasure,
