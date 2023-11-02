@@ -32,7 +32,7 @@ export default function ScalablePanel({
       case "left":
         return "w-6 h-10 -right-6 top-1/2 -translate-y-5 rounded-r";
       case "right":
-        return "w-6 h-10 -left-6 top-1/2 -translate-y-5  rounded-l";
+        return "w-6 h-10 -left-6 top-1/2 -translate-y-5 rounded-l";
       case "bottom":
         return "w-10 h-6 -top-6 left-1/2 -translate-x-5 rounded-t";
       case "top":
