@@ -2,7 +2,8 @@ declare namespace API {
   export type LayerMethod = "tiff" | "wms" | "tms";
 
   export interface Layer {
-    name: string;
+    id: string;
+    layerName: string;
     desc: string;
     method: LayerMethod;
     url: string;
@@ -10,9 +11,11 @@ declare namespace API {
     geologicAge: number;
     subjects?: string[];
     image?: string | null;
+    renderOptions?: any;
   }
 
   export interface DataSet {
+    id: string;
     name: string;
     desc: string;
     tags: string;

@@ -15,7 +15,13 @@ export async function getDataAtom(params: {
 
   // 进行筛选操作
   const filteredData = layers.filter((layer) => {
-    const { desc, name, tags, subjects, geologicAge: layerGeologicAge } = layer;
+    const {
+      desc,
+      layerName: name,
+      tags,
+      subjects,
+      geologicAge: layerGeologicAge,
+    } = layer;
     const keywordRegex = new RegExp(keyword, "i");
 
     // 根据关键字筛选 desc、name 和 tags 字段

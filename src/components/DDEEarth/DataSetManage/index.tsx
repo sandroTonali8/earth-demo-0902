@@ -1,0 +1,274 @@
+import {
+  IconClose,
+  IconDeleteStroked,
+  IconPlayCircle,
+} from "@douyinfe/semi-icons";
+import {
+  Pagination,
+  Spin,
+  TabPane,
+  Tabs,
+  Tooltip,
+  Tree,
+} from "@douyinfe/semi-ui";
+import { useAtom } from "jotai";
+import { useCallback, useEffect, useMemo, useState } from "react";
+
+import { albumAtom } from "@/globals/album";
+import { DataSetHook } from "@/hooks/use-dataset";
+import { LayerHook } from "@/hooks/use-layer";
+
+import styles from "./index.module.scss";
+
+import type { Layer } from "@/typings/layer";
+import type { TreeNodeData } from "@douyinfe/semi-ui/lib/es/tree";
+
+type TreeDataProps = {
+  treeData: TreeNodeData[];
+  checkedKeys?: string[];
+  checkingKeys?: string[];
+  onCheck?: (key: string, selected: boolean) => void;
+  loading?: boolean;
+};
+/**
+ * 数据集右侧图层树
+ */
+export const TreeData = (props: TreeDataProps) => {
+  const {
+    treeData,
+    checkedKeys,
+    checkingKeys = [],
+    onCheck,
+    loading = false,
+  } = props;
+  const pageSize = 8;
+
+  const [page, setPage] = useState<number>(1);
+
+  const dataList = useMemo(() => {
+    const start = (page - 1) * pageSize;
+    return treeData.slice(start, start + pageSize).map((item) => {
+      if (checkingKeys.includes(item.key)) {
+        item.checkable = false;
+        item.icon = <Spin />;
+      } else {
+        item.checkable = true;
+        item.icon = undefined;
+      }
+      return item;
+    });
+  }, [page, checkingKeys, checkedKeys]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [treeData.length]);
+
+  return (
+    <Spin spinning={loading}>
+      <div className={styles.dataSetContent}>
+        <Tree
+          className={styles.treeContent}
+          multiple
+          value={checkedKeys?.filter((item) =>
+            dataList.find((data) => data.key === item),
+          )}
+          onSelect={onCheck}
+          treeData={dataList}
+        />
+        <Pagination
+          currentPage={page}
+          pageSize={pageSize}
+          className={styles.pagination}
+          size="small"
+          total={treeData.length}
+          showSizeChanger={false}
+          onChange={setPage}
+          hideOnSinglePage
+        />
+      </div>
+    </Spin>
+  );
+};
+
+/**
+ * 数据集管理面板
+ */
+type DataSetManageProps = {
+  hideLayerPlayer?: boolean;
+  disableRemove?: boolean;
+  hideFilters?: boolean;
+  loading?: boolean;
+};
+
+const DataSetManage = (props: DataSetManageProps) => {
+  const { hideLayerPlayer, disableRemove, loading } = props;
+
+  const { dataSet, removeDataSetById } = DataSetHook.useHook();
+  const { allLayers, addLayer, removeLayer, removeLayerByIds } =
+    LayerHook.useHook();
+  const [checkingKeys, setCheckingKeys] = useState<string[]>([]);
+  const [activeDataSetKey, setActiveDataSetKey] = useState("");
+  const [, setAlbum] = useAtom(albumAtom);
+
+  const findDataSetLayersById = (id: string) => {
+    return dataSet.find((item) => item.id === id)?.layers ?? [];
+  };
+
+  const checkedKeys = useCallback(
+    (layers: Layer.LayerItem[] | undefined) => {
+      const keys: string[] = [];
+      if (!layers) return keys;
+      allLayers.map((layer) => {
+        if (layers.find((item) => item.id === layer.id)) {
+          keys.push(layer.id);
+        }
+      });
+      return keys;
+    },
+    [allLayers],
+  );
+
+  const startVideo = (dataSetId: string) => {
+    const dataSetLayers = findDataSetLayersById(dataSetId) as any;
+    const loadedKeys = checkedKeys(dataSetLayers) as string[];
+    removeLayerByIds(loadedKeys, { showMessage: false });
+    setAlbum({
+      id: dataSetId,
+      layers: dataSetLayers,
+    });
+  };
+
+  const DataSetHeader = (datasetItem: API.DataSet) => (
+    <div className={styles.dataSetHeader}>
+      <div className={styles.title} title={datasetItem.name}>
+        {datasetItem.name}
+      </div>
+      <div className={styles.tool}>
+        {!hideLayerPlayer && (
+          <IconPlayCircle
+            title={"播放数据集"}
+            onClick={() => startVideo(datasetItem.id)}
+          />
+        )}
+
+        {!disableRemove && (
+          <IconClose
+            title={"移除数据集"}
+            onClick={() => removeDataSetById(datasetItem.id)}
+          />
+        )}
+      </div>
+    </div>
+  );
+
+  useEffect(() => {
+    if (dataSet.length) {
+      setActiveDataSetKey(dataSet[0].id);
+    } else {
+      setActiveDataSetKey("");
+    }
+  }, [dataSet.length]);
+
+  const onCheck = async (dataSetId: string, id: string, checked: boolean) => {
+    const checking = checkingKeys.includes(id);
+    if (checking) return;
+    if (checked) {
+      setCheckingKeys((old) => [...old, id]);
+      const checkedLayer = dataSet
+        .filter((item) => item.id === dataSetId)[0]
+        .layers.filter((layer) => layer.id === id)[0];
+      addLayer(checkedLayer, {
+        zoom: false,
+      }).then((layer) => {
+        setCheckingKeys((old) => old.filter((item) => item !== layer?.id));
+      });
+    } else {
+      removeLayer(id, {
+        showMessage: true,
+      });
+      setCheckingKeys((old) => old.filter((item) => item !== id));
+    }
+  };
+
+  const RightMsg = () => {
+    if (!dataSet.length) return null;
+    const dataSetLayers = findDataSetLayersById(activeDataSetKey) as any;
+    const loadedKeys = checkedKeys(dataSetLayers) as string[];
+    if (!dataSetLayers.length) {
+      return <div className={styles.rightMsg}>{"无图层"}</div>;
+    }
+    return (
+      <div className={styles.rightMsg}>
+        图层 (共{dataSetLayers.length} , 已加载 {loadedKeys.length} )
+        <div className={styles.tools}>
+          <Tooltip content={"清除已加载图层"}>
+            <span onClick={() => removeLayerByIds(loadedKeys)}>
+              <IconDeleteStroked />
+            </span>
+          </Tooltip>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className={styles.dataSetManage}>
+      <div
+        className={styles.header}
+        style={{
+          color: dataSet.length
+            ? "var(--semi-color-text-0)"
+            : "var(--semi-color-text-2)",
+        }}
+      >
+        <div className={styles.leftMsg}>
+          数据集(
+          {dataSet.length ? "已加载" + dataSet.length : "尚未添加"})
+        </div>
+        <RightMsg />
+      </div>
+      {loading ? (
+        <Spin />
+      ) : (
+        dataSet.length > 0 && (
+          <Tabs
+            tabPosition={"left"}
+            activeKey={activeDataSetKey}
+            onChange={(val) => setActiveDataSetKey(val)}
+          >
+            {dataSet.map((item) => (
+              <TabPane
+                tab={<DataSetHeader {...item} />}
+                itemKey={item.id}
+                key={item.id}
+              >
+                <TreeData
+                  checkedKeys={checkedKeys(item.layers as any)}
+                  checkingKeys={checkingKeys}
+                  onCheck={(key, checked) => onCheck(item.id, key, checked)}
+                  key={item.id}
+                  treeData={item.layers.map((layer) => ({
+                    label: (
+                      <div
+                        className={styles.dataSetTitle}
+                        title={layer.layerName}
+                        key={layer.id}
+                      >
+                        <span className={styles.layerName}>
+                          {layer.layerName}
+                        </span>
+                      </div>
+                    ),
+                    key: layer.id,
+                  }))}
+                />
+              </TabPane>
+            ))}
+          </Tabs>
+        )
+      )}
+    </div>
+  );
+};
+
+export default DataSetManage;

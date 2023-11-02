@@ -1,12 +1,12 @@
 import { TIFFLayerLoader } from "@dde-earth/plugin-tiff-loader";
-import { LayerLoaders } from "@dde-earth/recommend-plugins";
+import { LayerLoaders, LayerSwitcher } from "@dde-earth/recommend-plugins";
 import {
   GeographicTilingScheme,
   ImageryLayer,
   UrlTemplateImageryProvider,
 } from "cesium";
 import { Earth } from "dde-earth";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 import { Navigation } from "@/utils/EarthPlugins/Navigation";
 
@@ -38,6 +38,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     earth.usePlugin(new LayerLoaders());
     earth.usePlugin(new TIFFLayerLoader());
     earth.usePlugin(new Navigation());
+    earth.usePlugin(new LayerSwitcher());
     // @ts-ignore
     earth.viewer._cesiumWidget._creditContainer.style.display = "none";
     setViewer(earth.viewer);

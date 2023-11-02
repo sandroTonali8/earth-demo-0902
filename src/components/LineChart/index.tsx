@@ -1,10 +1,12 @@
 import ReactECharts from "echarts-for-react";
 import { useEffect, useMemo } from "react";
+import useT from "@/hooks/use-t";
 
 import Icons from "../Icons";
 
 export default function LineChart() {
   useEffect(() => {}, []);
+  const t = useT("lineChart");
 
   const ChartOptions = useMemo(() => {
     const options = {
@@ -149,25 +151,25 @@ export default function LineChart() {
         <div className="h-8 bg-darkblue w-full absolute bottom-0 z-0 rounded"></div>
       </div>
       <div className="w-40 bg-darkblue flex flex-col pl-5 pt-6 border-l-[1px] border-[#ffffff33]">
-        <span className="text-sm text-white opacity-80">Dataset</span>
+        <span className="text-sm text-white opacity-80">{t('dataset')}</span>
         <p className="flex mb-4 items-center">
           <label className="text-base text-white">4332</label>{" "}
           <Icons.Line className="ml-1 mr-0.5" />{" "}
-          <span className="text-xs text-primary">30/天</span>
+          <span className="text-xs text-primary">30/{t('day')}</span>
         </p>
 
-        <span className="text-sm text-white opacity-80">Size</span>
+        <span className="text-sm text-white opacity-80">{t('size')}</span>
         <p className="flex mb-4 items-center">
           <label className="text-base text-white">10TB</label>{" "}
           <Icons.Line className="ml-1 mr-0.5" />{" "}
-          <span className="text-xs text-primary">30/天</span>
+          <span className="text-xs text-primary">30/{t('day')}</span>
         </p>
 
-        <span className="text-sm text-white opacity-80">Export</span>
+        <span className="text-sm text-white opacity-80">{t('export')}</span>
         <p className="flex mb-4 items-center">
           <label className="text-base text-white">3222</label>{" "}
           <Icons.Line className="ml-1 mr-0.5" />{" "}
-          <span className="text-xs text-primary">30/天</span>
+          <span className="text-xs text-primary">30/{t('day')}</span>
         </p>
       </div>
     </div>

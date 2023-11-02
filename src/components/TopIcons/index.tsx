@@ -6,12 +6,14 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+
+import useT from "@/hooks/use-t";
+import Icons from "../Icons";
 import { localeAtom, messages } from "@/globals/locale";
 
-import Icons from "../Icons";
-
 export default function TopIcons() {
-  const [locale, setLocale] = useAtom(localeAtom);
+   const [locale, setLocale] = useAtom(localeAtom)
+  const t = useT("header");
 
   useEffect(() => {}, []);
   const IconList = [
@@ -69,7 +71,7 @@ export default function TopIcons() {
         >
           {item.icon}
           {item.name ? (
-            <span className="text-sm text-[#ffffffcc] ml-1.5">登录</span>
+            <span className="text-sm text-[#ffffffcc] ml-1.5">{t('login')}</span>
           ) : (
             ""
           )}

@@ -344,12 +344,12 @@
     "@cesium/engine" "^3.0.2"
     nosleep.js "^0.12.0"
 
-"@dde-earth/plugin-tiff-loader@^1.0.1":
-  version "1.0.1"
-  resolved "https://registry.npmjs.org/@dde-earth/plugin-tiff-loader/-/plugin-tiff-loader-1.0.1.tgz#f4e885ae8a4d065cbe1a7c80507f7686dce53785"
-  integrity sha512-kg1Qecyyz11c7YKcHbX9Fmn/cdrHRM79eKspwNO+kXBVgoBLIJQjIZ8l4Lv8KCG0uxYvmMOV0nABLEoEkSNZaQ==
+"@dde-earth/plugin-tiff-loader@1.0.2":
+  version "1.0.2"
+  resolved "https://registry.npmjs.org/@dde-earth/plugin-tiff-loader/-/plugin-tiff-loader-1.0.2.tgz#1bcd3e8fbf193a4a4777d36a472a0b645eb2f123"
+  integrity sha512-Z0YHvPT/9a/t8gv/hG2TTNXLNpAIoDhoSTHFI18T2HF9B43JMrxtPTT8OYgSmQKwewkh8GSzMcbL1hyhZgM85w==
   dependencies:
-    dde-earth "^1.0.0"
+    dde-earth "workspace:^"
     tiff-imagery-provider "^2.9.2"
 
 "@dde-earth/recommend-plugins@^1.0.1":
@@ -1044,10 +1044,10 @@
     estree-walker "^2.0.2"
     picomatch "^2.3.1"
 
-"@semi-bot/semi-theme-dde@1.0.1":
-  version "1.0.1"
-  resolved "https://registry.npmjs.org/@semi-bot/semi-theme-dde/-/semi-theme-dde-1.0.1.tgz#cc700bf21415fb307e4129429d2f1a25fccdd3c3"
-  integrity sha512-CDdJRWzg1akp6w266pc+jMsYZTclUoShMb5t4TnmZa/5xeCvE0DRNJnFhv0utezG+M7ZZ0bOPuDyjTwTxoavrA==
+"@semi-bot/semi-theme-dde@1.0.2":
+  version "1.0.2"
+  resolved "https://registry.npmjs.org/@semi-bot/semi-theme-dde/-/semi-theme-dde-1.0.2.tgz#242c226d91516ddd99436a691780fb8b500f88eb"
+  integrity sha512-DmEetOLq1xI+5kroN5jIBPoretwxGRcrDavqmcKfZPM6T+kN0oqc8e+5os2x9tgxXsQCmq1pkb0FmlqMTCV5iQ==
 
 "@serverless-guru/prettier-plugin-import-order@^0.4.2":
   version "0.4.2"
@@ -3211,9 +3211,9 @@ dayjs@^1.9.1:
   resolved "https://registry.npmmirror.com/dayjs/-/dayjs-1.11.10.tgz#68acea85317a6e164457d6d6947564029a6a16a0"
   integrity sha512-vjAczensTgRcqDERK0SR2XMwsF/tSvnvlv6VcF2GIhg6Sx4yOIt/irsr1RDJsKiIyBzJDpCoXiWWq28MqH2cnQ==
 
-dde-earth@^1.0.0:
+dde-earth@^1.0.0, "dde-earth@workspace:^":
   version "1.0.0"
-  resolved "https://registry.npmmirror.com/dde-earth/-/dde-earth-1.0.0.tgz#99a22fadf23c9352cc329898b5d8c36429711451"
+  resolved "https://registry.npmjs.org/dde-earth/-/dde-earth-1.0.0.tgz#99a22fadf23c9352cc329898b5d8c36429711451"
   integrity sha512-ED8XFjmpt2mVh4iaLdzOUjGbKsmOIf8s0TISAhpP+UPXqiRkYnEq7y7Y7Y7WJK8wsNXiNFR1G6O7NRhfWMeufw==
 
 debug@2.6.9:

@@ -1,6 +1,8 @@
+import { generateUUID } from "dde-earth";
+
 export const PaleogeographyLayers: API.Layer[] = [
   {
-    name: "Present-day  (Holocene, 0 Ma)",
+    layerName: "Present-day  (Holocene, 0 Ma)",
     geologicAge: 0,
     desc: "paleogeographic map in Present-day  (Holocene, 0 Ma)",
     method: "tiff",
@@ -10,7 +12,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Last Glacial Maximum  (Pleistocene, 21 ky)",
+    layerName: "Last Glacial Maximum  (Pleistocene, 21 ky)",
     geologicAge: 1,
     desc: "paleogeographic map in Last Glacial Maximum  (Pleistocene, 21 ky)",
     method: "tiff",
@@ -20,7 +22,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Pliocene (Zanclean, 4.47 Ma)",
+    layerName: "Early Pliocene (Zanclean, 4.47 Ma)",
     geologicAge: 5,
     desc: "paleogeographic map in Early Pliocene (Zanclean, 4.47 Ma)",
     method: "tiff",
@@ -30,7 +32,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle/Late Miocene  (Serravallian&Tortonian, 10.5 Ma)",
+    layerName: "Middle/Late Miocene  (Serravallian&Tortonian, 10.5 Ma)",
     geologicAge: 10,
     desc: "paleogeographic map in Middle/Late Miocene  (Serravallian&Tortonian, 10.5 Ma)",
     method: "tiff",
@@ -40,7 +42,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Miocene (Langhian, 14.9 Ma)",
+    layerName: "Middle Miocene (Langhian, 14.9 Ma)",
     geologicAge: 15,
     desc: "paleogeographic map in Middle Miocene (Langhian, 14.9 Ma)",
     method: "tiff",
@@ -50,7 +52,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Miocene  (Aquitanian&Burdigalian, 19.5 Ma)",
+    layerName: "Early Miocene  (Aquitanian&Burdigalian, 19.5 Ma)",
     geologicAge: 20,
     desc: "paleogeographic map in Early Miocene  (Aquitanian&Burdigalian, 19.5 Ma)",
     method: "tiff",
@@ -60,7 +62,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Oligocene (Chattian, 25.6 Ma)",
+    layerName: "Late Oligocene (Chattian, 25.6 Ma)",
     geologicAge: 25,
     desc: "paleogeographic map in Late Oligocene (Chattian, 25.6 Ma)",
     method: "tiff",
@@ -70,7 +72,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Oligocene  (Rupelian, 31 Ma)  ",
+    layerName: "Early Oligocene  (Rupelian, 31 Ma)  ",
     geologicAge: 30,
     desc: "paleogeographic map in Early Oligocene  (Rupelian, 31 Ma)  ",
     method: "tiff",
@@ -80,7 +82,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Eocene (Priabonian, 35.9 Ma)",
+    layerName: "Late Eocene (Priabonian, 35.9 Ma)",
     geologicAge: 35,
     desc: "paleogeographic map in Late Eocene (Priabonian, 35.9 Ma)",
     method: "tiff",
@@ -90,7 +92,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "late Middle Eocene  (Bartonian, 39.5 Ma)",
+    layerName: "late Middle Eocene  (Bartonian, 39.5 Ma)",
     geologicAge: 40,
     desc: "paleogeographic map in late Middle Eocene  (Bartonian, 39.5 Ma)",
     method: "tiff",
@@ -100,7 +102,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "early Middle Eocene (Lutetian, 44.5 Ma)",
+    layerName: "early Middle Eocene (Lutetian, 44.5 Ma)",
     geologicAge: 45,
     desc: "paleogeographic map in early Middle Eocene (Lutetian, 44.5 Ma)",
     method: "tiff",
@@ -110,7 +112,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Eocene  (Ypresian, 51.9 Ma)",
+    layerName: "Early Eocene  (Ypresian, 51.9 Ma)",
     geologicAge: 50,
     desc: "paleogeographic map in Early Eocene  (Ypresian, 51.9 Ma)",
     method: "tiff",
@@ -120,7 +122,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Paleocene/Eocene Boundary (PETM, 56 Ma)",
+    layerName: "Paleocene/Eocene Boundary (PETM, 56 Ma)",
     geologicAge: 55,
     desc: "paleogeographic map in Paleocene/Eocene Boundary (PETM, 56 Ma)",
     method: "tiff",
@@ -130,7 +132,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Paleocene  (Danian&Thanetian, 61 Ma)",
+    layerName: "Paleocene  (Danian&Thanetian, 61 Ma)",
     geologicAge: 60,
     desc: "paleogeographic map in Paleocene  (Danian&Thanetian, 61 Ma)",
     method: "tiff",
@@ -140,7 +142,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "KT Boundary (latest Maastrichtian, 66 Ma)",
+    layerName: "KT Boundary (latest Maastrichtian, 66 Ma)",
     geologicAge: 65,
     desc: "paleogeographic map in KT Boundary (latest Maastrichtian, 66 Ma)",
     method: "tiff",
@@ -150,7 +152,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Cretaceous  (Maastrichtian, 69 Ma)",
+    layerName: "Late Cretaceous  (Maastrichtian, 69 Ma)",
     geologicAge: 70,
     desc: "paleogeographic map in Late Cretaceous  (Maastrichtian, 69 Ma)",
     method: "tiff",
@@ -160,7 +162,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Cretaceous (Late Campanian, 75 Ma) ",
+    layerName: "Late Cretaceous (Late Campanian, 75 Ma) ",
     geologicAge: 75,
     desc: "paleogeographic map in Late Cretaceous (Late Campanian, 75 Ma) ",
     method: "tiff",
@@ -170,7 +172,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Cretaceous  (Early Campanian, 80.8 Ma)",
+    layerName: "Late Cretaceous  (Early Campanian, 80.8 Ma)",
     geologicAge: 80,
     desc: "paleogeographic map in Late Cretaceous  (Early Campanian, 80.8 Ma)",
     method: "tiff",
@@ -180,7 +182,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Cretaceous (Santonian&Coniacian, 86.7 Ma) ",
+    layerName: "Late Cretaceous (Santonian&Coniacian, 86.7 Ma) ",
     geologicAge: 85,
     desc: "paleogeographic map in Late Cretaceous (Santonian&Coniacian, 86.7 Ma) ",
     method: "tiff",
@@ -190,7 +192,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Mid-Cretaceous  (Turonian , 91.9 Ma)  ",
+    layerName: "Mid-Cretaceous  (Turonian , 91.9 Ma)  ",
     geologicAge: 90,
     desc: "paleogeographic map in Mid-Cretaceous  (Turonian , 91.9 Ma)  ",
     method: "tiff",
@@ -200,7 +202,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Mid-Cretaceous (Cenomanian, 97.2 Ma) ",
+    layerName: "Mid-Cretaceous (Cenomanian, 97.2 Ma) ",
     geologicAge: 95,
     desc: "paleogeographic map in Mid-Cretaceous (Cenomanian, 97.2 Ma) ",
     method: "tiff",
@@ -210,7 +212,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Cretaceous  (late Albian, 102.6 Ma)",
+    layerName: "Early Cretaceous  (late Albian, 102.6 Ma)",
     geologicAge: 100,
     desc: "paleogeographic map in Early Cretaceous  (late Albian, 102.6 Ma)",
     method: "tiff",
@@ -220,7 +222,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Cretaceous (middle Albian, 107 Ma)",
+    layerName: "Early Cretaceous (middle Albian, 107 Ma)",
     geologicAge: 105,
     desc: "paleogeographic map in Early Cretaceous (middle Albian, 107 Ma)",
     method: "tiff",
@@ -230,7 +232,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Cretaceous  (early Albian, 111 Ma)",
+    layerName: "Early Cretaceous  (early Albian, 111 Ma)",
     geologicAge: 110,
     desc: "paleogeographic map in Early Cretaceous  (early Albian, 111 Ma)",
     method: "tiff",
@@ -240,7 +242,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Cretaceous (late Aptian, 115.8 Ma)",
+    layerName: "Early Cretaceous (late Aptian, 115.8 Ma)",
     geologicAge: 115,
     desc: "paleogeographic map in Early Cretaceous (late Aptian, 115.8 Ma)",
     method: "tiff",
@@ -250,7 +252,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Cretaceous  (early Aptian, 121.8 Ma)",
+    layerName: "Early Cretaceous  (early Aptian, 121.8 Ma)",
     geologicAge: 120,
     desc: "paleogeographic map in Early Cretaceous  (early Aptian, 121.8 Ma)",
     method: "tiff",
@@ -260,7 +262,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Cretaceous (Barremian, 127.2 Ma)",
+    layerName: "Early Cretaceous (Barremian, 127.2 Ma)",
     geologicAge: 125,
     desc: "paleogeographic map in Early Cretaceous (Barremian, 127.2 Ma)",
     method: "tiff",
@@ -270,7 +272,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Cretaceous  (Hauterivian, 131.2 Ma)  ",
+    layerName: "Early Cretaceous  (Hauterivian, 131.2 Ma)  ",
     geologicAge: 130,
     desc: "paleogeographic map in Early Cretaceous  (Hauterivian, 131.2 Ma)  ",
     method: "tiff",
@@ -280,7 +282,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Cretaceous (Valanginian, 136.4 Ma)",
+    layerName: "Early Cretaceous (Valanginian, 136.4 Ma)",
     geologicAge: 135,
     desc: "paleogeographic map in Early Cretaceous (Valanginian, 136.4 Ma)",
     method: "tiff",
@@ -290,7 +292,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Cretaceous  (Berriasian, 142.4 Ma)",
+    layerName: "Early Cretaceous  (Berriasian, 142.4 Ma)",
     geologicAge: 140,
     desc: "paleogeographic map in Early Cretaceous  (Berriasian, 142.4 Ma)",
     method: "tiff",
@@ -300,7 +302,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Jurassic/Cretaceous Boundary (145 Ma)",
+    layerName: "Jurassic/Cretaceous Boundary (145 Ma)",
     geologicAge: 145,
     desc: "paleogeographic map in Jurassic/Cretaceous Boundary (145 Ma)",
     method: "tiff",
@@ -310,7 +312,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Jurassic (Tithonian, 148.6 Ma)",
+    layerName: "Late Jurassic (Tithonian, 148.6 Ma)",
     geologicAge: 150,
     desc: "paleogeographic map in Late Jurassic (Tithonian, 148.6 Ma)",
     method: "tiff",
@@ -320,7 +322,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Jurassic  (Kimmeridgian, 154.7 Ma)",
+    layerName: "Late Jurassic  (Kimmeridgian, 154.7 Ma)",
     geologicAge: 155,
     desc: "paleogeographic map in Late Jurassic  (Kimmeridgian, 154.7 Ma)",
     method: "tiff",
@@ -330,7 +332,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Jurassic (Oxfordian, 160.4 Ma)",
+    layerName: "Late Jurassic (Oxfordian, 160.4 Ma)",
     geologicAge: 160,
     desc: "paleogeographic map in Late Jurassic (Oxfordian, 160.4 Ma)",
     method: "tiff",
@@ -340,7 +342,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Jurassic (Callovian, 164.8 Ma)",
+    layerName: "Middle Jurassic (Callovian, 164.8 Ma)",
     geologicAge: 165,
     desc: "paleogeographic map in Middle Jurassic (Callovian, 164.8 Ma)",
     method: "tiff",
@@ -350,7 +352,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Jurassic (Bajocian&Bathonian, 168.2)",
+    layerName: "Middle Jurassic (Bajocian&Bathonian, 168.2)",
     geologicAge: 170,
     desc: "paleogeographic map in Middle Jurassic (Bajocian&Bathonian, 168.2)",
     method: "tiff",
@@ -360,7 +362,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Jurassic (Aalenian, 172.2 Ma)",
+    layerName: "Middle Jurassic (Aalenian, 172.2 Ma)",
     geologicAge: 175,
     desc: "paleogeographic map in Middle Jurassic (Aalenian, 172.2 Ma)",
     method: "tiff",
@@ -370,7 +372,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Jurassic (Toarcian, 178.4 Ma)",
+    layerName: "Early Jurassic (Toarcian, 178.4 Ma)",
     geologicAge: 180,
     desc: "paleogeographic map in Early Jurassic (Toarcian, 178.4 Ma)",
     method: "tiff",
@@ -380,7 +382,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Jurassic (Pliensbachian, 186.8 Ma)",
+    layerName: "Early Jurassic (Pliensbachian, 186.8 Ma)",
     geologicAge: 185,
     desc: "paleogeographic map in Early Jurassic (Pliensbachian, 186.8 Ma)",
     method: "tiff",
@@ -390,7 +392,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Jurassic (Sinemurian/Pliensbachian, 190.8 Ma)",
+    layerName: "Early Jurassic (Sinemurian/Pliensbachian, 190.8 Ma)",
     geologicAge: 190,
     desc: "paleogeographic map in Early Jurassic (Sinemurian/Pliensbachian, 190.8 Ma)",
     method: "tiff",
@@ -400,7 +402,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Jurassic (Hettangian&Sinemurian, 196 Ma)",
+    layerName: "Early Jurassic (Hettangian&Sinemurian, 196 Ma)",
     geologicAge: 195,
     desc: "paleogeographic map in Early Jurassic (Hettangian&Sinemurian, 196 Ma)",
     method: "tiff",
@@ -410,7 +412,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Triassic (Rhaetian/Hettangian, 201.3 Ma)",
+    layerName: "Late Triassic (Rhaetian/Hettangian, 201.3 Ma)",
     geologicAge: 200,
     desc: "paleogeographic map in Late Triassic (Rhaetian/Hettangian, 201.3 Ma)",
     method: "tiff",
@@ -420,7 +422,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Triassic (Rhaetian, 204.9 Ma)",
+    layerName: "Late Triassic (Rhaetian, 204.9 Ma)",
     geologicAge: 205,
     desc: "paleogeographic map in Late Triassic (Rhaetian, 204.9 Ma)",
     method: "tiff",
@@ -430,7 +432,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Triassic (late Norian, 213.2  Ma)",
+    layerName: "Late Triassic (late Norian, 213.2  Ma)",
     geologicAge: 210,
     desc: "paleogeographic map in Late Triassic (late Norian, 213.2  Ma)",
     method: "tiff",
@@ -440,7 +442,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Triassic (mid Norian, 217.8 Ma)",
+    layerName: "Late Triassic (mid Norian, 217.8 Ma)",
     geologicAge: 215,
     desc: "paleogeographic map in Late Triassic (mid Norian, 217.8 Ma)",
     method: "tiff",
@@ -450,7 +452,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Triassic (early Norian, 222.4 Ma)",
+    layerName: "Late Triassic (early Norian, 222.4 Ma)",
     geologicAge: 220,
     desc: "paleogeographic map in Late Triassic (early Norian, 222.4 Ma)",
     method: "tiff",
@@ -460,7 +462,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Triassic (Carnian/Norian 227 Ma)",
+    layerName: "Late Triassic (Carnian/Norian 227 Ma)",
     geologicAge: 225,
     desc: "paleogeographic map in Late Triassic (Carnian/Norian 227 Ma)",
     method: "tiff",
@@ -470,7 +472,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Triassic (Carnian, 232 Ma)",
+    layerName: "Late Triassic (Carnian, 232 Ma)",
     geologicAge: 230,
     desc: "paleogeographic map in Late Triassic (Carnian, 232 Ma)",
     method: "tiff",
@@ -480,7 +482,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Triassic (early Carnian, 233.6)",
+    layerName: "Late Triassic (early Carnian, 233.6)",
     geologicAge: 235,
     desc: "paleogeographic map in Late Triassic (early Carnian, 233.6)",
     method: "tiff",
@@ -490,7 +492,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Triassic (Ladinian, 239.5 Ma)",
+    layerName: "Middle Triassic (Ladinian, 239.5 Ma)",
     geologicAge: 240,
     desc: "paleogeographic map in Middle Triassic (Ladinian, 239.5 Ma)",
     method: "tiff",
@@ -500,7 +502,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Triassic (Anisian, 244.6 Ma)",
+    layerName: "Middle Triassic (Anisian, 244.6 Ma)",
     geologicAge: 245,
     desc: "paleogeographic map in Middle Triassic (Anisian, 244.6 Ma)",
     method: "tiff",
@@ -510,7 +512,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Permo-Triassic Boundary (252 Ma)",
+    layerName: "Permo-Triassic Boundary (252 Ma)",
     geologicAge: 250,
     desc: "paleogeographic map in Permo-Triassic Boundary (252 Ma)",
     method: "tiff",
@@ -520,7 +522,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Permian (Lopingian, 256 Ma)",
+    layerName: "Late Permian (Lopingian, 256 Ma)",
     geologicAge: 255,
     desc: "paleogeographic map in Late Permian (Lopingian, 256 Ma)",
     method: "tiff",
@@ -530,7 +532,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "late Middle Permian (Capitanian, 262.5 Ma)",
+    layerName: "late Middle Permian (Capitanian, 262.5 Ma)",
     geologicAge: 260,
     desc: "paleogeographic map in late Middle Permian (Capitanian, 262.5 Ma)",
     method: "tiff",
@@ -540,7 +542,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Permian (Wordian/Capitanian Boundary 265.1 Ma)",
+    layerName: "Middle Permian (Wordian/Capitanian Boundary 265.1 Ma)",
     geologicAge: 265,
     desc: "paleogeographic map in Middle Permian (Wordian/Capitanian Boundary 265.1 Ma)",
     method: "tiff",
@@ -550,7 +552,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Permian (Roadian&Wordian, 268.7 Ma)",
+    layerName: "Middle Permian (Roadian&Wordian, 268.7 Ma)",
     geologicAge: 270,
     desc: "paleogeographic map in Middle Permian (Roadian&Wordian, 268.7 Ma)",
     method: "tiff",
@@ -560,7 +562,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Permian (late Kungurian, 275 Ma)",
+    layerName: "Early Permian (late Kungurian, 275 Ma)",
     geologicAge: 275,
     desc: "paleogeographic map in Early Permian (late Kungurian, 275 Ma)",
     method: "tiff",
@@ -570,7 +572,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Permian (early Kungurian, 280 Ma)",
+    layerName: "Early Permian (early Kungurian, 280 Ma)",
     geologicAge: 280,
     desc: "paleogeographic map in Early Permian (early Kungurian, 280 Ma)",
     method: "tiff",
@@ -580,7 +582,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Permian (Artinskian, 286.8 Ma)",
+    layerName: "Early Permian (Artinskian, 286.8 Ma)",
     geologicAge: 285,
     desc: "paleogeographic map in Early Permian (Artinskian, 286.8 Ma)",
     method: "tiff",
@@ -590,7 +592,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Permian (Sakmarian, 292.6 Ma)",
+    layerName: "Early Permian (Sakmarian, 292.6 Ma)",
     geologicAge: 290,
     desc: "paleogeographic map in Early Permian (Sakmarian, 292.6 Ma)",
     method: "tiff",
@@ -600,7 +602,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Permian (Asselian, 297 Ma)",
+    layerName: "Early Permian (Asselian, 297 Ma)",
     geologicAge: 295,
     desc: "paleogeographic map in Early Permian (Asselian, 297 Ma)",
     method: "tiff",
@@ -610,7 +612,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Pennsylvanian (Gzhelian, 301.3 Ma)",
+    layerName: "Late Pennsylvanian (Gzhelian, 301.3 Ma)",
     geologicAge: 300,
     desc: "paleogeographic map in Late Pennsylvanian (Gzhelian, 301.3 Ma)",
     method: "tiff",
@@ -620,7 +622,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Pennsylvanian (Kasimovian, 305.4 Ma)",
+    layerName: "Late Pennsylvanian (Kasimovian, 305.4 Ma)",
     geologicAge: 305,
     desc: "paleogeographic map in Late Pennsylvanian (Kasimovian, 305.4 Ma)",
     method: "tiff",
@@ -630,7 +632,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Pennsylvanian (Moscovian, 311.1 Ma)",
+    layerName: "Middle Pennsylvanian (Moscovian, 311.1 Ma)",
     geologicAge: 310,
     desc: "paleogeographic map in Middle Pennsylvanian (Moscovian, 311.1 Ma)",
     method: "tiff",
@@ -640,7 +642,8 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early/Middle Carboniferous (Baskirian/Moscovian boundary, 314.6 Ma)",
+    layerName:
+      "Early/Middle Carboniferous (Baskirian/Moscovian boundary, 314.6 Ma)",
     geologicAge: 315,
     desc: "paleogeographic map in Early/Middle Carboniferous (Baskirian/Moscovian boundary, 314.6 Ma)",
     method: "tiff",
@@ -650,7 +653,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Pennsylvanian (Bashkirian, 319.2 Ma)",
+    layerName: "Early Pennsylvanian (Bashkirian, 319.2 Ma)",
     geologicAge: 320,
     desc: "paleogeographic map in Early Pennsylvanian (Bashkirian, 319.2 Ma)",
     method: "tiff",
@@ -660,7 +663,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Mississippian (Serpukhovian, 327 Ma)",
+    layerName: "Late Mississippian (Serpukhovian, 327 Ma)",
     geologicAge: 325,
     desc: "paleogeographic map in Late Mississippian (Serpukhovian, 327 Ma)",
     method: "tiff",
@@ -670,7 +673,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Mississippian (Visean/Serpukhovian boundary, 330.9 Ma)",
+    layerName: "Late Mississippian (Visean/Serpukhovian boundary, 330.9 Ma)",
     geologicAge: 330,
     desc: "paleogeographic map in Late Mississippian (Visean/Serpukhovian boundary, 330.9 Ma)",
     method: "tiff",
@@ -680,7 +683,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Mississippian (late Visean, 333 Ma)",
+    layerName: "Middle Mississippian (late Visean, 333 Ma)",
     geologicAge: 335,
     desc: "paleogeographic map in Middle Mississippian (late Visean, 333 Ma)",
     method: "tiff",
@@ -690,7 +693,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Mississippian (middle Visean, 338.8Ma)",
+    layerName: "Middle Mississippian (middle Visean, 338.8Ma)",
     geologicAge: 340,
     desc: "paleogeographic map in Middle Mississippian (middle Visean, 338.8Ma)",
     method: "tiff",
@@ -700,7 +703,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Mississippian (early Visean, 344 Ma)",
+    layerName: "Middle Mississippian (early Visean, 344 Ma)",
     geologicAge: 345,
     desc: "paleogeographic map in Middle Mississippian (early Visean, 344 Ma)",
     method: "tiff",
@@ -710,7 +713,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Mississippian (late Tournaisian, 349 Ma)",
+    layerName: "Early Mississippian (late Tournaisian, 349 Ma)",
     geologicAge: 350,
     desc: "paleogeographic map in Early Mississippian (late Tournaisian, 349 Ma)",
     method: "tiff",
@@ -720,7 +723,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Mississippian (early Tournaisian, 354Ma)",
+    layerName: "Early Mississippian (early Tournaisian, 354Ma)",
     geologicAge: 355,
     desc: "paleogeographic map in Early Mississippian (early Tournaisian, 354Ma)",
     method: "tiff",
@@ -730,7 +733,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Devono-Carboniferous Boundary (358.9 Ma)",
+    layerName: "Devono-Carboniferous Boundary (358.9 Ma)",
     geologicAge: 360,
     desc: "paleogeographic map in Devono-Carboniferous Boundary (358.9 Ma)",
     method: "tiff",
@@ -740,7 +743,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Devonian (middle Famennian, 365.6 Ma)",
+    layerName: "Late Devonian (middle Famennian, 365.6 Ma)",
     geologicAge: 365,
     desc: "paleogeographic map in Late Devonian (middle Famennian, 365.6 Ma)",
     method: "tiff",
@@ -750,7 +753,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Devonian (early Famennian, 370 Ma) ",
+    layerName: "Late Devonian (early Famennian, 370 Ma) ",
     geologicAge: 370,
     desc: "paleogeographic map in Late Devonian (early Famennian, 370 Ma) ",
     method: "tiff",
@@ -760,7 +763,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late  Devonian (late Frasnian, 375 Ma)",
+    layerName: "Late  Devonian (late Frasnian, 375 Ma)",
     geologicAge: 375,
     desc: "paleogeographic map in Late  Devonian (late Frasnian, 375 Ma)",
     method: "tiff",
@@ -770,7 +773,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Devonian (early Frasnian, 380 Ma)",
+    layerName: "Late Devonian (early Frasnian, 380 Ma)",
     geologicAge: 380,
     desc: "paleogeographic map in Late Devonian (early Frasnian, 380 Ma)",
     method: "tiff",
@@ -780,7 +783,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Devonian (Givetian, 385.2 Ma)",
+    layerName: "Middle Devonian (Givetian, 385.2 Ma)",
     geologicAge: 385,
     desc: "paleogeographic map in Middle Devonian (Givetian, 385.2 Ma)",
     method: "tiff",
@@ -790,7 +793,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Devonian (Eifelian, 390.5 Ma)",
+    layerName: "Middle Devonian (Eifelian, 390.5 Ma)",
     geologicAge: 390,
     desc: "paleogeographic map in Middle Devonian (Eifelian, 390.5 Ma)",
     method: "tiff",
@@ -800,7 +803,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Devonian (late Emsian, 395 Ma)",
+    layerName: "Early Devonian (late Emsian, 395 Ma)",
     geologicAge: 395,
     desc: "paleogeographic map in Early Devonian (late Emsian, 395 Ma)",
     method: "tiff",
@@ -810,7 +813,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Devonian (middle Emsian, 400 Ma)",
+    layerName: "Early Devonian (middle Emsian, 400 Ma)",
     geologicAge: 400,
     desc: "paleogeographic map in Early Devonian (middle Emsian, 400 Ma)",
     method: "tiff",
@@ -820,7 +823,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Devonian (early Emsian, 405 Ma)",
+    layerName: "Early Devonian (early Emsian, 405 Ma)",
     geologicAge: 405,
     desc: "paleogeographic map in Early Devonian (early Emsian, 405 Ma)",
     method: "tiff",
@@ -830,7 +833,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Devonian (Pragian, 409.2 Ma)",
+    layerName: "Early Devonian (Pragian, 409.2 Ma)",
     geologicAge: 410,
     desc: "paleogeographic map in Early Devonian (Pragian, 409.2 Ma)",
     method: "tiff",
@@ -840,7 +843,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Devonian (Lochkovian, 415 Ma)",
+    layerName: "Early Devonian (Lochkovian, 415 Ma)",
     geologicAge: 415,
     desc: "paleogeographic map in Early Devonian (Lochkovian, 415 Ma)",
     method: "tiff",
@@ -850,7 +853,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Silurian (Pridoli, 421.1 Ma)",
+    layerName: "Late Silurian (Pridoli, 421.1 Ma)",
     geologicAge: 420,
     desc: "paleogeographic map in Late Silurian (Pridoli, 421.1 Ma)",
     method: "tiff",
@@ -860,7 +863,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Silurian (Ludlow, 425.2 Ma)",
+    layerName: "Late Silurian (Ludlow, 425.2 Ma)",
     geologicAge: 425,
     desc: "paleogeographic map in Late Silurian (Ludlow, 425.2 Ma)",
     method: "tiff",
@@ -870,7 +873,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Silurian (Wenlock, 430.4 Ma)",
+    layerName: "Middle Silurian (Wenlock, 430.4 Ma)",
     geologicAge: 430,
     desc: "paleogeographic map in Middle Silurian (Wenlock, 430.4 Ma)",
     method: "tiff",
@@ -880,7 +883,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Silurian (late Llandovery, 436 Ma)",
+    layerName: "Early Silurian (late Llandovery, 436 Ma)",
     geologicAge: 435,
     desc: "paleogeographic map in Early Silurian (late Llandovery, 436 Ma)",
     method: "tiff",
@@ -890,7 +893,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Silurian (early Llandovery, 441.2 Ma)",
+    layerName: "Early Silurian (early Llandovery, 441.2 Ma)",
     geologicAge: 440,
     desc: "paleogeographic map in Early Silurian (early Llandovery, 441.2 Ma)",
     method: "tiff",
@@ -900,7 +903,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Ordovician (Hirnantian, 444.5 Ma)",
+    layerName: "Late Ordovician (Hirnantian, 444.5 Ma)",
     geologicAge: 445,
     desc: "paleogeographic map in Late Ordovician (Hirnantian, 444.5 Ma)",
     method: "tiff",
@@ -910,7 +913,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Ordovician (Katian, 449.1 Ma)",
+    layerName: "Late Ordovician (Katian, 449.1 Ma)",
     geologicAge: 450,
     desc: "paleogeographic map in Late Ordovician (Katian, 449.1 Ma)",
     method: "tiff",
@@ -920,7 +923,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Ordovician (Sandbian, 455.7 Ma)",
+    layerName: "Late Ordovician (Sandbian, 455.7 Ma)",
     geologicAge: 455,
     desc: "paleogeographic map in Late Ordovician (Sandbian, 455.7 Ma)",
     method: "tiff",
@@ -930,7 +933,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Ordovician (late Darwillian,460 Ma)",
+    layerName: "Middle Ordovician (late Darwillian,460 Ma)",
     geologicAge: 460,
     desc: "paleogeographic map in Middle Ordovician (late Darwillian,460 Ma)",
     method: "tiff",
@@ -940,7 +943,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Middle Ordovician (early Darwillian,465 Ma)",
+    layerName: "Middle Ordovician (early Darwillian,465 Ma)",
     geologicAge: 465,
     desc: "paleogeographic map in Middle Ordovician (early Darwillian,465 Ma)",
     method: "tiff",
@@ -950,7 +953,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Ordovician (Floian/Dapingian boundary, 470 Ma)",
+    layerName: "Early Ordovician (Floian/Dapingian boundary, 470 Ma)",
     geologicAge: 470,
     desc: "paleogeographic map in Early Ordovician (Floian/Dapingian boundary, 470 Ma)",
     method: "tiff",
@@ -960,7 +963,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Ordovician (late Early Floian, 475 Ma)",
+    layerName: "Early Ordovician (late Early Floian, 475 Ma)",
     geologicAge: 475,
     desc: "paleogeographic map in Early Ordovician (late Early Floian, 475 Ma)",
     method: "tiff",
@@ -970,7 +973,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Ordovician (Tremadoc, 481.6 Ma)",
+    layerName: "Early Ordovician (Tremadoc, 481.6 Ma)",
     geologicAge: 480,
     desc: "paleogeographic map in Early Ordovician (Tremadoc, 481.6 Ma)",
     method: "tiff",
@@ -980,7 +983,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Cambro-Ordovician Boundary (485.4 Ma)",
+    layerName: "Cambro-Ordovician Boundary (485.4 Ma)",
     geologicAge: 485,
     desc: "paleogeographic map in Cambro-Ordovician Boundary (485.4 Ma)",
     method: "tiff",
@@ -990,7 +993,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Cambrian (Jiangshanian, 491.8 Ma)",
+    layerName: "Late Cambrian (Jiangshanian, 491.8 Ma)",
     geologicAge: 490,
     desc: "paleogeographic map in Late Cambrian (Jiangshanian, 491.8 Ma)",
     method: "tiff",
@@ -1000,7 +1003,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Late Cambrian (Pabian, 495.5 Ma) ",
+    layerName: "Late Cambrian (Pabian, 495.5 Ma) ",
     geologicAge: 495,
     desc: "paleogeographic map in Late Cambrian (Pabian, 495.5 Ma) ",
     method: "tiff",
@@ -1010,7 +1013,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "late Middle Cambrian (Guzhangian, 498.8 Ma)",
+    layerName: "late Middle Cambrian (Guzhangian, 498.8 Ma)",
     geologicAge: 500,
     desc: "paleogeographic map in late Middle Cambrian (Guzhangian, 498.8 Ma)",
     method: "tiff",
@@ -1020,7 +1023,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "late Middle Cambrian (early Epoch 3, 505 Ma)",
+    layerName: "late Middle Cambrian (early Epoch 3, 505 Ma)",
     geologicAge: 505,
     desc: "paleogeographic map in late Middle Cambrian (early Epoch 3, 505 Ma)",
     method: "tiff",
@@ -1030,7 +1033,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "early Middle Cambrian (late Epoch 2, 510 Ma)",
+    layerName: "early Middle Cambrian (late Epoch 2, 510 Ma)",
     geologicAge: 510,
     desc: "paleogeographic map in early Middle Cambrian (late Epoch 2, 510 Ma)",
     method: "tiff",
@@ -1040,7 +1043,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "early Middle Cambrian (middle Epoch 2, 515 Ma)",
+    layerName: "early Middle Cambrian (middle Epoch 2, 515 Ma)",
     geologicAge: 515,
     desc: "paleogeographic map in early Middle Cambrian (middle Epoch 2, 515 Ma)",
     method: "tiff",
@@ -1050,7 +1053,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early/Middle Cambrian boundary (520 Ma)",
+    layerName: "Early/Middle Cambrian boundary (520 Ma)",
     geologicAge: 520,
     desc: "paleogeographic map in Early/Middle Cambrian boundary (520 Ma)",
     method: "tiff",
@@ -1060,7 +1063,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Cambrian (late Terreneuvian, 525 Ma)",
+    layerName: "Early Cambrian (late Terreneuvian, 525 Ma)",
     geologicAge: 525,
     desc: "paleogeographic map in Early Cambrian (late Terreneuvian, 525 Ma)",
     method: "tiff",
@@ -1070,7 +1073,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Cambrian (middle Terreneuvian, 530 Ma)",
+    layerName: "Early Cambrian (middle Terreneuvian, 530 Ma)",
     geologicAge: 530,
     desc: "paleogeographic map in Early Cambrian (middle Terreneuvian, 530 Ma)",
     method: "tiff",
@@ -1080,7 +1083,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
   {
-    name: "Early Cambrian (early Terreneuvian, 535 Ma)",
+    layerName: "Early Cambrian (early Terreneuvian, 535 Ma)",
     geologicAge: 535,
     desc: "paleogeographic map in Early Cambrian (early Terreneuvian, 535 Ma)",
     method: "tiff",
@@ -1089,20 +1092,32 @@ export const PaleogeographyLayers: API.Layer[] = [
     image: null,
     subjects: ["Paleogeography"],
   },
-];
+].map(
+  (item) =>
+    ({
+      id: generateUUID(),
+      ...item,
+    }) as any,
+);
 
 export const PaleoclimateLayers: API.Layer[] = Array.from(
   { length: 55 },
   (_, index) => index,
 ).map((index) => {
   return {
-    name: `ts-a_${index}`,
+    id: generateUUID(),
+    layerName: `ts-a_${index}`,
     tags: "paleoclimate modeling, Phanerozoic, precipitation",
     desc: " One of 55 snapshot simulations for the past 540 million years, with a 10-million-year interval, which is the global distributions of monthly precipitation, with a nominal 1° horizontal resolution of 0.9375° × 1.25° in latitude and longitude.",
     subjects: ["Paleoclimate"],
     geologicAge: index,
     method: "tiff",
     url: `http://47.98.238.104/oss/cog/TS_a/ts-a_${index * 10}.tif`,
+    renderOptions: {
+      single: {
+        colorScale: "rainbow",
+      },
+    },
   };
 });
 
