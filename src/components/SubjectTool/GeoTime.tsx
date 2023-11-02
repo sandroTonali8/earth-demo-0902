@@ -14,9 +14,10 @@ interface GeoTimeProps {
     keyword?: string;
     page?: number;
   };
+  height?: number;
 }
 
-const GeoTime = ({ setParams, params = { top: 0, base: 0 } }: GeoTimeProps) => {
+const GeoTime = ({ setParams, params = { top: 0, base: 0 }, height }: GeoTimeProps) => {
   const t = useT("map.SubjectTool");
 
   const formRef = useRef<Form<any> | null>();
@@ -43,7 +44,7 @@ const GeoTime = ({ setParams, params = { top: 0, base: 0 } }: GeoTimeProps) => {
             top: val.data.end,
           });
         },
-        height: 250,
+        height: height || 250,
         tickLength: 20,
         neighborWidth: 80,
       });

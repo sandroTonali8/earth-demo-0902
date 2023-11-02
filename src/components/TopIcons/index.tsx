@@ -7,11 +7,13 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
+import useT from "@/hooks/use-t";
 import { useAtom } from "jotai";
 import { localeAtom, messages } from "@/globals/locale";
 
 export default function TopIcons() {
    const [locale, setLocale] = useAtom(localeAtom)
+  const t = useT("header");
 
   useEffect(() => {
   }, []);
@@ -47,7 +49,7 @@ export default function TopIcons() {
   return (<div className="flex absolute top-2.5 right-2.5 z-10">
         {IconList.map((item) => (
           <div key={item.key} className="mr-2.5 p-2.5 rounded-[20px] border-[#ffffff33] border-[0.5px] bg-[#142428cc] flex justify-center items-center cursor-pointer hover:bg-primary">{item.icon}
-            { item.name ? <span className="text-sm text-[#ffffffcc] ml-1.5">登录</span> : '' }
+            { item.name ? <span className="text-sm text-[#ffffffcc] ml-1.5">{t('login')}</span> : '' }
           </div>
         ))}
   </div>);

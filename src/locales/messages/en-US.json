@@ -3,12 +3,19 @@
     "title": "Earth Explorer"
   },
   "header": {
-    "gohome": "Go home"
+    "gohome": "Go home",
+    "login": "Login"
   },
   "theme": {
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+  "lineChart": {
+    "dataset": "Dataset",
+    "size": "Size",
+    "export": "Export",
+    "day": "Day"
   },
   "map": {
     "measure": {
