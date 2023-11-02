@@ -1,4 +1,5 @@
 import DDEEarth from "@/components/DDEEarth";
+import LineChart from "@/components/LineChart";
 import ScalablePanel from "@/components/ScalablePanel";
 
 export default function Home() {
@@ -7,7 +8,9 @@ export default function Home() {
       <div className="flex-1 overflow-hidden">
         <DDEEarth />
       </div>
-      <ScalablePanel position={"top"} />
+      <ScalablePanel position={"top"}>
+        <LineChart />
+      </ScalablePanel>
     </div>
   );
 }
