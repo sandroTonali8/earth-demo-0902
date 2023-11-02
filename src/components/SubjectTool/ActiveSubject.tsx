@@ -41,7 +41,7 @@ const ActiveSubject = ({
       // console.log("dataSetData", result);
     },
   });
-
+  const [isFirst, setIsFirst] = useState(true);
   const [params, setParams] = useState({
     keyword: "",
     page: 1,
@@ -52,18 +52,26 @@ const ActiveSubject = ({
 
   useEffect(() => {
     if (currentSubject) {
-      const param = {
-        keyword: params.keyword,
-        subject: currentSubject,
-        geologicAge: [params.top, params.base],
-        page: params.page,
-        pageSize: 5,
-      };
+      const param = isFirst
+        ? {
+            keyword: params.keyword,
+            subject: currentSubject,
+            page: params.page,
+            pageSize: 5,
+          }
+        : {
+            keyword: params.keyword,
+            subject: currentSubject,
+            geologicAge: [params.top, params.base],
+            page: params.page,
+            pageSize: 5,
+          };
       if (currentTab === "dataAtom") {
         runAtom(param);
       } else {
         runDataSet(param);
       }
+      setIsFirst(false);
     }
   }, [currentSubject, currentTab, params]);
 
@@ -101,7 +109,7 @@ const ActiveSubject = ({
               </div>
             </PopoverTrigger>
             <PopoverContent className="w-[800px]">
-              <GeoTime setParams={setTime} />
+              <GeoTime setParams={setTime} params={params} />
             </PopoverContent>
           </Popover>
 
