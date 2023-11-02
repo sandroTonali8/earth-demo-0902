@@ -18,6 +18,14 @@
       "surfaceArea": "贴地面积",
       "surfaceDistance": "贴地距离",
       "tools": "量算工具"
+    },
+    "menu": {
+      "tool": "工具",
+      "layer": "图层管理",
+      "analysis": "分析",
+      "app": "应用",
+      "lineChart": "时间序列分析",
+      "layerSplit": "卷帘分析"
     }
   }
 }
