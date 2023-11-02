@@ -12,10 +12,10 @@
     "system": "系统"
   },
   "lineChart": {
-    "Dataset": "数据集",
-    "Size": "大小",
-    "Export": "输出",
-    "Day": "天"
+    "dataset": "数据集",
+    "size": "大小",
+    "export": "输出",
+    "day": "天"
   },
   "map": {
     "SubjectTool": {
