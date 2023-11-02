@@ -10,6 +10,7 @@ declare namespace API {
     geologicAge: number;
     subjects?: string[];
     image?: string | null;
+    renderOptions?: any;
   }
 
   export interface DataSet {

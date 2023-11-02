@@ -18,6 +18,7 @@ export default async function preHandleLayer(
       saturation: 1,
       contrast: 1,
       hue: 0,
+      ...layer.renderOptions,
     },
   };
 }
