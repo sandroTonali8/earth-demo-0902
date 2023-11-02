@@ -1,13 +1,35 @@
-import { eventEmitter } from "@/event";
+import en_US from "@douyinfe/semi-ui/lib/es/locale/source/en_US";
+import zh_CN from "@douyinfe/semi-ui/lib/es/locale/source/zh_CN";
 
-export type Locales = "zh-CN" | "en-US";
+import { triggerRefreshLang } from "@/event";
+
+import enUS from "./messages/en-US.json";
+import zhCN from "./messages/zh-CN.json";
+
+import type { Locale } from "@douyinfe/semi-ui/lib/es/locale/interface";
+
+export const languages = {
+  "zh-CN": {
+    app: zhCN,
+    semi: zh_CN,
+  },
+  "en-US": {
+    app: enUS,
+    semi: en_US,
+  },
+};
+
+export type Locales = keyof typeof languages;
 
 export const defaultLocale: Locales = "en-US";
 
-export const allLocales: string[] = ["zh-CN", "en-US"];
+export const allLocales: string[] = Object.keys(languages);
 
-export async function getMessages(locale: Locales): Promise<IntlMessages> {
-  return import(`./messages/${locale}.json`);
+export function getMessages(locale: Locales): {
+  app: IntlMessages;
+  semi: Locale;
+} {
+  return languages[locale];
 }
 
 export function getLocale(): Locales {
@@ -17,5 +39,5 @@ export function getLocale(): Locales {
 
 export function setLocale(lang: Locales) {
   localStorage.setItem("locale", lang);
-  eventEmitter.emit("refresh_lang", lang);
+  triggerRefreshLang();
 }
