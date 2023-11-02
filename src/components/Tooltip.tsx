@@ -1,32 +1,46 @@
-import {
-  Tooltip as RadixTooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "./ui/tooltip";
+import { Tooltip as SemiTooltip } from "@douyinfe/semi-ui";
+import React from "react";
 
-import type { PropsWithChildren, ReactNode } from "react";
+import { useToggle } from "@/hooks/use-toggle";
 
-export interface TooltipProps {
-  content: ReactNode;
+import type { Position } from "@douyinfe/semi-ui/lib/es/tooltip";
+import type { PropsWithChildren } from "react";
+
+interface IProps {
+  content: React.ReactNode;
+  hideOnClick?: boolean;
+  position?: Position;
 }
 
 export default function Tooltip({
   content,
+  hideOnClick = false,
+  position = "top",
   children,
-}: PropsWithChildren<TooltipProps>) {
+}: PropsWithChildren<IProps>) {
+  const [visible, toggleVisible] = useToggle(false);
+
   return (
-    <TooltipProvider
-      delayDuration={100}
-      skipDelayDuration={100}
-      disableHoverableContent
+    <SemiTooltip
+      visible={visible}
+      content={content}
+      zIndex={10000}
+      trigger={"custom"}
+      position={position}
     >
-      <RadixTooltip>
-        <TooltipTrigger>{children}</TooltipTrigger>
-        <TooltipContent className="bg-component-background text-white border-none">
-          {content}
-        </TooltipContent>
-      </RadixTooltip>
-    </TooltipProvider>
+      <span
+        onMouseEnter={() => {
+          toggleVisible(true);
+        }}
+        onMouseLeave={() => {
+          toggleVisible(false);
+        }}
+        onMouseDown={() => {
+          hideOnClick && toggleVisible(false);
+        }}
+      >
+        {children}
+      </span>
+    </SemiTooltip>
   );
 }

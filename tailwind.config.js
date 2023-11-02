@@ -16,7 +16,13 @@ module.exports = {
       },
     },
     extend: {
+      strokeWidth: {
+        1.5: "1.5px",
+      },
       colors: {
+        "semi-color-border-1": "var(--semi-color-border-1)",
+        "semi-color-border-2": "var(--semi-color-border-2)",
+        "semi-color-border-3": "var(--semi-color-border-3)",
         component: {
           background: "var(--component-background)",
         },
@@ -53,7 +59,7 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        darkblue: '#303C3F',
+        darkblue: "#303C3F",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -77,4 +83,5 @@ module.exports = {
     },
   },
   plugins: [require("tailwindcss-animate")],
+  presets: [require("twin.semi")],
 };

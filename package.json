@@ -12,10 +12,13 @@
   "dependencies": {
     "@dde-earth/plugin-tiff-loader": "^1.0.1",
     "@dde-earth/recommend-plugins": "^1.0.1",
+    "@douyinfe/semi-icons": "^2.45.3",
+    "@douyinfe/semi-ui": "^2.45.3",
     "@radix-ui/react-popover": "^1.0.7",
     "@radix-ui/react-slot": "^1.0.2",
     "@radix-ui/react-tabs": "^1.0.4",
     "@radix-ui/react-tooltip": "^1.0.7",
+    "@semi-bot/semi-theme-dde": "1.0.1",
     "@zjugis/geo-timeline": "^1.5.10",
     "ahooks": "^3.7.8",
     "cesium": "1.108.0",
@@ -56,9 +59,11 @@
     "prettier": "^3.0.3",
     "sass": "^1.69.5",
     "tailwindcss": "^3.3.3",
+    "twin.semi": "^0.1.1",
     "typescript": "^5.0.2",
     "vite": "^4.4.9",
     "vite-plugin-cesium": "^1.2.22",
+    "vite-plugin-semi-theme": "^0.5.0",
     "vite-plugin-svgr": "^4.1.0"
   }
 }
