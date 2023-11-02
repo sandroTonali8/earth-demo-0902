@@ -1,19 +1,20 @@
 import { TIFFLayerLoader } from "@dde-earth/plugin-tiff-loader";
-import { LayerLoaders } from "@dde-earth/recommend-plugins";
+import { LayerLoaders, LayerSwitcher } from "@dde-earth/recommend-plugins";
 import {
   GeographicTilingScheme,
   ImageryLayer,
   UrlTemplateImageryProvider,
 } from "cesium";
 import { Earth } from "dde-earth";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 import { Navigation } from "@/utils/EarthPlugins/Navigation";
 
-import type { Viewer } from "cesium";
 import type { PropsWithChildren } from "react";
 
 import "./styles/index.scss";
+
+import { ViewerHook } from "@/hooks/use-viewer";
 
 import MeasureTool from "./MeasureTool";
 import RightToolsAndPanels from "./RightToolsAndPanels";
@@ -21,7 +22,7 @@ import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
 
 export let earth: Earth | undefined;
 export default function DDEEarth({ children }: PropsWithChildren<{}>) {
-  const [viewer, setViewer] = useState<Viewer>();
+  const { viewer, setViewer } = ViewerHook.useHook();
   useEffect(() => {
     earth = new Earth("earth", {
       baseLayer: new ImageryLayer(
@@ -37,6 +38,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     earth.usePlugin(new LayerLoaders());
     earth.usePlugin(new TIFFLayerLoader());
     earth.usePlugin(new Navigation());
+    earth.usePlugin(new LayerSwitcher());
     // @ts-ignore
     earth.viewer._cesiumWidget._creditContainer.style.display = "none";
     setViewer(earth.viewer);

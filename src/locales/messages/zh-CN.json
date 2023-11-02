@@ -26,9 +26,11 @@
       "numbers": "条数据",
       "base": "下界",
       "top": "上界",
-      "standard": "标准",
+      "style": "样式",
       "reset": "重置",
-      "submit": "提交"
+      "submit": "提交",
+      "equidistance": "等距",
+      "UnequallySpaced": "非等距"
     },
     "measure": {
       "measure": "量算",

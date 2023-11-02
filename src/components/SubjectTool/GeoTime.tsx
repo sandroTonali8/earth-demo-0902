@@ -20,9 +20,8 @@ interface GeoTimeProps {
 const GeoTime = ({ setParams, params = { top: 0, base: 0 }, height }: GeoTimeProps) => {
   const t = useT("map.SubjectTool");
 
-  const formRef = useRef<Form<any> | null>();
-  const [geoTimeType, setGeoTimeType] = useState(false);
-  const [geoTimeVersion, setGeoTimeVersion] = useState<"2020" | "2012">("2020");
+  const formRef = useRef<Form<any> | null>(null);
+  const [geoTimeType, setGeoTimeType] = useState("false");
   const geotimeLine = useRef<GeoTimeScale>();
 
   const id = uniqueId();
@@ -39,7 +38,7 @@ const GeoTime = ({ setParams, params = { top: 0, base: 0 }, height }: GeoTimePro
           scale ? (d.leaf ? d.start - d.end : 0) : d.leaf ? 1 : 0,
         onChange: (val) => {
           formRef.current?.formApi?.setValues({
-            version: geoTimeVersion,
+            style: geoTimeType,
             base: val.data.start,
             top: val.data.end,
           });
@@ -52,8 +51,8 @@ const GeoTime = ({ setParams, params = { top: 0, base: 0 }, height }: GeoTimePro
   };
 
   useEffect(() => {
-    renderTimeline(geoTimeVersion, geoTimeType);
-  }, [geoTimeType, geoTimeVersion]);
+    renderTimeline("2020", geoTimeType === "true");
+  }, [geoTimeType]);
 
   const onSubmit = () => {
     // eslint-disable-next-line no-unsafe-optional-chaining
@@ -61,9 +60,8 @@ const GeoTime = ({ setParams, params = { top: 0, base: 0 }, height }: GeoTimePro
     setParams({ top, base });
   };
   const onReset = () => {
-    setGeoTimeVersion("2020");
     formRef.current?.formApi?.setValues({
-      version: "2020",
+      style: true,
       top: 0,
       base: 4000,
     });
@@ -93,13 +91,13 @@ const GeoTime = ({ setParams, params = { top: 0, base: 0 }, height }: GeoTimePro
     <>
       <Form.RadioGroup
         labelPosition={"left"}
-        field="version"
-        initValue={geoTimeVersion}
-        label={`${t("standard")}:`}
-        onChange={(e) => setGeoTimeVersion(e.target.value)}
+        field="style"
+        initValue={geoTimeType}
+        label={`${t("style")}:`}
+        onChange={(e) => setGeoTimeType(e.target.value)}
       >
-        <Form.Radio value="2020">2020</Form.Radio>
-        <Form.Radio value="2012">2012</Form.Radio>
+        <Form.Radio value="true">{t("equidistance")}</Form.Radio>
+        <Form.Radio value="false">{t("UnequallySpaced")}</Form.Radio>
       </Form.RadioGroup>
       {FormItems.map((item) => (
         <Form.InputNumber

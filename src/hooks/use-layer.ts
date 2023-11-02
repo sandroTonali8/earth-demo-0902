@@ -338,6 +338,7 @@ const useLayerHook = () => {
     if (!newRenderOptions) return false;
 
     layerItem.layerObj.render(options);
+    console.log(options, layerItem.layerObj.renderOptions);
 
     newLayer.renderOptions = newRenderOptions;
     newLayer.method = layerItem.layer.method;

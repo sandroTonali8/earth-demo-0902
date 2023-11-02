@@ -344,12 +344,12 @@
     "@cesium/engine" "^3.0.2"
     nosleep.js "^0.12.0"
 
-"@dde-earth/plugin-tiff-loader@^1.0.1":
-  version "1.0.1"
-  resolved "https://registry.npmjs.org/@dde-earth/plugin-tiff-loader/-/plugin-tiff-loader-1.0.1.tgz#f4e885ae8a4d065cbe1a7c80507f7686dce53785"
-  integrity sha512-kg1Qecyyz11c7YKcHbX9Fmn/cdrHRM79eKspwNO+kXBVgoBLIJQjIZ8l4Lv8KCG0uxYvmMOV0nABLEoEkSNZaQ==
+"@dde-earth/plugin-tiff-loader@1.0.2":
+  version "1.0.2"
+  resolved "https://registry.npmjs.org/@dde-earth/plugin-tiff-loader/-/plugin-tiff-loader-1.0.2.tgz#1bcd3e8fbf193a4a4777d36a472a0b645eb2f123"
+  integrity sha512-Z0YHvPT/9a/t8gv/hG2TTNXLNpAIoDhoSTHFI18T2HF9B43JMrxtPTT8OYgSmQKwewkh8GSzMcbL1hyhZgM85w==
   dependencies:
-    dde-earth "^1.0.0"
+    dde-earth "workspace:^"
     tiff-imagery-provider "^2.9.2"
 
 "@dde-earth/recommend-plugins@^1.0.1":
@@ -2348,7 +2348,7 @@
 
 "@types/lodash@^4.14.200":
   version "4.14.200"
-  resolved "https://registry.npmmirror.com/@types/lodash/-/lodash-4.14.200.tgz#435b6035c7eba9cdf1e039af8212c9e9281e7149"
+  resolved "https://registry.yarnpkg.com/@types/lodash/-/lodash-4.14.200.tgz#435b6035c7eba9cdf1e039af8212c9e9281e7149"
   integrity sha512-YI/M/4HRImtNf3pJgbF+W6FrXovqj+T+/HpENLTooK9PnkacBsDpeP3IpHab40CClUfhNmdM2WTNP2sa2dni5Q==
 
 "@types/node@>=13.7.0", "@types/node@^20.5.0":
@@ -3214,6 +3214,11 @@ dayjs@^1.9.1:
 dde-earth@^1.0.0:
   version "1.0.0"
   resolved "https://registry.npmmirror.com/dde-earth/-/dde-earth-1.0.0.tgz#99a22fadf23c9352cc329898b5d8c36429711451"
+  integrity sha512-ED8XFjmpt2mVh4iaLdzOUjGbKsmOIf8s0TISAhpP+UPXqiRkYnEq7y7Y7Y7WJK8wsNXiNFR1G6O7NRhfWMeufw==
+
+"dde-earth@workspace:^":
+  version "1.0.0"
+  resolved "https://registry.npmjs.org/dde-earth/-/dde-earth-1.0.0.tgz#99a22fadf23c9352cc329898b5d8c36429711451"
   integrity sha512-ED8XFjmpt2mVh4iaLdzOUjGbKsmOIf8s0TISAhpP+UPXqiRkYnEq7y7Y7Y7WJK8wsNXiNFR1G6O7NRhfWMeufw==
 
 debug@2.6.9:

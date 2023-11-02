@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@dde-earth/plugin-tiff-loader": "^1.0.1",
+    "@dde-earth/plugin-tiff-loader": "1.0.2",
     "@dde-earth/recommend-plugins": "^1.0.1",
     "@douyinfe/semi-icons": "^2.45.3",
     "@douyinfe/semi-ui": "^2.45.3",
