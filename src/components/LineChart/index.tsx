@@ -1,6 +1,8 @@
 import ReactECharts from "echarts-for-react";
 import { useEffect, useMemo } from "react";
 
+import Icons from "../Icons";
+
 export default function LineChart() {
   useEffect(() => {}, []);
 
@@ -150,22 +152,22 @@ export default function LineChart() {
         <span className="text-sm text-white opacity-80">Dataset</span>
         <p className="flex mb-4 items-center">
           <label className="text-base text-white">4332</label>{" "}
-          <img className="ml-1 mr-0.5" src="/line.svg" alt="" />{" "}
-          <span className="text-xs text-ddeOrange">30/天</span>
+          <Icons.Line className="ml-1 mr-0.5" />{" "}
+          <span className="text-xs text-primary">30/天</span>
         </p>
 
         <span className="text-sm text-white opacity-80">Size</span>
         <p className="flex mb-4 items-center">
           <label className="text-base text-white">10TB</label>{" "}
-          <img className="ml-1 mr-0.5" src="/line.svg" alt="" />{" "}
-          <span className="text-xs text-ddeOrange">30/天</span>
+          <Icons.Line className="ml-1 mr-0.5" />{" "}
+          <span className="text-xs text-primary">30/天</span>
         </p>
 
         <span className="text-sm text-white opacity-80">Export</span>
         <p className="flex mb-4 items-center">
           <label className="text-base text-white">3222</label>{" "}
-          <img className="ml-1 mr-0.5" src="/line.svg" alt="" />{" "}
-          <span className="text-xs text-ddeOrange">30/天</span>
+          <Icons.Line className="ml-1 mr-0.5" />{" "}
+          <span className="text-xs text-primary">30/天</span>
         </p>
       </div>
     </div>
