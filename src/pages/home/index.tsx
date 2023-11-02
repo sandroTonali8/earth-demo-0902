@@ -15,7 +15,7 @@ export default function Home() {
         position={"bottom"}
         defaultOpen={false}
       >
-        <LineChart />
+        <div>{t("title")}</div>
       </ScalablePanel>
       <div className="flex-1 overflow-hidden">
         <DDEEarth>
@@ -35,7 +35,7 @@ export default function Home() {
         unExpandedStyle={{ height: 0 }}
         position={"top"}
       >
-        <div>{t("title")}</div>
+        <LineChart />
       </ScalablePanel>
     </div>
   );
