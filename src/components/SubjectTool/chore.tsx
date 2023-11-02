@@ -1,4 +1,4 @@
-import Icons from "../UserIcons";
+import Icons from "../Icons";
 
 const subjectList = [
   {
@@ -7,8 +7,8 @@ const subjectList = [
     icon: (props: any) => <Icons.PaleontologyIcon {...props} />,
   },
   {
-    name: "rtrtr234trtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrt",
-    number: 0,
+    name: "Paleoclimate",
+    number: 55,
     icon: (props: any) => <Icons.PaleontologyIcon {...props} />,
   },
   {

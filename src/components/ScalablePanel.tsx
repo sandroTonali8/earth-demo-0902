@@ -66,7 +66,7 @@ export default function ScalablePanel({
     return (
       <div className="fixed flex left-2 top-6">
         <div>{children}</div>
-        <button
+        <div
           className={`absolute rounded-r-md border-gray-200 border-opacity-25 top-1/2 -right-6 w-[26px] h-[38px] bg-slate-800/80 flex items-center justify-center`}
           onClick={togglePanel}
         >
@@ -78,7 +78,7 @@ export default function ScalablePanel({
           >
             <Icons.Expand />
           </div>
-        </button>
+        </div>
       </div>
     );
   }
