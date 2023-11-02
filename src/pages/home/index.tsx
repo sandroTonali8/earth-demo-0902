@@ -1,4 +1,5 @@
 import DDEEarth from "@/components/DDEEarth";
+import LineChart from "@/components/LineChart";
 import ScalablePanel from "@/components/ScalablePanel";
 import SubjectTool from "@/components/SubjectTool";
 import useT from "@/hooks/use-t";
@@ -14,7 +15,7 @@ export default function Home() {
         position={"bottom"}
         defaultOpen={false}
       >
-        <div>{t("title")}</div>
+        <LineChart />
       </ScalablePanel>
       <div className="flex-1 overflow-hidden">
         <DDEEarth>
