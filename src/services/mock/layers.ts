@@ -1,4 +1,4 @@
-export const layers: API.Layer[] = [
+export const PaleogeographyLayers: API.Layer[] = [
   {
     name: "Present-day  (Holocene, 0 Ma)",
     geologicAge: 0,
@@ -1090,3 +1090,22 @@ export const layers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
 ];
+
+export const PaleoclimateLayers: API.Layer[] = Array.from(
+  { length: 55 },
+  (_, index) => index,
+).map((index) => {
+  return {
+    name: `ts-a_${index}`,
+    tags: "paleoclimate modeling, Phanerozoic, precipitation",
+    desc: " One of 55 snapshot simulations for the past 540 million years, with a 10-million-year interval, which is the global distributions of monthly precipitation, with a nominal 1° horizontal resolution of 0.9375° × 1.25° in latitude and longitude.",
+    subjects: ["Paleoclimate"],
+    geologicAge: index,
+    method: "tiff",
+    url: `http://47.98.238.104/oss/cog/ClimatePaleogeographic/${
+      index * 10
+    }Ma.tif`,
+  };
+});
+
+export const layers = [...PaleogeographyLayers, ...PaleoclimateLayers];

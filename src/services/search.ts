@@ -1,3 +1,4 @@
+import { dataSets } from "./mock/dataSets";
 import { layers } from "./mock/layers";
 
 export async function getDataAtom(params: {
@@ -31,6 +32,62 @@ export async function getDataAtom(params: {
       geologicAge && layerGeologicAge
         ? layerGeologicAge >= geologicAge[0] &&
           layerGeologicAge <= geologicAge[1]
+        : true;
+
+    return keywordMatch && subjectMatch && geologicAgeMatch;
+  });
+
+  // 计算总数和分页数据
+  const total = filteredData.length;
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
+  const paginatedData = filteredData.slice(start, end);
+
+  return {
+    list: paginatedData,
+    total: total,
+  };
+}
+
+export async function getDataSet(params: {
+  keyword: string;
+  subject: string;
+  geologicAge?: [number, number];
+  page?: number;
+  pageSize?: number;
+}): Promise<{
+  list: API.DataSet[];
+  total: number;
+}> {
+  const { keyword, subject, geologicAge, page = 1, pageSize = 10 } = params;
+
+  // 进行筛选操作
+  const filteredData = dataSets.filter((dataset) => {
+    const {
+      desc,
+      name,
+      tags,
+      subjects,
+      geologicAge: datasetGeologicAge,
+    } = dataset;
+    const keywordRegex = new RegExp(keyword, "i");
+
+    // 根据关键字筛选 desc、name 和 tags 字段
+    const keywordMatch =
+      keywordRegex.test(desc) ||
+      keywordRegex.test(name) ||
+      keywordRegex.test(tags);
+
+    // 根据 subject 筛选
+    const subjectMatch = subjects?.includes(subject);
+
+    // 根据 geologicAge 筛选
+    const geologicAgeMatch =
+      geologicAge && datasetGeologicAge
+        ? !(
+            datasetGeologicAge[0] > geologicAge[1] &&
+            datasetGeologicAge[1] < geologicAge[0]
+          )
         : true;
 
     return keywordMatch && subjectMatch && geologicAgeMatch;

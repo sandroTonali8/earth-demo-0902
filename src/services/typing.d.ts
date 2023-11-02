@@ -9,6 +9,16 @@ declare namespace API {
     tags: string;
     geologicAge: number;
     subjects?: string[];
-    image: string | null;
+    image?: string | null;
+  }
+
+  export interface DataSet {
+    name: string;
+    desc: string;
+    tags: string;
+    geologicAge: number[];
+    subjects?: string[];
+    image?: string | null;
+    layers: Layer[];
   }
 }

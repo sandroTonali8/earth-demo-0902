@@ -8,10 +8,7 @@ const AtomLi = ({ data }: any) => {
   return (
     <div className="text-white px-2 w-full rounded-md bg-gray-700 bg-opacity-90 h-[80px] my-1 flex items-center justify-between">
       <div className="flex">
-        <img
-          src="/public/default.jpg"
-          className="w-[80px] h-[60px] rounded-md"
-        />
+        <img src="/default.jpg" className="w-[80px] h-[60px] rounded-md" />
         <div className="flex flex-col justify-between mx-2">
           <div title={data.name} className="text-xs line-clamp-2">
             {data.name}
