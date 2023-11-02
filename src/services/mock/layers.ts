@@ -1102,9 +1102,7 @@ export const PaleoclimateLayers: API.Layer[] = Array.from(
     subjects: ["Paleoclimate"],
     geologicAge: index,
     method: "tiff",
-    url: `http://47.98.238.104/oss/cog/ClimatePaleogeographic/${
-      index * 10
-    }Ma.tif`,
+    url: `http://47.98.238.104/oss/cog/TS_a/ts-a_${index * 10}.tif`,
   };
 });
 

@@ -5,9 +5,9 @@ import { defaultLocale, getMessages } from "@/locales";
 import type { Locales } from "@/locales";
 
 export const language = atom(defaultLocale);
-export const messages = atom(async (get) => {
+export const messages = atom((get) => {
   const locale = get(language);
-  return await getMessages(locale);
+  return getMessages(locale);
 });
 
 export const localeAtom = atom(
