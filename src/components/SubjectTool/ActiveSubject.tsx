@@ -15,12 +15,15 @@ import Pagination from "../Pagination.tsx";
 import { Input } from "../ui/input";
 import AtomLi from "./AtomLi.tsx";
 import GeoTime from "./GeoTime.tsx";
+import useT from "@/hooks/use-t.ts";
 
 const ActiveSubject = ({
   currentSubject,
 }: {
   currentSubject: string | null;
-}) => {
+  }) => {
+    const t = useT("map.SubjectTool");
+
   const {
     data: atomData,
     loading: atomLoading,
@@ -46,7 +49,7 @@ const ActiveSubject = ({
     keyword: "",
     page: 1,
     top: 0,
-    base: 0,
+    base: 4000,
   });
   const [currentTab, setCurrentTab] = useState("dataAtom");
 
@@ -92,7 +95,7 @@ const ActiveSubject = ({
       <div className="text-sm text-white/[0.8]">{currentSubject}</div>
       <Input
         type="search"
-        placeholder="搜索数据"
+        placeholder={t("searchData")}
         className="my-2 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
         onChange={inputChange}
       />
@@ -101,7 +104,7 @@ const ActiveSubject = ({
           <Popover>
             <PopoverTrigger>
               <div
-                title="地质时间筛选"
+                title={t("timeFilter")}
                 className="flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm"
               >
                 <Icons.BallIcon />
@@ -115,12 +118,12 @@ const ActiveSubject = ({
 
           <div className="ml-2 flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm">
             <Icons.DrawBtn />
-            <span>绘制</span>
+            <span>{t("draw")}</span>
           </div>
         </div>
         <div className="text-white/[0.5] text-xs">
           {currentTab === "dataAtom" ? atomData?.total : dataSetData?.total}
-          &nbsp;条数据
+          &nbsp;{t("numbers")}
         </div>
       </div>
       <div className="mt-4 text-white/[0.8] text-sm flex gap-2">

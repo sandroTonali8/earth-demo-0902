@@ -19,6 +19,18 @@
       "surfaceDistance": "Surface distance",
       "tools": "Measure tools"
     },
+    "SubjectTool": {
+      "searchSubject": "Search Subject",
+      "searchData": "search Data",
+      "timeFilter" : "Geological time screening",
+      "draw": "Draw",
+      "numbers": "Data",
+      "base": "Base",
+      "top": "Top",
+      "standard": "Standard",
+      "reset": "Reset",
+      "submit": "Submit"
+    },
     "menu": {
       "tool": "Tools",
       "layer": "Layer Manager",

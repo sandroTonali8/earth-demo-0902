@@ -2,8 +2,6 @@ import React from "react";
 
 import { cn } from "@/utils/shadcn";
 
-import Icons from "./UserIcons";
-
 interface PaginationProps {
   total?: number;
   currentPage: number;
