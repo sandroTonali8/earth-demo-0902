@@ -56,14 +56,14 @@ const ActiveSubject = ({
             keyword: params.keyword,
             subject: currentSubject,
             page: params.page,
-            pageSize: 5,
+            pageSize: 10,
           }
         : {
             keyword: params.keyword,
             subject: currentSubject,
             geologicAge: [params.top, params.base],
             page: params.page,
-            pageSize: 5,
+            pageSize: 10,
           };
       if (currentTab === "dataAtom") {
         runAtom(param);
@@ -92,7 +92,9 @@ const ActiveSubject = ({
 
   return (
     <>
-      <div className="text-sm text-white/[0.8]">{currentSubject}</div>
+      <div className="text-sm flex flex-col text-white/[0.8]">
+        {currentSubject}
+      </div>
       <Input
         type="search"
         placeholder={t("searchData")}
@@ -142,42 +144,40 @@ const ActiveSubject = ({
           );
         })}
       </div>
-      <div
-        className={cn(
-          "mt-2 h-[616px]",
-          currentTab === "dataAtom" ? "block" : "hidden",
-        )}
-      >
-        {atomData?.list.map((item, index) => (
-          <AtomLi
-            type="dataAtom"
-            data={item}
-            key={`${item.layerName}-${index}`}
-          />
-        ))}
-      </div>
-      <div
-        className={cn(
-          "mt-2 h-[616px]",
-          currentTab === "dataSet" ? "block" : "hidden",
-        )}
-      >
-        {dataSetData?.list.map((item, index) => (
-          <AtomLi type="dataSet" data={item} key={`${item.name}-${index}`} />
-        ))}
-      </div>
-      <div className={style.pagination}>
-        <Pagination
-          currentPage={params.page}
-          total={
-            currentTab === "dataSet" ? dataSetData?.total : atomData?.total
-          }
-          pageSize={5}
-          onPageChange={(page: number) => {
-            setParams((old) => ({ ...old, page }));
-          }}
-          size="small"
-        ></Pagination>
+      <div className="h-[calc(100%-130px)] flex flex-col justify-between">
+        <div
+          className={cn(
+            "mt-2 overflow-y-auto",
+            currentTab === "dataAtom" ? "block" : "hidden",
+          )}
+        >
+          {atomData?.list.map((item, index) => (
+            <AtomLi type="dataAtom" data={item} key={`${item.name}-${index}`} />
+          ))}
+        </div>
+        <div
+          className={cn(
+            "mt-2 overflow-y-auto",
+            currentTab === "dataSet" ? "block" : "hidden",
+          )}
+        >
+          {dataSetData?.list.map((item, index) => (
+            <AtomLi type="dataSet" data={item} key={`${item.name}-${index}`} />
+          ))}
+        </div>
+        <div className={style.pagination}>
+          <Pagination
+            currentPage={params.page}
+            total={
+              currentTab === "dataSet" ? dataSetData?.total : atomData?.total
+            }
+            pageSize={10}
+            onPageChange={(page: number) => {
+              setParams((old) => ({ ...old, page }));
+            }}
+            size="small"
+          ></Pagination>
+        </div>
       </div>
     </>
   );

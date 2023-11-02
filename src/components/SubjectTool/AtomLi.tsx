@@ -1,5 +1,9 @@
+import { IconCheckboxIndeterminate } from "@douyinfe/semi-icons";
+import { useMemo, useState } from "react";
+
 import { DataSetHook } from "@/hooks/use-dataset";
 import { LayerHook } from "@/hooks/use-layer";
+import { cn } from "@/utils/shadcn";
 
 import Icons from "../Icons";
 
@@ -15,15 +19,27 @@ const AtomLi = ({
       data: API.DataSet;
       type: "dataSet";
     }) => {
-  const { addLayer } = LayerHook.useHook();
-  const { addDataSet } = DataSetHook.useHook();
+
+  const [isAdded, setIsAdded] = useState(false);
+
+  const { addLayer, removeLayer } = LayerHook.useHook();
+
+  const { addDataSet, removeDataSetById } = DataSetHook.useHook();
 
   const iconClick = () => {
     if (type === "dataAtom") {
-      addLayer(data);
+      if (!isAdded) {
+        addLayer(data).then(() => setIsAdded(true));
+      } else {
+        removeLayer(data?.id).then(() => setIsAdded(false));
+      }
     }
     if (type === "dataSet") {
-      addDataSet(data);
+      if (!isAdded) {
+        addDataSet(data).then(() => setIsAdded(true));
+      } else {
+        removeDataSetById(data.id).then(() => setIsAdded(false));
+      }
     }
   };
 
@@ -32,8 +48,11 @@ const AtomLi = ({
       <div className="flex items-center justify-between h-full">
         <img src="/default.jpg" className="w-[80px] h-[60px] rounded-md" />
         <div className="flex flex-col h-full  py-3 justify-between mx-2">
-          <div title={data.layerName} className="text-xs line-clamp-2">
-            {data.layerName}
+          <div
+            title={data.layerName ?? data.name}
+            className="text-xs line-clamp-2"
+          >
+            {data.layerName ?? data.name}
           </div>
           <div className="flex flex-wrap">
             {data.tags
@@ -52,7 +71,20 @@ const AtomLi = ({
         </div>
       </div>
       <div className="h-full flex flex-col justify-end pb-4">
-        <Icons.AddBtn className="cursor-pointer" onClick={iconClick} />
+        <div
+          className={cn(
+            "p-1 rounded-md hover:bg-white/[0.3] cursor-pointer",
+            isAdded &&
+              "h-[20px] w-[20px] p-0 rounded-full flex justify-center items-center border border-rose-600",
+          )}
+          onClick={iconClick}
+        >
+          {isAdded ? (
+            <IconCheckboxIndeterminate className="text-rose-600" />
+          ) : (
+            <Icons.AddBtn />
+          )}
+        </div>
       </div>
     </div>
   );
