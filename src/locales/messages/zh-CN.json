@@ -11,6 +11,18 @@
     "system": "系统"
   },
   "map": {
+    "SubjectTool": {
+      "searchSubject": "搜索学科",
+      "searchData": "搜索数据",
+      "timeFilter" : "地质时间筛选",
+      "draw": "绘制",
+      "numbers": "条数据",
+      "base": "下界",
+      "top": "上界",
+      "standard": "标准",
+      "reset": "重置",
+      "submit": "提交"
+    },
     "measure": {
       "measure": "量算",
       "area": "水平面积",

@@ -28,9 +28,8 @@ export default function TopIcons() {
           <Icons.Earth className="text-lg" />
         </PopoverTrigger>
         <PopoverContent className="w-auto flex flex-col px-0 py-1 mt-2">
-          <label className='p-1.5 text-sm text-[#000000d9] text-center hover:bg-[#f5f5f5] cursor-pointer' onClick={() => setLocale('en-US')}>English</label>
-          <label className='p-1.5 text-sm text-[#000000d9] text-center hover:bg-[#f5f5f5] cursor-pointer' onClick={() => setLocale('zh-CN')}>简体中文</label>
-          <label></label>
+          <label className={'p-1.5 text-sm text-[#000000d9] text-center hover:bg-[#f5f5f5] cursor-pointer ' + (locale == 'en-US' ? 'text-[#fc4c02] bg-[#fff1e6]' : '')} onClick={() => setLocale('en-US')}>English</label>
+          <label className={'p-1.5 text-sm text-[#000000d9] text-center hover:bg-[#f5f5f5] cursor-pointer ' + (locale == 'zh-CN' ? 'text-[#fc4c02] bg-[#fff1e6]' : '')} onClick={() => setLocale('zh-CN')}>简体中文</label>
         </PopoverContent>
       </Popover>)
     },

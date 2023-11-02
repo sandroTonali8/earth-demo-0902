@@ -3,9 +3,22 @@ import { GeoTimeScale } from "@zjugis/geo-timeline";
 import { uniqueId } from "lodash";
 import { useEffect, useRef, useState } from "react";
 
+import useT from "@/hooks/use-t";
 import { getGeoTimeScaleByName } from "@/services/geoTime";
 
-const GeoTime = ({ setParams, params = { top: 0, base: 0 } }) => {
+interface GeoTimeProps {
+  setParams: (val: any) => void;
+  params: {
+    top: number;
+    base: number;
+    keyword?: string;
+    page?: number;
+  };
+}
+
+const GeoTime = ({ setParams, params = { top: 0, base: 0 } }: GeoTimeProps) => {
+  const t = useT("map.SubjectTool");
+
   const formRef = useRef<Form<any> | null>();
   const [geoTimeType, setGeoTimeType] = useState(false);
   const [geoTimeVersion, setGeoTimeVersion] = useState<"2020" | "2012">("2020");
@@ -66,11 +79,11 @@ const GeoTime = ({ setParams, params = { top: 0, base: 0 } }) => {
 
   const FormItems = [
     {
-      label: "base",
+      label: t("base"),
       name: "base",
     },
     {
-      label: "top",
+      label: t("top"),
       name: "top",
     },
   ];
@@ -81,7 +94,7 @@ const GeoTime = ({ setParams, params = { top: 0, base: 0 } }) => {
         labelPosition={"left"}
         field="version"
         initValue={geoTimeVersion}
-        label={"标准:"}
+        label={`${t("standard")}:`}
         onChange={(e) => setGeoTimeVersion(e.target.value)}
       >
         <Form.Radio value="2020">2020</Form.Radio>
@@ -98,11 +111,10 @@ const GeoTime = ({ setParams, params = { top: 0, base: 0 } }) => {
         />
       ))}
       <Button htmlType="reset" className="ml-4 mr-2">
-        {" "}
-        重置{" "}
+        {t("reset")}
       </Button>
       <Button type="primary" htmlType="submit">
-        提交
+        {t("submit")}
       </Button>
     </>
   );

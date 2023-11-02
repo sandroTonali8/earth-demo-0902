@@ -2,6 +2,7 @@ import { debounce } from "lodash";
 import { useState } from "react";
 
 import { Input } from "@/components/ui/input";
+import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
 import Icons from "../Icons";
@@ -10,6 +11,7 @@ import SubjectLi from "./SubjectLi";
 import subjectList from "./chore";
 
 const SubjectTool = () => {
+  const t = useT("map.SubjectTool");
   const [currentMode, setCurrentMode] = useState<"list" | "icon">("list");
   const [currentSubject, setCurrentSubject] = useState<string | null>(null);
   const [list, setList] = useState(subjectList);
@@ -54,7 +56,7 @@ const SubjectTool = () => {
         </div>
         <Input
           type="search"
-          placeholder="搜索学科"
+          placeholder={t("searchSubject")}
           className="my-2 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
           onChange={searchSubject}
         />
