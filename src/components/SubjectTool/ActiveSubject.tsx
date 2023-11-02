@@ -7,11 +7,11 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-
 import { getDataAtom, getDataSet } from "@/services/search";
 import { cn } from "@/utils/shadcn.ts";
 
 import Icons from "../Icons/index.tsx";
+import Pagination from "../Pagination.tsx";
 import { Input } from "../ui/input";
 import AtomLi from "./AtomLi.tsx";
 import GeoTime from "./GeoTime.tsx";
@@ -44,6 +44,7 @@ const ActiveSubject = ({
 
   const [params, setParams] = useState({
     keyword: "",
+    page: 1,
     top: 0,
     base: 0,
   });
@@ -54,8 +55,8 @@ const ActiveSubject = ({
       const param = {
         keyword: params.keyword,
         subject: currentSubject,
-        // geologicAge: [params.base, params.top],
-        page: 1,
+        geologicAge: [params.top, params.base],
+        page: params.page,
         pageSize: 5,
       };
       if (currentTab === "dataAtom") {
@@ -131,19 +132,33 @@ const ActiveSubject = ({
         })}
       </div>
       <div
-        className={cn("mt-2", currentTab === "dataAtom" ? "block" : "hidden")}
+        className={cn(
+          "mt-2 h-[616px]",
+          currentTab === "dataAtom" ? "block" : "hidden",
+        )}
       >
         {atomData?.list.map((item, index) => (
           <AtomLi type="dataAtom" data={item} key={`${item.name}-${index}`} />
         ))}
       </div>
       <div
-        className={cn("mt-2", currentTab === "dataSet" ? "block" : "hidden")}
+        className={cn(
+          "mt-2 h-[616px]",
+          currentTab === "dataSet" ? "block" : "hidden",
+        )}
       >
         {dataSetData?.list.map((item, index) => (
           <AtomLi type="dataSet" data={item} key={`${item.name}-${index}`} />
         ))}
       </div>
+      <Pagination
+        total={currentTab === "dataSet" ? dataSetData?.total : atomData?.total}
+        currentPage={params.page}
+        pageSize={5}
+        onPageChange={(page: number) => {
+          setParams((old) => ({ ...old, page }));
+        }}
+      />
     </>
   );
 };
