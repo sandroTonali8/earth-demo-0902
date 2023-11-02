@@ -6,12 +6,21 @@ import {
   UrlTemplateImageryProvider,
 } from "cesium";
 import { Earth } from "dde-earth";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { Navigation } from "@/utils/EarthPlugins/Navigation";
 
+import type { Viewer } from "cesium";
+import type { PropsWithChildren } from "react";
+
+import "./styles/index.scss";
+
+import MeasureTool from "./MeasureTool";
+import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
+
 let earth: Earth | undefined;
-export default function DDEEarth() {
+export default function DDEEarth({ children }: PropsWithChildren<{}>) {
+  const [viewer, setViewer] = useState<Viewer>();
   useEffect(() => {
     earth = new Earth("earth", {
       baseLayer: new ImageryLayer(
@@ -27,17 +36,9 @@ export default function DDEEarth() {
     earth.usePlugin(new LayerLoaders());
     earth.usePlugin(new TIFFLayerLoader());
     earth.usePlugin(new Navigation());
-
-    earth.addLayer({
-      method: "tiff",
-      layerName: "tiff",
-      url: "http://47.98.238.104/oss/cog/SST/NOAA_NOAA_AVHRR_19940801TO19940831_L3B_GLOBAL_25KM_SST_NOAAV2_.tif",
-      renderOptions: {
-        single: {
-          colorScale: "rainbow",
-        },
-      },
-    });
+    // @ts-ignore
+    earth.viewer._cesiumWidget._creditContainer.style.display = "none";
+    setViewer(earth.viewer);
 
     return () => {
       earth?.destroy();
@@ -45,5 +46,17 @@ export default function DDEEarth() {
     };
   }, []);
 
-  return <div className="w-full h-full" id="earth"></div>;
+  return (
+    <div className="w-full h-full relative" id="earth">
+      <div className="absolute right-5 bottom-[110px] z-10">
+        {viewer && (
+          <div className="right-tools rounded-[20px] bg-component-background flex flex-col gap-2 px-1 py-3 border-[0.5px] border-white/20">
+            <ViewerModeSwitchBtn viewer={viewer} />
+            <MeasureTool viewer={viewer} />
+          </div>
+        )}
+      </div>
+      {children}
+    </div>
+  );
 }

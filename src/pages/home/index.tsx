@@ -1,15 +1,41 @@
 import DDEEarth from "@/components/DDEEarth";
 import LineChart from "@/components/LineChart";
 import ScalablePanel from "@/components/ScalablePanel";
+import SubjectTool from "@/components/SubjectTool";
+import useT from "@/hooks/use-t";
 
 export default function Home() {
+  const t = useT("site");
+
   return (
     <div className="w-screen h-screen overflow-hidden flex flex-col">
-      <div className="flex-1 overflow-hidden">
-        <DDEEarth />
-      </div>
-      <ScalablePanel position={"top"}>
+      <ScalablePanel
+        expandedStyle={{ height: 132 }}
+        unExpandedStyle={{ height: 0 }}
+        position={"bottom"}
+        defaultOpen={false}
+      >
         <LineChart />
+      </ScalablePanel>
+      <div className="flex-1 overflow-hidden">
+        <DDEEarth>
+          <ScalablePanel
+            unExpandedStyle={{
+              transform: "translateX(-100%)",
+            }}
+            className="h-[calc(100%-20px)]"
+            position={"right"}
+          >
+            <SubjectTool />
+          </ScalablePanel>
+        </DDEEarth>
+      </div>
+      <ScalablePanel
+        expandedStyle={{ height: 200 }}
+        unExpandedStyle={{ height: 0 }}
+        position={"top"}
+      >
+        <div>{t("title")}</div>
       </ScalablePanel>
     </div>
   );

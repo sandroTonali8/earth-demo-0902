@@ -1,0 +1,23 @@
+{
+  "site": {
+    "title": "地球浏览器"
+  },
+  "header": {
+    "gohome": "回到首页"
+  },
+  "theme": {
+    "light": "亮色",
+    "dark": "暗色",
+    "system": "系统"
+  },
+  "map": {
+    "measure": {
+      "measure": "量算",
+      "area": "水平面积",
+      "distance": "空间距离",
+      "surfaceArea": "贴地面积",
+      "surfaceDistance": "贴地距离",
+      "tools": "量算工具"
+    }
+  }
+}
