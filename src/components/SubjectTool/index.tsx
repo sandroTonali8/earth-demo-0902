@@ -1,8 +1,6 @@
-import { useAtom } from "jotai";
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 
 import { Input } from "@/components/ui/input";
-import { getLeftIconStatusAtom } from "@/globals/leftIconStatus";
 import { cn } from "@/utils/shadcn";
 
 import Icons from "../UserIcons";
@@ -13,7 +11,6 @@ import subjectList from "./chore";
 const SubjectTool = () => {
   const [currentMode, setCurrentMode] = useState<"list" | "icon">("list");
   const [currentSubject, setCurrentSubject] = useState<string | null>(null);
-  const [iconStatus] = useAtom(getLeftIconStatusAtom);
 
   const modeChange = () => {
     setCurrentMode(currentMode === "list" ? "icon" : "list");
@@ -23,17 +20,10 @@ const SubjectTool = () => {
     setCurrentSubject(name);
   };
 
-  const currentWidth = useMemo(() => {
-    return currentSubject
-      ? `w-[${currentMode === "list" ? "520px" : "444px"}]`
-      : `w-[${currentMode === "list" ? "220px" : "144px"}]`;
-  }, [currentSubject, currentMode]);
-
   return (
     <div
       className={cn(
         "flex overflow-hidden transition-all duration-300 ease-in-out",
-        iconStatus === "expand" ? currentWidth : "w-0 border-none",
       )}
     >
       <div

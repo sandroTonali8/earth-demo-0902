@@ -12,10 +12,10 @@ export default function Home() {
       <ScalablePanel
         expandedStyle={{ height: 132 }}
         unExpandedStyle={{ height: 0 }}
-        position={"bottom"}
+        position={"top"}
         defaultOpen={false}
       >
-        <LineChart />
+        <div>{t("title")}</div>
       </ScalablePanel>
       <div className="flex-1 overflow-hidden">
         <DDEEarth>
@@ -24,7 +24,7 @@ export default function Home() {
               transform: "translateX(-100%)",
             }}
             className="h-[calc(100%-20px)]"
-            position={"right"}
+            position={"left"}
           >
             <SubjectTool />
           </ScalablePanel>
@@ -33,9 +33,9 @@ export default function Home() {
       <ScalablePanel
         expandedStyle={{ height: 200 }}
         unExpandedStyle={{ height: 0 }}
-        position={"top"}
+        position={"bottom"}
       >
-        <div>{t("title")}</div>
+        <LineChart />
       </ScalablePanel>
     </div>
   );
