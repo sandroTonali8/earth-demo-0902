@@ -49,13 +49,12 @@ export default function RightTools() {
     },
   ];
 
+  const bgClass =
+    "bg-component-background rounded-[20px] flex flex-col gap-2 items-center border-[0.5px] border-white/20";
+
   return (
-    <div className="absolute right-5 top-20 z-10 flex flex-col gap-4">
-      <div
-        className={clsx(
-          "bg-component-background rounded-[20px] flex flex-col gap-2 p-1 items-center py-3",
-        )}
-      >
+    <div className="absolute right-5 top-20 z-10 flex flex-col gap-3">
+      <div className={clsx(bgClass, "px-1 py-3")}>
         {Menus.map((item) => (
           <Tooltip key={item.key} content={item.name}>
             <div
@@ -73,12 +72,7 @@ export default function RightTools() {
       </div>
 
       {Tools.map((item) => (
-        <div
-          key={item.key}
-          className={clsx(
-            "bg-component-background rounded-[20px] flex flex-col gap-2 items-center shadow",
-          )}
-        >
+        <div key={item.key} className={clsx(bgClass)}>
           <Tooltip content={item.name}>
             <div
               className={clsx(
