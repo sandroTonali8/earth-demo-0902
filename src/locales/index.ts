@@ -1,4 +1,4 @@
-import { triggerRefreshLang } from "@/event";
+import { eventEmitter } from "@/event";
 
 export type Locales = "zh-CN" | "en-US";
 
@@ -17,5 +17,5 @@ export function getLocale(): Locales {
 
 export function setLocale(lang: Locales) {
   localStorage.setItem("locale", lang);
-  triggerRefreshLang();
+  eventEmitter.emit("refresh_lang", lang);
 }
