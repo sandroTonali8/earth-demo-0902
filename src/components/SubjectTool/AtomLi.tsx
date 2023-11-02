@@ -1,4 +1,8 @@
+import { IconCheckboxIndeterminate } from "@douyinfe/semi-icons";
+import { useMemo } from "react";
+
 import { LayerHook } from "@/hooks/use-layer";
+import { cn } from "@/utils/shadcn";
 
 import Icons from "../Icons";
 
@@ -14,12 +18,19 @@ const AtomLi = ({
       data: API.DataSet;
       type: "dataSet";
     }) => {
-  const { addLayer } = LayerHook.useHook();
+  const { addLayer, allLayers, removeLayer } = LayerHook.useHook();
+
+  const currenntLayer = useMemo(() => {
+    return allLayers.find((item) => item.layerName === data.name);
+  }, [allLayers, data]);
 
   const iconClick = () => {
     if (type === "dataAtom") {
-      console.log(data);
-      addLayer(data);
+      if (currenntLayer) {
+        removeLayer(currenntLayer.id);
+      } else {
+        addLayer(data);
+      }
     }
   };
 
@@ -48,7 +59,19 @@ const AtomLi = ({
         </div>
       </div>
       <div className="h-full flex flex-col justify-end pb-4">
-        <Icons.AddBtn className="cursor-pointer" onClick={iconClick} />
+        <div
+          className={cn(
+            "p-1 rounded-md hover:bg-white/[0.3] cursor-pointer",
+            !!currenntLayer && "h-[20px] w-[20px] p-0 rounded-full flex justify-center items-center border border-rose-600",
+          )}
+          onClick={iconClick}
+        >
+          {currenntLayer ? (
+            <IconCheckboxIndeterminate className="text-rose-600" />
+          ) : (
+            <Icons.AddBtn />
+          )}
+        </div>
       </div>
     </div>
   );

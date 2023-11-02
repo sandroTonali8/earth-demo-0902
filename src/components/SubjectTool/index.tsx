@@ -21,7 +21,7 @@ const SubjectTool = () => {
   };
 
   const liClick = (name: string | null) => {
-    setCurrentSubject(name);
+    setCurrentSubject(name === currentSubject ? null : name);
   };
 
   const searchSubject = debounce((e: any) => {
@@ -35,7 +35,7 @@ const SubjectTool = () => {
   return (
     <div
       className={cn(
-        "flex overflow-hidden transition-all duration-300 ease-in-out",
+        "h-full pl-4 pt-4 flex overflow-hidden transition-all duration-300 ease-in-out",
       )}
     >
       <div
@@ -62,7 +62,7 @@ const SubjectTool = () => {
         />
         <div
           className={cn(
-            "mt-4 w-full	overflow-hidden	 h-[630px]",
+            "mt-4 w-full h-[calc(100%-78px)]	overflow-y-auto",
             currentMode === "list" ? "block" : "hidden",
           )}
         >
@@ -77,7 +77,7 @@ const SubjectTool = () => {
         </div>
         <div
           className={cn(
-            "grid grid-cols-2 gap-4 mt-4 w-full	overflow-hidden text-white",
+            "grid grid-cols-2 gap-4 mt-4 w-full	h-[calc(100%-78px)] overflow-x-hidden 	overflow-y-auto text-white",
             currentMode === "icon" ? "grid" : "hidden",
           )}
         >
@@ -102,7 +102,7 @@ const SubjectTool = () => {
       </div>
       <div
         className={cn(
-          "w-[300px] rounded-md border border-gray-200 border-opacity-25  p-3  bg-opacity-80 bg-[#142428CC]",
+          "w-[318px] rounded-md border border-gray-200 border-opacity-25  p-3  bg-opacity-80 bg-[#142428CC]",
           currentSubject ? "block" : "hidden",
         )}
       >
