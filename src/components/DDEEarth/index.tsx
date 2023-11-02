@@ -14,8 +14,12 @@ import type { PropsWithChildren } from "react";
 
 import "./styles/index.scss";
 
+import { useAtom } from "jotai";
+
+import { albumAtom } from "@/globals/album";
 import { ViewerHook } from "@/hooks/use-viewer";
 
+import LoopBar from "./LoopBar";
 import MeasureTool from "./MeasureTool";
 import RightToolsAndPanels from "./RightToolsAndPanels";
 import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
@@ -23,6 +27,8 @@ import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
 export let earth: Earth | undefined;
 export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const { viewer, setViewer } = ViewerHook.useHook();
+  const [album, setAlbum] = useAtom(albumAtom);
+
   useEffect(() => {
     earth = new Earth("earth", {
       baseLayer: new ImageryLayer(
@@ -60,6 +66,18 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
           </div>
         )}
       </div>
+
+      <LoopBar
+        visiable={album.layers.length > 0}
+        layers={album.layers}
+        datasetId={album.id}
+        onClose={() =>
+          setAlbum({
+            id: "",
+            layers: [],
+          })
+        }
+      />
       {children}
     </div>
   );

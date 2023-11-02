@@ -20,7 +20,6 @@ import { LayerHook } from "@/hooks/use-layer";
 
 import styles from "./index.module.scss";
 
-import type { Layer } from "@/typings/layer";
 import type { TreeNodeData } from "@douyinfe/semi-ui/lib/es/tree";
 
 type TreeDataProps = {
@@ -115,7 +114,7 @@ const DataSetManage = (props: DataSetManageProps) => {
   };
 
   const checkedKeys = useCallback(
-    (layers: Layer.LayerItem[] | undefined) => {
+    (layers: API.Layer[] | undefined) => {
       const keys: string[] = [];
       if (!layers) return keys;
       allLayers.map((layer) => {
@@ -129,8 +128,8 @@ const DataSetManage = (props: DataSetManageProps) => {
   );
 
   const startVideo = (dataSetId: string) => {
-    const dataSetLayers = findDataSetLayersById(dataSetId) as any;
-    const loadedKeys = checkedKeys(dataSetLayers) as string[];
+    const dataSetLayers = findDataSetLayersById(dataSetId);
+    const loadedKeys = checkedKeys(dataSetLayers);
     removeLayerByIds(loadedKeys, { showMessage: false });
     setAlbum({
       id: dataSetId,
