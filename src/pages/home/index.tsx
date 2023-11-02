@@ -2,6 +2,7 @@ import DDEEarth from "@/components/DDEEarth";
 import LineChart from "@/components/LineChart";
 import ScalablePanel from "@/components/ScalablePanel";
 import SubjectTool from "@/components/SubjectTool";
+import TopIcons from "@/components/TopIcons";
 import useT from "@/hooks/use-t";
 
 export default function Home() {
@@ -17,7 +18,8 @@ export default function Home() {
       >
         <div>{t("title")}</div>
       </ScalablePanel>
-      <div className="flex-1 overflow-hidden">
+      <div className="flex-1 overflow-hidden relative">
+        <TopIcons />
         <DDEEarth>
           <ScalablePanel
             unExpandedStyle={{

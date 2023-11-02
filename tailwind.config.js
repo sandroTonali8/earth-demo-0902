@@ -54,7 +54,6 @@ module.exports = {
           foreground: "hsl(var(--card-foreground))",
         },
         darkblue: '#303C3F',
-        ddeOrange: '#f25b28',
       },
       borderRadius: {
         lg: "var(--radius)",
