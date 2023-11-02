@@ -28,7 +28,7 @@ const ActiveSubject = ({
   } = useRequest((param) => getDataAtom(param), {
     manual: true,
     onSuccess: (result, params) => {
-      console.log("result", result);
+      // console.log("result", result);
     },
   });
   const {
@@ -38,7 +38,7 @@ const ActiveSubject = ({
   } = useRequest((param) => getDataSet(param), {
     manual: true,
     onSuccess: (result, params) => {
-      console.log("dataSetData", result);
+      // console.log("dataSetData", result);
     },
   });
 
@@ -71,7 +71,6 @@ const ActiveSubject = ({
   };
 
   const inputChange = debounce((e: any) => {
-    console.log("e", e.target.value);
     setParams((old) => ({ ...old, keyword: e.target.value }));
   }, 400);
 

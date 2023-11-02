@@ -1,33 +1,30 @@
-import ReactECharts from 'echarts-for-react';
-
-import { useEffect,useMemo } from "react";
+import ReactECharts from "echarts-for-react";
+import { useEffect, useMemo } from "react";
 
 export default function LineChart() {
-  useEffect(() => {
-    
-  }, []);
+  useEffect(() => {}, []);
 
   const ChartOptions = useMemo(() => {
     const options = {
-      backgroundColor: 'rgba(255, 255, 255, 0)',
+      backgroundColor: "rgba(255, 255, 255, 0)",
       tooltip: {
-        trigger: 'axis',
+        trigger: "axis",
         axisPointer: {
-          type: 'shadow',
+          type: "shadow",
         },
       },
       legend: {
-        data: ['Modeling1', 'Modeling2', 'Modeling3'],
-        bottom: '-12',
+        data: ["Modeling1", "Modeling2", "Modeling3"],
+        bottom: "-12",
         left: 15,
-        icon: 'rect',
+        icon: "rect",
         padding: 15,
         itemGap: 30,
         textStyle: {
-          color: 'rgba(255, 255, 255, 0.60)',
-          fontSize: '12px',
-          fontWeight: 400
-        }
+          color: "rgba(255, 255, 255, 0.60)",
+          fontSize: "12px",
+          fontWeight: 400,
+        },
       },
       grid: {
         left: 0,
@@ -36,118 +33,141 @@ export default function LineChart() {
         top: 18,
       },
       xAxis: {
-        type: 'category',
-        data: ['400ma', '350ma', '300ma', '250ma', '200ma', '150ma', '100ma', '50ma', '0ma'],
+        type: "category",
+        data: [
+          "400ma",
+          "350ma",
+          "300ma",
+          "250ma",
+          "200ma",
+          "150ma",
+          "100ma",
+          "50ma",
+          "0ma",
+        ],
         splitLine: {
           show: false,
         },
         boundaryGap: true,
         axisLine: {
           lineStyle: {
-            color: 'rgba(255, 255, 255, 0.20)',
+            color: "rgba(255, 255, 255, 0.20)",
           },
         },
 
-        axisLabel: { 
+        axisLabel: {
           show: true,
           textStyle: {
-            color: 'rgba(255, 255, 255, 0.60)',
-            fontSize: '12px',
+            color: "rgba(255, 255, 255, 0.60)",
+            fontSize: "12px",
           },
           margin: 8,
         },
-
       },
       yAxis: {
-        axisLabel: { 
+        axisLabel: {
           show: true,
           textStyle: {
-            color: 'rgba(255, 255, 255, 0.60)',
-            fontSize: '12px',
+            color: "rgba(255, 255, 255, 0.60)",
+            fontSize: "12px",
           },
           margin: -40, //轴线上的文字与线的距离
         },
         axisLine: {
           lineStyle: {
-            color: 'rgba(255, 255, 255, 0)',
+            color: "rgba(255, 255, 255, 0)",
           },
         },
         splitLine: {
-          show: false,}
+          show: false,
+        },
       },
       series: [
         {
-          name: 'Modeling1',
-          type: 'line',
-          color: '#18A0FB',
-          symbol:'none',
-          data:  [320, 132, 501, 434, 790, 330, 610, 150, 500],
+          name: "Modeling1",
+          type: "line",
+          color: "#18A0FB",
+          symbol: "none",
+          data: [320, 132, 501, 434, 790, 330, 610, 150, 500],
           large: true,
           itemStyle: {
-            normal: { 
-              lineStyle:{
-                width: 1
-              }
-            }
-          }
+            normal: {
+              lineStyle: {
+                width: 1,
+              },
+            },
+          },
         },
         {
-          name: 'Modeling2',
-          color: '#FFED47',
-          type: 'line',
-          symbol:'none',
-          data:  [520, 232, 701, 154, 290, 630, 120,520,460],
+          name: "Modeling2",
+          color: "#FFED47",
+          type: "line",
+          symbol: "none",
+          data: [520, 232, 701, 154, 290, 630, 120, 520, 460],
           large: true,
           itemStyle: {
-            normal: { 
-              lineStyle:{
-                width: 1
-              }
-            }
-          }
+            normal: {
+              lineStyle: {
+                width: 1,
+              },
+            },
+          },
         },
         {
-          name: 'Modeling3',
-          color: '#30FF8F',
-          type: 'line',
-          symbol:'none',
-          data:  [150, 432, 201, 334, 590, 800, 410,260,370],
+          name: "Modeling3",
+          color: "#30FF8F",
+          type: "line",
+          symbol: "none",
+          data: [150, 432, 201, 334, 590, 800, 410, 260, 370],
           large: true,
           itemStyle: {
-            normal: { 
-              lineStyle:{
-                width: 1
-              }
-            }
-          }
+            normal: {
+              lineStyle: {
+                width: 1,
+              },
+            },
+          },
         },
       ],
     };
     return options;
   }, []);
 
+  return (
+    <div className="w-full linechart flex" id="linechart-box">
+      <div className="left-chart flex-grow bg-[#19262A] relative">
+        <ReactECharts
+          option={ChartOptions}
+          className="relative z-[1]"
+          style={{
+            width: "100%",
+            height: 195,
+          }}
+        />
+        <div className="h-8 bg-darkblue w-full absolute bottom-0 z-0 rounded"></div>
+      </div>
+      <div className="w-40 bg-darkblue flex flex-col pl-5 pt-6 border-l-[1px] border-[#ffffff33]">
+        <span className="text-sm text-white opacity-80">Dataset</span>
+        <p className="flex mb-4 items-center">
+          <label className="text-base text-white">4332</label>{" "}
+          <img className="ml-1 mr-0.5" src="/line.svg" alt="" />{" "}
+          <span className="text-xs text-ddeOrange">30/天</span>
+        </p>
 
-  return <div className="w-full linechart flex" id="linechart-box">
-    <div className='left-chart flex-grow bg-[#19262A] relative'>
-      <ReactECharts
-        option={ChartOptions}
-        className='relative z-[1]'
-        style={{
-          width: '100%',
-          height: 195,
-        }}
-      />
-      <div className='h-8 bg-darkblue w-full absolute bottom-0 z-0 rounded'></div>
+        <span className="text-sm text-white opacity-80">Size</span>
+        <p className="flex mb-4 items-center">
+          <label className="text-base text-white">10TB</label>{" "}
+          <img className="ml-1 mr-0.5" src="/line.svg" alt="" />{" "}
+          <span className="text-xs text-ddeOrange">30/天</span>
+        </p>
+
+        <span className="text-sm text-white opacity-80">Export</span>
+        <p className="flex mb-4 items-center">
+          <label className="text-base text-white">3222</label>{" "}
+          <img className="ml-1 mr-0.5" src="/line.svg" alt="" />{" "}
+          <span className="text-xs text-ddeOrange">30/天</span>
+        </p>
+      </div>
     </div>
-    <div className='w-40 bg-darkblue flex flex-col pl-5 pt-6 border-l-[1px] border-[#ffffff33]'>
-        <span className='text-sm text-white opacity-80'>Dataset</span>
-        <p className='flex mb-4 items-center'><label className='text-base text-white'>4332</label> <img className='ml-1 mr-0.5' src="../../../public/line.svg" alt="" /> <span className='text-xs text-ddeOrange'>30/天</span></p>
-
-        <span className='text-sm text-white opacity-80'>Size</span>
-        <p className='flex mb-4 items-center'><label className='text-base text-white'>10TB</label> <img className='ml-1 mr-0.5' src="../../../public/line.svg" alt="" /> <span className='text-xs text-ddeOrange'>30/天</span></p>
-
-        <span className='text-sm text-white opacity-80'>Export</span>
-        <p className='flex mb-4 items-center'><label className='text-base text-white'>3222</label> <img className='ml-1 mr-0.5' src="../../../public/line.svg" alt="" /> <span className='text-xs text-ddeOrange'>30/天</span></p>
-    </div>
-  </div>;
+  );
 }

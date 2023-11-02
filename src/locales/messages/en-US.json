@@ -18,6 +18,14 @@
       "surfaceArea": "Surface area",
       "surfaceDistance": "Surface distance",
       "tools": "Measure tools"
+    },
+    "menu": {
+      "tool": "Tools",
+      "layer": "Layer Manager",
+      "analysis": "Analysis",
+      "app": "Applications",
+      "lineChart": "Time series analysis",
+      "layerSplit": "Layer split"
     }
   }
 }
