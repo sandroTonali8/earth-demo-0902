@@ -1,3 +1,4 @@
+import { LocaleProvider as SemiLocaleProvider } from "@douyinfe/semi-ui";
 import { useAtom } from "jotai";
 import { type PropsWithChildren, useEffect } from "react";
 
@@ -20,5 +21,9 @@ export default function LocaleProvider({ children }: PropsWithChildren) {
     };
   }, []);
 
-  return <IntlProvider messages={msg}>{children}</IntlProvider>;
+  return (
+    <IntlProvider messages={msg.app}>
+      <SemiLocaleProvider locale={msg.semi}>{children}</SemiLocaleProvider>
+    </IntlProvider>
+  );
 }
