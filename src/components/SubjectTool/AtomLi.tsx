@@ -19,7 +19,7 @@ const AtomLi = ({
           <div title={data.name} className="text-xs line-clamp-2">
             {data.name}
           </div>
-          <div className="flex flex-wrap ">
+          <div className="flex flex-wrap">
             {data.tags
               .split(",")
               .splice(0, 4)
