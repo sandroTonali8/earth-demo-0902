@@ -1,12 +1,20 @@
 
 import { useEffect } from "react";
 import Icons from "../Icons";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+
+import { useAtom } from "jotai";
+import { localeAtom, messages } from "@/globals/locale";
 
 export default function TopIcons() {
-  useEffect(() => {
-    
-  }, []);
+   const [locale, setLocale] = useAtom(localeAtom)
 
+  useEffect(() => {
+  }, []);
   const IconList = [
     {
       key: 'Search',
@@ -14,7 +22,17 @@ export default function TopIcons() {
     },
     {
       key: 'Earth',
-      icon: <Icons.Earth className="text-lg" />,
+      icon: 
+      (<Popover>
+        <PopoverTrigger className="h-5">
+          <Icons.Earth className="text-lg" />
+        </PopoverTrigger>
+        <PopoverContent className="w-auto flex flex-col px-0 py-1 mt-2">
+          <label className='p-1.5 text-sm text-[#000000d9] text-center hover:bg-[#f5f5f5] cursor-pointer' onClick={() => setLocale('en-US')}>English</label>
+          <label className='p-1.5 text-sm text-[#000000d9] text-center hover:bg-[#f5f5f5] cursor-pointer' onClick={() => setLocale('zh-CN')}>简体中文</label>
+          <label></label>
+        </PopoverContent>
+      </Popover>)
     },
     {
       key: 'Set',
