@@ -1,3 +1,5 @@
+const { twinSemiPreset } = require("twin.semi");
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ["class"],
@@ -83,5 +85,5 @@ module.exports = {
     },
   },
   plugins: [require("tailwindcss-animate")],
-  presets: [require("twin.semi")],
+  presets: [twinSemiPreset()],
 };
