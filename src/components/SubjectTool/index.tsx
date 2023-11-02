@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/utils/shadcn";
 
-import Icons from "../UserIcons";
+import Icons from "../Icons";
 import ActiveSubject from "./ActiveSubject";
 import SubjectLi from "./SubjectLi";
 import subjectList from "./chore";
@@ -33,9 +33,13 @@ const SubjectTool = () => {
         )}
       >
         <div className="flex justify-between">
-          <Icons.logo />
+          <Icons.Logo />
           <div className="cursor-pointer" onClick={modeChange}>
-            {currentMode === "list" ? <Icons.listMode /> : <Icons.iconMode />}
+            {currentMode === "list" ? (
+              <Icons.ListModeIcon />
+            ) : (
+              <Icons.IconMode />
+            )}
           </div>
         </div>
         <Input

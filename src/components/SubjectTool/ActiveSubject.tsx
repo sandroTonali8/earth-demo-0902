@@ -1,4 +1,5 @@
 import { useRequest } from "ahooks";
+import { debounce } from "lodash";
 import { useEffect, useState } from "react";
 
 import {
@@ -6,15 +7,11 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { getDataAtom } from "@/services/search";
 
-import Icons from "../UserIcons";
+import { getDataAtom, getDataSet } from "@/services/search";
+import { cn } from "@/utils/shadcn.ts";
+
+import Icons from "../Icons/index.tsx";
 import { Input } from "../ui/input";
 import AtomLi from "./AtomLi.tsx";
 import GeoTime from "./GeoTime.tsx";
@@ -24,34 +21,58 @@ const ActiveSubject = ({
 }: {
   currentSubject: string | null;
 }) => {
-  const { data, error, loading, run } = useRequest(
-    (param) => getDataAtom(param),
-    {
-      manual: true,
-      onSuccess: (result, params) => {
-        console.log("result", result);
-      },
+  const {
+    data: atomData,
+    loading: atomLoading,
+    run: runAtom,
+  } = useRequest((param) => getDataAtom(param), {
+    manual: true,
+    onSuccess: (result, params) => {
+      // console.log("result", result);
     },
-  );
+  });
+  const {
+    data: dataSetData,
+    loading: dataSetLoading,
+    run: runDataSet,
+  } = useRequest((param) => getDataSet(param), {
+    manual: true,
+    onSuccess: (result, params) => {
+      // console.log("dataSetData", result);
+    },
+  });
+
   const [params, setParams] = useState({
+    keyword: "",
     top: 0,
     base: 0,
   });
+  const [currentTab, setCurrentTab] = useState("dataAtom");
 
   useEffect(() => {
     if (currentSubject) {
-      run({
-        keyword: "",
+      const param = {
+        keyword: params.keyword,
         subject: currentSubject,
+        // geologicAge: [params.base, params.top],
         page: 1,
-        pageSize: 7,
-      });
+        pageSize: 5,
+      };
+      if (currentTab === "dataAtom") {
+        runAtom(param);
+      } else {
+        runDataSet(param);
+      }
     }
-  }, [currentSubject]);
+  }, [currentSubject, currentTab, params]);
 
-  const setTime = (val) => {
-    setParams(val);
+  const setTime = (val: { top: number; base: number }) => {
+    setParams((old) => ({ ...old, top: val.top, base: val.base }));
   };
+
+  const inputChange = debounce((e: any) => {
+    setParams((old) => ({ ...old, keyword: e.target.value }));
+  }, 400);
 
   if (!currentSubject) {
     return <></>;
@@ -64,26 +85,19 @@ const ActiveSubject = ({
         type="search"
         placeholder="搜索数据"
         className="my-2 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
+        onChange={inputChange}
       />
       <div className="flex justify-between items-center">
         <div className="flex justify-center items-center">
           <Popover>
             <PopoverTrigger>
-              <TooltipProvider>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <div className="flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm">
-                      <Icons.ballIcon />
-                      <span>
-                        {(params?.base ?? 0) + " - " + (params?.top ?? 0)}
-                      </span>
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>地质时间筛选</p>
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
+              <div
+                title="地质时间筛选"
+                className="flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm"
+              >
+                <Icons.BallIcon />
+                <span>{(params?.base ?? 0) + " - " + (params?.top ?? 0)}</span>
+              </div>
             </PopoverTrigger>
             <PopoverContent className="w-[800px]">
               <GeoTime setParams={setTime} />
@@ -91,17 +105,43 @@ const ActiveSubject = ({
           </Popover>
 
           <div className="ml-2 flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm">
-            <Icons.drawIcon />
+            <Icons.DrawBtn />
             <span>绘制</span>
           </div>
         </div>
         <div className="text-white/[0.5] text-xs">
-          {data?.total} &nbsp;条数据
+          {currentTab === "dataAtom" ? atomData?.total : dataSetData?.total}
+          &nbsp;条数据
         </div>
       </div>
-      <div className="mt-4">
-        {data?.list.map((item, index) => (
-          <AtomLi data={item} key={`${item.name}-${index}`} />
+      <div className="mt-4 text-white/[0.8] text-sm flex gap-2">
+        {["dataSet", "dataAtom"].map((item) => {
+          return (
+            <span
+              className={cn(
+                "cursor-pointer transition-all duration-200",
+                currentTab === item && "underline-1 text-[#F05A28]",
+              )}
+              key={item}
+              onClick={() => setCurrentTab(item)}
+            >
+              {item}
+            </span>
+          );
+        })}
+      </div>
+      <div
+        className={cn("mt-2", currentTab === "dataAtom" ? "block" : "hidden")}
+      >
+        {atomData?.list.map((item, index) => (
+          <AtomLi type="dataAtom" data={item} key={`${item.name}-${index}`} />
+        ))}
+      </div>
+      <div
+        className={cn("mt-2", currentTab === "dataSet" ? "block" : "hidden")}
+      >
+        {dataSetData?.list.map((item, index) => (
+          <AtomLi type="dataSet" data={item} key={`${item.name}-${index}`} />
         ))}
       </div>
     </>
