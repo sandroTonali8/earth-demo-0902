@@ -7,6 +7,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import useT from "@/hooks/use-t.ts";
 import { getDataAtom, getDataSet } from "@/services/search";
 import { cn } from "@/utils/shadcn.ts";
 
@@ -15,14 +16,13 @@ import Pagination from "../Pagination.tsx";
 import { Input } from "../ui/input";
 import AtomLi from "./AtomLi.tsx";
 import GeoTime from "./GeoTime.tsx";
-import useT from "@/hooks/use-t.ts";
 
 const ActiveSubject = ({
   currentSubject,
 }: {
   currentSubject: string | null;
-  }) => {
-    const t = useT("map.SubjectTool");
+}) => {
+  const t = useT("map.SubjectTool");
 
   const {
     data: atomData,
