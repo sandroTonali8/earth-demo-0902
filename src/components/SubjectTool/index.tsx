@@ -77,7 +77,7 @@ const SubjectTool = () => {
         </div>
         <div
           className={cn(
-            "grid grid-cols-2 gap-4 mt-4 w-full	h-[calc(100%-78px)] overflow-x-hidden 	overflow-y-auto text-white",
+            "grid grid-cols-2 gap-4 mt-4 w-full	max-h-[500px] h-[calc(100%-78px)] overflow-x-hidden 	overflow-y-auto text-white",
             currentMode === "icon" ? "grid" : "hidden",
           )}
         >
