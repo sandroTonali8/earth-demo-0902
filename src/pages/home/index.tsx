@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <div className="w-screen h-screen overflow-hidden flex flex-col">
       <ScalablePanel
-        expandedStyle={{ height: 250 }}
+        expandedStyle={{ height: 160 }}
         unExpandedStyle={{ height: 0 }}
         position={"top"}
         defaultOpen={false}
