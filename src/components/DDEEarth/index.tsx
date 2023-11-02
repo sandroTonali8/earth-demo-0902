@@ -16,10 +16,10 @@ import type { PropsWithChildren } from "react";
 import "./styles/index.scss";
 
 import MeasureTool from "./MeasureTool";
-import RightTools from "./RightTools";
+import RightToolsAndPanels from "./RightToolsAndPanels";
 import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
 
-let earth: Earth | undefined;
+export let earth: Earth | undefined;
 export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const [viewer, setViewer] = useState<Viewer>();
   useEffect(() => {
@@ -49,12 +49,12 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
 
   return (
     <div className="w-full h-full relative" id="earth">
-      <RightTools />
+      <RightToolsAndPanels />
       <div className="absolute right-5 bottom-[110px] z-10">
         {viewer && (
           <div className="right-tools rounded-[20px] bg-component-background flex flex-col gap-2 px-1 py-3 border-[0.5px] border-white/20">
-            <ViewerModeSwitchBtn viewer={viewer} />
-            <MeasureTool viewer={viewer} />
+            <ViewerModeSwitchBtn />
+            <MeasureTool />
           </div>
         )}
       </div>

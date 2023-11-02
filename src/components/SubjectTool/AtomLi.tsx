@@ -1,14 +1,26 @@
+import { LayerHook } from "@/hooks/use-layer";
+
 import Icons from "../Icons";
 
 const AtomLi = ({
   data,
   type,
-}: {
-  data: API.Layer | API.DataSet;
-  type: "dataAtom" | "dataSet";
-}) => {
+}:
+  | {
+      data: API.Layer;
+      type: "dataAtom";
+    }
+  | {
+      data: API.DataSet;
+      type: "dataSet";
+    }) => {
+  const { addLayer } = LayerHook.useHook();
+
   const iconClick = () => {
-    console.log("data", data);
+    if (type === "dataAtom") {
+      console.log(data);
+      addLayer(data);
+    }
   };
 
   return (

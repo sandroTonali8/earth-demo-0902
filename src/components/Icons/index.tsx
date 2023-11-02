@@ -1,7 +1,11 @@
+import Icon from "@douyinfe/semi-icons";
+
 import Analysis from "./Analysis.svg?react";
 import App from "./App.svg?react";
 import AreaMeasure from "./AreaMeasure.svg?react";
+import Close from "./Close.svg?react";
 import DistanceMeasure from "./DistanceMeasure.svg?react";
+import Drag from "./Drag.svg?react";
 import Earth from "./Earth.svg?react";
 import Layer from "./Layer.svg?react";
 import LayerSplit from "./LayerSplit.svg?react";
@@ -12,6 +16,7 @@ import Search from "./Search.svg?react";
 import Set from "./Set.svg?react";
 import SurfaceAreaMeasure from "./SurfaceAreaMeasure.svg?react";
 import SurfaceDistanceMeasure from "./SurfaceDistanceMeasure.svg?react";
+import Swap from "./Swap.svg?react";
 import Tool from "./Tool.svg?react";
 import User from "./User.svg?react";
 import AddBtn from "./addbtn.svg?react";
@@ -25,6 +30,13 @@ import SubjectIcon1 from "./subjectIcon1.svg?react";
 import SubjectIcon2 from "./subjectIcon2.svg?react";
 import SubjectIcon3 from "./subjectIcon3.svg?react";
 import SubjectIcon4 from "./subjectIcon4.svg?react";
+
+import type { ReactNode } from "react";
+
+export type SvgType = Omit<Parameters<typeof Icon>[0], "svg">;
+export function Svg2Icon(svg: ReactNode): React.FC<SvgType> {
+  return (props: SvgType) => <Icon svg={svg} {...props} />;
+}
 
 export default {
   Logo,
@@ -54,4 +66,7 @@ export default {
   LayerSplit,
   LineChart,
   Tool,
+  Drag,
+  Swap,
+  Close,
 };

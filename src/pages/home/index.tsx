@@ -3,10 +3,12 @@ import LineChart from "@/components/LineChart";
 import ScalablePanel from "@/components/ScalablePanel";
 import SubjectTool from "@/components/SubjectTool";
 import TopIcons from "@/components/TopIcons";
+import { LayerHook } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
 
 export default function Home() {
   const t = useT("site");
+  const { allLayers } = LayerHook.useHook();
 
   return (
     <div className="w-screen h-screen overflow-hidden flex flex-col">
@@ -32,13 +34,15 @@ export default function Home() {
           </ScalablePanel>
         </DDEEarth>
       </div>
-      <ScalablePanel
-        expandedStyle={{ height: 200 }}
-        unExpandedStyle={{ height: 0 }}
-        position={"bottom"}
-      >
-        <LineChart />
-      </ScalablePanel>
+      {allLayers.length === 0 && (
+        <ScalablePanel
+          expandedStyle={{ height: 200 }}
+          unExpandedStyle={{ height: 0 }}
+          position={"bottom"}
+        >
+          <LineChart />
+        </ScalablePanel>
+      )}
     </div>
   );
 }

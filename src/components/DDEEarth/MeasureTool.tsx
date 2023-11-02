@@ -9,21 +9,18 @@ import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 
 import useT from "@/hooks/use-t";
+import { ViewerHook } from "@/hooks/use-viewer";
 
 import Icons from "../Icons";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 
-import type { Viewer } from "cesium";
 import type { Measure } from "cesium-extends";
 import type { ReactNode } from "react";
 
-interface MeasureToolProps {
-  viewer: Viewer;
-}
-
-const MeasureTool: React.FC<MeasureToolProps> = (props) => {
+const MeasureTool: React.FC = () => {
   const t = useT("map.measure");
-  const { viewer } = props;
+  const { viewer } = ViewerHook.useHook();
+
   const [activeTool, setActiveTool] = useState<string | null>(null);
   const [visible, setVisible] = useState(false);
   const measure = useRef<Measure>();
@@ -41,7 +38,7 @@ const MeasureTool: React.FC<MeasureToolProps> = (props) => {
       measure.current?.destroy();
       measure.current = undefined;
       setActiveTool(null);
-      if (!viewer.isDestroyed()) {
+      if (viewer && !viewer.isDestroyed()) {
         viewer.canvas.removeEventListener("click", disVisible);
       }
     };
@@ -83,6 +80,8 @@ const MeasureTool: React.FC<MeasureToolProps> = (props) => {
     name: string | null,
     Tool: typeof Measure | null = null,
   ) => {
+    if (!viewer) return;
+
     if (measure.current) {
       measure.current.destroy();
       measure.current = undefined;
