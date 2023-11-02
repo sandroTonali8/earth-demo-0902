@@ -27,9 +27,12 @@
       "numbers": "Data",
       "base": "Base",
       "top": "Top",
+      "style": "style",
       "standard": "Standard",
       "reset": "Reset",
-      "submit": "Submit"
+      "submit": "Submit",
+      "equidistance": "Equidistant",
+      "UnequallySpaced": "Unequal distance"
     },
     "menu": {
       "tool": "Tools",

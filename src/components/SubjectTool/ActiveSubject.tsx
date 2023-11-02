@@ -111,7 +111,7 @@ const ActiveSubject = ({
                 <span>{(params?.base ?? 0) + " - " + (params?.top ?? 0)}</span>
               </div>
             </PopoverTrigger>
-            <PopoverContent className="w-[800px]">
+            <PopoverContent className="w-[880px]">
               <GeoTime setParams={setTime} params={params} />
             </PopoverContent>
           </Popover>
