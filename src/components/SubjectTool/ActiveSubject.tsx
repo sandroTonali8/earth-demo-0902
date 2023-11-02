@@ -1,3 +1,4 @@
+import { Pagination } from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
 import { debounce } from "lodash";
 import { useEffect, useState } from "react";
@@ -11,8 +12,9 @@ import useT from "@/hooks/use-t.ts";
 import { getDataAtom, getDataSet } from "@/services/search";
 import { cn } from "@/utils/shadcn.ts";
 
+import style from "./index.module.scss";
+
 import Icons from "../Icons/index.tsx";
-import Pagination from "../Pagination.tsx";
 import { Input } from "../ui/input";
 import AtomLi from "./AtomLi.tsx";
 import GeoTime from "./GeoTime.tsx";
@@ -30,9 +32,6 @@ const ActiveSubject = ({
     run: runAtom,
   } = useRequest((param) => getDataAtom(param), {
     manual: true,
-    onSuccess: (result, params) => {
-      // console.log("result", result);
-    },
   });
   const {
     data: dataSetData,
@@ -40,9 +39,6 @@ const ActiveSubject = ({
     run: runDataSet,
   } = useRequest((param) => getDataSet(param), {
     manual: true,
-    onSuccess: (result, params) => {
-      // console.log("dataSetData", result);
-    },
   });
   const [isFirst, setIsFirst] = useState(true);
   const [params, setParams] = useState({
@@ -78,6 +74,10 @@ const ActiveSubject = ({
     }
   }, [currentSubject, currentTab, params]);
 
+  useEffect(() => {
+    setParams((old) => ({ ...old, page: 1 }));
+  }, [currentSubject, currentTab]);
+
   const setTime = (val: { top: number; base: number }) => {
     setParams((old) => ({ ...old, top: val.top, base: val.base }));
   };
@@ -111,7 +111,7 @@ const ActiveSubject = ({
                 <span>{(params?.base ?? 0) + " - " + (params?.top ?? 0)}</span>
               </div>
             </PopoverTrigger>
-            <PopoverContent className="w-[800px]">
+            <PopoverContent className="w-[880px]">
               <GeoTime setParams={setTime} params={params} />
             </PopoverContent>
           </Popover>
@@ -162,14 +162,19 @@ const ActiveSubject = ({
           <AtomLi type="dataSet" data={item} key={`${item.name}-${index}`} />
         ))}
       </div>
-      <Pagination
-        total={currentTab === "dataSet" ? dataSetData?.total : atomData?.total}
-        currentPage={params.page}
-        pageSize={5}
-        onPageChange={(page: number) => {
-          setParams((old) => ({ ...old, page }));
-        }}
-      />
+      <div className={style.pagination}>
+        <Pagination
+          currentPage={params.page}
+          total={
+            currentTab === "dataSet" ? dataSetData?.total : atomData?.total
+          }
+          pageSize={5}
+          onPageChange={(page: number) => {
+            setParams((old) => ({ ...old, page }));
+          }}
+          size="small"
+        ></Pagination>
+      </div>
     </>
   );
 };
