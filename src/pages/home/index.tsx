@@ -2,6 +2,7 @@ import DDEEarth from "@/components/DDEEarth";
 import LineChart from "@/components/LineChart";
 import ScalablePanel from "@/components/ScalablePanel";
 import SubjectTool from "@/components/SubjectTool";
+import TopGeotime from "@/components/TopGeotime";
 import TopIcons from "@/components/TopIcons";
 import { LayerHook } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
@@ -13,12 +14,12 @@ export default function Home() {
   return (
     <div className="w-screen h-screen overflow-hidden flex flex-col">
       <ScalablePanel
-        expandedStyle={{ height: 132 }}
+        expandedStyle={{ height: 250 }}
         unExpandedStyle={{ height: 0 }}
         position={"top"}
         defaultOpen={false}
       >
-        <div>{t("title")}</div>
+        <TopGeotime />
       </ScalablePanel>
       <div className="flex-1 overflow-hidden relative">
         <TopIcons />
