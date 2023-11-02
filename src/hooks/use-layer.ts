@@ -142,6 +142,16 @@ const useLayerHook = () => {
       topLayerId,
       show = true,
     } = { ...options };
+    if (getLayerById(layer.id)) {
+      if (showMessage) {
+        Toast.create({
+          type: "warning",
+          content: `重复添加图层 ${layer.layerName}`,
+        });
+      }
+      return null;
+    }
+
     try {
       const layerPro = await preHandleLayer(layer);
       if (!layerPro) return null;
@@ -151,7 +161,7 @@ const useLayerHook = () => {
 
       if (lay) {
         const layerItem: Layer.layerManageItem = {
-          layerName: layer.name,
+          layerName: layer.layerName,
           id: lay.id,
           layer: layerPro,
           layerObj: lay,
@@ -165,7 +175,7 @@ const useLayerHook = () => {
           item: layerItem,
         });
         if (showMessage) {
-          showMsg(layer.name, "添加");
+          showMsg(layer.layerName, "添加");
         }
         if (topLayerId) {
           const topLayer = getLayerById(topLayerId);
@@ -174,13 +184,13 @@ const useLayerHook = () => {
         return layerItem;
       }
       if (showMessage) {
-        showMsg(layer.name, "添加", false);
+        showMsg(layer.layerName, "添加", false);
       }
     } catch (e: any) {
       console.error(e);
       Toast.error(e.message);
       if (showMessage) {
-        showMsg(layer.name, "添加", false);
+        showMsg(layer.layerName, "添加", false);
       }
     }
     return null;
@@ -338,7 +348,6 @@ const useLayerHook = () => {
     if (!newRenderOptions) return false;
 
     layerItem.layerObj.render(options);
-    console.log(options, layerItem.layerObj.renderOptions);
 
     newLayer.renderOptions = newRenderOptions;
     newLayer.method = layerItem.layer.method;

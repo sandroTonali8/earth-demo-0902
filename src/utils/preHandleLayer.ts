@@ -9,7 +9,6 @@ export default async function preHandleLayer(
 ): Promise<Layer.LayerItem | null> {
   return {
     ...layer,
-    layerName: layer.name,
     method: layer.method as any,
     renderOptions: {
       brightness: 1,

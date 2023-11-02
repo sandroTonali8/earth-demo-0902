@@ -1,9 +1,11 @@
 import type { TIFFLayerItem } from "@dde-earth/plugin-tiff-loader";
 import type { WMSLayerItem } from "@dde-earth/recommend-plugins";
 
-declare namespace Layer {
+export namespace Layer {
   export type LayerObj = TIFFLayerItem | WMSLayerItem;
-  export type LayerItem = LayerObj["data"];
+  export type LayerItem = LayerObj["data"] & {
+    id: string;
+  };
 
   export type RenderOptions = LayerObj["renderOptions"];
 

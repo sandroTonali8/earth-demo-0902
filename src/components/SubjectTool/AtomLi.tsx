@@ -1,3 +1,4 @@
+import { DataSetHook } from "@/hooks/use-dataset";
 import { LayerHook } from "@/hooks/use-layer";
 
 import Icons from "../Icons";
@@ -15,11 +16,14 @@ const AtomLi = ({
       type: "dataSet";
     }) => {
   const { addLayer } = LayerHook.useHook();
+  const { addDataSet } = DataSetHook.useHook();
 
   const iconClick = () => {
     if (type === "dataAtom") {
-      console.log(data);
       addLayer(data);
+    }
+    if (type === "dataSet") {
+      addDataSet(data);
     }
   };
 
@@ -28,8 +32,8 @@ const AtomLi = ({
       <div className="flex items-center justify-between h-full">
         <img src="/default.jpg" className="w-[80px] h-[60px] rounded-md" />
         <div className="flex flex-col h-full  py-3 justify-between mx-2">
-          <div title={data.name} className="text-xs line-clamp-2">
-            {data.name}
+          <div title={data.layerName} className="text-xs line-clamp-2">
+            {data.layerName}
           </div>
           <div className="flex flex-wrap">
             {data.tags

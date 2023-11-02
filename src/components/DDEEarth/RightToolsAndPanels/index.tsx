@@ -5,7 +5,7 @@ import Icons from "@/components/Icons";
 import Tooltip from "@/components/Tooltip";
 import useT from "@/hooks/use-t";
 
-import LayerManage from "../LayerManage";
+import DataManager from "../DataManager";
 import Panel from "./Panel";
 
 export type PanelItem<T = string> = {
@@ -28,7 +28,7 @@ export default function RightToolsAndPanels() {
       name: t("layer"),
       key: "layer",
       icon: <Icons.Layer className="text-lg" />,
-      component: <LayerManage />,
+      component: <DataManager />,
     },
     {
       name: t("tool"),

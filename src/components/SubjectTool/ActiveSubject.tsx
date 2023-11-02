@@ -149,7 +149,11 @@ const ActiveSubject = ({
         )}
       >
         {atomData?.list.map((item, index) => (
-          <AtomLi type="dataAtom" data={item} key={`${item.name}-${index}`} />
+          <AtomLi
+            type="dataAtom"
+            data={item}
+            key={`${item.layerName}-${index}`}
+          />
         ))}
       </div>
       <div
