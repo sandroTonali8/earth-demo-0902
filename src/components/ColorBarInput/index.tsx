@@ -2,10 +2,11 @@ import { IconRedoStroked } from "@douyinfe/semi-icons";
 import { Button, Col, Row, Select, withField } from "@douyinfe/semi-ui";
 import { useEffect, useState } from "react";
 
+import Icons from "@/components/Icons";
+
 import style from "./index.module.scss";
 
 import { NumberInput } from "../FormComponents";
-import Icons from "@/components/Icons";
 import Tooltip from "../Tooltip";
 import { generateAllDiscreteColor } from "./d3colors";
 
