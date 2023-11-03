@@ -1,5 +1,5 @@
-import { IconCheckboxIndeterminate } from "@douyinfe/semi-icons";
-import { useMemo, useState } from "react";
+import { IconTickCircle } from "@douyinfe/semi-icons";
+import { useMemo } from "react";
 
 import Icons from "@/components/Icons";
 import { DataSetHook } from "@/hooks/use-dataset";
@@ -18,25 +18,29 @@ const AtomLi = ({
       data: API.DataSet;
       type: "dataSet";
     }) => {
-  const [isAdded, setIsAdded] = useState(false);
+  const { addLayer, allLayers, removeLayer } = LayerHook.useHook();
 
-  const { addLayer, removeLayer } = LayerHook.useHook();
+  const { addDataSet, dataSet, removeDataSetById } = DataSetHook.useHook();
 
-  const { addDataSet, removeDataSetById } = DataSetHook.useHook();
+  const isAdded = useMemo(() => {
+    return type === "dataAtom"
+      ? allLayers.findIndex((item) => item.layerName === data.layerName) > -1
+      : dataSet.findIndex((item) => item.name === data.name) > -1;
+  }, [allLayers, dataSet, data]);
 
   const iconClick = () => {
     if (type === "dataAtom") {
       if (!isAdded) {
-        addLayer(data).then(() => setIsAdded(true));
+        addLayer(data);
       } else {
-        removeLayer(data?.id).then(() => setIsAdded(false));
+        removeLayer(data?.id);
       }
     }
     if (type === "dataSet") {
       if (!isAdded) {
-        addDataSet(data).then(() => setIsAdded(true));
+        addDataSet(data);
       } else {
-        removeDataSetById(data.id).then(() => setIsAdded(false));
+        removeDataSetById(data.id);
       }
     }
   };
@@ -44,13 +48,13 @@ const AtomLi = ({
   return (
     <div className="text-white px-2 w-full rounded-md bg-gray-700 bg-opacity-90 h-[120px] my-1 flex items-center justify-between">
       <div className="flex items-center justify-between h-full">
-        <img src="/default.jpg" className="w-[80px] h-[60px] rounded-md" />
+        <img src="/default.jpg" className="w-[80px] h-[65px] rounded-md" />
         <div className="flex flex-col h-full  py-3 justify-between mx-2">
           <div
-            title={data.layerName ?? data.name}
+            title={type === "dataAtom" ? data.layerName : data.name}
             className="text-xs line-clamp-2"
           >
-            {data.layerName ?? data.name}
+            {type === "dataAtom" ? data.layerName : data.name}
           </div>
           <div className="flex flex-wrap">
             {data.tags
@@ -72,13 +76,13 @@ const AtomLi = ({
         <div
           className={cn(
             "p-1 rounded-md hover:bg-white/[0.3] cursor-pointer",
-            isAdded &&
-              "h-[20px] w-[20px] p-0 rounded-full flex justify-center items-center border border-rose-600",
+            isAdded && "h-[26px] w-[26px] flex justify-center items-center ",
           )}
           onClick={iconClick}
         >
           {isAdded ? (
-            <IconCheckboxIndeterminate className="text-rose-600" />
+            // <IconCheckboxIndeterminate className="text-rose-600" />
+            <IconTickCircle />
           ) : (
             <Icons.AddBtn />
           )}

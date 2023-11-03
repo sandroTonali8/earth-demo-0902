@@ -1,7 +1,7 @@
 import { Toast } from "@douyinfe/semi-ui";
 import { useReducer } from "react";
 
-import { earth } from "@/components/DDEEarth";
+import { earth } from "@/pages/home/components/DDEEarth";
 import preHandleLayer from "@/utils/preHandleLayer";
 
 import createGlobalHook from "./create-global-hook";
