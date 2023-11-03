@@ -1,11 +1,14 @@
+import useUrlState from "@ahooksjs/use-url-state";
 import clsx from "clsx";
 import { useState } from "react";
 
+import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
 import Tooltip from "@/components/Tooltip";
 import useT from "@/hooks/use-t";
 
 import DataManager from "../DataManager";
+import TimeSeries from "../TimeSeries";
 import Panel from "./Panel";
 
 export type PanelItem<T = string> = {
@@ -13,15 +16,14 @@ export type PanelItem<T = string> = {
   name: string;
   icon: React.ReactNode;
   component?: React.ReactNode | null;
+  /** 关联的url参数 */
+  relates?: string[];
 };
 
 export default function RightToolsAndPanels() {
   const t = useT("map.menu");
   const [activeMenu, setActiveMenu] = useState<string>();
-  const [activeKeys, setActiveKeys] = useState<Record<string, boolean>>({
-    lineChart: false,
-    app: false,
-  });
+  const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
 
   const Menus: PanelItem[] = [
     {
@@ -47,11 +49,13 @@ export default function RightToolsAndPanels() {
     },
   ];
 
-  const Tools = [
+  const Tools: PanelItem[] = [
     {
       name: t("lineChart"),
       key: "lineChart",
       icon: <Icons.LineChart className="text-lg" />,
+      component: <TimeSeries />,
+      relates: ["dataset", "lon", "lat"],
     },
     {
       name: t("app"),
@@ -59,6 +63,18 @@ export default function RightToolsAndPanels() {
       icon: <Icons.App className="text-lg" />,
     },
   ];
+
+  const onSwitchTool = (tool: string, open = true) => {
+    const params: any = {
+      [tool]: open ? "true" : undefined,
+    };
+    /** 移除关联url参数 */
+    if (!open)
+      Tools.find((item) => item.key === tool)?.relates?.map((k) => {
+        params[k] = undefined;
+      });
+    setQueryParams(params);
+  };
 
   const bgClass =
     "bg-component-background rounded-[20px] flex flex-col gap-2 items-center border-[0.5px] border-white/20";
@@ -86,27 +102,25 @@ export default function RightToolsAndPanels() {
           ))}
         </div>
 
-        {Tools.map((item) => (
-          <div key={item.key} className={clsx(bgClass)}>
-            <Tooltip content={item.name}>
-              <div
-                className={clsx(
-                  "btn",
-                  "!rounded-full !w-10 !h-10",
-                  activeKeys[item.key] && "!bg-primary",
-                )}
-                onClick={() =>
-                  setActiveKeys((old) => ({
-                    ...old,
-                    [item.key]: !old[item.key],
-                  }))
-                }
-              >
-                {item.icon}
-              </div>
-            </Tooltip>
-          </div>
-        ))}
+        {Tools.map((item) => {
+          const active = queryParams[item.key] === "true";
+          return (
+            <div key={item.key} className={clsx(bgClass)}>
+              <Tooltip content={item.name}>
+                <div
+                  className={clsx(
+                    "btn relative",
+                    "!rounded-full !w-10 !h-10",
+                    active && "!bg-primary",
+                  )}
+                  onClick={() => onSwitchTool(item.key, !active)}
+                >
+                  {item.icon}
+                </div>
+              </Tooltip>
+            </div>
+          );
+        })}
       </div>
 
       <div className={"right-24 top-20 z-10 absolute "}>
@@ -125,6 +139,23 @@ export default function RightToolsAndPanels() {
           );
         })}
       </div>
+      {Tools.map((item) => {
+        const active = queryParams[item.key] === "true";
+        if (!item.component) return null;
+        return (
+          <DragablePanel
+            className={clsx("right-20 bottom-40 absolute")}
+            key={"panel" + item.key}
+            visible={active}
+            onClose={() => {
+              onSwitchTool(item.key, false);
+            }}
+            title={item.name}
+          >
+            {active && item.component}
+          </DragablePanel>
+        );
+      })}
     </>
   );
 }

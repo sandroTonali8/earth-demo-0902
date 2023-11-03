@@ -1,8 +1,11 @@
 .dragPanel {
+  z-index: 10;
+  background-color: var(--component-background);
+  border-radius: 20px;
   cursor: move;
   .header {
     .title {
-      color: var(--semi-color-text-0);
+      color: white;
       position: absolute;
       top: 4px;
       left: 6px;

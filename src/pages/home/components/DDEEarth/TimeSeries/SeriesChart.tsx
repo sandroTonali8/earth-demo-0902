@@ -13,14 +13,18 @@ export type SeriesChartsProps = {
     label?: string;
   }[];
 };
+
 const SeriesCharts: React.FC<SeriesChartsProps> = ({ data, title, pieces }) => {
   const ChartOptions: EChartsOption = useMemo(
     () => ({
+      grid: {
+        right: 10,
+      },
       tooltip: {
         trigger: "axis",
       },
       xAxis: {
-        type: "time",
+        type: "category",
       },
       yAxis: {
         type: "value",
@@ -28,7 +32,7 @@ const SeriesCharts: React.FC<SeriesChartsProps> = ({ data, title, pieces }) => {
       },
       series: [
         {
-          data,
+          data: data.sort((a, b) => b[0] - a[0]),
           type: "line",
           markPoint: {
             data: [
@@ -54,14 +58,6 @@ const SeriesCharts: React.FC<SeriesChartsProps> = ({ data, title, pieces }) => {
     [data, title, pieces],
   );
 
-  return (
-    <ReactECharts
-      option={ChartOptions}
-      style={{
-        height: 300,
-      }}
-    />
-  );
+  return <ReactECharts option={ChartOptions} style={{ height: 300 }} />;
 };
-
 export default SeriesCharts;

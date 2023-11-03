@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useState } from "react";
 import Draggable from "react-draggable";
 import { Rnd } from "react-rnd";
@@ -48,14 +49,20 @@ export const DragablePanel = (props: DragablePanelProps) => {
     >
       <div
         style={userStyle}
-        className={`${className} ${styles.dragPanel} ${
-          visible ? styles.show : styles.hide
-        }`}
+        className={clsx(
+          "z-10 bg-component-background rounded broder-[0.5px] border-white/20 p-3 cursor-move",
+          className,
+          !visible && "hidden",
+        )}
       >
-        <div className={styles.header}>
+        <div
+          className={
+            "flex justify-between overflow-hidden items-center cursor-auto"
+          }
+        >
           <div
             {...noMove}
-            className={styles.title}
+            className={"text-base text-white"}
             title={typeof title === "string" ? title : ""}
           >
             {title}
@@ -63,7 +70,9 @@ export const DragablePanel = (props: DragablePanelProps) => {
           {onClose && (
             <span
               {...noMove}
-              className={styles.closebtn}
+              className={
+                "text-white/70 text-sm cursor-pointer hover:text-white/90 transition-all"
+              }
               title="关闭"
               onClick={onClose}
             >
@@ -71,7 +80,7 @@ export const DragablePanel = (props: DragablePanelProps) => {
             </span>
           )}
         </div>
-        <div {...noMove} className={styles.dragContent}>
+        <div className="cursor-auto" {...noMove}>
           {children}
         </div>
       </div>

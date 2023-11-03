@@ -10,7 +10,7 @@ import {
   UrlTemplateImageryProvider,
 } from "cesium";
 import { Earth } from "dde-earth";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 
 import { Navigation } from "@/utils/EarthPlugins/Navigation";
 
@@ -18,20 +18,27 @@ import type { PropsWithChildren } from "react";
 
 import "./styles/index.scss";
 
-import { useAtom } from "jotai";
+import useUrlState from "@ahooksjs/use-url-state";
 
-import { albumAtom } from "@/globals/album";
 import { ViewerHook } from "@/hooks/use-viewer";
 
 import LoopBar from "./LoopBar";
 import MeasureTool from "./MeasureTool";
 import RightToolsAndPanels from "./RightToolsAndPanels";
+import SelectionIndicator from "./SelectionIndicator";
 import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
 
 export let earth: Earth | undefined;
 export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const { viewer, setViewer } = ViewerHook.useHook();
-  const [album, setAlbum] = useAtom(albumAtom);
+  const [queryParams] = useUrlState();
+  const NumPos = useMemo(
+    () =>
+      queryParams.lon && queryParams.lat
+        ? [+queryParams.lon, +queryParams.lat]
+        : undefined,
+    [queryParams],
+  );
 
   useEffect(() => {
     earth = new Earth("earth", {
@@ -72,7 +79,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
           </div>
         )}
       </div>
-
+      {viewer && <SelectionIndicator pos={NumPos} />}
       <LoopBar />
       {children}
     </div>
