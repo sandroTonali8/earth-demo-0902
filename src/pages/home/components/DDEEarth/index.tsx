@@ -1,5 +1,9 @@
 import { TIFFLayerLoader } from "@dde-earth/plugin-tiff-loader";
-import { LayerLoaders, LayerSwitcher } from "@dde-earth/recommend-plugins";
+import {
+  LayerLoaders,
+  LayerSwitcher,
+  Subscriber,
+} from "@dde-earth/recommend-plugins";
 import {
   GeographicTilingScheme,
   ImageryLayer,
@@ -45,6 +49,8 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     earth.usePlugin(new TIFFLayerLoader());
     earth.usePlugin(new Navigation());
     earth.usePlugin(new LayerSwitcher());
+    earth.usePlugin(new Subscriber());
+
     // @ts-ignore
     earth.viewer._cesiumWidget._creditContainer.style.display = "none";
     setViewer(earth.viewer);
@@ -67,17 +73,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
         )}
       </div>
 
-      <LoopBar
-        visiable={album.layers.length > 0}
-        layers={album.layers}
-        datasetId={album.id}
-        onClose={() =>
-          setAlbum({
-            id: "",
-            layers: [],
-          })
-        }
-      />
+      <LoopBar />
       {children}
     </div>
   );

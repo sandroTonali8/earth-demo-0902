@@ -1,5 +1,6 @@
-import GeoTime from "@/components/SubjectTool/GeoTime.tsx";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+
+import GeoTime from "@/pages/home/components/SubjectTool/GeoTime";
 
 export default function TopGeotime() {
   const [params, setParams] = useState({

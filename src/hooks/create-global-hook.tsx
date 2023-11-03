@@ -20,7 +20,6 @@ function createGlobalHook<Value, State = void>(
   function Provider(props: any) {
     const value = hook(props.initialState);
 
-    // @ts-ignore
     return <Context.Provider value={value}>{props.children}</Context.Provider>;
   }
 

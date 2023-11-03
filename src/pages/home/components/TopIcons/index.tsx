@@ -1,18 +1,17 @@
 import { useAtom } from "jotai";
 import { useEffect } from "react";
 
+import Icons from "@/components/Icons";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-
+import { localeAtom } from "@/globals/locale";
 import useT from "@/hooks/use-t";
-import Icons from "../Icons";
-import { localeAtom, messages } from "@/globals/locale";
 
 export default function TopIcons() {
-   const [locale, setLocale] = useAtom(localeAtom)
+  const [locale, setLocale] = useAtom(localeAtom);
   const t = useT("header");
 
   useEffect(() => {}, []);
@@ -71,7 +70,9 @@ export default function TopIcons() {
         >
           {item.icon}
           {item.name ? (
-            <span className="text-sm text-[#ffffffcc] ml-1.5">{t('login')}</span>
+            <span className="text-sm text-[#ffffffcc] ml-1.5">
+              {t("login")}
+            </span>
           ) : (
             ""
           )}

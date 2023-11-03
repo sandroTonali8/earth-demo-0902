@@ -3,6 +3,8 @@ import { useRequest } from "ahooks";
 import { debounce } from "lodash";
 import { useEffect, useState } from "react";
 
+import Icons from "@/components/Icons";
+import { Input } from "@/components/ui/input";
 import {
   Popover,
   PopoverContent,
@@ -14,8 +16,6 @@ import { cn } from "@/utils/shadcn.ts";
 
 import style from "./index.module.scss";
 
-import Icons from "../Icons/index.tsx";
-import { Input } from "../ui/input";
 import AtomLi from "./AtomLi.tsx";
 import GeoTime from "./GeoTime.tsx";
 
@@ -152,7 +152,11 @@ const ActiveSubject = ({
           )}
         >
           {atomData?.list.map((item, index) => (
-            <AtomLi type="dataAtom" data={item} key={`${item.name}-${index}`} />
+            <AtomLi
+              type="dataAtom"
+              data={item}
+              key={`${item.layerName}-${index}`}
+            />
           ))}
         </div>
         <div

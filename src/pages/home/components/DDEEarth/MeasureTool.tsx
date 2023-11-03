@@ -8,11 +8,14 @@ import {
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 
+import Icons from "@/components/Icons";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import useT from "@/hooks/use-t";
 import { ViewerHook } from "@/hooks/use-viewer";
-
-import Icons from "../Icons";
-import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 
 import type { Measure } from "cesium-extends";
 import type { ReactNode } from "react";

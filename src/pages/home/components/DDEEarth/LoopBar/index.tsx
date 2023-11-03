@@ -6,10 +6,12 @@ import {
 } from "@douyinfe/semi-icons";
 import { Button, Steps, Switch, Toast, Typography } from "@douyinfe/semi-ui";
 import clsx from "clsx";
+import { useAtom } from "jotai";
 import { useEffect, useMemo, useState } from "react";
 
 import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
+import { albumAtom } from "@/globals/album";
 import { LayerHook } from "@/hooks/use-layer";
 
 import styles from "./index.module.scss";
@@ -17,17 +19,12 @@ import styles from "./index.module.scss";
 const { Step } = Steps;
 const { Text } = Typography;
 
-type LoopBarProps = {
-  visiable: boolean;
-  layers: API.Layer[];
-  datasetId?: string;
-  onClose?: () => void;
-};
-
 let layerStack: API.Layer[] = [];
 let timer: any;
-const LoopBar = (props: LoopBarProps) => {
-  const { visiable, layers: albumLayers, onClose } = props;
+const LoopBar = () => {
+  const [album, setAlbum] = useAtom(albumAtom);
+  const albumLayers = album.layers;
+  const visiable = useMemo(() => album.layers.length > 0, [album]);
 
   const [current, setCurrent] = useState<number>(-1);
   const [playing, setPlaying] = useState(false);
@@ -187,15 +184,18 @@ const LoopBar = (props: LoopBarProps) => {
           </Text>
         </div>
 
-        {onClose !== undefined && (
-          <Text
-            className={styles.showCloseButton}
-            title={"退出"}
-            onClick={() => onClose()}
-          >
-            <Icons.Close />
-          </Text>
-        )}
+        <Text
+          className={styles.showCloseButton}
+          title={"退出"}
+          onClick={() =>
+            setAlbum({
+              id: "",
+              layers: [],
+            })
+          }
+        >
+          <Icons.Close />
+        </Text>
       </div>
     </DragablePanel>
   );

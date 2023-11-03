@@ -1,11 +1,10 @@
 import { IconCheckboxIndeterminate } from "@douyinfe/semi-icons";
 import { useMemo, useState } from "react";
 
+import Icons from "@/components/Icons";
 import { DataSetHook } from "@/hooks/use-dataset";
 import { LayerHook } from "@/hooks/use-layer";
 import { cn } from "@/utils/shadcn";
-
-import Icons from "../Icons";
 
 const AtomLi = ({
   data,
@@ -19,7 +18,6 @@ const AtomLi = ({
       data: API.DataSet;
       type: "dataSet";
     }) => {
-
   const [isAdded, setIsAdded] = useState(false);
 
   const { addLayer, removeLayer } = LayerHook.useHook();

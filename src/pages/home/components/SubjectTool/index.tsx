@@ -1,11 +1,11 @@
 import { debounce } from "lodash";
 import { useState } from "react";
 
+import Icons from "@/components/Icons";
 import { Input } from "@/components/ui/input";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
-import Icons from "../Icons";
 import ActiveSubject from "./ActiveSubject";
 import SubjectLi from "./SubjectLi";
 import subjectList from "./chore";
