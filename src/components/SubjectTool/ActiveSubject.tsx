@@ -1,4 +1,4 @@
-import { Pagination } from "@douyinfe/semi-ui";
+import { Pagination, TabPane, Tabs } from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
 import { debounce } from "lodash";
 import { useEffect, useState } from "react";
@@ -128,46 +128,39 @@ const ActiveSubject = ({
           &nbsp;{t("numbers")}
         </div>
       </div>
-      <div className="mt-4 text-white/[0.8] text-sm flex gap-2">
-        {["dataSet", "dataAtom"].map((item) => {
-          return (
-            <span
-              className={cn(
-                "cursor-pointer transition-all duration-200",
-                currentTab === item && "underline-1 text-[#F05A28]",
-              )}
-              key={item}
-              onClick={() => setCurrentTab(item)}
-            >
-              {item}
-            </span>
-          );
-        })}
-      </div>
-      <div className="h-[calc(100%-130px)] flex flex-col justify-between">
-        <div
-          className={cn(
-            "mt-2 overflow-y-auto",
-            currentTab === "dataAtom" ? "block" : "hidden",
-          )}
-        >
-          {atomData?.list.map((item, index) => (
-            <AtomLi
-              type="dataAtom"
-              data={item}
-              key={`${item.layerName}-${index}`}
-            />
-          ))}
-        </div>
-        <div
-          className={cn(
-            "mt-2 overflow-y-auto",
-            currentTab === "dataSet" ? "block" : "hidden",
-          )}
-        >
-          {dataSetData?.list.map((item, index) => (
-            <AtomLi type="dataSet" data={item} key={`${item.name}-${index}`} />
-          ))}
+
+      <div className="h-[calc(100%-90px)] flex flex-col justify-between">
+        <div className="mt-4 h-[calc(100%-45px)] text-white/[0.8] text-sm flex gap-2">
+          <Tabs
+            type="line"
+            size="small"
+            className={style.tabs}
+            activeKey={currentTab}
+            onChange={(activeKey: string) => setCurrentTab(activeKey)}
+          >
+            <TabPane tab="dataSet" itemKey="dataSet">
+              <div className={cn("h-full overflow-y-auto")}>
+                {dataSetData?.list.map((item, index) => (
+                  <AtomLi
+                    type="dataSet"
+                    data={item}
+                    key={`${item.name}-${index}`}
+                  />
+                ))}
+              </div>
+            </TabPane>
+            <TabPane tab="dataAtom" itemKey="dataAtom">
+              <div className={cn("h-full overflow-y-auto")}>
+                {atomData?.list.map((item, index) => (
+                  <AtomLi
+                    type="dataAtom"
+                    data={item}
+                    key={`${item.layerName}-${index}`}
+                  />
+                ))}
+              </div>
+            </TabPane>
+          </Tabs>
         </div>
         <div className={style.pagination}>
           <Pagination
