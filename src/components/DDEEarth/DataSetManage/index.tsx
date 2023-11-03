@@ -1,4 +1,5 @@
 import {
+  IconChevronDownStroked,
   IconClose,
   IconDeleteStroked,
   IconPlayCircle,
@@ -11,6 +12,7 @@ import {
   Tooltip,
   Tree,
 } from "@douyinfe/semi-ui";
+import classNames from "classnames";
 import { useAtom } from "jotai";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -108,6 +110,7 @@ const DataSetManage = (props: DataSetManageProps) => {
   const [checkingKeys, setCheckingKeys] = useState<string[]>([]);
   const [activeDataSetKey, setActiveDataSetKey] = useState("");
   const [, setAlbum] = useAtom(albumAtom);
+  const [showRender, setShowRender] = useState(false);
 
   const findDataSetLayersById = (id: string) => {
     return dataSet.find((item) => item.id === id)?.layers ?? [];
@@ -221,51 +224,71 @@ const DataSetManage = (props: DataSetManageProps) => {
         }}
       >
         <div className={styles.leftMsg}>
-          数据集(
-          {dataSet.length ? "已加载" + dataSet.length : "尚未添加"})
+          <Tooltip content={showRender ? "展开面板" : "收起面板"}>
+            <IconChevronDownStroked
+              style={{ cursor: "pointer" }}
+              className={
+                showRender ? `${styles.activeIcon} ${styles.rotateIcon}` : ""
+              }
+              onClick={() => setShowRender((oldval) => !oldval)}
+            />
+          </Tooltip>
+          <div
+            className="cursor-pointer"
+            onClick={() => setShowRender((oldval) => !oldval)}
+          >
+            数据集(
+            {dataSet.length ? "已加载" + dataSet.length : "尚未添加"})
+          </div>
         </div>
         <RightMsg />
       </div>
-      {loading ? (
-        <Spin />
-      ) : (
-        dataSet.length > 0 && (
-          <Tabs
-            tabPosition={"left"}
-            activeKey={activeDataSetKey}
-            onChange={(val) => setActiveDataSetKey(val)}
-          >
-            {dataSet.map((item) => (
-              <TabPane
-                tab={<DataSetHeader {...item} />}
-                itemKey={item.id}
-                key={item.id}
-              >
-                <TreeData
-                  checkedKeys={checkedKeys(item.layers as any)}
-                  checkingKeys={checkingKeys}
-                  onCheck={(key, checked) => onCheck(item.id, key, checked)}
+      <div
+        className={classNames(styles.legendContainer, {
+          [styles.open]: showRender,
+        })}
+      >
+        {loading ? (
+          <Spin />
+        ) : (
+          dataSet.length > 0 && (
+            <Tabs
+              tabPosition={"left"}
+              activeKey={activeDataSetKey}
+              onChange={(val) => setActiveDataSetKey(val)}
+            >
+              {dataSet.map((item) => (
+                <TabPane
+                  tab={<DataSetHeader {...item} />}
+                  itemKey={item.id}
                   key={item.id}
-                  treeData={item.layers.map((layer) => ({
-                    label: (
-                      <div
-                        className={styles.dataSetTitle}
-                        title={layer.layerName}
-                        key={layer.id}
-                      >
-                        <span className={styles.layerName}>
-                          {layer.layerName}
-                        </span>
-                      </div>
-                    ),
-                    key: layer.id,
-                  }))}
-                />
-              </TabPane>
-            ))}
-          </Tabs>
-        )
-      )}
+                >
+                  <TreeData
+                    checkedKeys={checkedKeys(item.layers as any)}
+                    checkingKeys={checkingKeys}
+                    onCheck={(key, checked) => onCheck(item.id, key, checked)}
+                    key={item.id}
+                    treeData={item.layers.map((layer) => ({
+                      label: (
+                        <div
+                          className={styles.dataSetTitle}
+                          title={layer.layerName}
+                          key={layer.id}
+                        >
+                          <span className={styles.layerName}>
+                            {layer.layerName}
+                          </span>
+                        </div>
+                      ),
+                      key: layer.id,
+                    }))}
+                  />
+                </TabPane>
+              ))}
+            </Tabs>
+          )
+        )}
+      </div>
     </div>
   );
 };
