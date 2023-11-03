@@ -34,9 +34,9 @@ const GeoTime = ({ setParams, params = { top: 0, base: 0 }, height }: GeoTimePro
     );
     if (timeScale?.data) {
       geotimeLine.current = new GeoTimeScale(item, timeScale.data, {
-        intervalSum: (d) =>
+        intervalSum: (d: { leaf: any; start: number; end: number; }) =>
           scale ? (d.leaf ? d.start - d.end : 0) : d.leaf ? 1 : 0,
-        onChange: (val) => {
+        onChange: (val: { data: { start: any; end: any; }; }) => {
           formRef.current?.formApi?.setValues({
             style: geoTimeType,
             base: val.data.start,

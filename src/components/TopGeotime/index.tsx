@@ -14,8 +14,10 @@ export default function TopGeotime() {
   };
 
   return (
-    <div className="absolute w-full top-0 left-0 overflow-hidden h-full">
-      <GeoTime setParams={setTime} height={160} params={params} />
+    <div className="w-full overflow-hidden h-full relative">
+      <div className="absolute w-full left-0  h-[160px] top-[-26px]">
+        <GeoTime setParams={setTime} height={160} params={params} />
+      </div>
     </div>
   );
 }
