@@ -1,5 +1,5 @@
-import { IconCheckboxIndeterminate } from "@douyinfe/semi-icons";
-import { useMemo, useState } from "react";
+import { IconTickCircle } from "@douyinfe/semi-icons";
+import { useMemo } from "react";
 
 import { DataSetHook } from "@/hooks/use-dataset";
 import { LayerHook } from "@/hooks/use-layer";
@@ -50,7 +50,7 @@ const AtomLi = ({
   return (
     <div className="text-white px-2 w-full rounded-md bg-gray-700 bg-opacity-90 h-[120px] my-1 flex items-center justify-between">
       <div className="flex items-center justify-between h-full">
-        <img src="/default.jpg" className="w-[80px] h-[60px] rounded-md" />
+        <img src="/default.jpg" className="w-[80px] h-[65px] rounded-md" />
         <div className="flex flex-col h-full  py-3 justify-between mx-2">
           <div
             title={type === "dataAtom" ? data.layerName : data.name}
@@ -78,14 +78,14 @@ const AtomLi = ({
         <div
           className={cn(
             "p-1 rounded-md hover:bg-white/[0.3] cursor-pointer",
-            isAdded &&
-              "h-[20px] w-[20px] p-0 rounded-full flex justify-center items-center border border-rose-600",
+            isAdded && "h-[26px] w-[26px] flex justify-center items-center ",
           )}
           onClick={iconClick}
         >
           {isAdded ? (
-            <IconCheckboxIndeterminate className="text-rose-600" />
-          ) : (
+            // <IconCheckboxIndeterminate className="text-rose-600" />
+            <IconTickCircle />
+          ): (
             <Icons.AddBtn />
           )}
         </div>
