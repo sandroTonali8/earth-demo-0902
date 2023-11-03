@@ -1,11 +1,10 @@
 import { IconTickCircle } from "@douyinfe/semi-icons";
 import { useMemo } from "react";
 
+import Icons from "@/components/Icons";
 import { DataSetHook } from "@/hooks/use-dataset";
 import { LayerHook } from "@/hooks/use-layer";
 import { cn } from "@/utils/shadcn";
-
-import Icons from "../Icons";
 
 const AtomLi = ({
   data,
@@ -19,7 +18,6 @@ const AtomLi = ({
       data: API.DataSet;
       type: "dataSet";
     }) => {
-
   const { addLayer, allLayers, removeLayer } = LayerHook.useHook();
 
   const { addDataSet, dataSet, removeDataSetById } = DataSetHook.useHook();
@@ -85,7 +83,7 @@ const AtomLi = ({
           {isAdded ? (
             // <IconCheckboxIndeterminate className="text-rose-600" />
             <IconTickCircle />
-          ): (
+          ) : (
             <Icons.AddBtn />
           )}
         </div>

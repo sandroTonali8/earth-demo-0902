@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import style from "./index.module.scss";
 
 import { NumberInput } from "../FormComponents";
-import Icons from "../Icons";
+import Icons from "@/components/Icons";
 import Tooltip from "../Tooltip";
 import { generateAllDiscreteColor } from "./d3colors";
 

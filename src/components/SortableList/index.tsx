@@ -7,11 +7,10 @@ import {
   SortableHandle,
 } from "react-sortable-hoc";
 
+import Icons from "@/components/Icons";
 import useMergedState from "@/hooks/useMergedState";
 
 import styles from "./index.module.scss";
-
-import Icons from "../Icons";
 
 import type { ListProps } from "@douyinfe/semi-ui/lib/es/list";
 import type { ReactNode } from "react";

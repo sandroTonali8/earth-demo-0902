@@ -1,8 +1,8 @@
 import ReactECharts from "echarts-for-react";
 import { useEffect, useMemo } from "react";
-import useT from "@/hooks/use-t";
 
-import Icons from "../Icons";
+import Icons from "@/components/Icons";
+import useT from "@/hooks/use-t";
 
 export default function LineChart() {
   useEffect(() => {}, []);
@@ -151,25 +151,25 @@ export default function LineChart() {
         <div className="h-8 bg-darkblue w-full absolute bottom-0 z-0 rounded"></div>
       </div>
       <div className="w-40 bg-darkblue flex flex-col pl-5 pt-6 border-l-[1px] border-[#ffffff33]">
-        <span className="text-sm text-white opacity-80">{t('dataset')}</span>
+        <span className="text-sm text-white opacity-80">{t("dataset")}</span>
         <p className="flex mb-4 items-center">
           <label className="text-base text-white">4332</label>{" "}
           <Icons.Line className="ml-1 mr-0.5" />{" "}
-          <span className="text-xs text-primary">30/{t('day')}</span>
+          <span className="text-xs text-primary">30/{t("day")}</span>
         </p>
 
-        <span className="text-sm text-white opacity-80">{t('size')}</span>
+        <span className="text-sm text-white opacity-80">{t("size")}</span>
         <p className="flex mb-4 items-center">
           <label className="text-base text-white">10TB</label>{" "}
           <Icons.Line className="ml-1 mr-0.5" />{" "}
-          <span className="text-xs text-primary">30/{t('day')}</span>
+          <span className="text-xs text-primary">30/{t("day")}</span>
         </p>
 
-        <span className="text-sm text-white opacity-80">{t('export')}</span>
+        <span className="text-sm text-white opacity-80">{t("export")}</span>
         <p className="flex mb-4 items-center">
           <label className="text-base text-white">3222</label>{" "}
           <Icons.Line className="ml-1 mr-0.5" />{" "}
-          <span className="text-xs text-primary">30/{t('day')}</span>
+          <span className="text-xs text-primary">30/{t("day")}</span>
         </p>
       </div>
     </div>
