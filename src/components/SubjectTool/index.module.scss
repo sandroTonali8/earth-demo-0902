@@ -1,5 +1,4 @@
 .pagination{
-  margin-top: 4px;
   display: flex;
   justify-content: center;
   :global {
@@ -8,17 +7,38 @@
     } 
   }
 }
-
+.tabs{
+  :global{
+    .semi-tabs-tab{
+      color: white
+    }
+    .semi-tabs-content{
+      height: calc(100% - 35px);
+    }
+    .semi-tabs-pane{
+      height: 100%;
+    }
+    .semi-tabs-pane-motion-overlay{
+      height: 100%;
+    }
+    .semi-tabs-tab-active{
+      color: var(--semi-color-primary);
+    }
+    .semi-tabs-bar-line.semi-tabs-bar-top{
+      border-bottom: none;
+    }
+  }
+}
 
 // 滚动条样式
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 6px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--semi-color-text-3);
-  border-radius: 10px;
+  border-radius: 6x;
   transition: all 0.3s ease;
 }
 
@@ -35,5 +55,5 @@
 
 ::-webkit-scrollbar-track {
   background: var(--semi-color-bg-1);
-  border-radius: 10px;
+  border-radius: 6px;
 }
