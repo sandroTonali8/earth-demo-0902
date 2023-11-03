@@ -20,25 +20,29 @@ const AtomLi = ({
       type: "dataSet";
     }) => {
 
-  const [isAdded, setIsAdded] = useState(false);
+  const { addLayer, allLayers, removeLayer } = LayerHook.useHook();
 
-  const { addLayer, removeLayer } = LayerHook.useHook();
+  const { addDataSet, dataSet, removeDataSetById } = DataSetHook.useHook();
 
-  const { addDataSet, removeDataSetById } = DataSetHook.useHook();
+  const isAdded = useMemo(() => {
+    return type === "dataAtom"
+      ? allLayers.findIndex((item) => item.layerName === data.layerName) > -1
+      : dataSet.findIndex((item) => item.name === data.name) > -1;
+  }, [allLayers, dataSet, data]);
 
   const iconClick = () => {
     if (type === "dataAtom") {
       if (!isAdded) {
-        addLayer(data).then(() => setIsAdded(true));
+        addLayer(data);
       } else {
-        removeLayer(data?.id).then(() => setIsAdded(false));
+        removeLayer(data?.id);
       }
     }
     if (type === "dataSet") {
       if (!isAdded) {
-        addDataSet(data).then(() => setIsAdded(true));
+        addDataSet(data);
       } else {
-        removeDataSetById(data.id).then(() => setIsAdded(false));
+        removeDataSetById(data.id);
       }
     }
   };
@@ -49,10 +53,10 @@ const AtomLi = ({
         <img src="/default.jpg" className="w-[80px] h-[60px] rounded-md" />
         <div className="flex flex-col h-full  py-3 justify-between mx-2">
           <div
-            title={data.layerName ?? data.name}
+            title={type === "dataAtom" ? data.layerName : data.name}
             className="text-xs line-clamp-2"
           >
-            {data.layerName ?? data.name}
+            {type === "dataAtom" ? data.layerName : data.name}
           </div>
           <div className="flex flex-wrap">
             {data.tags

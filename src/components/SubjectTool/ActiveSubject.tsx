@@ -47,7 +47,7 @@ const ActiveSubject = ({
     top: 0,
     base: 4000,
   });
-  const [currentTab, setCurrentTab] = useState("dataAtom");
+  const [currentTab, setCurrentTab] = useState("dataSet");
 
   useEffect(() => {
     if (currentSubject) {
@@ -152,7 +152,11 @@ const ActiveSubject = ({
           )}
         >
           {atomData?.list.map((item, index) => (
-            <AtomLi type="dataAtom" data={item} key={`${item.name}-${index}`} />
+            <AtomLi
+              type="dataAtom"
+              data={item}
+              key={`${item.layerName}-${index}`}
+            />
           ))}
         </div>
         <div
