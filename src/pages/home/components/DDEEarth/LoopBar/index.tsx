@@ -12,7 +12,7 @@ import { useEffect, useMemo, useState } from "react";
 import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
 import { albumAtom } from "@/globals/album";
-import { LayerHook } from "@/hooks/use-layer";
+import { useLayer } from "@/hooks/use-layer";
 
 import styles from "./index.module.scss";
 
@@ -31,7 +31,7 @@ const LoopBar = () => {
   const [speed, setSpeed] = useState(4000);
   const [retain, setRetain] = useState(true);
 
-  const { addLayer, removeLayer } = LayerHook.useHook();
+  const { addLayer, removeLayer } = useLayer();
 
   async function pushLayer(newLayer: API.Layer | null, during: number = speed) {
     const oldStack = [...layerStack];

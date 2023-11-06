@@ -1,10 +1,10 @@
-import { DataSetHook } from "@/hooks/use-dataset";
+import { useDataSet } from "@/hooks/use-dataset";
 
 import DataSetManage from "./DataSetManage";
 import LayerManage from "./LayerManage";
 
 export default function DataManager() {
-  const { dataSet } = DataSetHook.useHook();
+  const { dataSet } = useDataSet();
 
   return (
     <div>

@@ -4,7 +4,7 @@ import { useAtom } from "jotai";
 import { useEffect, useMemo, useState } from "react";
 
 import { viewerAtom } from "@/globals/viewer";
-import { DataSetHook } from "@/hooks/use-dataset";
+import { useDataSet } from "@/hooks/use-dataset";
 import { getTifValueByPos } from "@/services/tiff";
 import { CartesiantoLonlat } from "@/utils/map";
 
@@ -15,7 +15,7 @@ import type { Subscriber } from "@dde-earth/recommend-plugins";
 
 const TimeSeries = () => {
   const [viewer] = useAtom(viewerAtom);
-  const { dataSet } = DataSetHook.useHook();
+  const { dataSet } = useDataSet();
   const [data, setData] = useState<number[][]>([]);
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const [loading, setLoading] = useState(false);

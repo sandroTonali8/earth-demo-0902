@@ -1,56 +1,16 @@
 import { Toast } from "@douyinfe/semi-ui";
-import { useReducer } from "react";
+import { atom, useAtom } from "jotai";
 
+import { layerItemsAtom } from "@/globals/layerItems";
 import { earth } from "@/pages/home/components/DDEEarth";
 import preHandleLayer from "@/utils/preHandleLayer";
 
-import createGlobalHook from "./create-global-hook";
-
 import type { Layer } from "@/typings/layer";
 
-type layerType = "raster" | "vector" | "tdtiles" | "nc";
-
-let layerManageItems: Layer.layerManageItem[] = [];
 const AddingKeys: Map<string, boolean> = new Map();
-const useLayerHook = () => {
-  const initLayers: Layer.layerManageItem[] = [];
-  type reducerAction = {
-    type: "add" | "remove" | "replace" | "update";
-    item?: Layer.layerManageItem;
-    index?: number;
-    newState?: Layer.layerManageItem[];
-  };
 
-  function reducer(state: Layer.layerManageItem[], action: reducerAction) {
-    const { type, item, index, newState } = action;
-    switch (type) {
-      case "add":
-        if (item === undefined) {
-          throw new Error("item is undefined");
-        }
-        return [item, ...state];
-      case "remove":
-        if (item === undefined) {
-          throw new Error("index is undefined");
-        }
-        return state.filter((layer) => layer !== item);
-      case "replace":
-        if (newState === undefined) {
-          throw new Error("newState is undefined");
-        }
-        return [...newState];
-      case "update":
-        if (index === undefined || item === undefined) {
-          throw new Error("index is undefined");
-        }
-        state[index] = item;
-        return [...state];
-      default:
-        throw new Error();
-    }
-  }
-
-  const [state, dispatch] = useReducer(reducer, initLayers);
+export const useLayer = () => {
+  const [layerManageItems, setLayerManageItems] = useAtom(layerItemsAtom);
 
   function showMsg(name: string, motivation: string, bool: boolean = true) {
     if (bool) {
@@ -90,11 +50,7 @@ const useLayerHook = () => {
       const temp = [...layerManageItems];
       const item = temp.splice(originSourceIndex, 1);
       temp.splice(originTargetIndex, 0, item[0]);
-      layerManageItems = temp;
-      dispatch({
-        type: "replace",
-        newState: temp,
-      });
+      setLayerManageItems(temp);
     }
     return bool;
   };
@@ -102,7 +58,6 @@ const useLayerHook = () => {
   type PropOptions = {
     /** 添加后是否显示 */
     show?: boolean;
-    type?: layerType;
     /** 是否显示添加成功/失败信息 */
     showMessage?: boolean;
     /** 添加完成后是否缩放到地图范围，默认不缩放 */
@@ -169,11 +124,7 @@ const useLayerHook = () => {
         };
         lay.show = show;
         if (zoom) lay.zoomTo();
-        layerManageItems = [layerItem, ...layerManageItems];
-        dispatch({
-          type: "add",
-          item: layerItem,
-        });
+        setLayerManageItems([layerItem, ...layerManageItems]);
         if (showMessage) {
           showMsg(layer.layerName, "添加");
         }
@@ -219,11 +170,9 @@ const useLayerHook = () => {
     }
     const layerName = layer.raw.layerName;
     if (await earth.removeLayer(layer.raw.layerObj)) {
-      layerManageItems = layerManageItems.filter((item) => item !== layer.raw);
-      dispatch({
-        type: "remove",
-        item: layer.raw,
-      });
+      setLayerManageItems(
+        layerManageItems.filter((item) => item !== layer.raw),
+      );
       if (showMessage) {
         showMsg(layerName, "移除");
       }
@@ -314,11 +263,9 @@ const useLayerHook = () => {
       });
       return;
     }
-    layerManageItems[layer.index] = newLayer;
-    dispatch({
-      type: "replace",
-      newState: [...layerManageItems],
-    });
+    const temp = [...layerManageItems];
+    temp[layer.index] = newLayer;
+    setLayerManageItems(temp);
   }
 
   /**
@@ -353,12 +300,9 @@ const useLayerHook = () => {
     newLayer.method = layerItem.layer.method;
     layerItem.layer = newLayer;
     layerItem.show = true;
+    const temp = [...layerManageItems];
     layerManageItems[obj.index] = layerItem;
-    dispatch({
-      type: "update",
-      item: layerItem,
-      index: obj.index,
-    });
+    setLayerManageItems(temp);
     return true;
   }
 
@@ -366,16 +310,11 @@ const useLayerHook = () => {
    * 重置全局变量
    */
   const resetLayerState = () => {
-    layerManageItems = [];
-    dispatch({
-      type: "replace",
-      newState: [],
-    });
+    setLayerManageItems([]);
   };
 
   return {
-    allLayers: state,
-    dispatch,
+    allLayers: layerManageItems,
     getLayerById,
     addLayer,
     removeLayer,
@@ -387,5 +326,3 @@ const useLayerHook = () => {
     resetLayerState,
   };
 };
-
-export const LayerHook = createGlobalHook(useLayerHook);

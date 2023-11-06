@@ -6,20 +6,14 @@ import { Route, Routes } from "react-router";
 import { BrowserRouter } from "react-router-dom";
 
 import LocaleProvider from "./components/LocaleProvider";
-import { DataSetHook } from "./hooks/use-dataset";
-import { LayerHook } from "./hooks/use-layer";
 import Home from "./pages/home";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
     <LocaleProvider>
-      <LayerHook.Provider>
-        <DataSetHook.Provider>
-          <Routes>
-            <Route path="/" element={<Home />} />
-          </Routes>
-        </DataSetHook.Provider>
-      </LayerHook.Provider>
+      <Routes>
+        <Route path="/" element={<Home />} />
+      </Routes>
     </LocaleProvider>
   </BrowserRouter>,
 );

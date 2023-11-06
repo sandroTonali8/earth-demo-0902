@@ -1,11 +1,11 @@
-import { LayerHook } from "@/hooks/use-layer";
+import { useLayer } from "@/hooks/use-layer";
 
 import styles from "./index.module.scss";
 
 import DragableLayerItems from "./DragableLayerItems";
 
 const LayerManage = () => {
-  const { allLayers, moveLayer } = LayerHook.useHook();
+  const { allLayers, moveLayer } = useLayer();
 
   return (
     <div className={styles.layerMangeContainer}>

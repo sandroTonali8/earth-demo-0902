@@ -10,7 +10,7 @@ import classNames from "classnames";
 import { useRef, useState } from "react";
 
 import Tooltip from "@/components/Tooltip";
-import { LayerHook } from "@/hooks/use-layer";
+import { useLayer } from "@/hooks/use-layer";
 
 import styles from "./index.module.scss";
 
@@ -45,7 +45,7 @@ const LayerItemControl = (props: LayerItemControlProps) => {
   const { layerItem, dragHandle, hideTools } = props;
   const [showRender, setShowRender] = useState(false);
 
-  const { removeLayer: deleteLayer, updateLayer } = LayerHook.useHook();
+  const { removeLayer: deleteLayer, updateLayer } = useLayer();
   const ref = useRef(null);
 
   const onChangeShow = (val: boolean) => {
