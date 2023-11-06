@@ -13,9 +13,6 @@ export default function LineChart() {
       backgroundColor: "rgba(255, 255, 255, 0)",
       tooltip: {
         trigger: "axis",
-        axisPointer: {
-          type: "shadow",
-        },
       },
       legend: {
         data: ["Modeling1", "Modeling2", "Modeling3"],
@@ -138,7 +135,7 @@ export default function LineChart() {
   }, []);
 
   return (
-    <div className="w-full linechart flex">
+    <div className="w-[76%] linechart flex my-0 mx-auto border border-[#56585B] rounded-t-sm overflow-hidden">
       <div className="left-chart flex-grow bg-[#19262A] relative">
         <ReactECharts
           option={ChartOptions}
@@ -150,7 +147,7 @@ export default function LineChart() {
         />
         <div className="h-8 bg-darkblue w-full absolute bottom-0 z-0 rounded"></div>
       </div>
-      <div className="w-40 bg-darkblue flex flex-col pl-5 pt-6 border-l-[1px] border-[#ffffff33]">
+      <div className="min-w-[159px] bg-darkblue flex flex-col pl-5 pt-6 border-l-[1px] border-[#ffffff33]">
         <span className="text-sm text-white opacity-80">{t("dataset")}</span>
         <p className="flex mb-4 items-center">
           <label className="text-base text-white">4332</label>{" "}
