@@ -7,7 +7,21 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "start": "vite preview"
+    "start": "vite preview",
+    "prepare": "husky install"
+  },
+  "lint-staged": {
+    "*.{md,json}": [
+      "prettier --cache --write"
+    ],
+    "*.{js,jsx}": [
+      "eslint --fix",
+      "prettier --cache --write"
+    ],
+    "*.ts?(x)": [
+      "eslint --fix",
+      "prettier --cache --parser=typescript --write"
+    ]
   },
   "dependencies": {
     "@ahooksjs/use-url-state": "^3.5.1",
@@ -30,7 +44,9 @@
     "echarts": "^5.4.3",
     "echarts-for-react": "^3.0.2",
     "geotiff": "^2.1.0",
+    "husky": "^8.0.3",
     "jotai": "^2.5.0",
+    "lint-staged": "^14.0.1",
     "lodash": "^4.17.21",
     "lucide-react": "^0.291.0",
     "moment": "^2.29.4",
