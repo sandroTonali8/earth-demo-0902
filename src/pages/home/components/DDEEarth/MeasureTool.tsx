@@ -6,6 +6,7 @@ import {
   DistanceSurfaceMeasure,
 } from "cesium-extends";
 import clsx from "clsx";
+import { useAtom } from "jotai";
 import { useEffect, useRef, useState } from "react";
 
 import Icons from "@/components/Icons";
@@ -14,15 +15,15 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { viewerAtom } from "@/globals/viewer";
 import useT from "@/hooks/use-t";
-import { ViewerHook } from "@/hooks/use-viewer";
 
 import type { Measure } from "cesium-extends";
 import type { ReactNode } from "react";
 
 const MeasureTool: React.FC = () => {
   const t = useT("map.measure");
-  const { viewer } = ViewerHook.useHook();
+  const [viewer] = useAtom(viewerAtom);
 
   const [activeTool, setActiveTool] = useState<string | null>(null);
   const [visible, setVisible] = useState(false);

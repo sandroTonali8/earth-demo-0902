@@ -1,0 +1,86 @@
+import clsx from "clsx";
+import { useState } from "react";
+import Draggable from "react-draggable";
+
+import Icons from "@/components/Icons";
+
+import type { ControlPosition, DraggableBounds } from "react-draggable";
+
+type DragablePanelProps = {
+  visible?: boolean;
+  title?: React.ReactNode;
+  bounds?: DraggableBounds;
+  defaultPosition?: ControlPosition;
+  style?: React.CSSProperties;
+  className?: string;
+  onClose?: () => void;
+  children: React.ReactNode;
+};
+
+export const DragablePanel = (props: DragablePanelProps) => {
+  const {
+    visible = true,
+    title,
+    bounds,
+    defaultPosition,
+    style: userStyle,
+    className,
+    onClose,
+    children,
+  } = props;
+
+  const [disable, setDisable] = useState(false);
+
+  const noMove = {
+    onTouchStart: () => !disable && setDisable(true),
+    onMouseOver: () => !disable && setDisable(true),
+    onMouseLeave: () => disable && setDisable(false),
+  };
+
+  return (
+    // @ts-ignore
+    <Draggable
+      bounds={bounds}
+      defaultPosition={defaultPosition}
+      disabled={disable}
+    >
+      <div
+        style={userStyle}
+        className={clsx(
+          "z-10 bg-component-background rounded broder-[0.5px] border-white/20 p-3 cursor-move",
+          className,
+          !visible && "hidden",
+        )}
+      >
+        <div
+          className={
+            "flex justify-between overflow-hidden items-center cursor-auto"
+          }
+        >
+          <div
+            {...noMove}
+            className={"text-base text-white"}
+            title={typeof title === "string" ? title : ""}
+          >
+            {title}
+          </div>
+          {onClose && (
+            <span
+              {...noMove}
+              className={
+                "text-white/70 text-sm cursor-pointer hover:text-white/90 transition-all"
+              }
+              title="关闭"
+              onClick={onClose}
+            >
+              <Icons.Close />
+            </span>
+          )}
+        </div>
+        <div className="cursor-auto" {...noMove}>
+          {children}
+        </div>
+      </div>
+    </Draggable>
+  );
+};

@@ -1,9 +1,10 @@
 import useUrlState from "@ahooksjs/use-url-state";
-import { Form, InputNumber, Select, Spin, Toast } from "@douyinfe/semi-ui";
+import { InputNumber, Select, Spin, Toast } from "@douyinfe/semi-ui";
+import { useAtom } from "jotai";
 import { useEffect, useMemo, useState } from "react";
 
+import { viewerAtom } from "@/globals/viewer";
 import { DataSetHook } from "@/hooks/use-dataset";
-import { ViewerHook } from "@/hooks/use-viewer";
 import { getTifValueByPos } from "@/services/tiff";
 import { CartesiantoLonlat } from "@/utils/map";
 
@@ -13,7 +14,7 @@ import SeriesCharts from "./SeriesChart";
 import type { Subscriber } from "@dde-earth/recommend-plugins";
 
 const TimeSeries = () => {
-  const { viewer } = ViewerHook.useHook();
+  const [viewer] = useAtom(viewerAtom);
   const { dataSet } = DataSetHook.useHook();
   const [data, setData] = useState<number[][]>([]);
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});

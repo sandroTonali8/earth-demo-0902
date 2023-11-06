@@ -4,15 +4,16 @@ import { useEffect } from "react";
 import "./index.scss";
 
 import { generateUUID } from "dde-earth";
+import { useAtom } from "jotai";
 
-import { ViewerHook } from "@/hooks/use-viewer";
+import { viewerAtom } from "@/globals/viewer";
 
 type ViewerModeSwitchBtnProps = {
   style?: React.CSSProperties;
 };
 let sceneModePicker: SceneModePicker;
 const ViewerModeSwitchBtn = (props: ViewerModeSwitchBtnProps) => {
-  const { viewer } = ViewerHook.useHook();
+  const [viewer] = useAtom(viewerAtom);
   const { style: userStyle } = props;
   const PickerId = "sceneModePickerContainer" + generateUUID();
 

@@ -3,6 +3,8 @@ import { getLocale, getMessages } from "@/locales";
 import { translateFunc } from "./useIntl/translateFunc";
 import useIntlContext from "./useIntl/useIntlContext";
 
+import type { IntlMessages } from "./useIntl";
+
 export type NestedKeyOf<ObjectType> = ObjectType extends object
   ? {
       [Key in keyof ObjectType]:

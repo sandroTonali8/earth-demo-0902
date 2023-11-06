@@ -8,7 +8,6 @@ import { BrowserRouter } from "react-router-dom";
 import LocaleProvider from "./components/LocaleProvider";
 import { DataSetHook } from "./hooks/use-dataset";
 import { LayerHook } from "./hooks/use-layer";
-import { ViewerHook } from "./hooks/use-viewer";
 import Home from "./pages/home";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
@@ -16,11 +15,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     <LocaleProvider>
       <LayerHook.Provider>
         <DataSetHook.Provider>
-          <ViewerHook.Provider>
-            <Routes>
-              <Route path="/" element={<Home />} />
-            </Routes>
-          </ViewerHook.Provider>
+          <Routes>
+            <Route path="/" element={<Home />} />
+          </Routes>
         </DataSetHook.Provider>
       </LayerHook.Provider>
     </LocaleProvider>

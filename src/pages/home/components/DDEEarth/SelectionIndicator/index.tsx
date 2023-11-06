@@ -1,7 +1,8 @@
 import { Popup } from "cesium-extends";
+import { useAtom } from "jotai";
 import { useEffect, useRef, useState } from "react";
 
-import { ViewerHook } from "@/hooks/use-viewer";
+import { viewerAtom } from "@/globals/viewer";
 
 import styles from "./index.module.scss";
 
@@ -12,7 +13,7 @@ interface SelectionIndicatorProps {
 const SelectionIndicator: React.FC<SelectionIndicatorProps> = ({ pos }) => {
   const PopupObj = useRef<Popup>();
   const [animation, setAnimation] = useState(false);
-  const { viewer } = ViewerHook.useHook();
+  const [viewer] = useAtom(viewerAtom);
 
   const reset = () => {
     PopupObj.current?.destroy();

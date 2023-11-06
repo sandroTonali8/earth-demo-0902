@@ -19,8 +19,9 @@ import type { PropsWithChildren } from "react";
 import "./styles/index.scss";
 
 import useUrlState from "@ahooksjs/use-url-state";
+import { useAtom } from "jotai";
 
-import { ViewerHook } from "@/hooks/use-viewer";
+import { viewerAtom } from "@/globals/viewer";
 
 import LoopBar from "./LoopBar";
 import MeasureTool from "./MeasureTool";
@@ -30,7 +31,7 @@ import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
 
 export let earth: Earth | undefined;
 export default function DDEEarth({ children }: PropsWithChildren<{}>) {
-  const { viewer, setViewer } = ViewerHook.useHook();
+  const [viewer, setViewer] = useAtom(viewerAtom);
   const [queryParams] = useUrlState();
   const NumPos = useMemo(
     () =>
