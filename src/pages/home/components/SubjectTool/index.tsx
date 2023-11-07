@@ -1,3 +1,4 @@
+import { Tooltip } from "@douyinfe/semi-ui";
 import { debounce } from "lodash";
 import { useState } from "react";
 
@@ -82,21 +83,28 @@ const SubjectTool = () => {
           )}
         >
           {list.map((item) => (
-            <div
+            <Tooltip
+              content={<article>{item.name}</article>}
+              arrowPointAtCenter={false}
+              position={"top"}
               key={item.name}
-              className={cn(
-                "w-[50px] h-[50px] transition-all duration-300 flex items-center justify-center  rounded-md  cursor-pointer",
-                item.number === 0
-                  ? "cursor-not-allowed bg-white/[0.08]"
-                  : "bg-white/[0.15] hover:bg-[#f05a287f]",
-                item.name === currentSubject && "bg-[#F05A28]",
-              )}
-              onClick={() => liClick(item.number ? item.name : null)}
             >
-              {item.icon({
-                style: { opacity: `${item.number === 0 ? 0.4 : 1}` },
-              })}
-            </div>
+              <div
+                className={cn(
+                  "w-[50px] h-[50px] transition-all duration-300 flex items-center justify-center  rounded-md  cursor-pointer",
+                  item.number === 0 && "cursor-not-allowed bg-white/[0.08]",
+                  item.number !== 0 &&
+                    item.name !== currentSubject &&
+                    "bg-white/[0.15] hover:bg-[#f05a287f]",
+                  item.name === currentSubject && "bg-[#F05A28]",
+                )}
+                onClick={() => liClick(item.number ? item.name : null)}
+              >
+                {item.icon({
+                  style: { opacity: `${item.number === 0 ? 0.4 : 1}` },
+                })}
+              </div>
+            </Tooltip>
           ))}
         </div>
       </div>
