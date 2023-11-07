@@ -1,5 +1,6 @@
+import useUrlState from "@ahooksjs/use-url-state";
 import clsx from "clsx";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import Icons from "./Icons";
 
@@ -11,7 +12,10 @@ export interface ScalablePanelProps {
   className?: string;
   expandedStyle?: React.CSSProperties;
   unExpandedStyle?: React.CSSProperties;
+  needControlType?: string;
 }
+
+const NEDDCONTROLARR = ["subjectTool"];
 
 export default function ScalablePanel({
   children,
@@ -20,8 +24,19 @@ export default function ScalablePanel({
   className,
   expandedStyle,
   unExpandedStyle,
+  needControlType,
 }: PropsWithChildren<ScalablePanelProps>) {
   const [isExpanded, setIsExpanded] = useState(defaultOpen);
+  const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
+
+  useEffect(() => {
+    if (
+      queryParams["deepTimeGeo"] &&
+      NEDDCONTROLARR.findIndex((item) => item === needControlType) > -1
+    ) {
+      setIsExpanded(false);
+    }
+  }, [queryParams["deepTimeGeo"]]);
 
   const togglePanel = () => {
     setIsExpanded(!isExpanded);

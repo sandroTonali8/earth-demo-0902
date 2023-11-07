@@ -8,6 +8,7 @@ import Tooltip from "@/components/Tooltip";
 import useT from "@/hooks/use-t";
 
 import DataManager from "../DataManager";
+import DataTypes from "../DataTypes";
 import TimeSeries from "../TimeSeries";
 import Panel from "./Panel";
 
@@ -18,6 +19,7 @@ export type PanelItem<T = string> = {
   component?: React.ReactNode | null;
   /** 关联的url参数 */
   relates?: string[];
+  position?: "left" | "default";
 };
 
 export default function RightToolsAndPanels() {
@@ -61,6 +63,13 @@ export default function RightToolsAndPanels() {
       name: t("app"),
       key: "app",
       icon: <Icons.App className="text-lg" />,
+    },
+    {
+      name: "deepTimeGeo",
+      key: "deepTimeGeo",
+      position: "left",
+      icon: <Icons.Geo className="text-lg" />,
+      component: <DataTypes />,
     },
   ];
 
@@ -142,9 +151,16 @@ export default function RightToolsAndPanels() {
       {Tools.map((item) => {
         const active = queryParams[item.key] === "true";
         if (!item.component) return null;
+        const positions = {
+          left: "left-5 top-40",
+          default: "right-20 bottom-40",
+        };
+        const position = item?.position
+          ? positions[item?.position]
+          : positions.default;
         return (
           <DragablePanel
-            className={clsx("right-20 bottom-40 absolute")}
+            className={clsx("absolute", position)}
             key={"panel" + item.key}
             visible={active}
             onClose={() => {

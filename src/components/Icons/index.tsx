@@ -27,6 +27,7 @@ import AddBtn from "./addbtn.svg?react";
 import BallIcon from "./ballIcon.svg?react";
 import DrawBtn from "./drawbtn.svg?react";
 import Expand from "./expand.svg?react";
+import Geo from "./geo.svg?react";
 import IconMode from "./iconMode.svg?react";
 import ListModeIcon from "./listMode.svg?react";
 import Logo from "./logo.svg?react";
@@ -39,6 +40,7 @@ export function Svg2Icon(svg: ReactNode): React.FC<SvgType> {
 }
 
 export default {
+  Geo,
   Logo,
   IconMode,
   BallIcon,

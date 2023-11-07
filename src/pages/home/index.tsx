@@ -31,6 +31,7 @@ export default function Home() {
             }}
             className="h-[calc(100%-20px)]"
             position={"left"}
+            needControlType={"subjectTool"}
           >
             <SubjectTool />
           </ScalablePanel>
