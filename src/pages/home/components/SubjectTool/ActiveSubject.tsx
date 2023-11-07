@@ -118,10 +118,10 @@ const ActiveSubject = ({
             </PopoverContent>
           </Popover>
 
-          <div className="ml-2 flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm">
+          {/* <div className="ml-2 flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm">
             <Icons.DrawBtn />
             <span>{t("draw")}</span>
-          </div>
+          </div> */}
         </div>
         <div className="text-white/[0.5] text-xs">
           {currentTab === "dataAtom" ? atomData?.total : dataSetData?.total}
