@@ -1,16 +1,4 @@
-import { IconTick } from "@douyinfe/semi-icons";
-import {
-  Col,
-  Divider,
-  Form,
-  Input,
-  InputNumber,
-  Radio,
-  RadioGroup,
-  Row,
-  TextArea,
-  withField,
-} from "@douyinfe/semi-ui";
+import { Col, Divider, Form, Radio, Row, withField } from "@douyinfe/semi-ui";
 import { debounce } from "lodash";
 import { useEffect, useMemo, useRef, useState } from "react";
 import React from "react";
@@ -114,7 +102,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
   }, [mode, single, defaultStyle, multi]);
 
   const bandsList = useMemo(() => {
-    return Object.keys(imageryProvider?.bands).map((item) => ({
+    return Object.keys(imageryProvider?.bands ?? {}).map((item) => ({
       value: Number(item),
       label: `band ${item}`,
       otherKey: Number(item),

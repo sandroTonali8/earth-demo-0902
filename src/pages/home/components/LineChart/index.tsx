@@ -135,7 +135,7 @@ export default function LineChart() {
   }, []);
 
   return (
-    <div className="w-[76%] linechart flex my-0 mx-auto border border-[#56585B] rounded-t-sm overflow-hidden">
+    <div className="w-full linechart flex border border-[#56585B] rounded-t-sm overflow-hidden">
       <div className="left-chart flex-grow bg-[#19262A] relative">
         <ReactECharts
           option={ChartOptions}

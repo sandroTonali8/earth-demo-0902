@@ -353,13 +353,13 @@
     "@cesium/engine" "^3.0.2"
     nosleep.js "^0.12.0"
 
-"@dde-earth/plugin-tiff-loader@^1.0.3":
-  version "1.0.3"
-  resolved "https://registry.npmjs.org/@dde-earth/plugin-tiff-loader/-/plugin-tiff-loader-1.0.3.tgz#5b2ab92eae39e15057f843af6d744e009c09db89"
-  integrity sha512-clspk6QwORjeoBz+qCMUrdZZ27BMUS9FnGaFwY3WXLDf7lLhqCu9cYKpibfI0Q+Ze+08s9Ugrf6Yw/QNiYHwXw==
+"@dde-earth/plugin-tiff-loader@^1.0.4":
+  version "1.0.4"
+  resolved "https://registry.npmmirror.com/@dde-earth/plugin-tiff-loader/-/plugin-tiff-loader-1.0.4.tgz#fa8d27a0983eb15b055555acb3d703a73b8a5492"
+  integrity sha512-592+EniCYXH88kNJMy4TksVrXbSHPMl6J4SlP6KMine8Y8JeGWFJR/lnLVDiQnkMntQO9mOKBrakszDk44xRvw==
   dependencies:
     dde-earth "^1.0.1"
-    tiff-imagery-provider "^2.9.3"
+    tiff-imagery-provider "^2.9.4"
 
 "@dde-earth/recommend-plugins@^1.0.2":
   version "1.0.2"
@@ -796,6 +796,13 @@
   resolved "https://registry.npmmirror.com/@protobufjs/utf8/-/utf8-1.1.0.tgz#a777360b5b39a1a2e5106f8e858f2fd2d060c570"
   integrity sha512-Vvn3zZrhQZkkBE8LSuW3em98c0FwgO4nxzv6OdSxPKJIEKY2bGbHn+mhGIPerzI4twdxaP8/0+06HBpwf345Lw==
 
+"@radix-ui/number@1.0.1":
+  version "1.0.1"
+  resolved "https://registry.npmmirror.com/@radix-ui/number/-/number-1.0.1.tgz#644161a3557f46ed38a042acf4a770e826021674"
+  integrity sha512-T5gIdVO2mmPW3NNhjNgEP3cqMXjXL9UbO0BzWcXfvdBs+BohbQxvd/K5hSVKmn9/lbTdsQVKbUcP5WLCwvUbBg==
+  dependencies:
+    "@babel/runtime" "^7.13.10"
+
 "@radix-ui/primitive@1.0.1":
   version "1.0.1"
   resolved "https://registry.npmmirror.com/@radix-ui/primitive/-/primitive-1.0.1.tgz#e46f9958b35d10e9f6dc71c497305c22e3e55dbd"
@@ -959,6 +966,22 @@
     "@radix-ui/react-primitive" "1.0.3"
     "@radix-ui/react-use-callback-ref" "1.0.1"
     "@radix-ui/react-use-controllable-state" "1.0.1"
+
+"@radix-ui/react-scroll-area@^1.0.5":
+  version "1.0.5"
+  resolved "https://registry.npmmirror.com/@radix-ui/react-scroll-area/-/react-scroll-area-1.0.5.tgz#01160c6893f24a2ddb5aa399ae5b3ba84ad4d3cc"
+  integrity sha512-b6PAgH4GQf9QEn8zbT2XUHpW5z8BzqEc7Kl11TwDrvuTrxlkcjTD5qa/bxgKr+nmuXKu4L/W5UZ4mlP/VG/5Gw==
+  dependencies:
+    "@babel/runtime" "^7.13.10"
+    "@radix-ui/number" "1.0.1"
+    "@radix-ui/primitive" "1.0.1"
+    "@radix-ui/react-compose-refs" "1.0.1"
+    "@radix-ui/react-context" "1.0.1"
+    "@radix-ui/react-direction" "1.0.1"
+    "@radix-ui/react-presence" "1.0.1"
+    "@radix-ui/react-primitive" "1.0.3"
+    "@radix-ui/react-use-callback-ref" "1.0.1"
+    "@radix-ui/react-use-layout-effect" "1.0.1"
 
 "@radix-ui/react-slot@1.0.2", "@radix-ui/react-slot@^1.0.2":
   version "1.0.2"
@@ -5515,17 +5538,10 @@ thenify-all@^1.0.0:
   dependencies:
     any-promise "^1.0.0"
 
-tiff-imagery-provider@2.9.4:
+tiff-imagery-provider@2.9.4, tiff-imagery-provider@^2.9.4:
   version "2.9.4"
   resolved "https://registry.npmjs.org/tiff-imagery-provider/-/tiff-imagery-provider-2.9.4.tgz#80c7a21735d3a59bba139e500b37655d92d165b3"
   integrity sha512-FCrMob9hUlr8ILVhlXy1wZyBLIF054gGMc5CMNM9xaWc/KjrDUpPs4pyrn6r3u/v/Nq/wVQcT1Ksx/YRmKAC5w==
-  dependencies:
-    geotiff "^2.0.7"
-
-tiff-imagery-provider@^2.9.3:
-  version "2.9.3"
-  resolved "https://registry.npmjs.org/tiff-imagery-provider/-/tiff-imagery-provider-2.9.3.tgz#420efb2fa8d8ca8b9f714cf9bbb817d01cad1417"
-  integrity sha512-EWgeIksG/jwFSIT0wMvTp85G8BacLoUmQk5fIgJLAS9uQtAgrb/W7LAQrZfqsK0nX1RW4tvOpN8XnGqNeNRQsw==
   dependencies:
     geotiff "^2.0.7"
 

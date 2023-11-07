@@ -1,5 +1,5 @@
 import { Toast } from "@douyinfe/semi-ui";
-import { atom, useAtom } from "jotai";
+import { useAtom } from "jotai";
 import _ from "lodash";
 
 import { layerItemsAtom } from "@/globals/layerItems";
@@ -114,7 +114,6 @@ export const useLayer = () => {
 
       // 添加到地图
       const lay: Layer.LayerObj = await earth.addLayer(layerPro);
-      console.log("添加图层", layerPro);
 
       if (lay) {
         const layerItem: Layer.layerManageItem = {
