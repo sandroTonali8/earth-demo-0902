@@ -38,7 +38,7 @@ const Panel: React.FC<PanelProps> = ({
           </span>
         )}
       </div>
-      <div className={styles["home-panel-content"]}>{children}</div>
+      {children}
     </div>
   );
 };

@@ -12,7 +12,7 @@ import {
   Tooltip,
   Tree,
 } from "@douyinfe/semi-ui";
-import classNames from "classnames";
+import clsx from "clsx";
 import { useAtom } from "jotai";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -30,6 +30,7 @@ type TreeDataProps = {
   checkingKeys?: string[];
   onCheck?: (key: string, selected: boolean) => void;
   loading?: boolean;
+  className?: string;
 };
 /**
  * 数据集右侧图层树
@@ -99,10 +100,11 @@ type DataSetManageProps = {
   disableRemove?: boolean;
   hideFilters?: boolean;
   loading?: boolean;
+  className?: string;
 };
 
 const DataSetManage = (props: DataSetManageProps) => {
-  const { hideLayerPlayer, disableRemove, loading } = props;
+  const { hideLayerPlayer, disableRemove, loading, className } = props;
 
   const { dataSet, removeDataSetById } = useDataSet();
   const { allLayers, addLayer, removeLayer, removeLayerByIds } = useLayer();
@@ -217,7 +219,7 @@ const DataSetManage = (props: DataSetManageProps) => {
   };
 
   return (
-    <div className={styles.dataSetManage}>
+    <div className={clsx(styles.dataSetManage, className)}>
       <div
         className={styles.header}
         style={{
@@ -245,7 +247,7 @@ const DataSetManage = (props: DataSetManageProps) => {
         <RightMsg />
       </div>
       <div
-        className={classNames(styles.legendContainer, {
+        className={clsx(styles.legendContainer, {
           [styles.open]: showRender,
         })}
       >

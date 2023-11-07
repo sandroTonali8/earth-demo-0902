@@ -7,7 +7,7 @@ export default function DataManager() {
   const { dataSet } = useDataSet();
 
   return (
-    <div>
+    <div className="flex flex-col h-full overflow-auto">
       {dataSet.length > 0 && <DataSetManage />}
       <LayerManage />
     </div>

@@ -123,22 +123,22 @@ export default function RightToolsAndPanels() {
         })}
       </div>
 
-      <div className={"right-24 top-20 z-10 absolute "}>
-        {Menus.map((item) => {
-          const active = item.key === activeMenu;
-          if (!item.component) return null;
-          return (
-            <Panel
-              key={"panel" + item.key}
-              open={active}
-              onClose={() => setActiveMenu(undefined)}
-              title={item.name}
-            >
-              {item.component}
-            </Panel>
-          );
-        })}
-      </div>
+      {Menus.map((item) => {
+        const active = item.key === activeMenu;
+        if (!item.component) return null;
+        return (
+          <Panel
+            key={"panel" + item.key}
+            open={active}
+            onClose={() => setActiveMenu(undefined)}
+            className="absolute right-24 top-20 z-10"
+            title={item.name}
+          >
+            {item.component}
+          </Panel>
+        );
+      })}
+
       {Tools.map((item) => {
         const active = queryParams[item.key] === "true";
         if (!item.component) return null;
