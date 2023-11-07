@@ -14,8 +14,10 @@ const SubjectLi = ({ data, liClick, currentSubject }: LiProps) => {
   return (
     <div
       className={cn(
-        "rounded-md flex transition-all duration-300 justify-between cursor-pointer items-center px-2 text-white h-8 w-full my-1 bg-white/[.15] ",
-        data.number === 0 && "cursor-not-allowed  bg-white/[.04] ",
+        "rounded-md  flex transition-all duration-300 justify-between cursor-pointer items-center px-2 text-white h-8 w-full my-1 bg-white/[.15] ",
+        data.number === 0
+          ? "cursor-not-allowed  bg-white/[.04] "
+          : "hover:bg-[#f05a287f]",
         data.name === currentSubject && "bg-[#F05A28]",
       )}
       onClick={clickLi}

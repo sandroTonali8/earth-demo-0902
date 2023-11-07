@@ -88,7 +88,7 @@ const SubjectTool = () => {
                 "w-[50px] h-[50px] transition-all duration-300 flex items-center justify-center  rounded-md  cursor-pointer",
                 item.number === 0
                   ? "cursor-not-allowed bg-white/[0.08]"
-                  : "bg-white/[0.15]",
+                  : "bg-white/[0.15] hover:bg-[#f05a287f]",
                 item.name === currentSubject && "bg-[#F05A28]",
               )}
               onClick={() => liClick(item.number ? item.name : null)}
