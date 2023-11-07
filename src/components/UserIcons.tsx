@@ -6,7 +6,6 @@ export type Icon = LucideIcon;
 
 const Icons = {
   ...lucideIcons,
- 
 };
 
 export default Icons;

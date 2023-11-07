@@ -2,8 +2,8 @@ import { IconTickCircle } from "@douyinfe/semi-icons";
 import { useMemo } from "react";
 
 import Icons from "@/components/Icons";
-import { DataSetHook } from "@/hooks/use-dataset";
-import { LayerHook } from "@/hooks/use-layer";
+import { useDataSet } from "@/hooks/use-dataset";
+import { useLayer } from "@/hooks/use-layer";
 import { cn } from "@/utils/shadcn";
 
 const AtomLi = ({
@@ -18,9 +18,9 @@ const AtomLi = ({
       data: API.DataSet;
       type: "dataSet";
     }) => {
-  const { addLayer, allLayers, removeLayer } = LayerHook.useHook();
+  const { addLayer, allLayers, removeLayer } = useLayer();
 
-  const { addDataSet, dataSet, removeDataSetById } = DataSetHook.useHook();
+  const { addDataSet, dataSet, removeDataSetById } = useDataSet();
 
   const isAdded = useMemo(() => {
     return type === "dataAtom"

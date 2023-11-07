@@ -1,7 +1,7 @@
 import { Form, Spin, Toast } from "@douyinfe/semi-ui";
 import { useState } from "react";
 
-import { LayerHook } from "@/hooks/use-layer";
+import { useLayer } from "@/hooks/use-layer";
 
 import styles from "../index.module.scss";
 
@@ -20,7 +20,7 @@ type RenderMethodProps = {
  * @param props
  */
 const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
-  const { renderLayer } = LayerHook.useHook();
+  const { renderLayer } = useLayer();
   const [rendering, setRendering] = useState(false);
 
   const { renderOptions, method } = layerItem.layer;

@@ -6,6 +6,7 @@ import { triggerRefreshLang } from "@/event";
 import enUS from "./messages/en-US.json";
 import zhCN from "./messages/zh-CN.json";
 
+import type { IntlMessages } from "@/hooks/useIntl";
 import type { Locale } from "@douyinfe/semi-ui/lib/es/locale/interface";
 
 export const languages = {
@@ -29,7 +30,7 @@ export function getMessages(locale: Locales): {
   app: IntlMessages;
   semi: Locale;
 } {
-  return languages[locale];
+  return languages[locale] as any;
 }
 
 export function getLocale(): Locales {

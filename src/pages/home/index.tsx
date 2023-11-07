@@ -1,7 +1,7 @@
 import ScalablePanel from "@/components/ScalablePanel";
 import TopGeotime from "@/components/TopGeotime";
-import { DataSetHook } from "@/hooks/use-dataset";
-import { LayerHook } from "@/hooks/use-layer";
+import { useDataSet } from "@/hooks/use-dataset";
+import { useLayer } from "@/hooks/use-layer";
 
 import DDEEarth from "./components/DDEEarth";
 import LineChart from "./components/LineChart";
@@ -9,8 +9,8 @@ import SubjectTool from "./components/SubjectTool";
 import TopIcons from "./components/TopIcons";
 
 export default function Home() {
-  const { allLayers } = LayerHook.useHook();
-  const { dataSet } = DataSetHook.useHook();
+  const { allLayers } = useLayer();
+  const { dataSet } = useDataSet();
 
   return (
     <div className="w-screen h-screen overflow-hidden flex flex-col">
@@ -41,6 +41,7 @@ export default function Home() {
           expandedStyle={{ height: 200 }}
           unExpandedStyle={{ height: 0 }}
           position={"bottom"}
+          className="!fixed bottom-0 left-0 right-0"
         >
           <LineChart />
         </ScalablePanel>

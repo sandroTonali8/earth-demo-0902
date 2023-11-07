@@ -1,12 +1,12 @@
+import useUrlState from "@ahooksjs/use-url-state";
 import { InputNumber, Select, Spin, Toast } from "@douyinfe/semi-ui";
+import { useAtom } from "jotai";
 import { useEffect, useMemo, useState } from "react";
 
-import { DataSetHook } from "@/hooks/use-dataset";
-import { ViewerHook } from "@/hooks/use-viewer";
+import { viewerAtom } from "@/globals/viewer";
+import { useDataSet } from "@/hooks/use-dataset";
 import { getTifValueByPos } from "@/services/tiff";
 import { CartesiantoLonlat } from "@/utils/map";
-
-import styles from "./index.module.scss";
 
 import { earth } from "..";
 import SeriesCharts from "./SeriesChart";
@@ -14,19 +14,20 @@ import SeriesCharts from "./SeriesChart";
 import type { Subscriber } from "@dde-earth/recommend-plugins";
 
 const TimeSeries = () => {
-  const { viewer } = ViewerHook.useHook();
-  const { dataSet } = DataSetHook.useHook();
+  const [viewer] = useAtom(viewerAtom);
+  const { dataSet } = useDataSet();
   const [data, setData] = useState<number[][]>([]);
-  const [queryParams, setQueryParams] = useState<Record<string, any>>({});
-  const [lonlat, setLonlat] = useState<{
-    lon?: number;
-    lat?: number;
-  }>();
+  const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const [loading, setLoading] = useState(false);
+  const visible = queryParams.lineChart === "true";
 
-  const pos = queryParams.pos as string;
-
-  const NumPos = useMemo(() => pos?.split(",").map((item) => +item), [pos]);
+  const NumPos = useMemo(
+    () =>
+      queryParams.lon && queryParams.lat
+        ? [+queryParams.lon, +queryParams.lat]
+        : undefined,
+    [queryParams],
+  );
 
   const selectedDataSet = useMemo(() => {
     return dataSet.find((e) => e.id === queryParams.dataset);
@@ -66,7 +67,7 @@ const TimeSeries = () => {
     const func = (move: Subscriber.EventArgs) => {
       const val = CartesiantoLonlat(move.position, viewer);
       if (val) {
-        onChange({
+        setQueryParams({
           lon: +val[0].toFixed(6),
           lat: +val[1].toFixed(6),
         });
@@ -78,89 +79,71 @@ const TimeSeries = () => {
     return () => {
       earth?.off("LEFT_CLICK", func);
     };
-  }, [queryParams.tool]);
-
-  useEffect(() => {
-    if (!NumPos) return;
-    setLonlat({
-      lon: NumPos[0],
-      lat: NumPos[1],
-    });
-  }, [NumPos]);
-
-  function onChange(val: typeof lonlat) {
-    const newLonlat = {
-      ...lonlat,
-      ...val,
-    };
-    setLonlat(newLonlat);
-    if (
-      typeof newLonlat.lon === "number" &&
-      typeof newLonlat.lat === "number"
-    ) {
-      setQueryParams({
-        pos: [newLonlat.lon, newLonlat.lat].join(","),
-      });
-    }
-  }
+  }, [viewer]);
 
   return (
-    <div className={styles["time-series"]}>
-      <h2>选择数据集</h2>
-      <Select
-        showArrow
-        showClear
-        onChange={(val) => {
-          setQueryParams({
-            dataset: dataSet.find((e) => e.id === val)?.id,
-          });
-        }}
-        value={selectedDataSet?.id}
-        style={{ width: "90%" }}
-        optionList={dataSet.map((item) => ({
-          label: item.name,
-          value: item.id,
-        }))}
-      />
-      <h2>从地图上选点</h2>
-      <div className={styles["lonlat"]}>
-        <span>
-          经度：
-          <InputNumber
-            value={lonlat?.lon}
-            onChange={(val) =>
-              onChange({
-                lon: +val,
-              })
-            }
-            style={{ width: 120 }}
-            min={-180}
-            max={180}
-          />
-        </span>
-        <span>
-          纬度：
-          <InputNumber
-            value={lonlat?.lat}
-            onChange={(val) =>
-              onChange({
-                lat: +val,
-              })
-            }
-            style={{ width: 120 }}
-            min={-90}
-            max={90}
-          />
-        </span>
+    <div className="semi-always-dark">
+      <div className="text-white flex flex-col gap-2 mb-2">
+        <span className="text-base">选择数据集</span>
+        <Select
+          showArrow
+          showClear
+          onChange={(val) => {
+            setQueryParams({
+              dataset: dataSet.find((e) => e.id === val)?.id,
+            });
+          }}
+          value={selectedDataSet?.id}
+          style={{ width: "90%" }}
+          optionList={dataSet.map((item) => ({
+            label: item.name,
+            value: item.id,
+          }))}
+        />
+        <span className="text-base">从地图上选点</span>
+        <div className="flex gap-2">
+          <span>
+            经度：
+            <InputNumber
+              value={+queryParams?.lon}
+              onChange={(val) =>
+                setQueryParams({
+                  lon: val,
+                })
+              }
+              style={{ width: 120 }}
+              min={-180}
+              max={180}
+            />
+          </span>
+          <span>
+            纬度：
+            <InputNumber
+              value={+queryParams?.lat}
+              onChange={(val) =>
+                setQueryParams({
+                  lat: val,
+                })
+              }
+              style={{ width: 120 }}
+              min={-90}
+              max={90}
+            />
+          </span>
+        </div>
       </div>
+
       <Spin spinning={loading}>
-        {!!lonlat && !!selectedDataSet && (
+        {!!NumPos && !!selectedDataSet && (
           <SeriesCharts
             data={data}
             title={{
               text: `${selectedDataSet?.name}时间序列图`,
-              subtext: `经纬度：${lonlat?.lon}, ${lonlat?.lat}`,
+              subtext: `经纬度：${NumPos[0]}, ${NumPos[1]}`,
               left: "center",
+              textStyle: {
+                color: "white",
+              },
             }}
           />
         )}

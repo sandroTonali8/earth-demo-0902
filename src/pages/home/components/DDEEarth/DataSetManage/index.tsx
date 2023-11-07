@@ -17,8 +17,8 @@ import { useAtom } from "jotai";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { albumAtom } from "@/globals/album";
-import { DataSetHook } from "@/hooks/use-dataset";
-import { LayerHook } from "@/hooks/use-layer";
+import { useDataSet } from "@/hooks/use-dataset";
+import { useLayer } from "@/hooks/use-layer";
 
 import styles from "./index.module.scss";
 
@@ -104,9 +104,8 @@ type DataSetManageProps = {
 const DataSetManage = (props: DataSetManageProps) => {
   const { hideLayerPlayer, disableRemove, loading } = props;
 
-  const { dataSet, removeDataSetById } = DataSetHook.useHook();
-  const { allLayers, addLayer, removeLayer, removeLayerByIds } =
-    LayerHook.useHook();
+  const { dataSet, removeDataSetById } = useDataSet();
+  const { allLayers, addLayer, removeLayer, removeLayerByIds } = useLayer();
   const [checkingKeys, setCheckingKeys] = useState<string[]>([]);
   const [activeDataSetKey, setActiveDataSetKey] = useState("");
   const [, setAlbum] = useAtom(albumAtom);

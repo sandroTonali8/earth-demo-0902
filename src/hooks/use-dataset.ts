@@ -1,53 +1,15 @@
 import { Toast } from "@douyinfe/semi-ui";
-import { useReducer } from "react";
+import { useAtom } from "jotai";
 
+import { datasetItemsAtom } from "@/globals/datasetItems";
 import preHandleLayer from "@/utils/preHandleLayer";
 
-import createGlobalHook from "./create-global-hook";
-import { LayerHook } from "./use-layer";
+import { useLayer } from "./use-layer";
 
-let datasetItems: API.DataSet[] = [];
-const useDataSetHook = () => {
-  const initLayers: API.DataSet[] = [];
-  type reducerAction = {
-    type: "add" | "remove" | "replace" | "update";
-    item?: API.DataSet;
-    index?: number;
-    newState?: API.DataSet[];
-  };
+export const useDataSet = () => {
+  const [datasetItems, setDatasetItems] = useAtom(datasetItemsAtom);
 
-  function reducer(state: API.DataSet[], action: reducerAction) {
-    const { type, item, index, newState } = action;
-    switch (type) {
-      case "add":
-        if (item === undefined) {
-          throw new Error("item is undefined");
-        }
-        return [...state, item];
-      case "remove":
-        if (item === undefined) {
-          throw new Error("index is undefined");
-        }
-        return state.filter((layer) => layer !== item);
-      case "replace":
-        if (newState === undefined) {
-          throw new Error("newState is undefined");
-        }
-        return [...newState];
-      case "update":
-        if (index === undefined || item === undefined) {
-          throw new Error("index is undefined");
-        }
-        state[index] = item;
-        return state;
-      default:
-        throw new Error();
-    }
-  }
-
-  const [dataSet, dispatch] = useReducer(reducer, initLayers);
-
-  const { addLayer, removeLayer } = LayerHook.useHook();
+  const { addLayer, removeLayer } = useLayer();
 
   const getDatasetById = (id: string) => {
     return datasetItems.find((item) => item.id === id);
@@ -86,11 +48,7 @@ const useDataSetHook = () => {
         ...dataset,
         layers: newLayers,
       };
-      datasetItems.push(item);
-      dispatch({
-        type: "add",
-        item,
-      });
+      setDatasetItems([...datasetItems, item]);
       addLayer(layers[0], {
         showMessage: false,
       });
@@ -122,11 +80,7 @@ const useDataSetHook = () => {
   const removeDataSetById = async (id: string) => {
     const dataSetItem = datasetItems.find((item) => item.id === id);
     if (dataSetItem) {
-      datasetItems = datasetItems.filter((item) => item !== dataSetItem);
-      dispatch({
-        type: "remove",
-        item: dataSetItem,
-      });
+      setDatasetItems(datasetItems.filter((item) => item !== dataSetItem));
       let num = 0;
       await Promise.all(
         dataSetItem.layers.map(async (layer) => {
@@ -175,11 +129,8 @@ const useDataSetHook = () => {
         i += 1;
       }
     });
-    datasetItems = temp;
-    dispatch({
-      type: "replace",
-      newState: temp,
-    });
+
+    setDatasetItems(temp);
     Toast.create({
       type: "success",
       content: `成功移除了${i}个关联图层`,
@@ -196,15 +147,11 @@ const useDataSetHook = () => {
    * 重置全局变量
    */
   const resetDatasetState = () => {
-    datasetItems = [];
-    dispatch({
-      type: "replace",
-      newState: [],
-    });
+    setDatasetItems([]);
   };
 
   return {
-    dataSet,
+    dataSet: datasetItems,
     getDatasetById,
     addDataSet,
     removeDataSetById,
@@ -212,5 +159,3 @@ const useDataSetHook = () => {
     resetDatasetState,
   };
 };
-
-export const DataSetHook = createGlobalHook(useDataSetHook);

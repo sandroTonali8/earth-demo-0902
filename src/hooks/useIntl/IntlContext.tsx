@@ -1,4 +1,6 @@
-import { createContext } from 'react';
+import { createContext } from "react";
+
+import type { IntlConfig } from ".";
 
 const IntlContext = createContext<IntlConfig | undefined>(undefined);
 
