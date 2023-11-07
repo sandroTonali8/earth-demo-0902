@@ -109,7 +109,7 @@ const DataSetManage = (props: DataSetManageProps) => {
   const [checkingKeys, setCheckingKeys] = useState<string[]>([]);
   const [activeDataSetKey, setActiveDataSetKey] = useState("");
   const [, setAlbum] = useAtom(albumAtom);
-  const [showRender, setShowRender] = useState(false);
+  const [showRender, setShowRender] = useState(true);
 
   const findDataSetLayersById = (id: string) => {
     return dataSet.find((item) => item.id === id)?.layers ?? [];
@@ -178,11 +178,10 @@ const DataSetManage = (props: DataSetManageProps) => {
       const checkedLayer = dataSet
         .filter((item) => item.id === dataSetId)[0]
         .layers.filter((layer) => layer.id === id)[0];
-      addLayer(checkedLayer, {
+      await addLayer(checkedLayer, {
         zoom: false,
-      }).then((layer) => {
-        setCheckingKeys((old) => old.filter((item) => item !== layer?.id));
       });
+      setCheckingKeys((old) => old.filter((item) => item !== id));
     } else {
       removeLayer(id, {
         showMessage: true,
@@ -203,7 +202,12 @@ const DataSetManage = (props: DataSetManageProps) => {
         图层 (共{dataSetLayers.length} , 已加载 {loadedKeys.length} )
         <div className={styles.tools}>
           <Tooltip content={"清除已加载图层"}>
-            <span onClick={() => removeLayerByIds(loadedKeys)}>
+            <span
+              onClick={(e) => {
+                e.stopPropagation();
+                removeLayerByIds(loadedKeys);
+              }}
+            >
               <IconDeleteStroked />
             </span>
           </Tooltip>
@@ -217,25 +221,23 @@ const DataSetManage = (props: DataSetManageProps) => {
       <div
         className={styles.header}
         style={{
-          color: dataSet.length
+          color: showRender
             ? "var(--semi-color-text-0)"
             : "var(--semi-color-text-2)",
         }}
+        onClick={() => setShowRender((oldval) => !oldval)}
       >
         <div className={styles.leftMsg}>
-          <Tooltip content={showRender ? "展开面板" : "收起面板"}>
+          <Tooltip content={!showRender ? "展开面板" : "收起面板"}>
             <IconChevronDownStroked
               style={{ cursor: "pointer" }}
               className={
-                showRender ? `${styles.activeIcon} ${styles.rotateIcon}` : ""
+                showRender ? `${styles.activeIcon}` : styles.rotateIcon
               }
               onClick={() => setShowRender((oldval) => !oldval)}
             />
           </Tooltip>
-          <div
-            className="cursor-pointer"
-            onClick={() => setShowRender((oldval) => !oldval)}
-          >
+          <div className="cursor-pointer">
             数据集(
             {dataSet.length ? "已加载" + dataSet.length : "尚未添加"})
           </div>

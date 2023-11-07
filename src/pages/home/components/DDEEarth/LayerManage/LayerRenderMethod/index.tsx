@@ -1,4 +1,5 @@
 import { Form, Spin, Toast } from "@douyinfe/semi-ui";
+import _ from "lodash";
 import { useState } from "react";
 
 import { useLayer } from "@/hooks/use-layer";
@@ -44,25 +45,22 @@ const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
         <Form<{
           tiff?: TIFFLayerItem.RenderOptions;
           raster: Layer.RasterOptions;
-        }>
-          onValueChange={(values) => {
-            onValuesChange({
-              ...values.tiff,
-              ...values.raster,
-            });
-          }}
-        >
+        }>>
           {method === "tiff" && (
             <TIFFRenderFormItem
               initValue={renderOptions}
               field="tiff"
               noLabel
+              onChange={(values) => {
+                onValuesChange(values);
+              }}
             />
           )}
           <RasterRenderFormItem
             initValue={renderOptions}
             field="raster"
             noLabel
+            onChange={(values, changedValues) => onValuesChange(changedValues)}
           />
         </Form>
       </div>

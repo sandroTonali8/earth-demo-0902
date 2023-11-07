@@ -15,11 +15,17 @@ $dataSet-height: 330px;
     line-height: $header-height;
     background: var(--semi-color-fill-2);
     border-radius: 5px;
+    cursor: pointer;
     .leftMsg{
       display: flex;
       gap: 10px;
       align-items: center;
       justify-content: flex-start;
+      span {
+        transition: all ease 0.3s;
+        width: 16px;
+        height: 16px;
+      }
       .activeIcon  {
         color: var(--semi-color-primary);
         font-size: 14px;
@@ -28,7 +34,7 @@ $dataSet-height: 330px;
         color: var(--semi-color-primary) !important;
       }
       .rotateIcon {
-        transform: rotate(-180deg);
+        transform: rotate(-90deg);
       }
     }
     .rightMsg {

@@ -353,20 +353,20 @@
     "@cesium/engine" "^3.0.2"
     nosleep.js "^0.12.0"
 
-"@dde-earth/plugin-tiff-loader@1.0.2":
-  version "1.0.2"
-  resolved "https://registry.npmjs.org/@dde-earth/plugin-tiff-loader/-/plugin-tiff-loader-1.0.2.tgz#1bcd3e8fbf193a4a4777d36a472a0b645eb2f123"
-  integrity sha512-Z0YHvPT/9a/t8gv/hG2TTNXLNpAIoDhoSTHFI18T2HF9B43JMrxtPTT8OYgSmQKwewkh8GSzMcbL1hyhZgM85w==
+"@dde-earth/plugin-tiff-loader@^1.0.3":
+  version "1.0.3"
+  resolved "https://registry.npmjs.org/@dde-earth/plugin-tiff-loader/-/plugin-tiff-loader-1.0.3.tgz#5b2ab92eae39e15057f843af6d744e009c09db89"
+  integrity sha512-clspk6QwORjeoBz+qCMUrdZZ27BMUS9FnGaFwY3WXLDf7lLhqCu9cYKpibfI0Q+Ze+08s9Ugrf6Yw/QNiYHwXw==
   dependencies:
-    dde-earth "workspace:^"
-    tiff-imagery-provider "^2.9.2"
+    dde-earth "^1.0.1"
+    tiff-imagery-provider "^2.9.3"
 
-"@dde-earth/recommend-plugins@^1.0.1":
-  version "1.0.1"
-  resolved "https://registry.npmjs.org/@dde-earth/recommend-plugins/-/recommend-plugins-1.0.1.tgz#ff4650e4e4d75fc02f1880c8584a19d8897a848c"
-  integrity sha512-orIh4wauD1TwN4Pw1STwDuqdH4p12j+z8GVEpyVrjbYqkfm4r/96eD3YW5alhlzU8OOEIQmwDd0+0UmB136glg==
+"@dde-earth/recommend-plugins@^1.0.2":
+  version "1.0.2"
+  resolved "https://registry.npmjs.org/@dde-earth/recommend-plugins/-/recommend-plugins-1.0.2.tgz#2006433de216ebf57f75dca3d4c9eaad0d8d31c3"
+  integrity sha512-MrcntkzauM+gvyzq/o7GbYAqPP5w66AtckFtSPXMgLDhb1QxKo1N88rBYSqoR3Ts0wNykjI4kIMgGecj70itcQ==
   dependencies:
-    dde-earth "^1.0.0"
+    dde-earth "^1.0.1"
 
 "@dnd-kit/accessibility@^3.0.0":
   version "3.0.1"
@@ -3272,10 +3272,10 @@ dayjs@^1.9.1:
   resolved "https://registry.npmmirror.com/dayjs/-/dayjs-1.11.10.tgz#68acea85317a6e164457d6d6947564029a6a16a0"
   integrity sha512-vjAczensTgRcqDERK0SR2XMwsF/tSvnvlv6VcF2GIhg6Sx4yOIt/irsr1RDJsKiIyBzJDpCoXiWWq28MqH2cnQ==
 
-dde-earth@^1.0.0, "dde-earth@workspace:^":
-  version "1.0.0"
-  resolved "https://registry.npmjs.org/dde-earth/-/dde-earth-1.0.0.tgz#99a22fadf23c9352cc329898b5d8c36429711451"
-  integrity sha512-ED8XFjmpt2mVh4iaLdzOUjGbKsmOIf8s0TISAhpP+UPXqiRkYnEq7y7Y7Y7WJK8wsNXiNFR1G6O7NRhfWMeufw==
+dde-earth@^1.0.1:
+  version "1.0.1"
+  resolved "https://registry.npmjs.org/dde-earth/-/dde-earth-1.0.1.tgz#681330300c410ab17ea3d685e15a2a64a83a7691"
+  integrity sha512-SOGvbZbL+sCsWvI3+I7RGRgXWA8RNpZpH8lCp3WAMGCS1/+27R2fd1zyDRssRhH8ZIO816MHm8V6kYbWnsp5Lw==
 
 debug@2.6.9:
   version "2.6.9"
@@ -5515,10 +5515,17 @@ thenify-all@^1.0.0:
   dependencies:
     any-promise "^1.0.0"
 
-tiff-imagery-provider@^2.9.2:
-  version "2.9.2"
-  resolved "https://registry.npmmirror.com/tiff-imagery-provider/-/tiff-imagery-provider-2.9.2.tgz#63e5aa515c7e9fe2e99559870f7fdf7f7302e0da"
-  integrity sha512-to3J3RzOI3CwVcPwv5E1If08/fmCFP78dw/bMrn1C9WrlPKSiXrJN/kEqGBpti74orP+fIjB970UQFJZcrV+Tw==
+tiff-imagery-provider@2.9.4:
+  version "2.9.4"
+  resolved "https://registry.npmjs.org/tiff-imagery-provider/-/tiff-imagery-provider-2.9.4.tgz#80c7a21735d3a59bba139e500b37655d92d165b3"
+  integrity sha512-FCrMob9hUlr8ILVhlXy1wZyBLIF054gGMc5CMNM9xaWc/KjrDUpPs4pyrn6r3u/v/Nq/wVQcT1Ksx/YRmKAC5w==
+  dependencies:
+    geotiff "^2.0.7"
+
+tiff-imagery-provider@^2.9.3:
+  version "2.9.3"
+  resolved "https://registry.npmjs.org/tiff-imagery-provider/-/tiff-imagery-provider-2.9.3.tgz#420efb2fa8d8ca8b9f714cf9bbb817d01cad1417"
+  integrity sha512-EWgeIksG/jwFSIT0wMvTp85G8BacLoUmQk5fIgJLAS9uQtAgrb/W7LAQrZfqsK0nX1RW4tvOpN8XnGqNeNRQsw==
   dependencies:
     geotiff "^2.0.7"
 

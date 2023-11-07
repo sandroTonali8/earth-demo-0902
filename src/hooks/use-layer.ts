@@ -1,5 +1,6 @@
 import { Toast } from "@douyinfe/semi-ui";
 import { atom, useAtom } from "jotai";
+import _ from "lodash";
 
 import { layerItemsAtom } from "@/globals/layerItems";
 import { earth } from "@/pages/home/components/DDEEarth";
@@ -113,6 +114,7 @@ export const useLayer = () => {
 
       // 添加到地图
       const lay: Layer.LayerObj = await earth.addLayer(layerPro);
+      console.log("添加图层", layerPro);
 
       if (lay) {
         const layerItem: Layer.layerManageItem = {
@@ -169,18 +171,14 @@ export const useLayer = () => {
       return false;
     }
     const layerName = layer.raw.layerName;
+    setLayerManageItems(layerManageItems.filter((item) => item !== layer.raw));
     if (await earth.removeLayer(layer.raw.layerObj)) {
-      setLayerManageItems(
-        layerManageItems.filter((item) => item !== layer.raw),
-      );
       if (showMessage) {
         showMsg(layerName, "移除");
       }
       return true;
     }
-    if (showMessage) {
-      showMsg(layerName, "移除", false);
-    }
+
     return false;
   }
 
@@ -285,6 +283,10 @@ export const useLayer = () => {
     }
     const layerItem = obj.raw;
 
+    if (_.isEqual(layerItem.layerObj.renderOptions, options)) {
+      return true;
+    }
+
     const newLayer: Layer.LayerItem = {
       ...layerItem.layer,
       renderOptions: options,
@@ -294,7 +296,12 @@ export const useLayer = () => {
 
     if (!newRenderOptions) return false;
 
-    layerItem.layerObj.render(options);
+    try {
+      await layerItem.layerObj.render(options);
+    } catch (e) {
+      console.error(e);
+      Toast.warning(`渲染失败 ${e}`);
+    }
 
     newLayer.renderOptions = newRenderOptions;
     newLayer.method = layerItem.layer.method;

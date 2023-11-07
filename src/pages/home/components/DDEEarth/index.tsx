@@ -1,9 +1,3 @@
-import { TIFFLayerLoader } from "@dde-earth/plugin-tiff-loader";
-import {
-  LayerLoaders,
-  LayerSwitcher,
-  Subscriber,
-} from "@dde-earth/recommend-plugins";
 import {
   GeographicTilingScheme,
   ImageryLayer,
@@ -19,9 +13,15 @@ import type { PropsWithChildren } from "react";
 import "./styles/index.scss";
 
 import useUrlState from "@ahooksjs/use-url-state";
+import {
+  LayerLoaders,
+  LayerSwitcher,
+  Subscriber,
+} from "@dde-earth/recommend-plugins";
 import { useAtom } from "jotai";
 
 import { viewerAtom } from "@/globals/viewer";
+import { TIFFLayerLoader } from "@/utils/EarthPlugins/plugin-tiff-loader";
 
 import LoopBar from "./LoopBar";
 import MeasureTool from "./MeasureTool";

@@ -9,12 +9,13 @@ import type { FormApi } from "@douyinfe/semi-ui/lib/es/form";
 
 interface RasterRenderMethodsProps {
   value?: Layer.RasterOptions;
-  onChange?: (options: Layer.RasterOptions) => void;
+  onChange?: (
+    options: Layer.RasterOptions,
+    changedValues: Layer.RasterOptions,
+  ) => void;
 }
 
 const RasterRenderMethods = ({ value, onChange }: RasterRenderMethodsProps) => {
-  const $form = useRef<FormApi>();
-
   const formItems = [
     {
       label: "透明度",
@@ -60,15 +61,8 @@ const RasterRenderMethods = ({ value, onChange }: RasterRenderMethodsProps) => {
     },
   ];
 
-  useEffect(() => {
-    $form.current?.setValues(value ?? {});
-  }, [value]);
-
   return (
-    <Form<Layer.RasterOptions>
-      getFormApi={(formApi) => ($form.current = formApi)}
-      onValueChange={onChange}
-    >
+    <Form<Layer.RasterOptions> initValues={value} onValueChange={onChange}>
       {formItems.map((item) => (
         <NumberInputItem
           field={item.field}
