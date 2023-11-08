@@ -29,7 +29,7 @@
     "SubjectTool": {
       "searchSubject": "Search Subject",
       "searchData": "search Data",
-      "timeFilter" : "Geological time screening",
+      "timeFilter": "Geological time screening",
       "draw": "Draw",
       "numbers": "Data",
       "base": "Base",
@@ -47,7 +47,11 @@
       "analysis": "Analysis",
       "app": "Applications",
       "lineChart": "Time series analysis",
-      "layerSplit": "Layer split"
+      "layerSplit": "Layer split",
+      "deepTimeGeo": "Deep time geology"
+    },
+    "deepTimeGeo": {
+      "dataTypes": "Data Types"
     }
   }
 }
