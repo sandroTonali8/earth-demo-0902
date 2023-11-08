@@ -8,7 +8,7 @@ import Tooltip from "@/components/Tooltip";
 import useT from "@/hooks/use-t";
 
 import DataManager from "../DataManager";
-import DataTypes from "../DataTypes";
+import DeepTimeGeo from "../DeepTimeGeo/index";
 import TimeSeries from "../TimeSeries";
 import Panel from "./Panel";
 
@@ -19,6 +19,7 @@ export type PanelItem<T = string> = {
   component?: React.ReactNode | null;
   /** 关联的url参数 */
   relates?: string[];
+  noTitle?: boolean;
   position?: "left" | "default";
 };
 
@@ -64,12 +65,16 @@ export default function RightToolsAndPanels() {
       key: "app",
       icon: <Icons.App className="text-lg" />,
     },
+  ];
+
+  const bigTools: PanelItem[] = [
     {
-      name: "deepTimeGeo",
+      name: t("deepTimeGeo"),
       key: "deepTimeGeo",
+      noTitle: true,
       position: "left",
       icon: <Icons.Geo className="text-lg" />,
-      component: <DataTypes />,
+      component: <DeepTimeGeo />,
     },
   ];
 
@@ -90,46 +95,76 @@ export default function RightToolsAndPanels() {
 
   return (
     <>
-      <div className="absolute right-5 top-20 z-10 flex flex-col gap-3">
-        <div className={clsx(bgClass, "px-1 py-3")}>
-          {Menus.map((item) => (
-            <Tooltip key={item.key} content={item.name}>
-              <div
-                className={clsx(
-                  "btn",
-                  activeMenu === item.key && "!bg-primary",
-                )}
-                onClick={() =>
-                  setActiveMenu((old) =>
-                    old === item.key ? undefined : item.key,
-                  )
-                }
-              >
-                {item.icon}
-              </div>
-            </Tooltip>
-          ))}
-        </div>
-
-        {Tools.map((item) => {
-          const active = queryParams[item.key] === "true";
-          return (
-            <div key={item.key} className={clsx(bgClass)}>
-              <Tooltip content={item.name}>
+      <div className="absolute right-5 top-20 z-10 flex flex-col gap-3 items-end">
+        <div className=" flex flex-col gap-3 w-fit">
+          <div className={clsx(bgClass, "px-1 py-3")}>
+            {Menus.map((item) => (
+              <Tooltip key={item.key} content={item.name}>
                 <div
                   className={clsx(
-                    "btn relative",
-                    "!rounded-full !w-10 !h-10",
-                    active && "!bg-primary",
+                    "btn",
+                    activeMenu === item.key && "!bg-primary",
                   )}
-                  onClick={() => onSwitchTool(item.key, !active)}
+                  onClick={() =>
+                    setActiveMenu((old) =>
+                      old === item.key ? undefined : item.key,
+                    )
+                  }
                 >
                   {item.icon}
                 </div>
               </Tooltip>
-            </div>
-          );
-        })}
+            ))}
+          </div>
+          {Tools.map((item) => {
+            const active = queryParams[item.key] === "true";
+            return (
+              <div key={item.key} className={clsx(bgClass)}>
+                <Tooltip content={item.name}>
+                  <div
+                    className={clsx(
+                      "btn relative",
+                      "!rounded-full !w-10 !h-10",
+                      active && "!bg-primary",
+                    )}
+                    onClick={() => onSwitchTool(item.key, !active)}
+                  >
+                    {item.icon}
+                  </div>
+                </Tooltip>
+              </div>
+            );
+          })}
+        </div>
+        <div>
+          {bigTools.map((item) => {
+            const active = queryParams[item.key] === "true";
+            return (
+              <div
+                key={item.key}
+                className={clsx(
+                  bgClass,
+                  "rounded-[10px]",
+                  active && "border-2 border-orange-400",
+                )}
+              >
+                <Tooltip content={item.name}>
+                  <div
+                    className={clsx(
+                      "relative cursor-pointer flex items-center pl-1 pr-2 py-1 !w-[78px]",
+                    )}
+                    onClick={() => onSwitchTool(item.key, !active)}
+                  >
+                    <div className="w-[30px] h-[30px]">{item.icon}</div>
+                    <div className="text-white text-end line-clamp-2">
+                      {item.name}
+                    </div>
+                  </div>
+                </Tooltip>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       {Menus.map((item) => {
@@ -148,11 +183,11 @@ export default function RightToolsAndPanels() {
         );
       })}
 
-      {Tools.map((item) => {
+      {Tools.concat(bigTools).map((item) => {
         const active = queryParams[item.key] === "true";
         if (!item.component) return null;
         const positions = {
-          left: "left-5 top-40",
+          left: "left-10 top-40",
           default: "right-20 bottom-40",
         };
         const position = item?.position
@@ -166,7 +201,7 @@ export default function RightToolsAndPanels() {
             onClose={() => {
               onSwitchTool(item.key, false);
             }}
-            title={item.name}
+            title={!item.noTitle ? item.name : null}
           >
             {active && item.component}
           </DragablePanel>
