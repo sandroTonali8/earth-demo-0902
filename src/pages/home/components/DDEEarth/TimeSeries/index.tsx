@@ -3,12 +3,12 @@ import { InputNumber, Select, Spin, Toast } from "@douyinfe/semi-ui";
 import { useAtom } from "jotai";
 import { useEffect, useMemo, useState } from "react";
 
+import { earth } from "@/globals/earth";
 import { viewerAtom } from "@/globals/viewer";
 import { useDataSet } from "@/hooks/use-dataset";
 import { getTifValueByPos } from "@/services/tiff";
 import { CartesiantoLonlat } from "@/utils/map";
 
-import { earth } from "..";
 import SeriesCharts from "./SeriesChart";
 
 import type { Subscriber } from "@dde-earth/recommend-plugins";

@@ -21,6 +21,7 @@ import {
 } from "@dde-earth/recommend-plugins";
 import { useAtom } from "jotai";
 
+import { addEarth, removeEarth } from "@/globals/earth";
 import { viewerAtom } from "@/globals/viewer";
 
 import LoopBar from "./LoopBar";
@@ -29,7 +30,6 @@ import RightToolsAndPanels from "./RightToolsAndPanels";
 import SelectionIndicator from "./SelectionIndicator";
 import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
 
-export let earth: Earth | undefined;
 export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const [viewer, setViewer] = useAtom(viewerAtom);
   const [queryParams] = useUrlState();
@@ -42,7 +42,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   );
 
   useEffect(() => {
-    earth = new Earth("earth", {
+    const earth = new Earth("earth", {
       baseLayer: new ImageryLayer(
         new UrlTemplateImageryProvider({
           url: "https://deep-time.org/tms/Scotese2018/04326/{z}/{x}/{reverseY}.png",
@@ -59,13 +59,19 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     earth.usePlugin(new LayerSwitcher());
     earth.usePlugin(new Subscriber());
 
+    addEarth({
+      name: "main",
+      type: "main",
+      obj: earth,
+    });
+
     // @ts-ignore
     earth.viewer._cesiumWidget._creditContainer.style.display = "none";
     setViewer(earth.viewer);
 
     return () => {
-      earth?.destroy();
-      earth = undefined;
+      console.log("destory");
+      removeEarth("main");
     };
   }, []);
 

@@ -1,0 +1,43 @@
+import { Earth } from "dde-earth";
+
+type MapObjType = {
+  name: string;
+  type: "main" | "other";
+  obj: Earth;
+};
+
+export let earth: Earth | undefined = undefined;
+export const MapObjs: Map<string, Earth> = new Map();
+
+export const addEarth = (mapObjItem: MapObjType) => {
+  if (!(mapObjItem.obj instanceof Earth)) {
+    return false;
+  }
+  if (MapObjs.get(mapObjItem.name) !== undefined) {
+    return false;
+  }
+  if (mapObjItem.type === "main") {
+    if (earth) {
+      return false;
+    } else {
+      earth = mapObjItem.obj;
+    }
+  }
+
+  MapObjs.set(mapObjItem.name, mapObjItem.obj);
+  return true;
+};
+
+export const removeEarth = (name: string) => {
+  const mapObj = MapObjs.get(name);
+  mapObj?.destroy();
+  if (mapObj === earth) {
+    earth = undefined;
+  }
+  if (mapObj) {
+    MapObjs.delete(name);
+    return true;
+  } else {
+    return false;
+  }
+};

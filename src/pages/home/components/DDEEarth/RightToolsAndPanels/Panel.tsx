@@ -23,7 +23,7 @@ const Panel: React.FC<PanelProps> = ({
 }) => {
   return (
     <div
-      className={clsx(styles["home-panel"], className, !open && "hidden")}
+      className={clsx(styles["home-panel"], className, !open && "!hidden")}
       style={style}
     >
       <div className={styles["home-panel-header"]}>

@@ -2,8 +2,8 @@ import { Toast } from "@douyinfe/semi-ui";
 import { useAtom } from "jotai";
 import _ from "lodash";
 
+import { earth } from "@/globals/earth";
 import { layerItemsAtom } from "@/globals/layerItems";
-import { earth } from "@/pages/home/components/DDEEarth";
 import preHandleLayer from "@/utils/preHandleLayer";
 
 import type { Layer } from "@/typings/layer";
