@@ -114,6 +114,7 @@ export const useLayer = () => {
 
       // 添加到地图
       const lay: Layer.LayerObj = await earth.addLayer(layerPro);
+      console.log(earth.layerManager.layerList);
 
       if (lay) {
         const layerItem: Layer.layerManageItem = {

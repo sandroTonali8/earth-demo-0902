@@ -3,26 +3,26 @@ import {
   ImageryLayer,
   UrlTemplateImageryProvider,
 } from "cesium";
-import { Earth } from "dde-earth";
 import { useEffect, useMemo } from "react";
 
 import { Navigation } from "@/utils/EarthPlugins/Navigation";
+import { Earth } from "@/utils/dde-earth";
 
 import type { PropsWithChildren } from "react";
 
 import "./styles/index.scss";
 
 import useUrlState from "@ahooksjs/use-url-state";
-import { TIFFLayerLoader } from "@dde-earth/plugin-tiff-loader";
-import {
-  LayerLoaders,
-  LayerSwitcher,
-  Subscriber,
-} from "@dde-earth/recommend-plugins";
 import { useAtom } from "jotai";
 
 import { addEarth, removeEarth } from "@/globals/earth";
 import { viewerAtom } from "@/globals/viewer";
+import { TIFFLayerLoader } from "@/utils/EarthPlugins/plugin-tiff-loader";
+import {
+  LayerLoaders,
+  LayerSwitcher,
+  Subscriber,
+} from "@/utils/EarthPlugins/recommend-plugins";
 
 import LoopBar from "./LoopBar";
 import MeasureTool from "./MeasureTool";

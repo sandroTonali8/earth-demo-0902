@@ -1,10 +1,11 @@
-import { LayerItem } from "dde-earth";
 import { TIFFImageryProvider } from "tiff-imagery-provider";
+
+import { LayerItem } from "@/utils/dde-earth";
 
 import { basicRenderOptions, defaultRenderOptions } from "./constant";
 
+import type { LayerManager } from "@/utils/dde-earth";
 import type { ImageryLayer } from "cesium";
-import type { LayerManager } from "dde-earth";
 import type {
   TIFFImageryProviderOptions,
   TIFFImageryProviderRenderOptions,

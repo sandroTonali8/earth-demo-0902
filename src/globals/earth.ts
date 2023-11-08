@@ -1,4 +1,4 @@
-import { Earth } from "dde-earth";
+import { Earth } from "@/utils/dde-earth";
 
 type MapObjType = {
   name: string;

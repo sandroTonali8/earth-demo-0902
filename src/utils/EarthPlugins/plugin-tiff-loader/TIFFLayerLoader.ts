@@ -1,8 +1,8 @@
-import { BasePlugin, deepMerge } from "dde-earth";
+import { BasePlugin, deepMerge } from "@/utils/dde-earth";
 
 import { defaultRenderOptions } from "./constant";
 
-import type { Earth } from "dde-earth";
+import type { Earth } from "@/utils/dde-earth";
 import type { TIFFLayerItem } from "./TIFFLayerItem";
 
 export class TIFFLayerLoader extends BasePlugin {

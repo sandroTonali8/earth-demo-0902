@@ -1,4 +1,4 @@
-import { generateUUID } from "dde-earth";
+import { generateUUID } from "@/utils/dde-earth";
 
 import { PaleoclimateLayers, PaleogeographyLayers } from "./layers";
 

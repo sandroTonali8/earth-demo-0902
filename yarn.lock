@@ -353,20 +353,20 @@
     "@cesium/engine" "^3.0.2"
     nosleep.js "^0.12.0"
 
-"@dde-earth/plugin-tiff-loader@^1.0.4":
-  version "1.0.4"
-  resolved "https://registry.npmmirror.com/@dde-earth/plugin-tiff-loader/-/plugin-tiff-loader-1.0.4.tgz#fa8d27a0983eb15b055555acb3d703a73b8a5492"
-  integrity sha512-592+EniCYXH88kNJMy4TksVrXbSHPMl6J4SlP6KMine8Y8JeGWFJR/lnLVDiQnkMntQO9mOKBrakszDk44xRvw==
+"@dde-earth/plugin-tiff-loader@^1.0.5":
+  version "1.0.5"
+  resolved "https://registry.npmjs.org/@dde-earth/plugin-tiff-loader/-/plugin-tiff-loader-1.0.5.tgz#437e9eea7a20fbf16e2bcb60baed1458f91c50b1"
+  integrity sha512-0rIOzrfpN9ivn/LXyn0yZrjd+Rv1E+rXTpkPh8cdtlxphMkOLRJR4gFXgjFmZKxuM0OEDF5IE+zC7Kfi7YxZPw==
   dependencies:
-    dde-earth "^1.0.1"
+    dde-earth "^1.0.2"
     tiff-imagery-provider "^2.9.4"
 
-"@dde-earth/recommend-plugins@^1.0.2":
-  version "1.0.2"
-  resolved "https://registry.npmjs.org/@dde-earth/recommend-plugins/-/recommend-plugins-1.0.2.tgz#2006433de216ebf57f75dca3d4c9eaad0d8d31c3"
-  integrity sha512-MrcntkzauM+gvyzq/o7GbYAqPP5w66AtckFtSPXMgLDhb1QxKo1N88rBYSqoR3Ts0wNykjI4kIMgGecj70itcQ==
+"@dde-earth/recommend-plugins@^1.0.3":
+  version "1.0.3"
+  resolved "https://registry.npmjs.org/@dde-earth/recommend-plugins/-/recommend-plugins-1.0.3.tgz#de1c460236175b42a1c80a273d6c6ff1b33247fa"
+  integrity sha512-PtzmDPo49QYEgtEH/7B45TZNiQ4MipB+dQ4dgnHQYhUVeVde/DzhXiR/RUER+kaQ4EiCWRLZF6/H2rKQ5lAbAQ==
   dependencies:
-    dde-earth "^1.0.1"
+    dde-earth "^1.0.2"
 
 "@dnd-kit/accessibility@^3.0.0":
   version "3.0.1"
@@ -3295,10 +3295,10 @@ dayjs@^1.9.1:
   resolved "https://registry.npmmirror.com/dayjs/-/dayjs-1.11.10.tgz#68acea85317a6e164457d6d6947564029a6a16a0"
   integrity sha512-vjAczensTgRcqDERK0SR2XMwsF/tSvnvlv6VcF2GIhg6Sx4yOIt/irsr1RDJsKiIyBzJDpCoXiWWq28MqH2cnQ==
 
-dde-earth@^1.0.1:
-  version "1.0.1"
-  resolved "https://registry.npmjs.org/dde-earth/-/dde-earth-1.0.1.tgz#681330300c410ab17ea3d685e15a2a64a83a7691"
-  integrity sha512-SOGvbZbL+sCsWvI3+I7RGRgXWA8RNpZpH8lCp3WAMGCS1/+27R2fd1zyDRssRhH8ZIO816MHm8V6kYbWnsp5Lw==
+dde-earth@^1.0.2:
+  version "1.0.2"
+  resolved "https://registry.npmjs.org/dde-earth/-/dde-earth-1.0.2.tgz#76b9b1686756624fc758e6da8ad3f0401dbd3e4b"
+  integrity sha512-IR9xci5bCx3QiMahtURe9YbTmUZEYF0CnWUd4gFogrOjMtN3gJbkcZePUJ9DvhZUnqsxn6P5lrUG93MnnLKCpw==
 
 debug@2.6.9:
   version "2.6.9"

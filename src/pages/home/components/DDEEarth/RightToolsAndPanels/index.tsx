@@ -114,8 +114,8 @@ export default function RightToolsAndPanels() {
         {Tools.map((item) => {
           const active = queryParams[item.key] === "true";
           return (
-            <div key={item.key} className={clsx(bgClass)}>
-              <Tooltip content={item.name}>
+            <Tooltip key={item.key} content={item.name}>
+              <div className={clsx(bgClass)}>
                 <div
                   className={clsx(
                     "btn relative",
@@ -126,8 +126,8 @@ export default function RightToolsAndPanels() {
                 >
                   {item.icon}
                 </div>
-              </Tooltip>
-            </div>
+              </div>
+            </Tooltip>
           );
         })}
       </div>

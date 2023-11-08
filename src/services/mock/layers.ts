@@ -1,4 +1,4 @@
-import { generateUUID } from "dde-earth";
+import { generateUUID } from "@/utils/dde-earth";
 
 export const PaleogeographyLayers: API.Layer[] = [
   {

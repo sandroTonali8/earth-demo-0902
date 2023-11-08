@@ -1,10 +1,10 @@
 import { Cartesian3 } from "cesium";
 import { ZoomControl } from "cesium-extends";
-import { BasePlugin } from "dde-earth";
 
 import Compass from "../cesiumWidget/Compass";
+import { BasePlugin } from "../dde-earth";
 
-import type { Earth } from "dde-earth";
+import type { Earth } from "../dde-earth";
 
 export class Navigation extends BasePlugin {
   name = "Navigation";

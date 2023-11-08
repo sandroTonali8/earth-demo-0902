@@ -3,10 +3,10 @@ import { useEffect } from "react";
 
 import "./index.scss";
 
-import { generateUUID } from "dde-earth";
 import { useAtom } from "jotai";
 
 import { viewerAtom } from "@/globals/viewer";
+import { generateUUID } from "@/utils/dde-earth";
 
 type ViewerModeSwitchBtnProps = {
   style?: React.CSSProperties;
