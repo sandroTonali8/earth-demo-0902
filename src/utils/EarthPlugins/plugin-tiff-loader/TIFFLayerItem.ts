@@ -46,10 +46,11 @@ export class TIFFLayerItem extends LayerItem<
     return false;
   }
 
-  zoomTo() {
+  zoomTo(options: LayerItem.ZoomToOptions = {}) {
     if (this.instance) {
       this.earth.viewer.flyTo(this.instance, {
         duration: 1,
+        ...options,
       });
     }
   }
@@ -70,13 +71,13 @@ export class TIFFLayerItem extends LayerItem<
     }
   }
 
-  async render(options: TIFFLayerItem.RenderOptions) {
+  async render(options: TIFFLayerItem.RenderOptions, instance = this.instance) {
     if (
       Object.keys(options).some(
         (name) => !Object.keys(basicRenderOptions).includes(name),
       )
     ) {
-      if (this.instance) {
+      if (instance) {
         const newOptions = {
           ...this.data,
           renderOptions: {
@@ -89,11 +90,8 @@ export class TIFFLayerItem extends LayerItem<
           this.data.url,
           newOptions,
         );
-        const index = this.earth.viewer.imageryLayers.indexOf(this.instance);
-        const bool = this.earth.viewer.imageryLayers.remove(
-          this.instance,
-          true,
-        );
+        const index = this.earth.viewer.imageryLayers.indexOf(instance);
+        const bool = this.earth.viewer.imageryLayers.remove(instance, true);
         if (bool) {
           const layer = this.earth.viewer.imageryLayers.addImageryProvider(
             imageryProvider as any,
@@ -104,13 +102,14 @@ export class TIFFLayerItem extends LayerItem<
       }
     }
 
-    TIFFLayerItem.basicRender(this.instance, options);
+    TIFFLayerItem.basicRender(instance, options);
     this._renderOptions = {
       ...this._renderOptions,
       ...options,
     };
 
     this.earth.viewer.scene.requestRender();
+    return instance;
   }
 }
 

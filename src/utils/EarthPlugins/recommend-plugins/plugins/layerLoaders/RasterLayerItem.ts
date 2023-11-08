@@ -33,11 +33,14 @@ export abstract class RasterLayerItem<
     }
   }
 
-  render(options: RasterLayerItem.RenderOptions) {
-    if (this.instance) {
+  async render(
+    options: RasterLayerItem.RenderOptions,
+    instance = this.instance,
+  ) {
+    if (instance) {
       Object.entries(options).map(([name, value]) => {
-        if (Object.prototype.hasOwnProperty.call(this.instance, name)) {
-          (this.instance as any)[name] = value;
+        if (Object.prototype.hasOwnProperty.call(instance, name)) {
+          (instance as any)[name] = value;
         }
       });
     }
@@ -46,6 +49,7 @@ export abstract class RasterLayerItem<
       ...options,
     };
     this.earth.viewer.scene.requestRender();
+    return instance;
   }
 }
 

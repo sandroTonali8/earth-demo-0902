@@ -17,6 +17,7 @@ import { useAtom } from "jotai";
 
 import { addEarth, removeEarth } from "@/globals/earth";
 import { viewerAtom } from "@/globals/viewer";
+import { GeoJsonLayerLoader } from "@/utils/EarthPlugins/plugin-geojson-loader";
 import { TIFFLayerLoader } from "@/utils/EarthPlugins/plugin-tiff-loader";
 import {
   LayerLoaders,
@@ -55,6 +56,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     });
     earth.usePlugin(new LayerLoaders());
     earth.usePlugin(new TIFFLayerLoader());
+    earth.usePlugin(new GeoJsonLayerLoader());
     earth.usePlugin(new Navigation());
     earth.usePlugin(new LayerSwitcher());
     earth.usePlugin(new Subscriber());
@@ -64,6 +66,26 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
       type: "main",
       obj: earth,
     });
+    /* 
+    earth.addLayer({
+      method: "geojson",
+      url: "https://docs.mapbox.com/mapbox-gl-js/assets/earthquakes.geojson",
+      layerName: "geojson",
+      renderOptions: {
+        type: "point",
+        style: {
+          type: "single",
+          config: {
+            "circle-stroke-color": { r: 255, g: 255, b: 255, a: 1 },
+            "circle-stroke-width": 1,
+            opacity: 1,
+            "label-type": "vector",
+            color: "green",
+            "label-size": 10,
+          },
+        },
+      },
+    }); */
 
     // @ts-ignore
     earth.viewer._cesiumWidget._creditContainer.style.display = "none";

@@ -1,5 +1,6 @@
 import { generateUUID } from "../utils";
 
+import type { HeadingPitchRange } from "cesium";
 import type { Earth } from "./earth";
 import type { LayerManager } from "./layerManager";
 
@@ -39,7 +40,7 @@ export abstract class LayerItem<
   constructor(
     readonly earth: Earth,
     data: Lyr,
-    readonly options: LayerItem.Options,
+    readonly options: LayerItem.Options = {},
   ) {
     this.id = data.id ?? generateUUID();
     this.data = { ...data, id: this.id };
@@ -60,9 +61,12 @@ export abstract class LayerItem<
   }
 
   abstract init(data: Lyr): Promise<Instance>;
-  abstract zoomTo(): void;
+  abstract zoomTo(options?: LayerItem.ZoomToOptions): void;
   abstract remove(): boolean | Promise<boolean>;
-  abstract render(renderOptions: Lyr["renderOptions"]): void;
+  abstract render(
+    renderOptions: Lyr["renderOptions"],
+    instance?: Instance,
+  ): Promise<Instance | undefined>;
 
   destroy() {
     this.remove();
@@ -78,4 +82,10 @@ export namespace LayerItem {
   > {
     defaultRenderOptions: Lyr["renderOptions"];
   }
+
+  export type ZoomToOptions = {
+    duration?: number;
+    maximumHeight?: number;
+    offset?: HeadingPitchRange;
+  };
 }

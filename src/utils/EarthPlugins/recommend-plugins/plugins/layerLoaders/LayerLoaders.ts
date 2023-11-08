@@ -4,6 +4,7 @@ import { DefaultRenderOptions } from "./constant";
 
 import type { Earth, LayerManager } from "@/utils/dde-earth";
 import type { WMSLayerItem } from "./WMSLayerItem";
+import type { WMTSLayerItem } from "./WMTSLayerItem";
 
 export class LayerLoaders extends BasePlugin {
   readonly defaultRenderOptions: NonNullable<
@@ -28,6 +29,12 @@ export class LayerLoaders extends BasePlugin {
           defaultRenderOptions: this.defaultRenderOptions.wms,
         });
       },
+      wmts: async (earth: Earth, data: any) => {
+        const { WMTSLayerItem } = await import("./WMTSLayerItem");
+        return new WMTSLayerItem(earth, data, {
+          defaultRenderOptions: this.defaultRenderOptions.wmts,
+        });
+      },
     });
     return this;
   }
@@ -39,6 +46,7 @@ export namespace LayerLoaders {
   }
   export interface Loaders {
     wms: (earth: Earth, data: WMSLayerItem.Data) => Promise<WMSLayerItem>;
+    wmts: (earth: Earth, data: WMTSLayerItem.Data) => Promise<WMTSLayerItem>;
   }
 
   export type ExtractLoaderOptions<T extends Loaders> = {
@@ -51,5 +59,6 @@ export namespace LayerLoaders {
     Required<Options["defaultRenderOptions"]>
   > = {
     wms: DefaultRenderOptions.raster,
+    wmts: DefaultRenderOptions.raster,
   };
 }

@@ -287,7 +287,7 @@ export const useLayer = () => {
       return true;
     }
 
-    const newLayer: Layer.LayerItem = {
+    const newLayer: Layer.Layer = {
       ...layerItem.layer,
       renderOptions: options,
     };

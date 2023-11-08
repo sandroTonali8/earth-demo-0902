@@ -168,7 +168,7 @@ export namespace LayerManager {
     [K in keyof T]: {
       data: T[K] extends Loader<infer U, any> ? U : never;
       instance: T[K] extends Loader<any, infer V> ? V : any;
-      layerItem: T[K] extends Loader<any> ? ReturnType<T[K]> : any;
+      layerItem: T[K] extends Loader<any, any> ? ReturnType<T[K]> : any;
     };
   };
 
