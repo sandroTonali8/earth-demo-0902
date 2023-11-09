@@ -46,6 +46,7 @@
       "analysis": "分析",
       "app": "应用",
       "lineChart": "时间序列分析",
+      "baseMap": "底图设置",
       "layerSplit": "卷帘分析",
       "deepTimeGeo": "深时地质"
     },

@@ -1,5 +1,5 @@
 declare namespace API {
-  export type LayerMethod = "tiff" | "wms" | "tms";
+  export type LayerMethod = "tiff" | "wms" | "tms" | "wmts";
 
   export interface Layer {
     id: string;
@@ -12,6 +12,9 @@ declare namespace API {
     subjects?: string[];
     image?: string | null;
     renderOptions?: any;
+    srs?: string;
+    minimumLevel?: number;
+    maximumLevel?: number;
   }
 
   export interface DataSet {
@@ -23,5 +26,6 @@ declare namespace API {
     subjects?: string[];
     image?: string | null;
     layers: Layer[];
+    method: LayerMethod;
   }
 }

@@ -1,13 +1,14 @@
 import Analysis from "./Analysis.svg?react";
 import App from "./App.svg?react";
 import AreaMeasure from "./AreaMeasure.svg?react";
+import BaseMap from "./BaseMap.svg?react";
 import Close from "./Close.svg?react";
 import DistanceMeasure from "./DistanceMeasure.svg?react";
+import DoubleEarth from "./DoubleEarth.svg?react";
 import Drag from "./Drag.svg?react";
 import Earth from "./Earth.svg?react";
 import Globe from "./Globe.svg?react";
 import Layer from "./Layer.svg?react";
-import LayerSplit from "./LayerSplit.svg?react";
 import Line from "./Line.svg?react";
 import LineChart from "./LineChart.svg?react";
 import Measure from "./Measure.svg?react";
@@ -57,11 +58,12 @@ export default {
   App,
   Analysis,
   Layer,
-  LayerSplit,
+  BaseMap,
   LineChart,
   Tool,
   Drag,
   Swap,
   Close,
   Earth,
+  DoubleEarth,
 };

@@ -9,6 +9,7 @@ import useT from "@/hooks/use-t";
 
 import DataManager from "../DataManager";
 import DeepTimeGeo from "../DeepTimeGeo/index";
+import ProfileMap from "../ProfileMap/index";
 import TimeSeries from "../TimeSeries";
 import Panel from "./Panel";
 
@@ -46,9 +47,9 @@ export default function RightToolsAndPanels() {
       icon: <Icons.Analysis className="text-lg" />,
     },
     {
-      name: t("layerSplit"),
-      key: "layerSplit",
-      icon: <Icons.LayerSplit className="text-lg" />,
+      name: t("baseMap"),
+      key: "baseMap",
+      icon: <Icons.BaseMap className="text-lg" />,
     },
   ];
 
@@ -76,6 +77,14 @@ export default function RightToolsAndPanels() {
       icon: <Icons.Geo className="text-lg" />,
       component: <DeepTimeGeo />,
     },
+    // {暂时隐藏
+    //   name: "Profile map",
+    //   key: "profileMap",
+    //   noTitle: true,
+    //   position: "left",
+    //   icon: <Icons.Geo className="text-lg" />,
+    //   component: <ProfileMap />,
+    // },
   ];
 
   const onSwitchTool = (tool: string, open = true) => {
@@ -140,14 +149,13 @@ export default function RightToolsAndPanels() {
           {bigTools.map((item) => {
             const active = queryParams[item.key] === "true";
             return (
-              <div
-                key={item.key}
-                className={clsx(
-                  "rounded-[10px] border-[0.5px] border-white/20 box-border  !w-[78px]",
-                  active && "!border-1 !border-orange-400",
-                )}
-              >
-                <Tooltip content={item.name}>
+              <Tooltip key={item.key} content={item.name}>
+                <div
+                  className={clsx(
+                    "rounded-[10px] border-[0.5px] border-white/20 box-border !w-[78px]",
+                    active && "!border-1 !border-orange-400",
+                  )}
+                >
                   <div
                     className={clsx(
                       "relative cursor-pointer flex items-center p-1 w-full",
@@ -159,8 +167,8 @@ export default function RightToolsAndPanels() {
                       {item.name}
                     </div>
                   </div>
-                </Tooltip>
-              </div>
+                </div>
+              </Tooltip>
             );
           })}
         </div>
@@ -186,7 +194,10 @@ export default function RightToolsAndPanels() {
         const active = queryParams[item.key] === "true";
         if (!item.component) return null;
         const positions = {
-          left: "left-10 top-40",
+          left:
+            item.key == "profileMap"
+              ? "left-[50%] top-[50%] !translate-x-[-50%] !translate-y-[-50%] border border-[#545E60]"
+              : "left-10 top-40",
           default: "right-20 bottom-40",
         };
         const position = item?.position
