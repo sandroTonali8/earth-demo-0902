@@ -1,30 +1,19 @@
-import {
-  GeographicTilingScheme,
-  ImageryLayer,
-  UrlTemplateImageryProvider,
-} from "cesium";
 import { useEffect, useMemo } from "react";
-
-import { Navigation } from "@/utils/EarthPlugins/Navigation";
-import { Earth } from "@/utils/dde-earth";
 
 import type { PropsWithChildren } from "react";
 
 import "./styles/index.scss";
 
 import useUrlState from "@ahooksjs/use-url-state";
+import clsx from "clsx";
 import { useAtom } from "jotai";
 
 import { addEarth, removeEarth } from "@/globals/earth";
 import { viewerAtom } from "@/globals/viewer";
-import { GeoJsonLayerLoader } from "@/utils/EarthPlugins/plugin-geojson-loader";
-import { TIFFLayerLoader } from "@/utils/EarthPlugins/plugin-tiff-loader";
-import {
-  LayerLoaders,
-  LayerSwitcher,
-  Subscriber,
-} from "@/utils/EarthPlugins/recommend-plugins";
+import { Navigation } from "@/utils/EarthPlugins/Navigation";
+import { createEarth } from "@/utils/createEarth";
 
+import DoubleEarth from "./DoubleEarth";
 import LoopBar from "./LoopBar";
 import MeasureTool from "./MeasureTool";
 import RightToolsAndPanels from "./RightToolsAndPanels";
@@ -42,52 +31,52 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     [queryParams],
   );
 
+  const doubleEarth = useMemo(() => {
+    return queryParams.double === "true";
+  }, [queryParams]);
+
   useEffect(() => {
-    const earth = new Earth("earth", {
-      baseLayer: new ImageryLayer(
-        new UrlTemplateImageryProvider({
-          url: "https://deep-time.org/tms/Scotese2018/04326/{z}/{x}/{reverseY}.png",
-          tilingScheme: new GeographicTilingScheme(),
-          maximumLevel: 3,
-        }),
-        {},
-      ),
-      backgroundColor: "#2B2D31",
-    });
-    earth.usePlugin(new LayerLoaders());
-    earth.usePlugin(new TIFFLayerLoader());
-    earth.usePlugin(new GeoJsonLayerLoader());
+    const earth = createEarth("mainEarth");
     earth.usePlugin(new Navigation());
-    earth.usePlugin(new LayerSwitcher());
-    earth.usePlugin(new Subscriber());
 
     addEarth({
-      name: "main",
+      name: "mainEarth",
       type: "main",
       obj: earth,
     });
 
-    // @ts-ignore
-    earth.viewer._cesiumWidget._creditContainer.style.display = "none";
     setViewer(earth.viewer);
 
     return () => {
-      removeEarth("main");
+      removeEarth("mainEarth");
     };
   }, []);
 
   return (
     <div className="w-full h-full relative" id="earth">
-      <RightToolsAndPanels />
-      <div className="absolute right-5 bottom-[110px] z-10">
-        {viewer && (
-          <div className="right-tools rounded-[20px] bg-component-background flex flex-col gap-2 px-1 py-3 border-[0.5px] border-white/20">
-            <ViewerModeSwitchBtn />
-            <MeasureTool />
-          </div>
+      <div
+        className={clsx(
+          "absolute w-full h-full overflow-hidden",
+          doubleEarth && "grid grid-cols-2",
         )}
+      >
+        <div id="mainEarth" className="relative w-full h-full">
+          <div className="absolute right-5 bottom-[110px] z-10">
+            {viewer && (
+              <div className="right-tools rounded-[20px] bg-component-background flex flex-col gap-2 px-1 py-3 border-[0.5px] border-white/20">
+                <ViewerModeSwitchBtn />
+                <MeasureTool />
+              </div>
+            )}
+            {viewer && <SelectionIndicator pos={NumPos} />}
+          </div>
+        </div>
+        <DoubleEarth
+          className={clsx("relative w-full h-full", !doubleEarth && "hidden")}
+        ></DoubleEarth>
       </div>
-      {viewer && <SelectionIndicator pos={NumPos} />}
+      <RightToolsAndPanels />
+
       <LoopBar />
       {children}
     </div>
