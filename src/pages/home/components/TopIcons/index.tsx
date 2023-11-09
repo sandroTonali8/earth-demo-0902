@@ -1,11 +1,36 @@
+import useUrlState from "@ahooksjs/use-url-state";
+
 import Icons from "@/components/Icons";
 import { LangSwitcher } from "@/components/LangSwitcher";
 import useT from "@/hooks/use-t";
 
+import type { ReactNode } from "react";
+
 export default function TopIcons() {
   const t = useT("header");
+  const [params, setParams] = useUrlState();
 
-  const IconList = [
+  const IconList: {
+    key: string;
+    icon: ReactNode;
+    name?: string;
+    onClick?: () => void;
+  }[] = [
+    {
+      key: "double",
+      icon: <Icons.DoubleEarth className="text-lg m-2" />,
+      onClick: () => {
+        if (params["double"] == "true") {
+          setParams({
+            double: undefined,
+          });
+        } else {
+          setParams({
+            double: true,
+          });
+        }
+      },
+    },
     {
       key: "search",
       icon: <Icons.Search className="text-lg m-2" />,

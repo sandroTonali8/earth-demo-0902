@@ -3,6 +3,7 @@ import App from "./App.svg?react";
 import AreaMeasure from "./AreaMeasure.svg?react";
 import Close from "./Close.svg?react";
 import DistanceMeasure from "./DistanceMeasure.svg?react";
+import DoubleEarth from "./DoubleEarth.svg?react";
 import Drag from "./Drag.svg?react";
 import Earth from "./Earth.svg?react";
 import Globe from "./Globe.svg?react";
@@ -64,4 +65,5 @@ export default {
   Swap,
   Close,
   Earth,
+  DoubleEarth,
 };
