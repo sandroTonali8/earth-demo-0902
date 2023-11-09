@@ -43,7 +43,7 @@ export default function Home() {
         expandedStyle={{ height: 134 }}
         unExpandedStyle={{ height: 0 }}
         position={"top"}
-        defaultOpen={false}
+        defaultOpen={true}
       >
         <TopGeotime />
       </ScalablePanel>
@@ -67,6 +67,7 @@ export default function Home() {
         unExpandedStyle={{ height: 0 }}
         position={"bottom"}
         className="!fixed bottom-0 left-0 right-0 my-0 mx-auto w-[calc(100%-700px)]"
+        defaultOpen={false}
       >
         <LineChart />
       </ScalablePanel>
