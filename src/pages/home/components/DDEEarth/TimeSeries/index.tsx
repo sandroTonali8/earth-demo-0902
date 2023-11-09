@@ -11,7 +11,7 @@ import { CartesiantoLonlat } from "@/utils/map";
 
 import SeriesCharts from "./SeriesChart";
 
-import type { Subscriber } from "@dde-earth/recommend-plugins";
+import type { Subscriber } from "@/utils/EarthPlugins/recommend-plugins";
 
 const TimeSeries = () => {
   const [viewer] = useAtom(viewerAtom);
@@ -95,10 +95,12 @@ const TimeSeries = () => {
           }}
           value={selectedDataSet?.id}
           style={{ width: "90%" }}
-          optionList={dataSet.map((item) => ({
-            label: item.name,
-            value: item.id,
-          }))}
+          optionList={dataSet
+            .filter((item) => item.method === "tiff")
+            .map((item) => ({
+              label: item.name,
+              value: item.id,
+            }))}
         />
         <span className="text-base">从地图上选点</span>
         <div className="flex gap-2">

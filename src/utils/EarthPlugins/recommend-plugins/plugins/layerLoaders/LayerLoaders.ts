@@ -3,6 +3,7 @@ import { BasePlugin, deepMerge } from "@/utils/dde-earth";
 import { DefaultRenderOptions } from "./constant";
 
 import type { Earth, LayerManager } from "@/utils/dde-earth";
+import type { TMSLayerItem } from "./TMSLayerItem";
 import type { WMSLayerItem } from "./WMSLayerItem";
 import type { WMTSLayerItem } from "./WMTSLayerItem";
 
@@ -35,6 +36,12 @@ export class LayerLoaders extends BasePlugin {
           defaultRenderOptions: this.defaultRenderOptions.wmts,
         });
       },
+      tms: async (earth: Earth, data: any) => {
+        const { TMSLayerItem } = await import("./TMSLayerItem");
+        return new TMSLayerItem(earth, data, {
+          defaultRenderOptions: this.defaultRenderOptions.tms,
+        });
+      },
     });
     return this;
   }
@@ -47,6 +54,7 @@ export namespace LayerLoaders {
   export interface Loaders {
     wms: (earth: Earth, data: WMSLayerItem.Data) => Promise<WMSLayerItem>;
     wmts: (earth: Earth, data: WMTSLayerItem.Data) => Promise<WMTSLayerItem>;
+    tms: (earth: Earth, data: TMSLayerItem.Data) => Promise<TMSLayerItem>;
   }
 
   export type ExtractLoaderOptions<T extends Loaders> = {
@@ -60,5 +68,6 @@ export namespace LayerLoaders {
   > = {
     wms: DefaultRenderOptions.raster,
     wmts: DefaultRenderOptions.raster,
+    tms: DefaultRenderOptions.raster,
   };
 }

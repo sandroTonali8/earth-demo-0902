@@ -3,7 +3,7 @@ import Icons from "@/components/Icons";
 const subjectList = [
   {
     name: "Paleogeography",
-    number: 109,
+    number: 218,
     icon: (props: any) => <Icons.SubjectIcon1 {...props} />,
   },
   {

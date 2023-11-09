@@ -1,9 +1,14 @@
+import {
+  GeographicTilingScheme,
+  type ImageryLayer,
+  WebMercatorTilingScheme,
+} from "cesium";
+
 import { LayerItem } from "@/utils/dde-earth";
 
 import { DefaultRenderOptions } from "./constant";
 
 import type { LayerManager } from "@/utils/dde-earth";
-import type { ImageryLayer } from "cesium";
 
 export abstract class RasterLayerItem<
   Data extends LayerManager.BaseLayer,
@@ -33,6 +38,20 @@ export abstract class RasterLayerItem<
     }
   }
 
+  handleData<T extends RasterLayerItem.Data>(data: T) {
+    const { srs } = data;
+    let tilingScheme = new WebMercatorTilingScheme();
+
+    if (srs && /4326|4490/.test(srs)) {
+      tilingScheme = new GeographicTilingScheme();
+    }
+
+    return {
+      ...data,
+      tilingScheme,
+    };
+  }
+
   async render(
     options: RasterLayerItem.RenderOptions,
     instance = this.instance,
@@ -55,6 +74,13 @@ export abstract class RasterLayerItem<
 
 export namespace RasterLayerItem {
   export type Instance = ImageryLayer;
+
+  export type Data<
+    Method = any,
+    Render extends Record<string, any> = any,
+  > = LayerManager.BaseLayer<Method, Render> & {
+    srs?: string;
+  };
 
   export interface RenderOptions {
     alpha?: number;
