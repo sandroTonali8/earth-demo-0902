@@ -89,8 +89,6 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
     } else if (mode === "default") {
       onChange(defaultStyle);
     } else if (mode === "multi") {
-      console.log("onChange");
-
       const multiValue = JSON.parse(
         JSON.stringify({ ...multi, noData: undefined }),
       );

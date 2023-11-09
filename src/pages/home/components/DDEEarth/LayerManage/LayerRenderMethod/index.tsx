@@ -6,6 +6,7 @@ import { useLayer } from "@/hooks/use-layer";
 
 import styles from "../index.module.scss";
 
+import { GeoJsonRenderFormItem } from "./GeoJsonRenderMethods";
 import { RasterRenderFormItem } from "./RasterRenderMethods";
 import { TIFFRenderFormItem } from "./TIFFRenderMethods";
 
@@ -57,12 +58,28 @@ const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
               }}
             />
           )}
-          <RasterRenderFormItem
-            initValue={renderOptions}
-            field="raster"
-            noLabel
-            onChange={(values, changedValues) => onValuesChange(changedValues)}
-          />
+          {method === "geojson" && (
+            <GeoJsonRenderFormItem
+              geoType={layerItem.layer.renderOptions?.type}
+              initValue={renderOptions}
+              field="geojson"
+              noLabel
+              onChange={(values) => {
+                onValuesChange(values);
+              }}
+              layer={layerItem.layer}
+            />
+          )}
+          {["tiff"].indexOf(method) > -1 && (
+            <RasterRenderFormItem
+              initValue={renderOptions}
+              field="raster"
+              noLabel
+              onChange={(values, changedValues) =>
+                onValuesChange(changedValues)
+              }
+            />
+          )}
         </Form>
       </div>
     </Spin>
