@@ -143,20 +143,19 @@ export default function RightToolsAndPanels() {
               <div
                 key={item.key}
                 className={clsx(
-                  bgClass,
-                  "rounded-[10px]",
-                  active && "border-2 border-orange-400",
+                  "rounded-[10px] border-[0.5px] border-white/20 box-border  !w-[78px]",
+                  active && "!border-1 !border-orange-400",
                 )}
               >
                 <Tooltip content={item.name}>
                   <div
                     className={clsx(
-                      "relative cursor-pointer flex items-center pl-1 pr-2 py-1 !w-[78px]",
+                      "relative cursor-pointer flex items-center p-1 w-full",
                     )}
                     onClick={() => onSwitchTool(item.key, !active)}
                   >
                     <div className="w-[30px] h-[30px]">{item.icon}</div>
-                    <div className="text-white text-end line-clamp-2">
+                    <div className="text-white text-center line-clamp-2">
                       {item.name}
                     </div>
                   </div>
