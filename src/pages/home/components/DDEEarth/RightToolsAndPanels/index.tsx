@@ -77,14 +77,14 @@ export default function RightToolsAndPanels() {
       icon: <Icons.Geo className="text-lg" />,
       component: <DeepTimeGeo />,
     },
-    {
-      name: "Profile map",
-      key: "profileMap",
-      noTitle: true,
-      position: "left",
-      icon: <Icons.Geo className="text-lg" />,
-      component: <ProfileMap />,
-    },
+    // {暂时隐藏
+    //   name: "Profile map",
+    //   key: "profileMap",
+    //   noTitle: true,
+    //   position: "left",
+    //   icon: <Icons.Geo className="text-lg" />,
+    //   component: <ProfileMap />,
+    // },
   ];
 
   const onSwitchTool = (tool: string, open = true) => {

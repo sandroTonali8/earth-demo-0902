@@ -14,19 +14,6 @@ export default function LineChart() {
       tooltip: {
         trigger: "axis",
       },
-      legend: {
-        data: ["Modeling1", "Modeling2", "Modeling3"],
-        bottom: "-12",
-        left: 15,
-        icon: "rect",
-        padding: 15,
-        itemGap: 30,
-        textStyle: {
-          color: "rgba(255, 255, 255, 0.60)",
-          fontSize: "12px",
-          fontWeight: 400,
-        },
-      },
       grid: {
         left: 0,
         right: 0,
@@ -36,6 +23,13 @@ export default function LineChart() {
       xAxis: {
         type: "category",
         data: [
+          "",
+          "700ma",
+          "650ma",
+          "600ma",
+          "550ma",
+          "500ma",
+          "450ma",
           "400ma",
           "350ma",
           "300ma",
@@ -85,50 +79,47 @@ export default function LineChart() {
       },
       series: [
         {
-          name: "Modeling1",
-          type: "line",
-          color: "#18A0FB",
-          symbol: "none",
-          data: [320, 132, 501, 434, 790, 330, 610, 150, 500],
-          large: true,
-          itemStyle: {
-            normal: {
-              lineStyle: {
-                width: 1,
-              },
-            },
-          },
+          name: "Modeling",
+          type: "bar",
+          color: "#48CDFD",
+          barGap: "50",
+          barWidth: "20",
+          barCategoryGap: "50",
+          data: [
+            0, 600, 400, 260, 126, 520, 210, 320, 132, 501, 434, 790, 330, 610,
+            150, 500,
+          ],
         },
-        {
-          name: "Modeling2",
-          color: "#FFED47",
-          type: "line",
-          symbol: "none",
-          data: [520, 232, 701, 154, 290, 630, 120, 520, 460],
-          large: true,
-          itemStyle: {
-            normal: {
-              lineStyle: {
-                width: 1,
-              },
-            },
-          },
-        },
-        {
-          name: "Modeling3",
-          color: "#30FF8F",
-          type: "line",
-          symbol: "none",
-          data: [150, 432, 201, 334, 590, 800, 410, 260, 370],
-          large: true,
-          itemStyle: {
-            normal: {
-              lineStyle: {
-                width: 1,
-              },
-            },
-          },
-        },
+        // {
+        //   name: "Modeling2",
+        //   color: "#FFED47",
+        //   type: "bar",
+        //   symbol: "none",
+        //   data: [520, 232, 701, 154, 290, 630, 120, 520, 460],
+        //   large: true,
+        //   itemStyle: {
+        //     normal: {
+        //       lineStyle: {
+        //         width: 1,
+        //       },
+        //     },
+        //   },
+        // },
+        // {
+        //   name: "Modeling3",
+        //   color: "#30FF8F",
+        //   type: "bar",
+        //   symbol: "none",
+        //   data: [150, 432, 201, 334, 590, 800, 410, 260, 370],
+        //   large: true,
+        //   itemStyle: {
+        //     normal: {
+        //       lineStyle: {
+        //         width: 1,
+        //       },
+        //     },
+        //   },
+        // },
       ],
     };
     return options;
