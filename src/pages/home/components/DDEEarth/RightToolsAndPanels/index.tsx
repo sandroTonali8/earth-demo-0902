@@ -42,11 +42,6 @@ export default function RightToolsAndPanels() {
       icon: <Icons.Tool className="text-lg" />,
     },
     {
-      name: t("analysis"),
-      key: "analysis",
-      icon: <Icons.Analysis className="text-lg" />,
-    },
-    {
       name: t("baseMap"),
       key: "baseMap",
       icon: <Icons.BaseMap className="text-lg" />,
@@ -60,11 +55,6 @@ export default function RightToolsAndPanels() {
       icon: <Icons.LineChart className="text-lg" />,
       component: <TimeSeries />,
       relates: ["dataset", "lon", "lat"],
-    },
-    {
-      name: t("app"),
-      key: "app",
-      icon: <Icons.App className="text-lg" />,
     },
   ];
 

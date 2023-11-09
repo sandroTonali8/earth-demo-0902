@@ -19,18 +19,17 @@ export default function LineChart() {
   };
 
   const subData = {
-    Paleoclimate: [
+    Paleogeography: [
       0, 600, 400, 260, 126, 520, 210, 320, 132, 501, 434, 790, 330, 610, 150,
       500,
     ],
-    Paleogeography: [
+    Paleoclimate: [
       0, 781, 228, 563, 127, 338, 601, 786, 140, 433, 331, 227, 234, 491, 778,
       187,
     ],
   };
 
   const ChartOptions = useMemo(() => {
-    console.log(subName);
     const options = {
       backgroundColor: "rgba(255, 255, 255, 0)",
       tooltip: {
