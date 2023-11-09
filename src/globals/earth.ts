@@ -28,6 +28,10 @@ export const addEarth = (mapObjItem: MapObjType) => {
   return true;
 };
 
+export function getEarth(name: string) {
+  return MapObjs.get(name);
+}
+
 export const removeEarth = (name: string) => {
   const mapObj = MapObjs.get(name);
   mapObj?.destroy();

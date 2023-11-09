@@ -46,6 +46,7 @@
       "layer": "Layer Manager",
       "analysis": "Analysis",
       "app": "Applications",
+      "baseMap": "Base map settings",
       "lineChart": "Time series analysis",
       "layerSplit": "Layer split",
       "deepTimeGeo": "Deep time geology"
