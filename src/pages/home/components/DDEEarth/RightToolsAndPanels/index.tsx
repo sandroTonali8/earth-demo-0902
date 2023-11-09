@@ -6,10 +6,10 @@ import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
 import Tooltip from "@/components/Tooltip";
 import useT from "@/hooks/use-t";
+import { cn } from "@/utils/shadcn";
 
 import DataManager from "../DataManager";
 import DeepTimeGeo from "../DeepTimeGeo/index";
-import ProfileMap from "../ProfileMap/index";
 import TimeSeries from "../TimeSeries";
 import Panel from "./Panel";
 
@@ -151,9 +151,9 @@ export default function RightToolsAndPanels() {
             return (
               <Tooltip key={item.key} content={item.name}>
                 <div
-                  className={clsx(
-                    "rounded-[10px] border-[0.5px] border-white/20 box-border !w-[78px]",
-                    active && "!border-1 !border-orange-400",
+                  className={cn(
+                    "rounded-[10px] border-2 bg-component-background border-white/20 box-border !w-[78px]",
+                    active && "border-orange-400",
                   )}
                 >
                   <div

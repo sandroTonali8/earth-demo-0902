@@ -63,7 +63,6 @@ export default class SyncViewer {
     );
     // Given the pixel in the center, get the world position
     const worldPosition = viewer.scene.camera.pickEllipsoid(viewCenter);
-
     return {
       worldPosition,
       height: camera.positionCartographic.height,
@@ -77,7 +76,7 @@ export default class SyncViewer {
   }
 
   private leftChangeEvent = () => {
-    if (this._currentOperation === "left" && this.synchronous) {
+    if (this.synchronous) {
       const viewPoint = this.getViewPoint(this._leftViewer);
       if (
         this._leftViewer.scene.mode !== SceneMode.SCENE3D &&

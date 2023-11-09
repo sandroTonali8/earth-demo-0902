@@ -16,17 +16,17 @@ export default function TopIcons() {
         key: "double",
         icon: <Icons.DoubleEarth className="text-lg m-2" />,
         onClick: () => {
-          if (params["double"] == "true") {
+          if (params["double"] == "false") {
             setParams({
               double: undefined,
             });
           } else {
             setParams({
-              double: "true",
+              double: "false",
             });
           }
         },
-        active: params["double"] == "true",
+        active: params["double"] == undefined,
       },
       {
         key: "search",

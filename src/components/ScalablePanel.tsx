@@ -27,7 +27,7 @@ export default function ScalablePanel({
   needControlType,
 }: PropsWithChildren<ScalablePanelProps>) {
   const [isExpanded, setIsExpanded] = useState(defaultOpen);
-  const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
+  const [queryParams] = useUrlState<Record<string, any>>({});
 
   useEffect(() => {
     if (
@@ -77,7 +77,7 @@ export default function ScalablePanel({
       style={isExpanded ? expandedStyle : unExpandedStyle}
     >
       <button
-        className={`absolute ${getPanelPositionClasses()} z-10 bg-slate-800/80 flex items-center justify-center`}
+        className={`absolute ${getPanelPositionClasses()} z-10 bg-slate-800/80 flex items-center justify-center hover:bg-primary/80 transition-all`}
         onClick={togglePanel}
       >
         <div
