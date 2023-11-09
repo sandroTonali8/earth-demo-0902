@@ -9,6 +9,7 @@ import useT from "@/hooks/use-t";
 
 import DataManager from "../DataManager";
 import DeepTimeGeo from "../DeepTimeGeo/index";
+import ProfileMap from "../ProfileMap/index";
 import TimeSeries from "../TimeSeries";
 import Panel from "./Panel";
 
@@ -75,6 +76,14 @@ export default function RightToolsAndPanels() {
       position: "left",
       icon: <Icons.Geo className="text-lg" />,
       component: <DeepTimeGeo />,
+    },
+    {
+      name: "Profile map",
+      key: "profileMap",
+      noTitle: true,
+      position: "left",
+      icon: <Icons.Geo className="text-lg" />,
+      component: <ProfileMap />,
     },
   ];
 
@@ -186,7 +195,10 @@ export default function RightToolsAndPanels() {
         const active = queryParams[item.key] === "true";
         if (!item.component) return null;
         const positions = {
-          left: "left-10 top-40",
+          left:
+            item.key == "profileMap"
+              ? "left-[50%] top-[50%] !translate-x-[-50%] !translate-y-[-50%] border border-[#545E60]"
+              : "left-10 top-40",
           default: "right-20 bottom-40",
         };
         const position = item?.position
