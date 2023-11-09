@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 import ScalablePanel from "@/components/ScalablePanel";
 import TopGeotime from "@/components/TopGeotime";
 import { useDataSet } from "@/hooks/use-dataset";
@@ -11,6 +13,29 @@ import TopIcons from "./components/TopIcons";
 export default function Home() {
   const { allLayers } = useLayer();
   const { dataSet } = useDataSet();
+  // const { allLayers, moveLayer, addLayer } = useLayer();
+
+  // useEffect(() => {
+  //   addLayer({
+  //     method: "geojson",
+  //     url: "https://docs.mapbox.com/mapbox-gl-js/assets/earthquakes.geojson",
+  //     layerName: "geojson",
+  //     renderOptions: {
+  //       type: "point",
+  //       style: {
+  //         type: "single",
+  //         config: {
+  //           "circle-stroke-color": { r: 255, g: 255, b: 255, a: 1 },
+  //           "circle-stroke-width": 1,
+  //           opacity: 1,
+  //           "label-type": "vector",
+  //           color: "green",
+  //           "label-size": 10,
+  //         },
+  //       },
+  //     },
+  //   })
+  //  }, [])
 
   return (
     <div className="w-screen h-screen overflow-hidden flex flex-col">
