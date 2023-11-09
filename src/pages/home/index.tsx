@@ -62,16 +62,14 @@ export default function Home() {
           </ScalablePanel>
         </DDEEarth>
       </div>
-      {allLayers.length === 0 && dataSet.length === 0 && (
-        <ScalablePanel
-          expandedStyle={{ height: 200 }}
-          unExpandedStyle={{ height: 0 }}
-          position={"bottom"}
-          className="!fixed bottom-0 left-0 right-0 my-0 mx-auto w-[calc(100%-700px)]"
-        >
-          <LineChart />
-        </ScalablePanel>
-      )}
+      <ScalablePanel
+        expandedStyle={{ height: 200 }}
+        unExpandedStyle={{ height: 0 }}
+        position={"bottom"}
+        className="!fixed bottom-0 left-0 right-0 my-0 mx-auto w-[calc(100%-700px)]"
+      >
+        <LineChart />
+      </ScalablePanel>
     </div>
   );
 }
