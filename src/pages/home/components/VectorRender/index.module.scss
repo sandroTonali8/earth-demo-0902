@@ -1,0 +1,46 @@
+.vector-render {
+  .mode-select {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 100px);
+    .render-type-item {
+      position: relative;
+      display: inline-block;
+      margin-right: 9px;
+      margin-bottom: 8px;
+      margin-left: 9px;
+      text-align: center;
+      .mode-pic {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto;
+        background-size: 60px 60px;
+        border-radius: 3px;
+        box-shadow: 0 0 2px 0 #00000021, 0 2px 4px 0 #779cdd1a;
+        cursor: pointer;
+        transition: all ease 0.3s;
+      }
+      .active {
+        box-shadow: 0 0 0 2px #5182e326, inset 0 0 0 2px rgba(252,76,2,0.25);
+      }
+      p {
+        margin-top: 4px;
+        margin-bottom: 0;
+        font-size: 10px;
+      }
+    }
+    .disable {
+      opacity: 0.66;
+      filter: grayscale(100%);
+      .mode-pic {
+        cursor: not-allowed;
+      }
+    }
+  }
+  .render-content {
+    position: relative;
+    width: 100%;
+    .option-item {
+      position: relative;
+    }
+  }
+}

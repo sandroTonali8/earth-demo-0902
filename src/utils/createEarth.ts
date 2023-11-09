@@ -4,7 +4,7 @@ import {
   UrlTemplateImageryProvider,
 } from "cesium";
 
-import { Navigation } from "./EarthPlugins/Navigation";
+import { Navigator } from "./EarthPlugins/Navigator";
 import { GeoJsonLayerLoader } from "./EarthPlugins/plugin-geojson-loader";
 import { TIFFLayerLoader } from "./EarthPlugins/plugin-tiff-loader";
 import {
@@ -19,15 +19,8 @@ export function createEarth(
   options?: Earth.EarthOptions,
 ) {
   const earth = new Earth(container, {
-    baseLayer: new ImageryLayer(
-      new UrlTemplateImageryProvider({
-        url: "https://deep-time.org/tms/Scotese2018/04326/{z}/{x}/{reverseY}.png",
-        tilingScheme: new GeographicTilingScheme(),
-        maximumLevel: 3,
-      }),
-      {},
-    ),
     backgroundColor: "#2B2D31",
+    defaultViewPort: [116.3, 39.9, 10000000],
     ...options,
   });
   earth.usePlugin(new LayerLoaders());

@@ -5,12 +5,17 @@ import type { PropsWithChildren } from "react";
 import "./styles/index.scss";
 
 import useUrlState from "@ahooksjs/use-url-state";
+import {
+  GeographicTilingScheme,
+  ImageryLayer,
+  UrlTemplateImageryProvider,
+} from "cesium";
 import clsx from "clsx";
 import { useAtom } from "jotai";
 
 import { addEarth, removeEarth } from "@/globals/earth";
 import { viewerAtom } from "@/globals/viewer";
-import { Navigation } from "@/utils/EarthPlugins/Navigation";
+import { Navigator } from "@/utils/EarthPlugins/Navigator";
 import { createEarth } from "@/utils/createEarth";
 
 import DoubleEarth from "./DoubleEarth";
@@ -32,12 +37,31 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   );
 
   const doubleEarth = useMemo(() => {
-    return queryParams.double === "true";
+    return !(queryParams.double === "false");
   }, [queryParams]);
 
   useEffect(() => {
-    const earth = createEarth("mainEarth");
-    earth.usePlugin(new Navigation());
+    const earth = createEarth("mainEarth", {
+      baseLayer: new ImageryLayer(
+        new UrlTemplateImageryProvider({
+          url: "https://deep-time.org/tms/Scotese2018/04326/{z}/{x}/{reverseY}.png",
+          tilingScheme: new GeographicTilingScheme(),
+          maximumLevel: 3,
+        }),
+        {},
+      ),
+    });
+    const container = document.getElementById("earth");
+    if (container) {
+      earth.usePlugin(new Navigator(), {
+        zoomControl: {
+          container,
+        },
+        compass: {
+          container,
+        },
+      });
+    }
 
     addEarth({
       name: "mainEarth",

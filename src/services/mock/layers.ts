@@ -2342,7 +2342,7 @@ export const PaleoclimateLayers: API.Layer[] = Array.from(
   (_, index) => index,
 ).map((index) => {
   return {
-    id: generateUUID(),
+    id: `paleo_${index}`,
     layerName: `ts-a_${index}`,
     tags: "paleoclimate modeling, Phanerozoic, precipitation",
     desc: " One of 55 snapshot simulations for the past 540 million years, with a 10-million-year interval, which is the global distributions of monthly precipitation, with a nominal 1° horizontal resolution of 0.9375° × 1.25° in latitude and longitude.",
