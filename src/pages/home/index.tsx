@@ -42,7 +42,7 @@ export default function Home() {
           expandedStyle={{ height: 200 }}
           unExpandedStyle={{ height: 0 }}
           position={"bottom"}
-          className="!fixed bottom-0 left-0 right-0  my-0 mx-auto w-[76%]"
+          className="!fixed bottom-0 left-0 right-0 my-0 mx-auto w-[calc(100%-700px)]"
         >
           <LineChart />
         </ScalablePanel>
