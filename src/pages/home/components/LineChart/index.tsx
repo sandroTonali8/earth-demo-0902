@@ -1,14 +1,36 @@
 import ReactECharts from "echarts-for-react";
+import { useAtom } from "jotai";
 import { useEffect, useMemo } from "react";
 
 import Icons from "@/components/Icons";
+import { subjectAtom } from "@/globals/subject";
 import useT from "@/hooks/use-t";
 
 export default function LineChart() {
-  useEffect(() => {}, []);
+  const [subject, setSubject] = useAtom(subjectAtom);
+  const { name: subName } = subject;
+
+  useEffect(() => {}, [subName]);
   const t = useT("lineChart");
 
+  type subData = {
+    Paleoclimate: number[];
+    Paleogeography: number[];
+  };
+
+  const subData = {
+    Paleoclimate: [
+      0, 600, 400, 260, 126, 520, 210, 320, 132, 501, 434, 790, 330, 610, 150,
+      500,
+    ],
+    Paleogeography: [
+      0, 781, 228, 563, 127, 338, 601, 786, 140, 433, 331, 227, 234, 491, 778,
+      187,
+    ],
+  };
+
   const ChartOptions = useMemo(() => {
+    console.log(subName);
     const options = {
       backgroundColor: "rgba(255, 255, 255, 0)",
       tooltip: {
@@ -85,7 +107,7 @@ export default function LineChart() {
           barGap: "50",
           barWidth: "20",
           barCategoryGap: "50",
-          data: [
+          data: subData[subName] || [
             0, 600, 400, 260, 126, 520, 210, 320, 132, 501, 434, 790, 330, 610,
             150, 500,
           ],
@@ -123,7 +145,7 @@ export default function LineChart() {
       ],
     };
     return options;
-  }, []);
+  }, [subName]);
 
   return (
     <div className="w-full linechart flex border border-[#56585B] rounded-t-sm overflow-hidden">

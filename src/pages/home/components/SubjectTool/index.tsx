@@ -1,9 +1,11 @@
 import { Tooltip } from "@douyinfe/semi-ui";
+import { useAtom } from "jotai";
 import { debounce } from "lodash";
 import { useState } from "react";
 
 import Icons from "@/components/Icons";
 import { Input } from "@/components/ui/input";
+import { subjectAtom } from "@/globals/subject";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
@@ -21,7 +23,9 @@ const SubjectTool = () => {
     setCurrentMode(currentMode === "list" ? "icon" : "list");
   };
 
+  const [, setSubject] = useAtom(subjectAtom);
   const liClick = (name: string | null) => {
+    setSubject({ name });
     setCurrentSubject(name === currentSubject ? null : name);
   };
 
