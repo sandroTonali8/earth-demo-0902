@@ -2,11 +2,11 @@ import { WebMapServiceImageryProvider } from "cesium";
 
 import { RasterLayerItem } from "./RasterLayerItem";
 
-import type { LayerManager } from "@/utils/dde-earth";
-
 export class WMSLayerItem extends RasterLayerItem<WMSLayerItem.Data> {
   async init(data: WMSLayerItem.Data) {
-    const imageryProvider = new WebMapServiceImageryProvider(data);
+    const imageryProvider = new WebMapServiceImageryProvider(
+      this.handleData(data),
+    );
     const layer =
       this.earth.viewer.imageryLayers.addImageryProvider(imageryProvider);
     return layer;
@@ -18,6 +18,6 @@ export namespace WMSLayerItem {
 
   export type RenderOptions = RasterLayerItem.RenderOptions;
 
-  export type Data = LayerManager.BaseLayer<Method, RenderOptions> &
+  export type Data = RasterLayerItem.Data<Method, RenderOptions> &
     WebMapServiceImageryProvider.ConstructorOptions;
 }

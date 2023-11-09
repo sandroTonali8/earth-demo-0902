@@ -10,7 +10,7 @@ import { RasterRenderFormItem } from "./RasterRenderMethods";
 import { TIFFRenderFormItem } from "./TIFFRenderMethods";
 
 import type { Layer } from "@/typings/layer";
-import type { TIFFLayerItem } from "@dde-earth/plugin-tiff-loader";
+import type { TIFFLayerItem } from "@/utils/EarthPlugins/plugin-tiff-loader";
 
 type RenderMethodProps = {
   layerItem: Layer.layerManageItem;
