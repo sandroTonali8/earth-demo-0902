@@ -47,9 +47,9 @@ export default function RightToolsAndPanels() {
       icon: <Icons.Analysis className="text-lg" />,
     },
     {
-      name: t("layerSplit"),
-      key: "layerSplit",
-      icon: <Icons.LayerSplit className="text-lg" />,
+      name: t("baseMap"),
+      key: "baseMap",
+      icon: <Icons.BaseMap className="text-lg" />,
     },
   ];
 
@@ -149,14 +149,13 @@ export default function RightToolsAndPanels() {
           {bigTools.map((item) => {
             const active = queryParams[item.key] === "true";
             return (
-              <div
-                key={item.key}
-                className={clsx(
-                  "rounded-[10px] border-[0.5px] border-white/20 box-border  !w-[78px]",
-                  active && "!border-1 !border-orange-400",
-                )}
-              >
-                <Tooltip content={item.name}>
+              <Tooltip key={item.key} content={item.name}>
+                <div
+                  className={clsx(
+                    "rounded-[10px] border-[0.5px] border-white/20 box-border !w-[78px]",
+                    active && "!border-1 !border-orange-400",
+                  )}
+                >
                   <div
                     className={clsx(
                       "relative cursor-pointer flex items-center p-1 w-full",
@@ -168,8 +167,8 @@ export default function RightToolsAndPanels() {
                       {item.name}
                     </div>
                   </div>
-                </Tooltip>
-              </div>
+                </div>
+              </Tooltip>
             );
           })}
         </div>
