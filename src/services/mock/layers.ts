@@ -1112,6 +1112,8 @@ export const TMSPaleogeographyLayers: API.Layer[] = [
     method: "tms",
     image: null,
     subjects: ["Paleogeography"],
+    srs: "EPSG:4326",
+    maximumLevel: 3,
   },
   {
     id: "2486",
