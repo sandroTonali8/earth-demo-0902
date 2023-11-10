@@ -62,7 +62,7 @@ export default function LineChart() {
         left: 0,
         right: 0,
         bottom: 50,
-        top: 18,
+        top: 32,
       },
       xAxis: {
         type: "category",
@@ -97,24 +97,43 @@ export default function LineChart() {
           margin: 8,
         },
       },
-      yAxis: {
-        axisLabel: {
-          show: true,
-          textStyle: {
-            color: "rgba(255, 255, 255, 0.60)",
-            fontSize: "12px",
+      yAxis: [
+        {
+          name: "   Dataset(个)",
+          type: "value",
+          nameLocation: "end",
+          nameTextStyle: {
+            verticalAlign: "bottom",
+            align: "left",
+            color: "rgba(255, 255, 255, 0.70)",
           },
-          margin: -40, //轴线上的文字与线的距离
-        },
-        axisLine: {
-          lineStyle: {
-            color: "rgba(255, 255, 255, 0)",
+          axisLabel: {
+            show: true,
+            textStyle: {
+              color: "rgba(255, 255, 255, 0.60)",
+              fontSize: "12px",
+            },
+            margin: -40, //轴线上的文字与线的距离
+          },
+          axisLine: {
+            lineStyle: {
+              color: "rgba(255, 255, 255, 0)",
+            },
+          },
+          splitLine: {
+            show: false,
           },
         },
-        splitLine: {
-          show: false,
+        {
+          nameLocation: "end",
+          name: "Datasize(TB)",
+          type: "value",
+          nameTextStyle: {
+            align: "right",
+            color: "rgba(255, 255, 255,  0.70)",
+          },
         },
-      },
+      ],
       series: [
         {
           name: "Dataset",
@@ -159,7 +178,7 @@ export default function LineChart() {
           className="relative z-[1]"
           style={{
             width: "100%",
-            height: 195,
+            height: 220,
           }}
         />
         <div className="h-6 bg-darkblue w-full absolute bottom-0 z-0 rounded"></div>
