@@ -170,11 +170,11 @@ export const useLayer = () => {
       return false;
     }
     const layerName = layer.raw.layerName;
-    setLayerManageItems(layerManageItems.filter((item) => item !== layer.raw));
     if (await earth.removeLayer(layer.raw.layerObj)) {
       if (showMessage) {
         showMsg(layerName, "移除");
       }
+      setLayerManageItems((old) => old.filter((item) => item.id !== id));
       return true;
     }
 
@@ -186,7 +186,7 @@ export const useLayer = () => {
    * @param ids 图层id集合
    * @returns 未清除的id集合
    */
-  function removeLayerByIds(ids: string[], options?: PropOptions) {
+  async function removeLayerByIds(ids: string[], options?: PropOptions) {
     const { showMessage } = { showMessage: true, ...options };
 
     const temp: string[] = [];
@@ -200,13 +200,16 @@ export const useLayer = () => {
       return temp;
     }
     let i = 0;
-    ids.forEach((id) => {
-      if (!removeLayer(id, { showMessage: false })) {
-        temp.push(id);
-      } else {
-        i += 1;
-      }
-    });
+    await Promise.all(
+      ids.map(async (id) => {
+        if (!(await removeLayer(id, { showMessage: false }))) {
+          temp.push(id);
+        } else {
+          i += 1;
+        }
+      }),
+    );
+
     if (showMessage) {
       Toast.create({
         type: "success",
