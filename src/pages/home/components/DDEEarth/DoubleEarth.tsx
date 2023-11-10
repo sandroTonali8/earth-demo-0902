@@ -43,6 +43,7 @@ export default function DoubleEarth({
         }),
         {},
       ),
+      defaultViewPort: [116.3, 39.9, 10000000],
     });
     doubleEarth.usePlugin(new Navigator());
     setDoubleViewer(doubleEarth.viewer);

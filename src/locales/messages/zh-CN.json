@@ -48,7 +48,8 @@
       "lineChart": "时间序列分析",
       "baseMap": "底图设置",
       "layerSplit": "卷帘分析",
-      "deepTimeGeo": "深时地质"
+      "deepTimeGeo": "深时地质",
+      "ProfileMap": "剖面图谱"
     },
     "deepTimeGeo": {
       "dataTypes": "数据类型"

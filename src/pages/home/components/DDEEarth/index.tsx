@@ -115,7 +115,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
           <div className="absolute right-5 bottom-[110px] z-10"></div>
           {viewer && <SelectionIndicator pos={NumPos} />}
           {showDoubleEarth && allLayers.length > 0 && (
-            <div className="absolute right-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow">
+            <div className="absolute right-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow max-h-[10rem] overflow-auto">
               {allLayers.map((layer) => {
                 return (
                   <div key={layer.id}>
@@ -134,7 +134,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
           )}
         >
           {showDoubleEarth && allDoubleLayers.length > 0 && (
-            <div className="absolute left-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow">
+            <div className="absolute left-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow max-h-[10rem] overflow-auto">
               {allDoubleLayers.map((layer) => {
                 return (
                   <div key={layer.id}>

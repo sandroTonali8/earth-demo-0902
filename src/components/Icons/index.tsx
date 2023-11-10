@@ -7,11 +7,13 @@ import DistanceMeasure from "./DistanceMeasure.svg?react";
 import DoubleEarth from "./DoubleEarth.svg?react";
 import Drag from "./Drag.svg?react";
 import Earth from "./Earth.svg?react";
+import GeoBtn from "./GeoBtn.svg?react";
 import Globe from "./Globe.svg?react";
 import Layer from "./Layer.svg?react";
 import Line from "./Line.svg?react";
 import LineChart from "./LineChart.svg?react";
 import Measure from "./Measure.svg?react";
+import ProfileBtn from "./ProfileBtn.svg?react";
 import RightBtn from "./RightBtn.svg?react";
 import Search from "./Search.svg?react";
 import Setting from "./Setting.svg?react";
@@ -42,13 +44,13 @@ import AddBtn from "./addbtn.svg?react";
 import BallIcon from "./ballIcon.svg?react";
 import DrawBtn from "./drawbtn.svg?react";
 import Expand from "./expand.svg?react";
-import Geo from "./geo.svg?react";
-import GeoBtn from "./geoBtn.svg?react";
 import IconMode from "./iconMode.svg?react";
 import ListModeIcon from "./listMode.svg?react";
 import Logo from "./logo.svg?react";
 
 export default {
+  GeoBtn,
+  ProfileBtn,
   RightBtn,
   SubjectPal,
   SubjectMin,
@@ -65,8 +67,6 @@ export default {
   SubjectGeophysic,
   SubjectGeomorphology,
   SubjectPetroleum,
-  GeoBtn,
-  Geo,
   Logo,
   IconMode,
   BallIcon,
