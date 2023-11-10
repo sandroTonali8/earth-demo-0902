@@ -7,7 +7,7 @@ import DistanceMeasure from "./DistanceMeasure.svg?react";
 import DoubleEarth from "./DoubleEarth.svg?react";
 import Drag from "./Drag.svg?react";
 import Earth from "./Earth.svg?react";
-import GeoBtn from "./GeoBtn.svg?react";
+import Geology from "./Geology.svg?react";
 import Globe from "./Globe.svg?react";
 import Layer from "./Layer.svg?react";
 import Line from "./Line.svg?react";
@@ -49,7 +49,7 @@ import ListModeIcon from "./listMode.svg?react";
 import Logo from "./logo.svg?react";
 
 export default {
-  GeoBtn,
+  Geology,
   ProfileBtn,
   RightBtn,
   SubjectPal,
