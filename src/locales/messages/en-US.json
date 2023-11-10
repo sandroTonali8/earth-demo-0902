@@ -54,6 +54,12 @@
     "deepTimeGeo": {
       "dataTypes": "Data Types"
     },
+    "color": {
+      "color": "Color",
+      "number": "Number",
+      "reverse": "Reverse",
+      "refresh": "Refresh"
+    },
     "pdf": {
       "point-bubble": "Scale segmentation",
       "point-bubbleRender": "Bubble",
@@ -141,7 +147,11 @@
       "typeField": "type field",
       "valueField": "Value field",
       "valueRender": "Single value",
-      "vector": "Vector"
+      "vector": "Vector",
+      "component-colorBar-number": "Number",
+      "component-colorBar-opacity": "Opacity",
+      "component-colorBar-refresh": "Refresh",
+      "component-colorBar-reverse": "Reverse"
     }
   }
 }

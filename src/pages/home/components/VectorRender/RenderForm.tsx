@@ -1,11 +1,23 @@
+import { Radio, RadioGroup, Slider } from "@douyinfe/semi-ui";
 import { cloneDeep } from "lodash";
 import { useCallback, useEffect } from "react";
 
+import MultiColorInput from "@/components/ColorBarInput";
+import {
+  FormItem,
+  ImageSelect,
+  NumberInput,
+  SelectInput,
+  SingleColorInput,
+} from "@/components/FormComponents";
+import useT from "@/hooks/use-t";
 import useMergedState from "@/hooks/useMergedState";
 import { geojsonStatisticQuery } from "@/services/dataCentral";
 
+import CustomColor from "./CustomColor";
+
 import type { RenderConfigFormType } from "../DDEEarth/LayerManage/LayerRenderMethod/GeoJsonRenderMethods/renderConfig/typing";
-import type { SpriteOption } from "./CustomColor";
+import type { CustomColorProps, SpriteOption } from "./CustomColor";
 
 type RenderformProps<T = any> = {
   config: RenderConfigFormType<T>[];
@@ -18,8 +30,196 @@ type RenderformProps<T = any> = {
   spriteOption?: SpriteOption;
 };
 
-const GetRenderFormItem = (itemData) => {
-  return <div>GetRenderFormItem</div>;
+type GetRenderFormItemProps = {
+  columns?: {
+    column_name: string;
+    data_type: "string" | "number" | "boolean";
+  }[];
+  values?: any;
+  value?: any;
+  onChange?: any;
+  spatialQuery?: CustomColorProps["spatialQuery"];
+  spriteOption?: SpriteOption;
+} & RenderConfigFormType;
+
+const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
+  const {
+    columns,
+    type,
+    options,
+    value,
+    values,
+    onChange,
+    spatialQuery,
+    spriteOption,
+  } = props;
+
+  const t = useT("map.pdf");
+  switch (type) {
+    case "radio":
+      return options ? (
+        <FormItem label={t(props.label)}>
+          {options[0].label === undefined ? (
+            <RadioGroup
+              value={value}
+              onChange={(e) => onChange(e.target.value)}
+              options={options}
+            />
+          ) : (
+            <RadioGroup
+              value={value}
+              onChange={(e) => onChange(e.target.value)}
+            >
+              {options.map((option) => (
+                <Radio value={option.value} key={option.value}>
+                  {t(option.label)}
+                </Radio>
+              ))}
+            </RadioGroup>
+          )}
+        </FormItem>
+      ) : null;
+    case "color":
+      return (
+        <SingleColorInput
+          label={t(props.label)}
+          mode={props.mode}
+          value={value}
+          onChange={onChange}
+        />
+      );
+    case "colorBar":
+      return (
+        <div style={{ position: "relative" }}>
+          <MultiColorInput
+            label={t(props.label)}
+            initialValue={value}
+            onChange={(val) => onChange(val, { custom: undefined })}
+            opacityControl={false}
+            numberControl={props.colorNums === undefined}
+            number={props.colorNums ? values[props.colorNums] : value?.length}
+            locales={{
+              numberControl: t("component-colorBar-number"),
+              opacityControl: t("component-colorBar-opacity"),
+              reverse: t("component-colorBar-reverse"),
+              refresh: t("component-colorBar-refresh"),
+            }}
+          />
+          {props.custom && spatialQuery ? (
+            <CustomColor
+              columnName={values[props.custom[0]]}
+              sectionType={
+                props.custom[1] ? values[props.custom[1]] : undefined
+              }
+              colors={value}
+              value={values.custom}
+              onChange={(val) => onChange(undefined, { custom: val })}
+              className={`custom-color ${values.custom ? "active" : ""}`}
+              spatialQuery={spatialQuery}
+              spriteOption={spriteOption}
+            />
+          ) : null}
+        </div>
+      );
+    case "number":
+      return !!props.step && props.range ? (
+        <NumberInput
+          value={value}
+          span={{
+            label: 6,
+            slider: 11,
+            number: 6,
+          }}
+          item={{
+            label: t(props.label),
+            step: props.step,
+            min: props.range[0],
+            max: props.range[1],
+          }}
+          onChange={onChange}
+        />
+      ) : null;
+    case "numberRange":
+      return !!props.step && props.range ? (
+        <FormItem label={t(props.label)}>
+          <Slider
+            included
+            value={value}
+            onChange={onChange}
+            min={props.range[0]}
+            max={props.range[1]}
+          />
+        </FormItem>
+      ) : null;
+    case "fieldSelect":
+      return columns ? (
+        <SelectInput
+          item={{
+            label: t(props.label),
+            options: [
+              {
+                label: "none",
+                value: "",
+              },
+              ...columns.map((item) => ({
+                label: item.column_name,
+                value: item.column_name,
+              })),
+            ],
+          }}
+          value={value ?? ""}
+          onChange={onChange}
+        />
+      ) : null;
+    case "fieldSelectNumber":
+      return columns ? (
+        <SelectInput
+          item={{
+            label: t(props.label),
+            options: [
+              {
+                label: "none",
+                value: "",
+              },
+              ...columns
+                .filter((col) => col.data_type === "number")
+                .map((item) => ({
+                  label: item.column_name,
+                  value: item.column_name,
+                })),
+            ],
+          }}
+          value={value ?? ""}
+          onChange={onChange}
+        />
+      ) : null;
+    case "imageSelect":
+      return spriteOption ? (
+        <FormItem label={t(props.label)}>
+          <ImageSelect
+            sprite={spriteOption}
+            value={value}
+            onChange={onChange}
+          />
+        </FormItem>
+      ) : null;
+    case "select":
+      return options ? (
+        <SelectInput
+          item={{
+            label: t(props.label),
+            options: options.map((item) => ({
+              label: item.label ? t(item.label) : item,
+              value: item.value ?? item,
+            })),
+          }}
+          value={value}
+          onChange={onChange}
+        />
+      ) : null;
+    default:
+      return null;
+  }
 };
 
 const RenderForm = <T,>(props: RenderformProps<T>) => {
