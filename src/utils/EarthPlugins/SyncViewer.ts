@@ -35,7 +35,13 @@ export default class SyncViewer {
     rightViewer: Viewer,
     options: SyncViewProps = {},
   ) {
-    if (!leftViewer || !rightViewer) throw Error("viewer can't be empty!");
+    if (
+      !leftViewer ||
+      leftViewer.isDestroyed() ||
+      !rightViewer ||
+      rightViewer.isDestroyed()
+    )
+      throw Error("viewer can't be empty!");
     this._leftViewer = leftViewer;
     this._rightViewer = rightViewer;
     this._options = options;
@@ -76,7 +82,7 @@ export default class SyncViewer {
   }
 
   private leftChangeEvent = () => {
-    if (this.synchronous) {
+    if (this._currentOperation === "left" && this.synchronous) {
       const viewPoint = this.getViewPoint(this._leftViewer);
       if (
         this._leftViewer.scene.mode !== SceneMode.SCENE3D &&

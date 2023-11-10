@@ -25,7 +25,7 @@ const SubjectTool = () => {
 
   const [, setSubject] = useAtom(subjectAtom);
   const liClick = (name: string | null) => {
-    setSubject({ name });
+    setSubject({ name: name === currentSubject ? null : name });
     setCurrentSubject(name === currentSubject ? null : name);
   };
 

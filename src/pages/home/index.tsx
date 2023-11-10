@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useAtom } from "jotai";
+import { useEffect, useState } from "react";
 
 import ScalablePanel from "@/components/ScalablePanel";
 import TopGeotime from "@/components/TopGeotime";
+import { subjectAtom } from "@/globals/subject";
 import { useDataSet } from "@/hooks/use-dataset";
 import { useLayer } from "@/hooks/use-layer";
 
@@ -11,10 +13,21 @@ import SubjectTool from "./components/SubjectTool";
 import TopIcons from "./components/TopIcons";
 
 export default function Home() {
-  const [isExpandedB, setExpandedB] = useState(false);
+  const [controlSwitch, setControlSwitch] = useState("hode");
   const changeTopExpanded = (expand: any) => {
-    setExpandedB(expand);
+    if (expand) {
+      setControlSwitch("off");
+    }
   };
+
+  const [{ name: subName }] = useAtom(subjectAtom);
+  useEffect(() => {
+    if (subName) {
+      setControlSwitch("on");
+    } else {
+      setControlSwitch("off");
+    }
+  }, [subName]);
 
   return (
     <div className="w-screen h-screen overflow-hidden flex flex-col">
@@ -23,7 +36,7 @@ export default function Home() {
         unExpandedStyle={{ height: 0 }}
         position={"top"}
         changeExpanded={changeTopExpanded}
-        defaultOpen={false}
+        defaultOpen={true}
       >
         <TopGeotime />
       </ScalablePanel>
@@ -46,7 +59,7 @@ export default function Home() {
         expandedStyle={{ height: 200 }}
         unExpandedStyle={{ height: 0 }}
         defaultOpen={false}
-        needClose={isExpandedB}
+        controlSwitch={controlSwitch}
         position={"bottom"}
         className="!fixed bottom-0 left-0 right-0 my-0 mx-auto w-[calc(100%-700px)]"
       >

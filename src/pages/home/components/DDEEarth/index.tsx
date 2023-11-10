@@ -6,6 +6,7 @@ import "./styles/index.scss";
 
 import useUrlState from "@ahooksjs/use-url-state";
 import {
+  Cartesian3,
   GeographicTilingScheme,
   ImageryLayer,
   UrlTemplateImageryProvider,
@@ -13,20 +14,26 @@ import {
 import clsx from "clsx";
 import { useAtom } from "jotai";
 
-import { addEarth, removeEarth } from "@/globals/earth";
+import { addEarth, doubleEarth, earth, removeEarth } from "@/globals/earth";
 import { viewerAtom } from "@/globals/viewer";
+import { useDoubleLayer } from "@/hooks/use-double-layer";
+import { useLayer } from "@/hooks/use-layer";
+import useT from "@/hooks/use-t";
 import { Navigator } from "@/utils/EarthPlugins/Navigator";
 import { createEarth } from "@/utils/createEarth";
+import { setViewPort } from "@/utils/map";
 
 import DoubleEarth from "./DoubleEarth";
 import LoopBar from "./LoopBar";
-import MeasureTool from "./MeasureTool";
 import RightToolsAndPanels from "./RightToolsAndPanels";
 import SelectionIndicator from "./SelectionIndicator";
 import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
 
 export default function DDEEarth({ children }: PropsWithChildren<{}>) {
+  const t = useT("map.doubleEarth");
   const [viewer, setViewer] = useAtom(viewerAtom);
+  const { allLayers } = useLayer();
+  const { allLayers: allDoubleLayers } = useDoubleLayer();
   const [queryParams] = useUrlState();
   const NumPos = useMemo(
     () =>
@@ -36,7 +43,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     [queryParams],
   );
 
-  const doubleEarth = useMemo(() => {
+  const showDoubleEarth = useMemo(() => {
     return !(queryParams.double === "false");
   }, [queryParams]);
 
@@ -51,17 +58,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
         {},
       ),
     });
-    const container = document.getElementById("earth");
-    if (container) {
-      earth.usePlugin(new Navigator(), {
-        zoomControl: {
-          container,
-        },
-        compass: {
-          container,
-        },
-      });
-    }
+    earth.usePlugin(new Navigator());
 
     addEarth({
       name: "mainEarth",
@@ -76,31 +73,77 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     };
   }, []);
 
+  useEffect(() => {
+    const navigator = earth?.getPlugin<Navigator>(Navigator);
+    if (navigator) {
+      if (showDoubleEarth) {
+        navigator.enable = false;
+      } else {
+        navigator.enable = true;
+      }
+    }
+
+    if (earth && doubleEarth) {
+      if (showDoubleEarth) {
+        setViewPort(earth?.viewer, [116.3, 39.9, 10000000]);
+        setViewPort(doubleEarth?.viewer, [116.3, 39.9, 10000000]);
+      } else {
+        setViewPort(earth?.viewer, [116.3, 39.9, 20000000]);
+        setViewPort(doubleEarth?.viewer, [116.3, 39.9, 20000000]);
+      }
+    }
+  }, [showDoubleEarth]);
+
   return (
     <div className="w-full h-full relative" id="earth">
       <div
         className={clsx(
           "absolute w-full h-full overflow-hidden",
-          doubleEarth && "grid grid-cols-2",
+          showDoubleEarth && "grid grid-cols-2",
         )}
       >
         <div id="mainEarth" className="relative w-full h-full">
-          <div className="absolute right-5 bottom-[110px] z-10">
-            {viewer && (
-              <div className="right-tools rounded-[20px] bg-component-background flex flex-col gap-2 px-1 py-3 border-[0.5px] border-white/20">
-                <ViewerModeSwitchBtn />
-                <MeasureTool />
-              </div>
-            )}
-            {viewer && <SelectionIndicator pos={NumPos} />}
-          </div>
+          <div className="absolute right-5 bottom-[110px] z-10"></div>
+          {viewer && <SelectionIndicator pos={NumPos} />}
+          {showDoubleEarth && allLayers.length > 0 && (
+            <div className="absolute right-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow">
+              {allLayers.map((layer) => {
+                return (
+                  <div key={layer.id}>
+                    <div>{t("age", { age: layer.layer.geologicAge })}</div>
+                    <div>{layer.layerName}</div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
         <DoubleEarth
-          className={clsx("relative w-full h-full", !doubleEarth && "hidden")}
-        ></DoubleEarth>
+          className={clsx(
+            "relative w-full h-full",
+            !showDoubleEarth && "hidden",
+          )}
+        >
+          {showDoubleEarth && allDoubleLayers.length > 0 && (
+            <div className="absolute left-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow">
+              {allDoubleLayers.map((layer) => {
+                return (
+                  <div key={layer.id}>
+                    <div>{t("age", { age: layer.layer.geologicAge })}</div>
+                    <div>{layer.layerName}</div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </DoubleEarth>
+      </div>
+      <div className="absolute right-5 bottom-[110px] z-10">
+        <div className="right-tools rounded-[20px] bg-component-background flex flex-col gap-2 px-1 py-3 border-[0.5px] border-white/20">
+          <ViewerModeSwitchBtn />
+        </div>
       </div>
       <RightToolsAndPanels />
-
       <LoopBar />
       {children}
     </div>
