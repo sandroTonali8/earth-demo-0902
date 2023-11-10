@@ -48,7 +48,10 @@ const AtomLi = ({
   return (
     <div className="text-white px-2 w-full rounded-md bg-gray-700 bg-opacity-90 h-[120px] my-1 flex items-center justify-between">
       <div className="flex items-center justify-between h-full">
-        <img src="/default.jpg" className="w-[80px] h-[65px] rounded-md" />
+        <img
+          src={type === "dataAtom" ? "/default.jpg" : "/datasetDefault.webp"}
+          className="w-[80px] h-[65px] rounded-md"
+        />
         <div className="flex flex-col h-full  py-3 justify-between mx-2">
           <div
             title={type === "dataAtom" ? data.layerName : data.name}
