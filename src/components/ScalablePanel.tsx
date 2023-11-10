@@ -9,10 +9,12 @@ import type { PropsWithChildren } from "react";
 export interface ScalablePanelProps {
   position: "right" | "left" | "top" | "bottom";
   defaultOpen?: boolean;
+  needClose?: boolean;
   className?: string;
   expandedStyle?: React.CSSProperties;
   unExpandedStyle?: React.CSSProperties;
   needControlType?: string;
+  changeExpanded?: (data: boolean | undefined) => void;
 }
 
 const NEDDCONTROLARR = ["subjectTool"];
@@ -20,14 +22,16 @@ const NEDDCONTROLARR = ["subjectTool"];
 export default function ScalablePanel({
   children,
   position,
+  needClose,
   defaultOpen = true,
   className,
   expandedStyle,
   unExpandedStyle,
   needControlType,
+  changeExpanded,
 }: PropsWithChildren<ScalablePanelProps>) {
   const [isExpanded, setIsExpanded] = useState(defaultOpen);
-  const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
+  const [queryParams] = useUrlState<Record<string, any>>({});
 
   useEffect(() => {
     if (
@@ -35,11 +39,14 @@ export default function ScalablePanel({
       NEDDCONTROLARR.findIndex((item) => item === needControlType) > -1
     ) {
       setIsExpanded(false);
+    } else if (needClose) {
+      setIsExpanded(false);
     }
-  }, [queryParams["deepTimeGeo"]]);
+  }, [queryParams["deepTimeGeo"], needClose]);
 
   const togglePanel = () => {
     setIsExpanded(!isExpanded);
+    changeExpanded(!isExpanded);
   };
 
   const getPanelPositionClasses = () => {
@@ -77,7 +84,7 @@ export default function ScalablePanel({
       style={isExpanded ? expandedStyle : unExpandedStyle}
     >
       <button
-        className={`absolute ${getPanelPositionClasses()} z-10 bg-slate-800/80 flex items-center justify-center`}
+        className={`absolute ${getPanelPositionClasses()} z-10 bg-slate-800/80 flex items-center justify-center hover:bg-primary/80 transition-all`}
         onClick={togglePanel}
       >
         <div
