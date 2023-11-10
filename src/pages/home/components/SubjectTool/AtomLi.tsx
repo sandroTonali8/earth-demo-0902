@@ -58,7 +58,13 @@ const AtomLi = ({
       <div className="flex items-center justify-between h-full">
         <Image
           className="min-w-[80px]"
-          src={type === "dataAtom" ? "/default.jpg" : data.thumbnailUrl}
+          src={
+            type === "dataAtom"
+              ? "/default.jpg"
+              : data.thumbnailUrl
+              ? data.thumbnailUrl
+              : "/default.jpg"
+          }
         />
         <div className="flex flex-col h-full  py-3 justify-between mx-2">
           <div
