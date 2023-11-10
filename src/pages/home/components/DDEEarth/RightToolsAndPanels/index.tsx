@@ -42,11 +42,6 @@ export default function RightToolsAndPanels() {
       icon: <Icons.Tool className="text-lg" />,
     },
     {
-      name: t("analysis"),
-      key: "analysis",
-      icon: <Icons.Analysis className="text-lg" />,
-    },
-    {
       name: t("baseMap"),
       key: "baseMap",
       icon: <Icons.BaseMap className="text-lg" />,
@@ -66,17 +61,25 @@ export default function RightToolsAndPanels() {
       key: "app",
       icon: <Icons.App className="text-lg" />,
     },
-  ];
-
-  const bigTools: PanelItem[] = [
     {
       name: t("deepTimeGeo"),
       key: "deepTimeGeo",
       noTitle: true,
       position: "left",
-      icon: <Icons.Geo className="text-lg" />,
+      icon: <Icons.GeoBtn className="text-lg" />,
       component: <DeepTimeGeo />,
     },
+  ];
+
+  const bigTools: PanelItem[] = [
+    // {
+    //   name: t("deepTimeGeo"),
+    //   key: "deepTimeGeo",
+    //   noTitle: true,
+    //   position: "left",
+    //   icon: <Icons.GeoBtn className="text-lg" />,
+    //   component: <DeepTimeGeo />,
+    // },
     // {暂时隐藏
     //   name: "Profile map",
     //   key: "profileMap",

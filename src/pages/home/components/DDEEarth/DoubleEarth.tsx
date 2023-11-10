@@ -61,7 +61,7 @@ export default function DoubleEarth({ className }: DoubleEarthProps) {
           single: {
             colorScale: "rainbow",
           },
-          alpha: 0.8,
+          alpha: 0.5,
         },
       },
       {
@@ -79,7 +79,7 @@ export default function DoubleEarth({ className }: DoubleEarthProps) {
         single: {
           colorScale: "rainbow",
         },
-        alpha: 0.8,
+        alpha: 0.5,
       },
     });
 

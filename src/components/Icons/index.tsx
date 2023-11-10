@@ -28,11 +28,13 @@ import BallIcon from "./ballIcon.svg?react";
 import DrawBtn from "./drawbtn.svg?react";
 import Expand from "./expand.svg?react";
 import Geo from "./geo.svg?react";
+import GeoBtn from "./geoBtn.svg?react";
 import IconMode from "./iconMode.svg?react";
 import ListModeIcon from "./listMode.svg?react";
 import Logo from "./logo.svg?react";
 
 export default {
+  GeoBtn,
   Geo,
   Logo,
   IconMode,

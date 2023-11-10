@@ -4,10 +4,8 @@ import { type ReactNode, useMemo } from "react";
 
 import Icons from "@/components/Icons";
 import { LangSwitcher } from "@/components/LangSwitcher";
-import useT from "@/hooks/use-t";
 
 export default function TopIcons() {
-  const t = useT("header");
   const [params, setParams] = useUrlState();
 
   const IconList = useMemo(() => {
@@ -29,21 +27,12 @@ export default function TopIcons() {
         active: params["double"] == undefined,
       },
       {
-        key: "search",
-        icon: <Icons.Search className="text-lg m-2" />,
-      },
-      {
         key: "lang",
         icon: <LangSwitcher className="p-2" />,
       },
       {
         key: "setting",
         icon: <Icons.Setting className="text-lg m-2" />,
-      },
-      {
-        name: t("login"),
-        key: "user",
-        icon: <Icons.User className="text-lg m-2" />,
       },
     ] as {
       key: string;
