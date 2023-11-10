@@ -67,7 +67,7 @@ export default function RightToolsAndPanels() {
       key: "deepTimeGeo",
       noTitle: true,
       position: "left",
-      icon: <Icons.GeoBtn className="text-lg" />,
+      icon: <Icons.Geology className="text-lg" />,
       component: <DeepTimeGeo />,
     },
     {
