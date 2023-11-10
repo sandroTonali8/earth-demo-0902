@@ -2304,15 +2304,17 @@ export const TMSPaleogeographyLayers: API.Layer[] = [
     image: null,
     subjects: ["Paleogeography"],
   },
-].map(
-  (item) =>
-    ({
-      ...item,
-      layerName: item.layerName + " (TMS)",
-      srs: "EPSG:4326",
-      maximumLevel: 3,
-    }) as API.Layer,
-);
+]
+  .map(
+    (item) =>
+      ({
+        ...item,
+        layerName: item.layerName + " (TMS)",
+        srs: "EPSG:4326",
+        maximumLevel: 3,
+      }) as API.Layer,
+  )
+  .sort((a, b) => (b.geologicAge ?? 0) - (a.geologicAge ?? 0));
 
 export async function getPaleogeographyLayers() {
   const layers = await fetch(
@@ -2320,7 +2322,7 @@ export async function getPaleogeographyLayers() {
   )
     .then((res) => res.json())
     .then((res) => res.data.list);
-  const res: any[] = [];
+  const res: API.Layer[] = [];
   layers.map((item: any) => {
     res.push({
       id: String(item.id),

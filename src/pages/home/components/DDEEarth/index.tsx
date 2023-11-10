@@ -16,7 +16,7 @@ import { useAtom } from "jotai";
 
 import { addEarth, doubleEarth, earth, removeEarth } from "@/globals/earth";
 import { geotimeAtom } from "@/globals/geotime";
-import { viewerAtom } from "@/globals/viewer";
+import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
 import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
@@ -34,6 +34,7 @@ import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
 export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const t = useT("map.doubleEarth");
   const [viewer, setViewer] = useAtom(viewerAtom);
+  const [doubleViewer] = useAtom(doubleViewerAtom);
   const [geotime] = useAtom(geotimeAtom);
   const { allLayers } = useLayer();
   const { allLayers: allDoubleLayers } = useDoubleLayer();
@@ -86,7 +87,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
         setViewPort(doubleEarth?.viewer, [116.3, 39.9, 20000000]);
       }
     }
-  }, [showDoubleEarth]);
+  }, [showDoubleEarth, doubleViewer]);
 
   useEffect(() => {
     const geoLayer = getGeoTimeLayer(geotime);

@@ -86,9 +86,6 @@ export default function DoubleEarth({
       },
     );
 
-    setViewPort(earth?.viewer, [116.3, 39.9, 10000000]);
-    setViewPort(doubleEarth?.viewer, [116.3, 39.9, 10000000]);
-
     return () => {
       SyncViewerTool.destroy();
       removeEarth("doubleEarth");

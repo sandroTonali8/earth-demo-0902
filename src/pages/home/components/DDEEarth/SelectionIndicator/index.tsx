@@ -21,7 +21,7 @@ const SelectionIndicator: React.FC<SelectionIndicatorProps> = ({ pos }) => {
   };
 
   useEffect(() => {
-    if (!viewer) {
+    if (!viewer || viewer.isDestroyed()) {
       return;
     }
     reset();
