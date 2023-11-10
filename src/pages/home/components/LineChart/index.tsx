@@ -1,3 +1,4 @@
+import * as echarts from "echarts";
 import ReactECharts from "echarts-for-react";
 import { useAtom } from "jotai";
 import { useEffect, useMemo } from "react";
@@ -13,20 +14,27 @@ export default function LineChart() {
   useEffect(() => {}, [subName]);
   const t = useT("lineChart");
 
-  type subData = {
+  type Dataset = {
     Paleoclimate: number[];
     Paleogeography: number[];
   };
 
-  const subData = {
-    Paleogeography: [
-      0, 600, 400, 260, 126, 520, 210, 320, 132, 501, 434, 790, 330, 610, 150,
-      500,
-    ],
-    Paleoclimate: [
-      0, 781, 228, 563, 127, 338, 601, 786, 140, 433, 331, 227, 234, 491, 778,
-      187,
-    ],
+  const Dataset = {
+    Paleogeography: [0, 320, 132, 501, 434, 790, 330, 610, 150, 500],
+    Paleoclimate: [0, 786, 140, 433, 331, 227, 234, 491, 778, 187],
+  };
+  const Datasize = {
+    Paleogeography: [0, 781, 228, 563, 127, 338, 601, 252, 667, 129],
+    Paleoclimate: [0, 600, 400, 260, 126, 520, 210, 127, 780, 360],
+  };
+
+  const setValue = {
+    Paleogeography: 4332,
+    Paleoclimate: 2660,
+  };
+  const sizeValue = {
+    Paleogeography: 10,
+    Paleoclimate: 6.7,
   };
 
   const ChartOptions = useMemo(() => {
@@ -34,6 +42,19 @@ export default function LineChart() {
       backgroundColor: "rgba(255, 255, 255, 0)",
       tooltip: {
         trigger: "axis",
+      },
+      legend: {
+        data: ["Dataset", "Datasize"],
+        bottom: "-10",
+        left: 15,
+        icon: "rect",
+        padding: 15,
+        itemGap: 30,
+        textStyle: {
+          color: "rgba(255, 255, 255, 0.60)",
+          fontSize: "13px",
+          fontWeight: 400,
+        },
       },
       grid: {
         left: 0,
@@ -45,12 +66,6 @@ export default function LineChart() {
         type: "category",
         data: [
           "",
-          "700ma",
-          "650ma",
-          "600ma",
-          "550ma",
-          "500ma",
-          "450ma",
           "400ma",
           "350ma",
           "300ma",
@@ -100,47 +115,35 @@ export default function LineChart() {
       },
       series: [
         {
-          name: "Modeling",
+          name: "Dataset",
           type: "bar",
-          color: "#48CDFD",
-          barGap: "50",
           barWidth: "20",
-          barCategoryGap: "50",
-          data: subData[subName] || [
-            0, 600, 400, 260, 126, 520, 210, 320, 132, 501, 434, 790, 330, 610,
-            150, 500,
+          data: Dataset[subName] || [
+            0, 320, 132, 501, 434, 790, 330, 610, 150, 500,
           ],
+          itemStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: "rgba(241, 144, 30, 1)" },
+              { offset: 0.5, color: "#865B24" },
+              { offset: 1, color: "rgba(25, 38, 42, 1)" },
+            ]),
+          },
         },
-        // {
-        //   name: "Modeling2",
-        //   color: "#FFED47",
-        //   type: "bar",
-        //   symbol: "none",
-        //   data: [520, 232, 701, 154, 290, 630, 120, 520, 460],
-        //   large: true,
-        //   itemStyle: {
-        //     normal: {
-        //       lineStyle: {
-        //         width: 1,
-        //       },
-        //     },
-        //   },
-        // },
-        // {
-        //   name: "Modeling3",
-        //   color: "#30FF8F",
-        //   type: "bar",
-        //   symbol: "none",
-        //   data: [150, 432, 201, 334, 590, 800, 410, 260, 370],
-        //   large: true,
-        //   itemStyle: {
-        //     normal: {
-        //       lineStyle: {
-        //         width: 1,
-        //       },
-        //     },
-        //   },
-        // },
+        {
+          name: "Datasize",
+          type: "bar",
+          barWidth: "20",
+          data: Datasize[subName] || [
+            0, 781, 228, 563, 127, 338, 601, 252, 667, 129,
+          ],
+          itemStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: "rgba(240, 90, 40, 1)" },
+              { offset: 0.5, color: "#823F29" },
+              { offset: 1, color: "rgba(25, 38, 42, 1)" },
+            ]),
+          },
+        },
       ],
     };
     return options;
@@ -157,26 +160,23 @@ export default function LineChart() {
             height: 195,
           }}
         />
-        <div className="h-8 bg-darkblue w-full absolute bottom-0 z-0 rounded"></div>
+        <div className="h-6 bg-darkblue w-full absolute bottom-0 z-0 rounded"></div>
       </div>
       <div className="min-w-[159px] bg-darkblue flex flex-col pl-5 pt-6 border-l-[1px] border-[#ffffff33]">
         <span className="text-sm text-white opacity-80">{t("dataset")}</span>
-        <p className="flex mb-4 items-center">
-          <label className="text-base text-white">4332</label>{" "}
+        <p className="flex mb-10 items-center">
+          <label className="text-base text-white">
+            {setValue[subName] || 4332}
+          </label>{" "}
           <Icons.Line className="ml-1 mr-0.5" />{" "}
           <span className="text-xs text-primary">30/{t("day")}</span>
         </p>
 
-        <span className="text-sm text-white opacity-80">{t("size")}</span>
+        <span className="text-sm text-white opacity-80">{t("datasize")}</span>
         <p className="flex mb-4 items-center">
-          <label className="text-base text-white">10TB</label>{" "}
-          <Icons.Line className="ml-1 mr-0.5" />{" "}
-          <span className="text-xs text-primary">30/{t("day")}</span>
-        </p>
-
-        <span className="text-sm text-white opacity-80">{t("export")}</span>
-        <p className="flex mb-4 items-center">
-          <label className="text-base text-white">3222</label>{" "}
+          <label className="text-base text-white">
+            {sizeValue[subName] || 10}TB
+          </label>{" "}
           <Icons.Line className="ml-1 mr-0.5" />{" "}
           <span className="text-xs text-primary">30/{t("day")}</span>
         </p>
