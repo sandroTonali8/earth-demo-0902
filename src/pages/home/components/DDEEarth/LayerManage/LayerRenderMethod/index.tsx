@@ -58,7 +58,7 @@ const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
               }}
             />
           )}
-          {method === "geojson" && (
+          {/* {method === "geojson" && (
             <GeoJsonRenderFormItem
               geoType={layerItem.layer.renderOptions?.type}
               initValue={renderOptions}
@@ -69,8 +69,8 @@ const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
               }}
               layer={layerItem.layer}
             />
-          )}
-          {["tiff"].indexOf(method) > -1 && (
+          )} */}
+          {["tiff", "tms", "wmts", "wms"].indexOf(method) > -1 && (
             <RasterRenderFormItem
               initValue={renderOptions}
               field="raster"

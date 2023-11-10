@@ -2304,15 +2304,17 @@ export const TMSPaleogeographyLayers: API.Layer[] = [
     image: null,
     subjects: ["Paleogeography"],
   },
-].map(
-  (item) =>
-    ({
-      ...item,
-      layerName: item.layerName + " (TMS)",
-      srs: "EPSG:4326",
-      maximumLevel: 3,
-    }) as API.Layer,
-);
+]
+  .map(
+    (item) =>
+      ({
+        ...item,
+        layerName: item.layerName + " (TMS)",
+        srs: "EPSG:4326",
+        maximumLevel: 3,
+      }) as API.Layer,
+  )
+  .sort((a, b) => (b.geologicAge ?? 0) - (a.geologicAge ?? 0));
 
 export async function getPaleogeographyLayers() {
   const layers = await fetch(
@@ -2320,7 +2322,7 @@ export async function getPaleogeographyLayers() {
   )
     .then((res) => res.json())
     .then((res) => res.data.list);
-  const res: any[] = [];
+  const res: API.Layer[] = [];
   layers.map((item: any) => {
     res.push({
       id: String(item.id),
@@ -2343,7 +2345,7 @@ export const PaleoclimateLayers: API.Layer[] = Array.from(
 ).map((index) => {
   return {
     id: `paleo_${index}`,
-    layerName: `ts-a_${index}`,
+    layerName: `paleo-precipitation_${index}ma`,
     tags: "paleoclimate modeling, Phanerozoic, precipitation",
     desc: " One of 55 snapshot simulations for the past 540 million years, with a 10-million-year interval, which is the global distributions of monthly precipitation, with a nominal 1° horizontal resolution of 0.9375° × 1.25° in latitude and longitude.",
     subjects: ["Paleoclimate"],
@@ -2358,8 +2360,51 @@ export const PaleoclimateLayers: API.Layer[] = Array.from(
   };
 });
 
+export const IgneousPetrologyLayers: API.Layer[] = [
+  {
+    id: "ad9a88f8-e32d-4645-9de2-a50c47aacf2a",
+    layerName: "1:5M Geological Map",
+    desc: 'Under the framework of The Suzhou Deep-time Digital Earth Research Centre (DDE) initiated by the International Union of Geological Sciences, the Chinese Academy of Geological Sciences (CAGS)  andCommission for theGeological Map of the World (CGMW) are responsible for the "1:5M World Geological Map" project. ',
+    image:
+      "https://deeptimeorg-prod-global.oss-cn-hongkong.aliyuncs.com/workspace/ADMIN/share/thumbnail/acbd1ba4-0813-46e8-b797-99f55d7990a2.jpg",
+    tags: "Global Layer Platform, Geological Map",
+    url: "https://carto.deep-time.org/user/globallayer_ddeworld/api/v1/map/named/tpl_9ec88ad3_02d1_4d34_9db4_932f1e8e4480/mapnik/{z}/{x}/{y}.png",
+    subjects: ["Igneous petrology"],
+    method: "tms",
+    srs: "EPSG:3857",
+  },
+];
+
+export const GeomorphologyLayers: API.Layer[] = [
+  {
+    id: "a2180c57-63a2-46a1-a13a-a2ab98e552f6",
+    layerName: "Global basic landform units（GBLU）secondary level",
+    desc: "Global Basic Landform Units (GBLU) represent vectorized polygons that depict landform boundaries at a global scale by using 30m resolution digital elevation models (DEMs). The dataset classifies landform types into two levels: 6 and 23 categories. The primary level consists of six categories based on elevation relief. The secondary classification subdivides the plains, hills and mountains into 23 sub-categories based on elevation. The scale of GBLU is about 1:200000. This dataset was produced by Nanjing Normal University.",
+    image:
+      "https://deeptimeorg-prod-global.oss-cn-hongkong.aliyuncs.com/workspace/f14ae958-af60-4406-a34b-982bc72fd7bd/share/thumbnail/beffbf54-59d4-42c4-b743-1b7849d4ec1f.jpg",
+    tags: "DDE,Geomorphology,Landform",
+    url: "https://gltile.deep-time.org/v1.0/ptp_code2?z={z}&x={x}&y={y}",
+    method: "tms",
+    subjects: ["Geomorphology"],
+    srs: "EPSG:3857",
+  },
+];
+
+export const GeophysicLayers: API.Layer[] = [
+  {
+    id: "earthquakes",
+    layerName: "earthquakes",
+    subjects: ["Geophysic"],
+    tags: "earthquakes",
+    url: "/earthquakes.geojson",
+    method: "geojson",
+  },
+];
+
 export const layers = [
-  ...PaleogeographyLayers,
   ...TMSPaleogeographyLayers,
   ...PaleoclimateLayers,
+  ...IgneousPetrologyLayers,
+  ...GeomorphologyLayers,
+  ...GeophysicLayers,
 ];

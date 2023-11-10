@@ -3,7 +3,7 @@ import { renderGeoJson } from "cesium-extends";
 
 import { LayerItem } from "@/utils/dde-earth";
 
-import { GeoJSONTypeConvert } from "./func";
+import { GeoJSONTypeConvert, summaryGeoJSON } from "./func";
 
 import type { LayerManager } from "@/utils/dde-earth";
 import type { DataSource } from "cesium";
@@ -24,6 +24,7 @@ export class GeoJsonLayerItem extends LayerItem<
   set show(value: boolean) {
     if (this.instance) {
       this.instance.show = value;
+      this.earth.viewer.scene.requestRender();
     }
   }
 
@@ -41,13 +42,12 @@ export class GeoJsonLayerItem extends LayerItem<
         headers,
       });
     }
-    const type = GeoJSONTypeConvert(geojson).simpleType;
+    const type = summaryGeoJSON(geojson)?.type ?? "mix";
     this._type = type;
     const dataSource: DataSource = await GeoJsonDataSource.load(geojson);
     const renderOptions =
       data.renderOptions ?? this.options.defaultRenderOptions[this.type];
     this.defaultRenderOptions = renderOptions;
-
     if (renderOptions) await renderGeoJson(dataSource, renderOptions);
     this.earth.viewer.dataSources.add(dataSource);
     return dataSource;

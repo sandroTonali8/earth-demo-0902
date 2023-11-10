@@ -48,7 +48,8 @@ export const useDataSet = () => {
         ...dataset,
         layers: newLayers,
       };
-      setDatasetItems([...datasetItems, item]);
+      setDatasetItems((old) => [...old, item]);
+      console.log(layers);
       addLayer(layers[0], {
         showMessage: false,
       });
@@ -80,7 +81,7 @@ export const useDataSet = () => {
   const removeDataSetById = async (id: string) => {
     const dataSetItem = datasetItems.find((item) => item.id === id);
     if (dataSetItem) {
-      setDatasetItems(datasetItems.filter((item) => item !== dataSetItem));
+      setDatasetItems((old) => old.filter((item) => item !== dataSetItem));
       let num = 0;
       await Promise.all(
         dataSetItem.layers.map(async (layer) => {

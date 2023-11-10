@@ -134,7 +134,7 @@ const ActiveSubject = ({
       </div>
 
       <div className="h-[calc(100%-90px)] flex flex-col justify-between">
-        <div className="mt-4 h-[calc(100%-45px)] text-white/[0.8] text-sm flex gap-2">
+        <div className="mt-4 h-[calc(100%-45px)] w-full text-white/[0.8] text-sm flex gap-2">
           <Tabs
             type="line"
             size="small"

@@ -43,6 +43,7 @@ export default function DoubleEarth({
         }),
         {},
       ),
+      defaultViewPort: [116.3, 39.9, 10000000],
     });
     doubleEarth.usePlugin(new Navigator());
     setDoubleViewer(doubleEarth.viewer);
@@ -85,9 +86,6 @@ export default function DoubleEarth({
         zoom: false,
       },
     );
-
-    setViewPort(earth?.viewer, [116.3, 39.9, 10000000]);
-    setViewPort(doubleEarth?.viewer, [116.3, 39.9, 10000000]);
 
     return () => {
       SyncViewerTool.destroy();

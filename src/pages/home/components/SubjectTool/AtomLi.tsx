@@ -1,10 +1,13 @@
 import { IconTickCircle } from "@douyinfe/semi-icons";
+import { Image } from "@douyinfe/semi-ui";
 import { useMemo } from "react";
 
 import Icons from "@/components/Icons";
 import { useDataSet } from "@/hooks/use-dataset";
 import { useLayer } from "@/hooks/use-layer";
 import { cn } from "@/utils/shadcn";
+
+import style from "./index.module.scss";
 
 const AtomLi = ({
   data,
@@ -46,11 +49,22 @@ const AtomLi = ({
   };
 
   return (
-    <div className="text-white px-2 w-full rounded-md bg-gray-700 bg-opacity-90 h-[120px] my-1 flex items-center justify-between">
+    <div
+      className={cn(
+        "text-white px-2 w-full rounded-md bg-gray-700 bg-opacity-90 h-[120px] my-1 flex items-center justify-between",
+        style.atomli,
+      )}
+    >
       <div className="flex items-center justify-between h-full">
-        <img
-          src={type === "dataAtom" ? "/default.jpg" : "/datasetDefault.webp"}
-          className="w-[80px] h-[65px] rounded-md"
+        <Image
+          className="min-w-[80px]"
+          src={
+            type === "dataAtom"
+              ? "/default.jpg"
+              : data.thumbnailUrl
+              ? data.thumbnailUrl
+              : "/default.jpg"
+          }
         />
         <div className="flex flex-col h-full  py-3 justify-between mx-2">
           <div
@@ -61,7 +75,7 @@ const AtomLi = ({
           </div>
           <div className="flex flex-wrap">
             {data.tags
-              .split(",")
+              ?.split(",")
               .splice(0, 4)
               .map((item: string) => (
                 <div

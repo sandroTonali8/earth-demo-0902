@@ -72,19 +72,20 @@ export class TIFFLayerItem extends LayerItem<
   }
 
   async render(options: TIFFLayerItem.RenderOptions, instance = this.instance) {
+    this._renderOptions = {
+      ...this._renderOptions,
+      ...options,
+    };
     if (
       Object.keys(options).some(
         (name) => !Object.keys(basicRenderOptions).includes(name),
       )
     ) {
+      const newOptions = {
+        ...this.data,
+        renderOptions: this._renderOptions,
+      };
       if (instance) {
-        const newOptions = {
-          ...this.data,
-          renderOptions: {
-            ...this.data.renderOptions,
-            ...options,
-          },
-        };
         if ((newOptions as any).url) delete (newOptions as any).url;
         const imageryProvider = await TIFFImageryProvider.fromUrl(
           this.data.url,
@@ -102,11 +103,7 @@ export class TIFFLayerItem extends LayerItem<
       }
     }
 
-    TIFFLayerItem.basicRender(instance, options);
-    this._renderOptions = {
-      ...this._renderOptions,
-      ...options,
-    };
+    TIFFLayerItem.basicRender(this.instance, this._renderOptions);
 
     this.earth.viewer.scene.requestRender();
     return instance;

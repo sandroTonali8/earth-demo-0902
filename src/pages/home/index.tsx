@@ -15,19 +15,26 @@ import TopIcons from "./components/TopIcons";
 export default function Home() {
   const [controlSwitch, setControlSwitch] = useState("hode");
   const changeTopExpanded = (expand: any) => {
-    if (expand) {
-      setControlSwitch("off");
-    }
+    onClickOther();
   };
 
   const [{ name: subName }] = useAtom(subjectAtom);
+  const [subject, setSubject] = useState(subName);
+
   useEffect(() => {
+    setSubject(subName);
     if (subName) {
       setControlSwitch("on");
+      setTimeout(() => {
+        setControlSwitch("on");
+      }, 0);
     } else {
       setControlSwitch("off");
     }
   }, [subName]);
+  const onClickOther = () => {
+    setControlSwitch("off");
+  };
 
   return (
     <div className="w-screen h-screen overflow-hidden flex flex-col">
@@ -38,9 +45,14 @@ export default function Home() {
         changeExpanded={changeTopExpanded}
         defaultOpen={true}
       >
-        <TopGeotime />
+        <div onClick={() => onClickOther()} className="w-full h-full 6666">
+          <TopGeotime />
+        </div>
       </ScalablePanel>
-      <div className="flex-1 overflow-hidden relative">
+      <div
+        className="flex-1 overflow-hidden relative"
+        onClick={() => onClickOther()}
+      >
         <TopIcons />
         <DDEEarth>
           <ScalablePanel
@@ -55,8 +67,9 @@ export default function Home() {
           </ScalablePanel>
         </DDEEarth>
       </div>
+
       <ScalablePanel
-        expandedStyle={{ height: 200 }}
+        expandedStyle={{ height: 220 }}
         unExpandedStyle={{ height: 0 }}
         defaultOpen={false}
         controlSwitch={controlSwitch}

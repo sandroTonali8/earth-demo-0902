@@ -8,8 +8,11 @@ import Tooltip from "@/components/Tooltip";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
+import style from "./index.module.scss";
+
 import DataManager from "../DataManager";
-import DeepTimeGeo from "../DeepTimeGeo/index";
+import DeepTimeGeo from "../DeepTimeGeo";
+import ProfileMap from "../ProfileMap";
 import TimeSeries from "../TimeSeries";
 import Panel from "./Panel";
 
@@ -41,11 +44,6 @@ export default function RightToolsAndPanels() {
       key: "tool",
       icon: <Icons.Tool className="text-lg" />,
     },
-    {
-      name: t("baseMap"),
-      key: "baseMap",
-      icon: <Icons.BaseMap className="text-lg" />,
-    },
   ];
 
   const Tools: PanelItem[] = [
@@ -61,33 +59,25 @@ export default function RightToolsAndPanels() {
       key: "app",
       icon: <Icons.App className="text-lg" />,
     },
-    // {
-    //   name: t("deepTimeGeo"),
-    //   key: "deepTimeGeo",
-    //   noTitle: true,
-    //   position: "left",
-    //   icon: <Icons.GeoBtn className="text-lg" />,
-    //   component: <DeepTimeGeo />,
-    // },
   ];
 
   const bigTools: PanelItem[] = [
-    // {
-    //   name: t("deepTimeGeo"),
-    //   key: "deepTimeGeo",
-    //   noTitle: true,
-    //   position: "left",
-    //   icon: <Icons.GeoBtn className="text-lg" />,
-    //   component: <DeepTimeGeo />,
-    // },
-    // {暂时隐藏
-    //   name: "Profile map",
-    //   key: "profileMap",
-    //   noTitle: true,
-    //   position: "left",
-    //   icon: <Icons.Geo className="text-lg" />,
-    //   component: <ProfileMap />,
-    // },
+    {
+      name: t("deepTimeGeo"),
+      key: "deepTimeGeo",
+      noTitle: true,
+      position: "left",
+      icon: <Icons.GeoBtn className="text-lg" />,
+      component: <DeepTimeGeo />,
+    },
+    {
+      name: t("ProfileMap"),
+      key: "profileMap",
+      noTitle: true,
+      position: "left",
+      icon: <Icons.ProfileBtn className="text-lg" />,
+      component: <ProfileMap />,
+    },
   ];
 
   const onSwitchTool = (tool: string, open = true) => {
@@ -107,7 +97,12 @@ export default function RightToolsAndPanels() {
 
   return (
     <>
-      <div className="absolute right-5 top-20 z-10 flex flex-col gap-3 items-end">
+      <div
+        className={cn(
+          "absolute right-5 top-20 z-10 flex flex-col gap-3 items-end",
+          style.menus,
+        )}
+      >
         <div className=" flex flex-col gap-3 w-fit">
           <div className={clsx(bgClass, "px-1 py-3")}>
             {Menus.map((item) => (
@@ -136,7 +131,7 @@ export default function RightToolsAndPanels() {
                   <div
                     className={clsx(
                       "btn relative",
-                      "!rounded-full !w-10 !h-10",
+                      "!rounded-full !w-10 !h-10 ",
                       active && "!bg-primary",
                     )}
                     onClick={() => onSwitchTool(item.key, !active)}
@@ -148,25 +143,29 @@ export default function RightToolsAndPanels() {
             );
           })}
         </div>
-        <div>
+        <div className="mt-8 flex flex-col gap-3">
           {bigTools.map((item) => {
             const active = queryParams[item.key] === "true";
             return (
               <Tooltip key={item.key} content={item.name}>
-                <div
-                  className={cn(
-                    "rounded-[10px] border-2 bg-component-background border-white/20 box-border !w-[78px]",
-                    active && "border-orange-400",
-                  )}
-                >
+                <div className="group">
                   <div
-                    className={clsx(
-                      "relative cursor-pointer flex items-center p-1 w-full",
+                    className={cn(
+                      " bg-component-background border-[0.5px] border-white/20 !rounded-full cursor-pointer flex items-center h-10 px-[0.125rem] parent:hover",
+                      style.bigTool,
                     )}
                     onClick={() => onSwitchTool(item.key, !active)}
                   >
-                    <div className="w-[30px] h-[30px]">{item.icon}</div>
-                    <div className="text-white text-center line-clamp-2">
+                    <div
+                      className={cn(
+                        style.bigToolIcon,
+                        "inline-flex cursor-pointer items-center justify-center text-sm font-medium focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent relative rounded-full w-9 h-9 bg-white/[0.15] group-hover:bg-primary/80",
+                        active && "!bg-primary",
+                      )}
+                    >
+                      {item.icon}
+                    </div>
+                    <div className="text-white flex-1 p-[11px] text-center">
                       {item.name}
                     </div>
                   </div>

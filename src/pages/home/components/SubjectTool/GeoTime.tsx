@@ -94,48 +94,43 @@ const GeoTime = ({
     },
   ];
 
-  const fields = () => (
-    <>
-      <Form.RadioGroup
-        labelPosition={"left"}
-        field="style"
-        initValue={geoTimeType}
-        label={`${t("style")}:`}
-        onChange={(e) => setGeoTimeType(e.target.value)}
-      >
-        <Form.Radio value="true">{t("equidistance")}</Form.Radio>
-        <Form.Radio value="false">{t("UnequallySpaced")}</Form.Radio>
-      </Form.RadioGroup>
-      {FormItems.map((item) => (
-        <Form.InputNumber
-          initValue={params[item.name as "base" | "top"]}
-          labelPosition={"left"}
-          style={{ width: 100 }}
-          key={item.name}
-          label={`${item.label}:`}
-          field={item.name}
-        />
-      ))}
-      <Button htmlType="reset" className="ml-4 mr-2">
-        {t("reset")}
-      </Button>
-      <Button type="primary" htmlType="submit">
-        {t("submit")}
-      </Button>
-    </>
-  );
-
   return (
     <div>
       <div className="w-full" id={id} />
       <Form
         className="mt-2 flex justify-around"
-        component={fields}
         ref={formRef}
         layout="horizontal"
         onSubmit={onSubmit}
         onReset={onReset}
-      />
+      >
+        <Form.RadioGroup
+          labelPosition={"left"}
+          field="style"
+          initValue={geoTimeType}
+          label={`${t("style")}:`}
+          onChange={(e) => setGeoTimeType(e.target.value)}
+        >
+          <Form.Radio value="true">{t("equidistance")}</Form.Radio>
+          <Form.Radio value="false">{t("UnequallySpaced")}</Form.Radio>
+        </Form.RadioGroup>
+        {FormItems.map((item) => (
+          <Form.InputNumber
+            initValue={params[item.name as "base" | "top"]}
+            labelPosition={"left"}
+            style={{ width: 100 }}
+            key={item.name}
+            label={`${item.label}:`}
+            field={item.name}
+          />
+        ))}
+        <Button htmlType="reset" className="ml-4 mr-2">
+          {t("reset")}
+        </Button>
+        <Button type="primary" htmlType="submit">
+          {t("submit")}
+        </Button>
+      </Form>
     </div>
   );
 };

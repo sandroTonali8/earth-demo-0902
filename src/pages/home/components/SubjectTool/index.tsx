@@ -82,7 +82,7 @@ const SubjectTool = () => {
         </div>
         <div
           className={cn(
-            "grid grid-cols-2 gap-4 mt-4 w-full	max-h-[600px] h-[calc(100%-78px)] overflow-x-hidden 	overflow-y-auto text-white",
+            "grid grid-cols-2 gap-4 mt-4 w-full	max-h-[600px] h-[calc(100%-78px)] overflow-x-hidden	overflow-y-auto text-white",
             currentMode === "icon" ? "grid" : "hidden",
           )}
         >
@@ -95,12 +95,12 @@ const SubjectTool = () => {
             >
               <div
                 className={cn(
-                  "w-[50px] h-[50px] transition-all duration-300 flex items-center justify-center  rounded-md  cursor-pointer",
+                  "w-[50px] h-[50px] transition-all flex items-center justify-center rounded-md  cursor-pointer",
                   item.number === 0 && "cursor-not-allowed bg-white/[0.08]",
                   item.number !== 0 &&
                     item.name !== currentSubject &&
-                    "bg-white/[0.15] hover:bg-[#f05a287f]",
-                  item.name === currentSubject && "bg-[#F05A28]",
+                    "bg-white/[0.15] hover:bg-primary/80",
+                  item.name === currentSubject && "bg-primary",
                 )}
                 onClick={() => liClick(item.number ? item.name : null)}
               >

@@ -53,7 +53,7 @@ export default function ScalablePanel({
 
   const togglePanel = () => {
     setIsExpanded(!isExpanded);
-    changeExpanded(!isExpanded);
+    changeExpanded?.(!isExpanded);
   };
 
   const getPanelPositionClasses = () => {

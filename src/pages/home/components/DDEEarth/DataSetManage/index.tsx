@@ -236,7 +236,6 @@ const DataSetManage = (props: DataSetManageProps) => {
               className={
                 showRender ? `${styles.activeIcon}` : styles.rotateIcon
               }
-              onClick={() => setShowRender((oldval) => !oldval)}
             />
           </Tooltip>
           <div className="cursor-pointer">
