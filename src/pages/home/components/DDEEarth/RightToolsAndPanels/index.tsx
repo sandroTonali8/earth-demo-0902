@@ -9,7 +9,6 @@ import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
 import DataManager from "../DataManager";
-import DeepTimeGeo from "../DeepTimeGeo/index";
 import TimeSeries from "../TimeSeries";
 import Panel from "./Panel";
 
@@ -40,11 +39,6 @@ export default function RightToolsAndPanels() {
       name: t("tool"),
       key: "tool",
       icon: <Icons.Tool className="text-lg" />,
-    },
-    {
-      name: t("baseMap"),
-      key: "baseMap",
-      icon: <Icons.BaseMap className="text-lg" />,
     },
   ];
 

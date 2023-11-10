@@ -28,7 +28,7 @@ const VectorRender = (props) => {
   const [initialValues, setInitialValues] = useState(props.initialValues);
 
   const [mode, setMode] = useState(
-    Config.find((item) => item.key === props.initialValues?.type) ?? Config[0],
+    Config?.find((item) => item.key === props.initialValues?.type) ?? Config[0],
   );
 
   const onChange = (values: any) => {

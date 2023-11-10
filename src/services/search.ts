@@ -26,9 +26,9 @@ export async function getDataAtom(params: {
 
     // 根据关键字筛选 desc、name 和 tags 字段
     const keywordMatch =
-      keywordRegex.test(desc) ||
+      keywordRegex.test(desc ?? "") ||
       keywordRegex.test(name) ||
-      keywordRegex.test(tags);
+      keywordRegex.test(tags ?? "");
 
     // 根据 subject 筛选
     const subjectMatch = subjects?.includes(subject);
@@ -128,4 +128,17 @@ export async function getGeologicalList() {
     subjects: ["Paleogeography"],
   }));
   return res;
+}
+
+export function getSubjectMessages() {
+  const messages: Record<string, number> = {};
+  layers.map((item) => {
+    item.subjects?.map((subject) => {
+      if (!messages[subject]) {
+        messages[subject] = 0;
+      }
+      messages[subject]++;
+    });
+  });
+  return messages;
 }
