@@ -18,13 +18,18 @@ const SeriesCharts: React.FC<SeriesChartsProps> = ({ data, title, pieces }) => {
   const ChartOptions: EChartsOption = useMemo(
     () => ({
       grid: {
-        right: 10,
+        right: 16,
+        top: 90,
+        bottom: 25,
       },
       tooltip: {
         trigger: "axis",
       },
       xAxis: {
         type: "category",
+        axisLabel: {
+          formatter: "{value} ma", //设置单位为元
+        },
       },
       yAxis: {
         type: "value",
@@ -34,6 +39,7 @@ const SeriesCharts: React.FC<SeriesChartsProps> = ({ data, title, pieces }) => {
         {
           data: data.sort((a, b) => b[0] - a[0]),
           type: "line",
+          color: "#FC4C02",
           markPoint: {
             data: [
               { type: "max", name: "最大值" },

@@ -33,6 +33,8 @@ const TimeSeries = () => {
     return dataSet.find((e) => e.id === queryParams.dataset);
   }, [dataSet, queryParams.dataset]);
 
+  const [newTitle, setNewTitle] = useState("");
+
   useEffect(() => {
     if (!NumPos || !selectedDataSet) return;
     const layers = selectedDataSet.layers.filter(
@@ -59,6 +61,12 @@ const TimeSeries = () => {
     } else {
       Toast.warning("请选择有效的tiff数据集");
     }
+
+    const text = `${selectedDataSet?.name}时间序列图`;
+    const textArr = text.split("");
+    textArr.splice(36, 0, " \n");
+    const newtext = textArr.join("");
+    setNewTitle(newtext);
   }, [selectedDataSet, NumPos]);
 
   useEffect(() => {
@@ -140,7 +148,7 @@ const TimeSeries = () => {
           <SeriesCharts
             data={data}
             title={{
-              text: `${selectedDataSet?.name}时间序列图`,
+              text: newTitle,
               subtext: `经纬度：${NumPos[0]}, ${NumPos[1]}`,
               left: "center",
               textStyle: {
