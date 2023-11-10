@@ -34,6 +34,7 @@
     "@semi-bot/semi-theme-dde": "1.0.2",
     "@zjugis/geo-timeline": "^1.5.10",
     "ahooks": "^3.7.8",
+    "axios": "^1.6.1",
     "cesium": "1.108.0",
     "cesium-extends": "^1.8.5",
     "class-variance-authority": "^0.7.0",

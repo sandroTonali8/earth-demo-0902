@@ -17,6 +17,12 @@
     "export": "输出",
     "day": "天"
   },
+  "color": {
+    "color": "颜色",
+    "number": "数量",
+    "reverse": "翻转",
+    "refresh": "刷新"
+  },
   "map": {
     "SubjectTool": {
       "searchSubject": "搜索学科",
@@ -140,7 +146,11 @@
       "opacity": "透明度",
       "outlineColor": "轮廓颜色",
       "outlineWidth": "轮廓宽度",
-      "pattern": "纹理"
+      "pattern": "纹理",
+      "component-colorBar-number": "分段数量",
+      "component-colorBar-opacity": "透明度",
+      "component-colorBar-refresh": "刷新",
+      "component-colorBar-reverse": "翻转"
     }
   }
 }
