@@ -3,7 +3,7 @@ import { renderGeoJson } from "cesium-extends";
 
 import { LayerItem } from "@/utils/dde-earth";
 
-import { GeoJSONTypeConvert, summaryGeoJSON } from "./func";
+import { summaryGeoJSON } from "./func";
 
 import type { LayerManager } from "@/utils/dde-earth";
 import type { DataSource } from "cesium";

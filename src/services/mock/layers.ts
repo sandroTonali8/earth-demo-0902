@@ -2305,6 +2305,7 @@ export const TMSPaleogeographyLayers: API.Layer[] = [
     subjects: ["Paleogeography"],
   },
 ]
+  .sort((a, b) => (b.geologicAge ?? 0) - (a.geologicAge ?? 0))
   .map(
     (item) =>
       ({
@@ -2313,8 +2314,7 @@ export const TMSPaleogeographyLayers: API.Layer[] = [
         srs: "EPSG:4326",
         maximumLevel: 3,
       }) as API.Layer,
-  )
-  .sort((a, b) => (b.geologicAge ?? 0) - (a.geologicAge ?? 0));
+  );
 
 export async function getPaleogeographyLayers() {
   const layers = await fetch(
