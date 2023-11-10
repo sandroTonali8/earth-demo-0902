@@ -12,6 +12,7 @@ import Layer from "./Layer.svg?react";
 import Line from "./Line.svg?react";
 import LineChart from "./LineChart.svg?react";
 import Measure from "./Measure.svg?react";
+import RightBtn from "./RightBtn.svg?react";
 import Search from "./Search.svg?react";
 import Setting from "./Setting.svg?react";
 import SubjectEcon from "./SubjectEcon.svg?react";
@@ -48,6 +49,7 @@ import ListModeIcon from "./listMode.svg?react";
 import Logo from "./logo.svg?react";
 
 export default {
+  RightBtn,
   SubjectPal,
   SubjectMin,
   SubjectLgne,
