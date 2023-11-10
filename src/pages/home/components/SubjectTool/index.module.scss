@@ -29,7 +29,17 @@
     }
   }
 }
-
+.atomli{
+  :global{
+    .semi-image{
+      img{
+        width: 80px;
+        height: 65px;
+      }
+    }
+  }
+  
+}
 // 滚动条样式
 ::-webkit-scrollbar {
   width: 6px;
