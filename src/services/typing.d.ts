@@ -27,5 +27,6 @@ declare namespace API {
     image?: string | null;
     layers: Layer[];
     method: LayerMethod;
+    thumbnailUrl?: string;
   }
 }
