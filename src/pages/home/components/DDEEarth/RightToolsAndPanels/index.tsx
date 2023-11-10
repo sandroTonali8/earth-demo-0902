@@ -148,24 +148,26 @@ export default function RightToolsAndPanels() {
             const active = queryParams[item.key] === "true";
             return (
               <Tooltip key={item.key} content={item.name}>
-                <div
-                  className={cn(
-                    " bg-component-background border-[0.5px] border-white/20 !rounded-full  cursor-pointer flex items-center",
-                    style.bigTool,
-                  )}
-                  onClick={() => onSwitchTool(item.key, !active)}
-                >
+                <div className="group">
                   <div
                     className={cn(
-                      style.bigToolIcon,
-                      "btn   relative !rounded-full !w-10 !h-10 !bg-white/[0.15]",
-                      active && "!bg-primary",
+                      " bg-component-background border-[0.5px] border-white/20 !rounded-full cursor-pointer flex items-center h-10 px-[0.125rem] parent:hover",
+                      style.bigTool,
                     )}
+                    onClick={() => onSwitchTool(item.key, !active)}
                   >
-                    {item.icon}
-                  </div>
-                  <div className="text-white flex-1 p-[11px] text-center">
-                    {item.name}
+                    <div
+                      className={cn(
+                        style.bigToolIcon,
+                        "inline-flex cursor-pointer items-center justify-center text-sm font-medium focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent relative rounded-full w-9 h-9 bg-white/[0.15] group-hover:bg-primary/80",
+                        active && "!bg-primary",
+                      )}
+                    >
+                      {item.icon}
+                    </div>
+                    <div className="text-white flex-1 p-[11px] text-center">
+                      {item.name}
+                    </div>
                   </div>
                 </div>
               </Tooltip>
