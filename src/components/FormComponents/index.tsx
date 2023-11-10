@@ -1,3 +1,4 @@
+import { IconLoading } from "@douyinfe/semi-icons";
 import {
   Col,
   InputNumber,
@@ -7,10 +8,11 @@ import {
   Slider,
   withField,
 } from "@douyinfe/semi-ui";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { SketchPicker } from "react-color";
 
 import useMergedState from "@/hooks/useMergedState";
+import SpriteIcon from "@/pages/home/components/DDEEarth/LayerManage/LayerRenderMethod/GeoJsonRenderMethods/renderConfig2Style/SpriteIcon";
 
 import styles from "./index.module.scss";
 
@@ -253,5 +255,83 @@ export const SingleColorInput = (props: SingleColorInputProps) => {
         />
       </Col>
     </Row>
+  );
+};
+
+// 图标输入组件
+type ImageSelectType = {
+  defaultValue?: string;
+  value?: string;
+  onChange?: (val: string | undefined) => void;
+  sprite: {
+    url: string;
+    params?: Record<string, any>;
+  };
+  zIndex?: number;
+};
+
+export const ImageSelect = (props: ImageSelectType) => {
+  const { defaultValue, value, onChange, sprite, zIndex } = props;
+  const [image, setImage] = useMergedState(defaultValue, { value, onChange });
+  const [SpriteIcons, setSpriteIcons] = useState<SpriteIcon>();
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const obj = new SpriteIcon(sprite);
+    obj.readyPromise.then(() => {
+      setSpriteIcons(obj);
+      setLoading(false);
+    });
+  }, []);
+
+  return (
+    <Popover
+      content={
+        <div className="grid grid-rows-auto-[30px] grid-cols-auto-[30px] items-center w-[300px] h-[300px] overflow-auto">
+          <div
+            className={`m-6 mx-auto ${
+              image === undefined
+                ? "border border-solid border-orange-200 rounded-md"
+                : ""
+            }`}
+            onClick={() => setImage(undefined)}
+          >
+            <div className="icon" />
+          </div>
+          {Object.entries(SpriteIcons?.options?.json ?? {}).map(([name]) => {
+            return (
+              <div
+                key={name}
+                className={`m-6 mx-auto ${
+                  image === name
+                    ? "border border-solid border-orange-200 rounded-md"
+                    : ""
+                }`}
+                onClick={() => setImage(name)}
+                title={name}
+              >
+                <img src={SpriteIcons?.getImageByName(name)} />
+              </div>
+            );
+          })}
+        </div>
+      }
+      trigger="click"
+      zIndex={zIndex}
+    >
+      <div
+        className="flex items-center justify-center w-[22px] h-[22px] border border-gray-400 rounded-md cursor-pointer transition-all ease-in-out duration-300"
+        title={image}
+      >
+        {loading ? (
+          <IconLoading />
+        ) : (
+          <img
+            className="max-w-full max-h-full"
+            src={SpriteIcons?.getImageByName(image)}
+          />
+        )}
+      </div>
+    </Popover>
   );
 };

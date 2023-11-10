@@ -9,12 +9,12 @@ import type { PropsWithChildren } from "react";
 export interface ScalablePanelProps {
   position: "right" | "left" | "top" | "bottom";
   defaultOpen?: boolean;
-  needClose?: boolean;
   className?: string;
   expandedStyle?: React.CSSProperties;
   unExpandedStyle?: React.CSSProperties;
   needControlType?: string;
   changeExpanded?: (data: boolean | undefined) => void;
+  controlSwitch?: string; // "on" | "hode" | "off"
 }
 
 const NEDDCONTROLARR = ["subjectTool"];
@@ -22,13 +22,13 @@ const NEDDCONTROLARR = ["subjectTool"];
 export default function ScalablePanel({
   children,
   position,
-  needClose,
   defaultOpen = true,
   className,
   expandedStyle,
   unExpandedStyle,
   needControlType,
   changeExpanded,
+  controlSwitch,
 }: PropsWithChildren<ScalablePanelProps>) {
   const [isExpanded, setIsExpanded] = useState(defaultOpen);
   const [queryParams] = useUrlState<Record<string, any>>({});
@@ -39,10 +39,17 @@ export default function ScalablePanel({
       NEDDCONTROLARR.findIndex((item) => item === needControlType) > -1
     ) {
       setIsExpanded(false);
-    } else if (needClose) {
-      setIsExpanded(false);
+    } else {
+      switch (controlSwitch) {
+        case "on":
+          setIsExpanded(true);
+          break;
+        case "off":
+          setIsExpanded(false);
+          break;
+      }
     }
-  }, [queryParams["deepTimeGeo"], needClose]);
+  }, [queryParams["deepTimeGeo"], controlSwitch]);
 
   const togglePanel = () => {
     setIsExpanded(!isExpanded);
