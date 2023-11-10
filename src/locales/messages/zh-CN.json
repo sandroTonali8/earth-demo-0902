@@ -13,7 +13,7 @@
   },
   "lineChart": {
     "dataset": "数据集",
-    "size": "大小",
+    "datasize": "数据大小",
     "export": "输出",
     "day": "天"
   },

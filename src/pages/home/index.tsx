@@ -2,6 +2,8 @@ import { useState } from "react";
 
 import ScalablePanel from "@/components/ScalablePanel";
 import TopGeotime from "@/components/TopGeotime";
+import { useDataSet } from "@/hooks/use-dataset";
+import { useLayer } from "@/hooks/use-layer";
 
 import DDEEarth from "./components/DDEEarth";
 import LineChart from "./components/LineChart";
@@ -9,7 +11,7 @@ import SubjectTool from "./components/SubjectTool";
 import TopIcons from "./components/TopIcons";
 
 export default function Home() {
-  const [isExpandedB, setExpandedB] = useState(true);
+  const [isExpandedB, setExpandedB] = useState(false);
   const changeTopExpanded = (expand: any) => {
     setExpandedB(expand);
   };
@@ -21,7 +23,7 @@ export default function Home() {
         unExpandedStyle={{ height: 0 }}
         position={"top"}
         changeExpanded={changeTopExpanded}
-        defaultOpen={true}
+        defaultOpen={false}
       >
         <TopGeotime />
       </ScalablePanel>
