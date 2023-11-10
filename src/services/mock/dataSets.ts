@@ -15,7 +15,7 @@ export const PaleoclimateDataSet: API.DataSet = {
   layers: PaleoclimateLayers,
   geologicAge: [0, 540],
   method: "tiff",
-  thumbnailUrl: "/dataSet2.webp",
+  thumbnailUrl: "/dataset2.webp",
 };
 
 export const PaleogeographyDataSet: API.DataSet = {
