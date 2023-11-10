@@ -23,7 +23,7 @@ const VectorRender = (props) => {
     otherModes,
   } = props;
   const Config: RenderConfigType[] = renderConfig[geoType];
-  const t = useT("map.pdf");
+  const t = useT("map.geojson");
 
   const [initialValues, setInitialValues] = useState(props.initialValues);
 

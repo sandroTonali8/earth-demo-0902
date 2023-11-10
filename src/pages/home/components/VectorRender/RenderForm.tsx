@@ -54,7 +54,7 @@ const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
     spriteOption,
   } = props;
 
-  const t = useT("map.pdf");
+  const t = useT("map.geojson");
   switch (type) {
     case "radio":
       return options ? (

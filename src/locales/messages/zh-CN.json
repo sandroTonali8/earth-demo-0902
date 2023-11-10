@@ -17,12 +17,6 @@
     "export": "输出",
     "day": "天"
   },
-  "color": {
-    "color": "颜色",
-    "number": "数量",
-    "reverse": "翻转",
-    "refresh": "刷新"
-  },
   "map": {
     "SubjectTool": {
       "searchSubject": "搜索学科",
@@ -59,7 +53,7 @@
     "deepTimeGeo": {
       "dataTypes": "数据类型"
     },
-    "pdf": {
+    "geojson": {
       "point-bubble": "尺度分段",
       "point-bubbleRender": "气泡图",
       "point-color": "符号颜色",
@@ -151,6 +145,12 @@
       "component-colorBar-opacity": "透明度",
       "component-colorBar-refresh": "刷新",
       "component-colorBar-reverse": "翻转"
+    },
+    "color": {
+      "color": "颜色",
+      "number": "数量",
+      "reverse": "翻转",
+      "refresh": "刷新"
     },
     "doubleEarth": {
       "age": "地质年代：{age} 百万年前"
