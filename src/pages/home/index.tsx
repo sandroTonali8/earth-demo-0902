@@ -22,18 +22,18 @@ export default function Home() {
   const [subject, setSubject] = useState(subName);
 
   useEffect(() => {
+    setSubject(subName);
     if (subName) {
       setControlSwitch("on");
+      setTimeout(() => {
+        setControlSwitch("on");
+      }, 0);
     } else {
       setControlSwitch("off");
     }
-    setSubject(subName);
   }, [subName]);
   const onClickOther = () => {
     setControlSwitch("off");
-    setTimeout(() => {
-      setControlSwitch("hode");
-    }, 0);
   };
 
   return (
@@ -68,20 +68,16 @@ export default function Home() {
         </DDEEarth>
       </div>
 
-      {subject ? (
-        <ScalablePanel
-          expandedStyle={{ height: 220 }}
-          unExpandedStyle={{ height: 0 }}
-          defaultOpen={false}
-          controlSwitch={controlSwitch}
-          position={"bottom"}
-          className="!fixed bottom-0 left-0 right-0 my-0 mx-auto w-[calc(100%-700px)]"
-        >
-          <LineChart />
-        </ScalablePanel>
-      ) : (
-        ""
-      )}
+      <ScalablePanel
+        expandedStyle={{ height: 220 }}
+        unExpandedStyle={{ height: 0 }}
+        defaultOpen={false}
+        controlSwitch={controlSwitch}
+        position={"bottom"}
+        className="!fixed bottom-0 left-0 right-0 my-0 mx-auto w-[calc(100%-700px)]"
+      >
+        <LineChart />
+      </ScalablePanel>
     </div>
   );
 }

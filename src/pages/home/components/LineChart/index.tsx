@@ -26,8 +26,8 @@ export default function LineChart() {
     Paleoclimate: [0, 786, 140, 433, 331, 227, 234, 491, 778, 187],
   } as Dataset;
   const Datasize = {
-    Paleogeography: [0, 781, 228, 563, 127, 338, 601, 252, 667, 129],
-    Paleoclimate: [0, 600, 400, 260, 126, 520, 210, 127, 780, 360],
+    Paleogeography: [0, 7, 2, 5, 1, 3, 6, 2, 6, 1],
+    Paleoclimate: [0, 6, 4, 2, 1, 5, 2, 1, 7, 3],
   } as Dataset;
 
   const setValue = {
@@ -60,7 +60,7 @@ export default function LineChart() {
       },
       grid: {
         left: 0,
-        right: 0,
+        right: 5,
         bottom: 50,
         top: 32,
       },
@@ -132,6 +132,22 @@ export default function LineChart() {
             align: "right",
             color: "rgba(255, 255, 255,  0.70)",
           },
+          axisLabel: {
+            show: true,
+            textStyle: {
+              color: "rgba(255, 255, 255, 0.60)",
+              fontSize: "12px",
+            },
+            margin: -6, //轴线上的文字与线的距离
+          },
+          axisLine: {
+            lineStyle: {
+              color: "rgba(255, 255, 255, 0)",
+            },
+          },
+          splitLine: {
+            show: false,
+          },
         },
       ],
       series: [
@@ -139,9 +155,15 @@ export default function LineChart() {
           name: "Dataset",
           type: "bar",
           barWidth: "20",
+          yAxisIndex: 0,
           data: Dataset[subName] || [
             0, 320, 132, 501, 434, 790, 330, 610, 150, 500,
           ],
+          tooltip: {
+            valueFormatter: function (value: string) {
+              return value + " 个";
+            },
+          },
           itemStyle: {
             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
               { offset: 0, color: "rgba(241, 144, 30, 1)" },
@@ -154,9 +176,13 @@ export default function LineChart() {
           name: "Datasize",
           type: "bar",
           barWidth: "20",
-          data: Datasize[subName] || [
-            0, 781, 228, 563, 127, 338, 601, 252, 667, 129,
-          ],
+          yAxisIndex: 1,
+          data: Datasize[subName] || [0, 7, 2, 5, 1, 3, 6, 2, 6, 1],
+          tooltip: {
+            valueFormatter: function (value: string) {
+              return value + " TB";
+            },
+          },
           itemStyle: {
             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
               { offset: 0, color: "rgba(240, 90, 40, 1)" },
