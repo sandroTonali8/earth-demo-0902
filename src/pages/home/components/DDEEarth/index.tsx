@@ -15,10 +15,12 @@ import clsx from "clsx";
 import { useAtom } from "jotai";
 
 import { addEarth, doubleEarth, earth, removeEarth } from "@/globals/earth";
+import { geotimeAtom } from "@/globals/geotime";
 import { viewerAtom } from "@/globals/viewer";
 import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
+import { getGeoTimeLayer } from "@/services/geoTime";
 import { Navigator } from "@/utils/EarthPlugins/Navigator";
 import { createEarth } from "@/utils/createEarth";
 import { setViewPort } from "@/utils/map";
@@ -32,6 +34,7 @@ import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
 export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const t = useT("map.doubleEarth");
   const [viewer, setViewer] = useAtom(viewerAtom);
+  const [geotime] = useAtom(geotimeAtom);
   const { allLayers } = useLayer();
   const { allLayers: allDoubleLayers } = useDoubleLayer();
   const [queryParams] = useUrlState();
@@ -48,16 +51,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   }, [queryParams]);
 
   useEffect(() => {
-    const earth = createEarth("mainEarth", {
-      baseLayer: new ImageryLayer(
-        new UrlTemplateImageryProvider({
-          url: "https://deep-time.org/tms/Scotese2018/04326/{z}/{x}/{reverseY}.png",
-          tilingScheme: new GeographicTilingScheme(),
-          maximumLevel: 3,
-        }),
-        {},
-      ),
-    });
+    const earth = createEarth("mainEarth");
     earth.usePlugin(new Navigator());
 
     addEarth({
@@ -93,6 +87,20 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
       }
     }
   }, [showDoubleEarth]);
+
+  useEffect(() => {
+    const geoLayer = getGeoTimeLayer(geotime);
+    if (earth) {
+      earth.layerManager.baseLayer = new ImageryLayer(
+        new UrlTemplateImageryProvider({
+          url: geoLayer.url,
+          tilingScheme: new GeographicTilingScheme(),
+          maximumLevel: 3,
+        }),
+        {},
+      );
+    }
+  }, [geotime]);
 
   return (
     <div className="w-full h-full relative" id="earth">

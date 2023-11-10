@@ -1,7 +1,6 @@
 import {
   GeographicTilingScheme,
   ImageryLayer,
-  SceneModePicker,
   UrlTemplateImageryProvider,
 } from "cesium";
 import clsx from "clsx";
@@ -30,9 +29,8 @@ export default function DoubleEarth({
 }: PropsWithChildren<DoubleEarthProps>) {
   const [viewer] = useAtom(viewerAtom);
   const [, setDoubleViewer] = useAtom(doubleViewerAtom);
-  const { addLayer, removeLayer } = useLayer();
-  const { addLayer: addDoubleLayer, removeLayer: removeDoubleLayer } =
-    useDoubleLayer();
+  const { addLayer } = useLayer();
+  const { addLayer: addDoubleLayer } = useDoubleLayer();
 
   useEffect(() => {
     if (!viewer) return;
