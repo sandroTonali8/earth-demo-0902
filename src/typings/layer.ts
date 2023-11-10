@@ -1,5 +1,5 @@
+import type { WMSLayerItem } from "@/utils/EarthPlugins/recommend-plugins/index";
 import type { LayerItem } from "@/utils/dde-earth";
-import type { WMSLayerItem } from "@dde-earth/recommend-plugins";
 
 export namespace Layer {
   export type LayerObj = LayerItem;
@@ -17,7 +17,7 @@ export namespace Layer {
   export type layerManageItem = {
     layerName: string;
     id: string;
-    layer: Layer;
+    layer: API.Layer;
     layerObj: LayerObj;
     show?: boolean;
     /** 是否开启点击查询，默认为否 */

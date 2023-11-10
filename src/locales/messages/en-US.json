@@ -142,6 +142,9 @@
       "valueField": "Value field",
       "valueRender": "Single value",
       "vector": "Vector"
+    },
+    "doubleEarth": {
+      "age": "Geological age: {age} Ma"
     }
   }
 }

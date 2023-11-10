@@ -8,23 +8,35 @@ import clsx from "clsx";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
 
-import { addEarth, removeEarth } from "@/globals/earth";
-import { viewerAtom } from "@/globals/viewer";
+import { addEarth, earth, removeEarth } from "@/globals/earth";
+import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
+import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
+import { PaleoclimateLayers } from "@/services/mock/layers";
+import { Navigator } from "@/utils/EarthPlugins/Navigator";
 import SyncViewer from "@/utils/EarthPlugins/SyncViewer";
 import { createEarth } from "@/utils/createEarth";
+import { setViewPort } from "@/utils/map";
+
+import type { PropsWithChildren } from "react";
 
 export interface DoubleEarthProps {
   className?: string;
 }
 
-export default function DoubleEarth({ className }: DoubleEarthProps) {
+export default function DoubleEarth({
+  className,
+  children,
+}: PropsWithChildren<DoubleEarthProps>) {
   const [viewer] = useAtom(viewerAtom);
-  const { addLayer } = useLayer();
+  const [, setDoubleViewer] = useAtom(doubleViewerAtom);
+  const { addLayer, removeLayer } = useLayer();
+  const { addLayer: addDoubleLayer, removeLayer: removeDoubleLayer } =
+    useDoubleLayer();
 
   useEffect(() => {
     if (!viewer) return;
-    const earth = createEarth("doubleEarth", {
+    const doubleEarth = createEarth("doubleEarth", {
       baseLayer: new ImageryLayer(
         new UrlTemplateImageryProvider({
           url: "https://deep-time.org/tms/Scotese2018/5304326/{z}/{x}/{reverseY}.png",
@@ -34,29 +46,19 @@ export default function DoubleEarth({ className }: DoubleEarthProps) {
         {},
       ),
     });
-    const SyncViewerTool = new SyncViewer(viewer, earth.viewer);
-    const sceneModePicker = new SceneModePicker(
-      "doubleEarthModeSwither",
-      earth.viewer.scene,
-      0,
-    );
+    doubleEarth.usePlugin(new Navigator());
+    setDoubleViewer(doubleEarth.viewer);
+    const SyncViewerTool = new SyncViewer(viewer, doubleEarth.viewer);
 
     addEarth({
       name: "doubleEarth",
-      type: "other",
-      obj: earth,
+      type: "double",
+      obj: doubleEarth,
     });
 
     addLayer(
       {
-        id: `paleo_${0}`,
-        layerName: `ts-a_${0}`,
-        tags: "paleoclimate modeling, Phanerozoic, precipitation",
-        desc: " One of 55 snapshot simulations for the past 540 million years, with a 10-million-year interval, which is the global distributions of monthly precipitation, with a nominal 1° horizontal resolution of 0.9375° × 1.25° in latitude and longitude.",
-        subjects: ["Paleoclimate"],
-        geologicAge: 0,
-        method: "tiff",
-        url: `/cog/ts-a/ts-a_${0}.tif`,
+        ...PaleoclimateLayers[0],
         renderOptions: {
           single: {
             colorScale: "rainbow",
@@ -70,33 +72,34 @@ export default function DoubleEarth({ className }: DoubleEarthProps) {
       },
     );
 
-    earth.addLayer({
-      id: `paleo_${53}`,
-      layerName: `ts-a_${53}`,
-      method: "tiff",
-      url: `/cog/ts-a/ts-a_${53}.tif`,
-      renderOptions: {
-        single: {
-          colorScale: "rainbow",
+    addDoubleLayer(
+      {
+        ...PaleoclimateLayers[53],
+        renderOptions: {
+          single: {
+            colorScale: "rainbow",
+          },
+          alpha: 0.5,
         },
-        alpha: 0.5,
       },
-    });
+      {
+        showMessage: false,
+        zoom: false,
+      },
+    );
+
+    setViewPort(earth?.viewer, [116.3, 39.9, 10000000]);
+    setViewPort(doubleEarth?.viewer, [116.3, 39.9, 10000000]);
 
     return () => {
       SyncViewerTool.destroy();
-      sceneModePicker.destroy();
       removeEarth("doubleEarth");
     };
   }, [viewer]);
 
   return (
     <div id="doubleEarth" className={clsx("relative", className)}>
-      <div className="absolute right-5 bottom-[110px] z-10">
-        <div className="rounded-[20px] bg-component-background px-1 py-3 border-[0.5px] border-white/20">
-          <div className="modeSwitchBtn" id="doubleEarthModeSwither" />
-        </div>
-      </div>
+      {children}
     </div>
   );
 }

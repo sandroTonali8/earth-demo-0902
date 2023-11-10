@@ -141,6 +141,9 @@
       "outlineColor": "轮廓颜色",
       "outlineWidth": "轮廓宽度",
       "pattern": "纹理"
+    },
+    "doubleEarth": {
+      "age": "地质年代：{age} 百万年前"
     }
   }
 }
