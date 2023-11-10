@@ -152,6 +152,9 @@
       "component-colorBar-opacity": "Opacity",
       "component-colorBar-refresh": "Refresh",
       "component-colorBar-reverse": "Reverse"
+    },
+    "doubleEarth": {
+      "age": "Geological age: {age} Ma"
     }
   }
 }

@@ -10,8 +10,8 @@ import type { Layer } from "@/typings/layer";
 
 const AddingKeys: Map<string, boolean> = new Map();
 
-export const useLayer = (atom = layerItemsAtom) => {
-  const [layerManageItems, setLayerManageItems] = useAtom(atom);
+export const useLayer = () => {
+  const [layerManageItems, setLayerManageItems] = useAtom(layerItemsAtom);
 
   function showMsg(name: string, motivation: string, bool: boolean = true) {
     if (bool) {
@@ -113,7 +113,7 @@ export const useLayer = (atom = layerItemsAtom) => {
       if (!layerPro) return null;
 
       // 添加到地图
-      const lay = await earth.addLayer(layerPro);
+      const lay = await earth.addLayer(layerPro as any);
 
       if (lay) {
         const layerItem: Layer.layerManageItem = {
@@ -286,7 +286,7 @@ export const useLayer = (atom = layerItemsAtom) => {
       return true;
     }
 
-    const newLayer: Layer.Layer = {
+    const newLayer: API.Layer = {
       ...layerItem.layer,
       renderOptions: options,
     };

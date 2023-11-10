@@ -36,7 +36,7 @@ export default function Home() {
         unExpandedStyle={{ height: 0 }}
         position={"top"}
         changeExpanded={changeTopExpanded}
-        defaultOpen={false}
+        defaultOpen={true}
       >
         <TopGeotime />
       </ScalablePanel>

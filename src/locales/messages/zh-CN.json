@@ -151,6 +151,9 @@
       "component-colorBar-opacity": "透明度",
       "component-colorBar-refresh": "刷新",
       "component-colorBar-reverse": "翻转"
+    },
+    "doubleEarth": {
+      "age": "地质年代：{age} 百万年前"
     }
   }
 }

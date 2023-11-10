@@ -20,7 +20,7 @@ export function createEarth(
 ) {
   const earth = new Earth(container, {
     backgroundColor: "#2B2D31",
-    defaultViewPort: [116.3, 39.9, 10000000],
+    defaultViewPort: [116.3, 39.9, 20000000],
     ...options,
   });
   earth.usePlugin(new LayerLoaders());
