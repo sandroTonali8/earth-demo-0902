@@ -11,6 +11,25 @@ export class Navigator extends BasePlugin {
   compass!: Compass;
   zoomControl!: ZoomControl;
 
+  get enable() {
+    return this.compass.enabled;
+  }
+
+  set enable(val: boolean) {
+    this.compass.enabled = val;
+    this.zoomControl.enabled = val;
+  }
+
+  hide() {
+    this.compass.hide();
+    this.zoomControl.hide();
+  }
+
+  show() {
+    this.compass.show();
+    this.zoomControl.show();
+  }
+
   init(earth: Earth, options?: Navigator.Options) {
     this._init(earth);
     const defaultView = earth.options.defaultViewPort as number[];
@@ -24,6 +43,11 @@ export class Navigator extends BasePlugin {
       ...options?.zoomControl,
     });
     return this;
+  }
+
+  destroy(): void {
+    this.compass.destroy();
+    this.zoomControl.destroy();
   }
 }
 

@@ -1,14 +1,14 @@
 declare namespace API {
-  export type LayerMethod = "tiff" | "wms" | "tms" | "wmts";
+  export type LayerMethod = "tiff" | "wms" | "tms" | "wmts" | "geojson";
 
   export interface Layer {
     id: string;
     layerName: string;
-    desc: string;
+    desc?: string;
     method: LayerMethod;
     url: string;
-    tags: string;
-    geologicAge: number;
+    tags?: string;
+    geologicAge?: number;
     subjects?: string[];
     image?: string | null;
     renderOptions?: any;

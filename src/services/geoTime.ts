@@ -1,4 +1,5 @@
 import TimeScaleVersions from "./geoTimescale";
+import { TMSPaleogeographyDataSet } from "./mock/dataSets";
 
 import type { IntervalItem } from "@zjugis/geo-timeline";
 
@@ -28,4 +29,16 @@ export async function getGeoTimeScaleByName(name: string | undefined) {
       data: IntervalItem[];
     },
   );
+}
+
+export function getGeoTimeLayer(geotime: { start: number; end: number }) {
+  const { end } = geotime;
+  const layers = TMSPaleogeographyDataSet.layers;
+  let layer = layers[0];
+  layers.map((item) => {
+    if (item.geologicAge && item.geologicAge < end) {
+      layer = item;
+    }
+  });
+  return layer;
 }

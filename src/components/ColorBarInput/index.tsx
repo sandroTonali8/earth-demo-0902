@@ -3,6 +3,7 @@ import { Button, Col, Row, Select, withField } from "@douyinfe/semi-ui";
 import { useEffect, useState } from "react";
 
 import Icons from "@/components/Icons";
+import useT from "@/hooks/use-t";
 
 import style from "./index.module.scss";
 
@@ -54,6 +55,7 @@ const MultiColorInput: React.FC<MultiColorInputProps> = ({
   initialValue,
   locales,
 }) => {
+  const t = useT("map.color");
   const [colorNum, setColorNum] = useState(number ?? 2);
   const [selectedIndex, setselectedIndex] = useState(0);
   const [colorBars, setColorBars] = useState<string[][]>([]);
@@ -125,7 +127,7 @@ const MultiColorInput: React.FC<MultiColorInputProps> = ({
       {numberControl && (
         <NumberInput
           item={{
-            label: locales?.numberControl ?? "数量",
+            label: locales?.numberControl ?? t("number"),
             min: 2,
             max: 20,
             step: 1,
@@ -136,7 +138,7 @@ const MultiColorInput: React.FC<MultiColorInputProps> = ({
       )}
       <Row className={style.formItem}>
         <Col span={4} className={style.label}>
-          颜色:
+          {t("color")}:
         </Col>
         <Col span={18} className={style.input}>
           <Select
@@ -157,7 +159,7 @@ const MultiColorInput: React.FC<MultiColorInputProps> = ({
                   colors={colorBar}
                   extra={
                     index === selectedIndex || index === 0 ? (
-                      <Tooltip content={index ? "翻转" : "刷新"}>
+                      <Tooltip content={index ? t("reverse") : t("refresh")}>
                         <Button
                           onClick={(e) => {
                             e.preventDefault();

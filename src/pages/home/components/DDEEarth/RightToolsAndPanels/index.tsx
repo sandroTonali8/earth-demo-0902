@@ -56,17 +56,30 @@ export default function RightToolsAndPanels() {
       component: <TimeSeries />,
       relates: ["dataset", "lon", "lat"],
     },
+    {
+      name: t("app"),
+      key: "app",
+      icon: <Icons.App className="text-lg" />,
+    },
+    // {
+    //   name: t("deepTimeGeo"),
+    //   key: "deepTimeGeo",
+    //   noTitle: true,
+    //   position: "left",
+    //   icon: <Icons.GeoBtn className="text-lg" />,
+    //   component: <DeepTimeGeo />,
+    // },
   ];
 
   const bigTools: PanelItem[] = [
-    {
-      name: t("deepTimeGeo"),
-      key: "deepTimeGeo",
-      noTitle: true,
-      position: "left",
-      icon: <Icons.Geo className="text-lg" />,
-      component: <DeepTimeGeo />,
-    },
+    // {
+    //   name: t("deepTimeGeo"),
+    //   key: "deepTimeGeo",
+    //   noTitle: true,
+    //   position: "left",
+    //   icon: <Icons.GeoBtn className="text-lg" />,
+    //   component: <DeepTimeGeo />,
+    // },
     // {暂时隐藏
     //   name: "Profile map",
     //   key: "profileMap",
