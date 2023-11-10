@@ -61,14 +61,14 @@ export default function RightToolsAndPanels() {
       key: "app",
       icon: <Icons.App className="text-lg" />,
     },
-    {
-      name: t("deepTimeGeo"),
-      key: "deepTimeGeo",
-      noTitle: true,
-      position: "left",
-      icon: <Icons.GeoBtn className="text-lg" />,
-      component: <DeepTimeGeo />,
-    },
+    // {
+    //   name: t("deepTimeGeo"),
+    //   key: "deepTimeGeo",
+    //   noTitle: true,
+    //   position: "left",
+    //   icon: <Icons.GeoBtn className="text-lg" />,
+    //   component: <DeepTimeGeo />,
+    // },
   ];
 
   const bigTools: PanelItem[] = [

@@ -30,10 +30,40 @@ import Expand from "./expand.svg?react";
 import Geo from "./geo.svg?react";
 import GeoBtn from "./geoBtn.svg?react";
 import IconMode from "./iconMode.svg?react";
+import ListIcon4 from "./listIcon4.svg?react";
+import ListIcon5 from "./listIcon5.svg?react";
+import ListIcon6 from "./listIcon6.svg?react";
+import ListIcon7 from "./listIcon7.svg?react";
+import ListIcon8 from "./listIcon8.svg?react";
+import ListIcon9 from "./listIcon9.svg?react";
+import ListIcon10 from "./listIcon10.svg?react";
+import ListIcon11 from "./listIcon11.svg?react";
+import ListIcon12 from "./listIcon12.svg?react";
+import ListIcon13 from "./listIcon13.svg?react";
+import ListIcon14 from "./listIcon14.svg?react";
+import ListIcon15 from "./listIcon15.svg?react";
+import ListIcon16 from "./listIcon16.svg?react";
+import ListIcon17 from "./listIcon17.svg?react";
+import ListIcon18 from "./listIcon18.svg?react";
 import ListModeIcon from "./listMode.svg?react";
 import Logo from "./logo.svg?react";
 
 export default {
+  ListIcon4,
+  ListIcon5,
+  ListIcon6,
+  ListIcon7,
+  ListIcon8,
+  ListIcon9,
+  ListIcon10,
+  ListIcon11,
+  ListIcon12,
+  ListIcon13,
+  ListIcon14,
+  ListIcon15,
+  ListIcon16,
+  ListIcon17,
+  ListIcon18,
   GeoBtn,
   Geo,
   Logo,

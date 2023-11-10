@@ -1,17 +1,19 @@
 import * as echarts from "echarts";
 import ReactECharts from "echarts-for-react";
 import { useAtom } from "jotai";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import Icons from "@/components/Icons";
 import { subjectAtom } from "@/globals/subject";
 import useT from "@/hooks/use-t";
 
 export default function LineChart() {
-  const [subject, setSubject] = useAtom(subjectAtom);
-  const { name: subName } = subject;
+  const [{ name: subName }] = useAtom(subjectAtom);
+  const [subject, setSubject] = useState(subName);
 
-  useEffect(() => {}, [subName]);
+  useEffect(() => {
+    setSubject(subName);
+  }, [subName]);
   const t = useT("lineChart");
 
   type Dataset = {
@@ -22,20 +24,20 @@ export default function LineChart() {
   const Dataset = {
     Paleogeography: [0, 320, 132, 501, 434, 790, 330, 610, 150, 500],
     Paleoclimate: [0, 786, 140, 433, 331, 227, 234, 491, 778, 187],
-  };
+  } as Dataset;
   const Datasize = {
     Paleogeography: [0, 781, 228, 563, 127, 338, 601, 252, 667, 129],
     Paleoclimate: [0, 600, 400, 260, 126, 520, 210, 127, 780, 360],
-  };
+  } as Dataset;
 
   const setValue = {
     Paleogeography: 4332,
     Paleoclimate: 2660,
-  };
+  } as any;
   const sizeValue = {
     Paleogeography: 10,
     Paleoclimate: 6.7,
-  };
+  } as any;
 
   const ChartOptions = useMemo(() => {
     const options = {
@@ -166,7 +168,7 @@ export default function LineChart() {
         <span className="text-sm text-white opacity-80">{t("dataset")}</span>
         <p className="flex mb-10 items-center">
           <label className="text-base text-white">
-            {setValue[subName] || 4332}
+            {setValue[subject] || 4332}
           </label>{" "}
           <Icons.Line className="ml-1 mr-0.5" />{" "}
           <span className="text-xs text-primary">30/{t("day")}</span>
@@ -175,7 +177,7 @@ export default function LineChart() {
         <span className="text-sm text-white opacity-80">{t("datasize")}</span>
         <p className="flex mb-4 items-center">
           <label className="text-base text-white">
-            {sizeValue[subName] || 10}TB
+            {sizeValue[subject] || 10}TB
           </label>{" "}
           <Icons.Line className="ml-1 mr-0.5" />{" "}
           <span className="text-xs text-primary">30/{t("day")}</span>
