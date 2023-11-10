@@ -117,8 +117,6 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
         <Radio.Group value={mode} onChange={(e) => setMode(e.target.value)}>
           <Radio value={"default"}>默认样式</Radio>
           <Radio value={"single"}>单波段</Radio>
-          <Radio value={"multi"}>多波段</Radio>
-          <Radio value={"rgb"}>RGB</Radio>
         </Radio.Group>
       </div>
 
