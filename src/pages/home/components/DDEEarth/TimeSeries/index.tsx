@@ -66,7 +66,7 @@ const TimeSeries = () => {
     const textArr = text.split("");
     textArr.splice(36, 0, " \n");
     const newtext = textArr.join("");
-    setNewTitle(newtext);
+    setNewTitle(text.length > 36 ? newtext : text);
   }, [selectedDataSet, NumPos]);
 
   useEffect(() => {
