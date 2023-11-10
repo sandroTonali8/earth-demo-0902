@@ -37,7 +37,7 @@ export default function Home() {
   //   })
   //  }, [])
 
-  const [isExpandedB, setExpandedB] = useState(true);
+  const [isExpandedB, setExpandedB] = useState(false);
   const changeTopExpanded = (expand: any) => {
     setExpandedB(expand);
   };
