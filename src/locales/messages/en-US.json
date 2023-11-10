@@ -60,7 +60,7 @@
       "reverse": "Reverse",
       "refresh": "Refresh"
     },
-    "pdf": {
+    "geojson": {
       "point-bubble": "Scale segmentation",
       "point-bubbleRender": "Bubble",
       "point-color": "Label color",

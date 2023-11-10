@@ -23,12 +23,12 @@ const VectorRender = (props) => {
     otherModes,
   } = props;
   const Config: RenderConfigType[] = renderConfig[geoType];
-  const t = useT("map.pdf");
+  const t = useT("map.geojson");
 
   const [initialValues, setInitialValues] = useState(props.initialValues);
 
   const [mode, setMode] = useState(
-    Config.find((item) => item.key === props.initialValues?.type) ?? Config[0],
+    Config?.find((item) => item.key === props.initialValues?.type) ?? Config[0],
   );
 
   const onChange = (values: any) => {

@@ -1,15 +1,10 @@
-import { Pagination, TabPane, Tabs } from "@douyinfe/semi-ui";
+import { Pagination, Popover, TabPane, Tabs } from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
 import { debounce } from "lodash";
 import { useEffect, useState } from "react";
 
 import Icons from "@/components/Icons";
 import { Input } from "@/components/ui/input";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import useT from "@/hooks/use-t.ts";
 import { getDataAtom, getDataSet } from "@/services/search";
 import { cn } from "@/utils/shadcn.ts";
@@ -41,6 +36,7 @@ const ActiveSubject = ({
     manual: true,
   });
   const [isFirst, setIsFirst] = useState(true);
+  const [geoTimeVisible, setGeoTimeVisible] = useState(false);
   const [params, setParams] = useState({
     keyword: "",
     page: 1,
@@ -103,19 +99,27 @@ const ActiveSubject = ({
       />
       <div className="flex justify-between items-center">
         <div className="flex justify-center items-center">
-          <Popover>
-            <PopoverTrigger>
-              <div
-                title={t("timeFilter")}
-                className="flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm"
-              >
-                <Icons.BallIcon />
-                <span>{(params?.base ?? 0) + " - " + (params?.top ?? 0)}</span>
+          <Popover
+            content={
+              <div className="w-[880px] p-3">
+                <GeoTime
+                  setParams={setTime}
+                  params={params}
+                  onSubmit={() => setGeoTimeVisible(false)}
+                />
               </div>
-            </PopoverTrigger>
-            <PopoverContent className="w-[880px]">
-              <GeoTime setParams={setTime} params={params} />
-            </PopoverContent>
+            }
+            visible={geoTimeVisible}
+            trigger="click"
+          >
+            <div
+              onClick={() => setGeoTimeVisible(true)}
+              title={t("timeFilter")}
+              className="flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm"
+            >
+              <Icons.BallIcon />
+              <span>{(params?.base ?? 0) + " - " + (params?.top ?? 0)}</span>
+            </div>
           </Popover>
 
           {/* <div className="ml-2 flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm">
@@ -130,7 +134,7 @@ const ActiveSubject = ({
       </div>
 
       <div className="h-[calc(100%-90px)] flex flex-col justify-between">
-        <div className="mt-4 h-[calc(100%-45px)] text-white/[0.8] text-sm flex gap-2">
+        <div className="mt-4 h-[calc(100%-45px)] w-full text-white/[0.8] text-sm flex gap-2">
           <Tabs
             type="line"
             size="small"

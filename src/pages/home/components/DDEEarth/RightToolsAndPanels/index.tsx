@@ -10,6 +10,7 @@ import { cn } from "@/utils/shadcn";
 
 import DataManager from "../DataManager";
 import DeepTimeGeo from "../DeepTimeGeo/index";
+import ProfileMap from "../ProfileMap";
 import TimeSeries from "../TimeSeries";
 import Panel from "./Panel";
 
@@ -61,14 +62,22 @@ export default function RightToolsAndPanels() {
       key: "app",
       icon: <Icons.App className="text-lg" />,
     },
-    {
-      name: t("deepTimeGeo"),
-      key: "deepTimeGeo",
-      noTitle: true,
-      position: "left",
-      icon: <Icons.GeoBtn className="text-lg" />,
-      component: <DeepTimeGeo />,
-    },
+    // {
+    //   name: t("deepTimeGeo"),
+    //   key: "deepTimeGeo",
+    //   noTitle: true,
+    //   position: "left",
+    //   icon: <Icons.RightBtn className="text-lg" />,
+    //   component: <DeepTimeGeo />,
+    // },
+    // {
+    //   name: "Profile map",
+    //   key: "profileMap",
+    //   noTitle: true,
+    //   position: "left",
+    //   icon: <Icons.GeoBtn className="text-lg" />,
+    //   component: <ProfileMap />,
+    // },
   ];
 
   const bigTools: PanelItem[] = [

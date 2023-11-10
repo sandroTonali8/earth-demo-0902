@@ -15,12 +15,14 @@ interface GeoTimeProps {
     page?: number;
   };
   height?: number;
+  onSubmit: () => void;
 }
 
 const GeoTime = ({
   setParams,
   params = { top: 0, base: 0 },
   height,
+  onSubmit: hiddenGeoTime,
 }: GeoTimeProps) => {
   const t = useT("map.SubjectTool");
 
@@ -62,6 +64,7 @@ const GeoTime = ({
     // eslint-disable-next-line no-unsafe-optional-chaining
     const { top, base } = formRef.current?.formApi?.getFormState().values;
     setParams({ top, base });
+    hiddenGeoTime();
   };
   const onReset = () => {
     formRef.current?.formApi?.setValues({

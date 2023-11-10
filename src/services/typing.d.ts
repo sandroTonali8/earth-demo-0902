@@ -1,5 +1,11 @@
 declare namespace API {
-  export type LayerMethod = "tiff" | "wms" | "tms" | "wmts" | "geojson";
+  export type LayerMethod =
+    | "tiff"
+    | "wms"
+    | "tms"
+    | "wmts"
+    | "geojson"
+    | "primitiveGeojson";
 
   export interface Layer {
     id: string;
@@ -27,5 +33,6 @@ declare namespace API {
     image?: string | null;
     layers: Layer[];
     method: LayerMethod;
+    thumbnailUrl?: string;
   }
 }
