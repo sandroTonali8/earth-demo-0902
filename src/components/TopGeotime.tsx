@@ -17,15 +17,15 @@ export default function TopGeotime() {
   const id = uniqueId();
 
   const renderTimeline = async (version: "2020" | "2012", scale: boolean) => {
-    const item = document.getElementById(id);
-    if (!item) return;
-    item.innerHTML = "";
+    const element = document.getElementById(id);
+    if (!element?.clientWidth) return;
+    element.innerHTML = "";
 
     const timeScale = await getGeoTimeScaleByName(
       version === "2020" ? "GTS2020" : "GTS2012",
     );
 
-    geotimeLine.current = new GeoTimeScale(item, timeScale.data, {
+    geotimeLine.current = new GeoTimeScale(element, timeScale.data, {
       intervalSum: (d: { leaf: any; start: number; end: number }) =>
         scale ? (d.leaf ? d.start - d.end : 0) : d.leaf ? 1 : 0,
       onChange: (val: { data: { start: any; end: any } }) => {

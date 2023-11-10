@@ -69,7 +69,7 @@ const AtomLi = ({
           </div>
           <div className="flex flex-wrap">
             {data.tags
-              .split(",")
+              ?.split(",")
               .splice(0, 4)
               .map((item: string) => (
                 <div

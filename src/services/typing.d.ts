@@ -1,5 +1,11 @@
 declare namespace API {
-  export type LayerMethod = "tiff" | "wms" | "tms" | "wmts" | "geojson";
+  export type LayerMethod =
+    | "tiff"
+    | "wms"
+    | "tms"
+    | "wmts"
+    | "geojson"
+    | "primitiveGeojson";
 
   export interface Layer {
     id: string;

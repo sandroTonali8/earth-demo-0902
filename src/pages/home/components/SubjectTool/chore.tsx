@@ -1,4 +1,5 @@
 import Icons from "@/components/Icons";
+import { getSubjectMessages } from "@/services/search";
 
 const subjectList = [
   {
@@ -91,6 +92,12 @@ const subjectList = [
     number: 0,
     icon: (props: any) => <Icons.SubjectPetroleum {...props} />,
   },
-];
+]
+  .map((item) => {
+    const mesg = getSubjectMessages();
+    item.number = mesg[item.name] ?? 0;
+    return item;
+  })
+  .sort((a, b) => b.number - a.number);
 
 export default subjectList;
