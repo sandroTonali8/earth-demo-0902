@@ -11,7 +11,10 @@ import { addEarth, earth, removeEarth } from "@/globals/earth";
 import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
 import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
-import { PaleoclimateLayers } from "@/services/mock/layers";
+import {
+  GeomorphologyLayers,
+  PaleoclimateLayers,
+} from "@/services/mock/layers";
 import { Navigator } from "@/utils/EarthPlugins/Navigator";
 import SyncViewer from "@/utils/EarthPlugins/SyncViewer";
 import { createEarth } from "@/utils/createEarth";
@@ -64,6 +67,16 @@ export default function DoubleEarth({
           },
           alpha: 0.5,
         },
+      },
+      {
+        showMessage: false,
+        zoom: false,
+      },
+    );
+
+    addLayer(
+      {
+        ...GeomorphologyLayers[0],
       },
       {
         showMessage: false,
