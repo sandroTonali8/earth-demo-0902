@@ -48,10 +48,12 @@ export const useLayer = () => {
       const originTargetIndex = layerManageItems.findIndex(
         (item) => item.id === dropLayer.id,
       );
-      const temp = [...layerManageItems];
-      const item = temp.splice(originSourceIndex, 1);
-      temp.splice(originTargetIndex, 0, item[0]);
-      setLayerManageItems(temp);
+      setLayerManageItems((old) => {
+        const temp = [...old];
+        const item = temp.splice(originSourceIndex, 1);
+        temp.splice(originTargetIndex, 0, item[0]);
+        return temp;
+      });
     }
     return bool;
   };
@@ -125,7 +127,7 @@ export const useLayer = () => {
         };
         lay.show = show;
         if (zoom) lay.zoomTo();
-        setLayerManageItems([layerItem, ...layerManageItems]);
+        setLayerManageItems((old) => [layerItem, ...old]);
         if (showMessage) {
           showMsg(layer.layerName, "添加");
         }
@@ -263,9 +265,11 @@ export const useLayer = () => {
       });
       return;
     }
-    const temp = [...layerManageItems];
-    temp[layer.index] = newLayer;
-    setLayerManageItems(temp);
+    setLayerManageItems((old) => {
+      const temp = [...old];
+      temp[layer.index] = newLayer;
+      return temp;
+    });
   }
 
   /**
@@ -309,9 +313,11 @@ export const useLayer = () => {
     newLayer.method = layerItem.layer.method;
     layerItem.layer = newLayer;
     layerItem.show = true;
-    const temp = [...layerManageItems];
-    layerManageItems[obj.index] = layerItem;
-    setLayerManageItems(temp);
+    setLayerManageItems((old) => {
+      const temp = [...old];
+      temp[obj.index] = layerItem;
+      return temp;
+    });
     return true;
   }
 
