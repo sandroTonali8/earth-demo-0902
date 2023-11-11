@@ -116,14 +116,16 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
           {viewer && <SelectionIndicator pos={NumPos} />}
           {showDoubleEarth && allLayers.length > 0 && (
             <div className="absolute right-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow max-h-[10rem] overflow-auto">
-              {allLayers.map((layer) => {
-                return (
-                  <div key={layer.id}>
-                    <div>{t("age", { age: layer.layer.geologicAge })}</div>
-                    <div>{layer.layerName}</div>
-                  </div>
-                );
-              })}
+              {allLayers
+                .filter((item) => item.layer.subjects?.includes("Paleoclimate"))
+                .map((layer) => {
+                  return (
+                    <div key={layer.id}>
+                      <div>{t("age", { age: layer.layer.geologicAge })}</div>
+                      <div>{layer.layerName}</div>
+                    </div>
+                  );
+                })}
             </div>
           )}
         </div>

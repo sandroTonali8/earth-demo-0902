@@ -2369,6 +2369,7 @@ export const IgneousPetrologyLayers: API.Layer[] = [
       "https://deeptimeorg-prod-global.oss-cn-hongkong.aliyuncs.com/workspace/ADMIN/share/thumbnail/acbd1ba4-0813-46e8-b797-99f55d7990a2.jpg",
     tags: "Global Layer Platform, Geological Map",
     url: "https://carto.deep-time.org/user/globallayer_ddeworld/api/v1/map/named/tpl_9ec88ad3_02d1_4d34_9db4_932f1e8e4480/mapnik/{z}/{x}/{y}.png",
+    geologicAge: 0,
     subjects: ["Igneous petrology"],
     method: "tms",
     srs: "EPSG:3857",
@@ -2385,6 +2386,7 @@ export const GeomorphologyLayers: API.Layer[] = [
     tags: "DDE,Geomorphology,Landform",
     url: "https://gltile.deep-time.org/v1.0/ptp_code2?z={z}&x={x}&y={y}",
     method: "tms",
+    geologicAge: 0,
     subjects: ["Geomorphology"],
     srs: "EPSG:3857",
   },
@@ -2398,6 +2400,7 @@ export const GeophysicLayers: API.Layer[] = [
     tags: "earthquakes",
     url: "/earthquakes.geojson",
     method: "geojson",
+    geologicAge: 0,
   },
 ];
 

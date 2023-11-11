@@ -18,7 +18,6 @@ import {
 import { Navigator } from "@/utils/EarthPlugins/Navigator";
 import SyncViewer from "@/utils/EarthPlugins/SyncViewer";
 import { createEarth } from "@/utils/createEarth";
-import { setViewPort } from "@/utils/map";
 
 import type { PropsWithChildren } from "react";
 
