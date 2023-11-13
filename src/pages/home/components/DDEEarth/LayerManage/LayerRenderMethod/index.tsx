@@ -24,13 +24,11 @@ type RenderMethodProps = {
 const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
   const { renderLayer } = useLayer();
   const [rendering, setRendering] = useState(false);
-
   const { renderOptions, method } = layerItem.layer;
-
   const onValuesChange = (values: Layer.RenderOptions) => {
     if (rendering) return;
     setRendering(true);
-    renderLayer(layerItem.id, values)
+    renderLayer(layerItem.id, values, method)
       .then(() => {
         setRendering(false);
       })
@@ -58,9 +56,9 @@ const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
               }}
             />
           )}
-          {/* {method === "geojson" && (
+          {method === "geojson" && (
             <GeoJsonRenderFormItem
-              geoType={layerItem.layer.renderOptions?.type}
+              geoType={(layerItem.layerObj as any)?._type}
               initValue={renderOptions}
               field="geojson"
               noLabel
@@ -69,7 +67,7 @@ const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
               }}
               layer={layerItem.layer}
             />
-          )} */}
+          )}
           {["tiff", "tms", "wmts", "wms"].indexOf(method) > -1 && (
             <RasterRenderFormItem
               initValue={renderOptions}

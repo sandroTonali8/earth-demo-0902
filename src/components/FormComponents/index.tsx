@@ -13,6 +13,7 @@ import { SketchPicker } from "react-color";
 
 import useMergedState from "@/hooks/useMergedState";
 import SpriteIcon from "@/pages/home/components/DDEEarth/LayerManage/LayerRenderMethod/GeoJsonRenderMethods/renderConfig2Style/SpriteIcon";
+import { cn } from "@/utils/shadcn";
 
 import styles from "./index.module.scss";
 
@@ -287,30 +288,28 @@ export const ImageSelect = (props: ImageSelectType) => {
   return (
     <Popover
       content={
-        <div className="grid grid-rows-auto-[30px] grid-cols-auto-[30px] items-center w-[300px] h-[300px] overflow-auto">
+        <div className="grid grid-cols-5 items-center w-[300px] h-[300px] overflow-auto">
           <div
-            className={`m-6 mx-auto ${
-              image === undefined
-                ? "border border-solid border-orange-200 rounded-md"
-                : ""
-            }`}
-            onClick={() => setImage(undefined)}
-          >
-            <div className="icon" />
-          </div>
+            className={cn(
+              "w-[30px] h-[30px] cursor-pointer m-[6px] border border-solid rounded-md mx-auto",
+              image === "default" ? " border-orange-400" : "",
+            )}
+            onClick={() => {
+              setImage("default");
+            }}
+          ></div>
           {Object.entries(SpriteIcons?.options?.json ?? {}).map(([name]) => {
             return (
               <div
                 key={name}
-                className={`m-6 mx-auto ${
-                  image === name
-                    ? "border border-solid border-orange-200 rounded-md"
-                    : ""
-                }`}
+                className={cn(
+                  "w-[30px] h-[30px] cursor-pointer m-[6px] border border-solid rounded-md mx-auto",
+                  image === name ? " border-orange-400" : "",
+                )}
                 onClick={() => setImage(name)}
                 title={name}
               >
-                <img src={SpriteIcons?.getImageByName(name)} />
+                <img src={SpriteIcons?.getImageByName(name)} className="" />
               </div>
             );
           })}
