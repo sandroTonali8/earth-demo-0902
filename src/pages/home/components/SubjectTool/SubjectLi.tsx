@@ -25,7 +25,10 @@ const SubjectLi = ({ data, liClick, currentSubject }: LiProps) => {
       onClick={clickLi}
     >
       <div className={cn("flex items-center gap-1")}>
-        {data.icon({ style: { opacity: `${data.number === 0 ? 0.4 : 1}` } })}
+        {data.icon({
+          style: { opacity: `${data.number === 0 ? 0.4 : 1}` },
+          className: "w-5 h-5",
+        })}
         <div
           className={cn(
             "truncate w-[120px] text-sm",

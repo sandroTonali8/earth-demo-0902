@@ -22,12 +22,12 @@
 }
 .cesium-button:hover {
   box-shadow: none;
-  background: #48b;
+  background: hsl(var(--primary));
 }
 .cesium-button:active {
   color: #edffff;
   fill: #edffff;
-  background: #adf;
+  background: hsl(var(--primary));
 }
 .cesium-toolbar-button {
   display: flex;
@@ -65,8 +65,7 @@ span.cesium-sceneModePicker-wrapper {
 }
 .cesium-sceneModePicker-wrapper .cesium-sceneModePicker-selected {
   box-shadow: none;
-  background: #48b;
-  border-color: #aef;
+  background: hsl(var(--primary));
 }
 .cesium-sceneModePicker-wrapper .cesium-sceneModePicker-none {
   display: none;

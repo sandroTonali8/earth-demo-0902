@@ -16,7 +16,7 @@ const VectorRender = (props) => {
   const {
     geoType,
     layer,
-    onValuesChange,
+    onChange: onValuesChange,
     renderConfig,
     clusterRenderOption,
     symbolRenderOption,
@@ -93,6 +93,48 @@ const VectorRender = (props) => {
             }
           />
         </div>
+        {geoType === "point" &&
+          clusterRenderOption &&
+          mode.key !== "height" && (
+            <div className={style["option-item"]}>
+              <TitleBefore>{t(clusterRenderOption.label)}</TitleBefore>
+              <RenderForm<Record<string, any>>
+                config={clusterRenderOption.form}
+                initialValue={
+                  (initialValues as any)?.cluster ??
+                  clusterRenderOption.initialValues
+                }
+                onChange={(val) => {
+                  onValuesChange &&
+                    !isEqual(val, layer.renderOptions?.symbol) &&
+                    onValuesChange({
+                      cluster: val,
+                    } as any);
+                }}
+                layer={layer}
+              />
+            </div>
+          )}
+        {!!layer.columns?.length && (
+          <div className={style["option-item"]}>
+            <TitleBefore>{t(symbolRenderOption.label)}</TitleBefore>
+            <RenderForm<Record<string, any>>
+              config={symbolRenderOption.form}
+              initialValue={
+                initialValues?.symbol ?? symbolRenderOption.initialValues
+              }
+              onChange={(val) =>
+                onValuesChange &&
+                !isEqual(val, layer.renderOptions?.symbol) &&
+                onValuesChange({
+                  symbol: val,
+                })
+              }
+              layer={layer}
+              submitOnInitialChange
+            />
+          </div>
+        )}
       </div>
     </div>
   );

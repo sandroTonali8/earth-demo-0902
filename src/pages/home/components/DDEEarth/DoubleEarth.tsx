@@ -7,7 +7,7 @@ import clsx from "clsx";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
 
-import { addEarth, earth, removeEarth } from "@/globals/earth";
+import { addEarth, removeEarth } from "@/globals/earth";
 import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
 import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
@@ -32,10 +32,10 @@ export default function DoubleEarth({
   const [viewer] = useAtom(viewerAtom);
   const [, setDoubleViewer] = useAtom(doubleViewerAtom);
   const { addLayer } = useLayer();
-  const { addLayer: addDoubleLayer } = useDoubleLayer();
+  const { addLayer: addDoubleLayer, resetLayerState } = useDoubleLayer();
 
   useEffect(() => {
-    if (!viewer) return;
+    if (!viewer || viewer.isDestroyed()) return;
     const doubleEarth = createEarth("doubleEarth", {
       baseLayer: new ImageryLayer(
         new UrlTemplateImageryProvider({
@@ -101,6 +101,7 @@ export default function DoubleEarth({
 
     return () => {
       SyncViewerTool.destroy();
+      resetLayerState();
       removeEarth("doubleEarth");
     };
   }, [viewer]);

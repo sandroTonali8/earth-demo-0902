@@ -3,7 +3,7 @@ import { GeoJsonPrimitiveLayer, renderPrimitiveGeoJson } from "cesium-extends";
 
 import { LayerItem } from "@/utils/dde-earth";
 
-import { GeoJSONTypeConvert, getGeoJsonViewPort, summaryGeoJSON } from "./func";
+import { getGeoJsonViewPort, summaryGeoJSON } from "./func";
 
 import type { LayerManager } from "@/utils/dde-earth";
 import type { GeoJsonRenderConfig } from "cesium-extends";
