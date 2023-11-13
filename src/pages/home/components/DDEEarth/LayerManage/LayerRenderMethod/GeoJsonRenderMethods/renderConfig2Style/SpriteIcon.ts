@@ -46,15 +46,16 @@ export default class SpriteIcon {
     let options: SpriteOptins;
     if (optionsCache[key]) options = optionsCache[key];
     else {
+      const spriteJson = await getSpriteJson(
+        sprite.url.replace(/(.*)\/sprite/, "$1/sprite.json"),
+        sprite.params,
+      );
       options = {
         spriteImage: await loadImage(
           sprite.url.replace(/(.*)\/sprite/, "$1/sprite.png"),
           sprite.params,
         ),
-        json: await getSpriteJson(
-          sprite.url.replace(/(.*)\/sprite/, "$1/sprite.json"),
-          sprite.params,
-        ),
+        json: spriteJson.data,
       };
       optionsCache[key] = options;
     }

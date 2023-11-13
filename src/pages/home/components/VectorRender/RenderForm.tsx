@@ -70,7 +70,7 @@ const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
               value={value}
               onChange={(e) => onChange(e.target.value)}
             >
-              {options.map((option) => (
+              {options.map((option: any) => (
                 <Radio value={option.value} key={option.value}>
                   {t(option.label)}
                 </Radio>
@@ -92,7 +92,6 @@ const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
       return (
         <div style={{ position: "relative" }}>
           <MultiColorInput
-            label={t(props.label)}
             initialValue={value}
             onChange={(val) => onChange(val, { custom: undefined })}
             opacityControl={false}
@@ -244,7 +243,7 @@ const RenderForm = <T,>(props: RenderformProps<T>) => {
   }, [initialValue]);
 
   const RenderFormItem = useCallback(
-    (item) => {
+    (item: RenderConfigFormType<T>) => {
       return <GetRenderFormItem {...item} />;
     },
     [config],
@@ -263,7 +262,7 @@ const RenderForm = <T,>(props: RenderformProps<T>) => {
   );
 
   return (
-    <div>
+    <div className="flex flex-col gap-2">
       {config.map((item) => {
         const { relation } = item;
         if (relation) {
