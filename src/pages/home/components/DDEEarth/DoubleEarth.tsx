@@ -7,7 +7,7 @@ import clsx from "clsx";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
 
-import { addEarth, earth, removeEarth } from "@/globals/earth";
+import { addEarth, removeEarth } from "@/globals/earth";
 import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
 import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
