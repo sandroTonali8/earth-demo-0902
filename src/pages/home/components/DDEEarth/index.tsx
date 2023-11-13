@@ -36,7 +36,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const [viewer, setViewer] = useAtom(viewerAtom);
   const [doubleViewer] = useAtom(doubleViewerAtom);
   const [geotime] = useAtom(geotimeAtom);
-  const { allLayers } = useLayer();
+  const { allLayers, resetLayerState } = useLayer();
   const { allLayers: allDoubleLayers } = useDoubleLayer();
   const [queryParams] = useUrlState();
   const NumPos = useMemo(
@@ -64,6 +64,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     setViewer(earth.viewer);
 
     return () => {
+      resetLayerState();
       removeEarth("mainEarth");
     };
   }, []);
