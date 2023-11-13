@@ -1,19 +1,24 @@
+import useUrlState from "@ahooksjs/use-url-state";
 import { Popup } from "cesium-extends";
 import { useAtom } from "jotai";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { viewerAtom } from "@/globals/viewer";
 
 import styles from "./index.module.scss";
 
-interface SelectionIndicatorProps {
-  pos?: number[];
-}
-
-const SelectionIndicator: React.FC<SelectionIndicatorProps> = ({ pos }) => {
+export default function SelectionIndicator() {
   const PopupObj = useRef<Popup>();
   const [animation, setAnimation] = useState(false);
   const [viewer] = useAtom(viewerAtom);
+  const [queryParams] = useUrlState();
+  const pos = useMemo(
+    () =>
+      queryParams.lon && queryParams.lat
+        ? [+queryParams.lon, +queryParams.lat]
+        : undefined,
+    [queryParams],
+  );
 
   const reset = () => {
     PopupObj.current?.destroy();
@@ -62,6 +67,4 @@ const SelectionIndicator: React.FC<SelectionIndicatorProps> = ({ pos }) => {
       />
     </div>
   );
-};
-
-export default SelectionIndicator;
+}

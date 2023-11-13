@@ -26,6 +26,7 @@ import { createEarth } from "@/utils/createEarth";
 import { setViewPort } from "@/utils/map";
 
 import DoubleEarth from "./DoubleEarth";
+import EntityPickQuery from "./EntityPickQuery";
 import LoopBar from "./LoopBar";
 import RightToolsAndPanels from "./RightToolsAndPanels";
 import SelectionIndicator from "./SelectionIndicator";
@@ -39,13 +40,6 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const { allLayers, resetLayerState } = useLayer();
   const { allLayers: allDoubleLayers } = useDoubleLayer();
   const [queryParams] = useUrlState();
-  const NumPos = useMemo(
-    () =>
-      queryParams.lon && queryParams.lat
-        ? [+queryParams.lon, +queryParams.lat]
-        : undefined,
-    [queryParams],
-  );
 
   const showDoubleEarth = useMemo(() => {
     return !(queryParams.double === "false");
@@ -104,6 +98,12 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     }
   }, [geotime]);
 
+  const PaleoLayers = useMemo(() => {
+    return allLayers.filter(
+      (item) => item.layer.subjects?.includes("Paleoclimate"),
+    );
+  }, [allLayers]);
+
   return (
     <div className="w-full h-full relative" id="earth">
       <div
@@ -114,19 +114,18 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
       >
         <div id="mainEarth" className="relative w-full h-full">
           <div className="absolute right-5 bottom-[110px] z-10"></div>
-          {viewer && <SelectionIndicator pos={NumPos} />}
-          {showDoubleEarth && allLayers.length > 0 && (
+          {viewer && <SelectionIndicator />}
+          {viewer && <EntityPickQuery />}
+          {showDoubleEarth && PaleoLayers.length > 0 && (
             <div className="absolute right-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow max-h-[10rem] overflow-auto">
-              {allLayers
-                .filter((item) => item.layer.subjects?.includes("Paleoclimate"))
-                .map((layer) => {
-                  return (
-                    <div key={layer.id}>
-                      <div>{t("age", { age: layer.layer.geologicAge })}</div>
-                      <div>{layer.layerName}</div>
-                    </div>
-                  );
-                })}
+              {PaleoLayers.map((layer) => {
+                return (
+                  <div key={layer.id}>
+                    <div>{t("age", { age: layer.layer.geologicAge })}</div>
+                    <div>{layer.layerName}</div>
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>
