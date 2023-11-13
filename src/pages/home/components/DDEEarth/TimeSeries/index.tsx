@@ -49,7 +49,7 @@ const TimeSeries = () => {
       })
         .then((values) => {
           const result = layers.map((item, index) => [
-            item.geologicAge,
+            item.geologicAge ?? 0,
             +values[index].toFixed(2),
           ]);
           setData(result);
@@ -73,11 +73,11 @@ const TimeSeries = () => {
     if (!viewer) return;
 
     const func = (move: Subscriber.EventArgs) => {
-      const val = CartesiantoLonlat(move.position, viewer);
-      if (val) {
+      const { lonLat } = move;
+      if (lonLat) {
         setQueryParams({
-          lon: +val[0].toFixed(6),
-          lat: +val[1].toFixed(6),
+          lon: +lonLat[0].toFixed(6),
+          lat: +lonLat[1].toFixed(6),
         });
       }
     };

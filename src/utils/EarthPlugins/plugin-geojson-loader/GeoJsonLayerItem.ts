@@ -24,7 +24,6 @@ export class GeoJsonLayerItem extends LayerItem<
   set show(value: boolean) {
     if (this.instance) {
       this.instance.show = value;
-      this.earth.viewer.scene.requestRender();
     }
   }
 
@@ -62,9 +61,11 @@ export class GeoJsonLayerItem extends LayerItem<
   }
 
   remove(): boolean | Promise<boolean> {
-    if (this.instance)
-      return this.earth.viewer.dataSources.remove(this.instance);
-    return true;
+    let bool = false;
+    if (this.instance) {
+      bool = this.earth.viewer.dataSources.remove(this.instance);
+    }
+    return bool;
   }
 
   zoomTo(options: LayerItem.ZoomToOptions = {}) {

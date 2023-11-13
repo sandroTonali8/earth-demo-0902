@@ -27,7 +27,11 @@ export function createEarth(
   earth.usePlugin(new TIFFLayerLoader());
   earth.usePlugin(new GeoJsonLayerLoader());
   earth.usePlugin(new LayerSwitcher());
-  earth.usePlugin(new Subscriber());
+  earth.usePlugin(new Subscriber(), {
+    pickResult: {
+      enable: true,
+    },
+  });
 
   // @ts-ignore
   earth.viewer._cesiumWidget._creditContainer.style.display = "none";

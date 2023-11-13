@@ -32,10 +32,10 @@ export default function DoubleEarth({
   const [viewer] = useAtom(viewerAtom);
   const [, setDoubleViewer] = useAtom(doubleViewerAtom);
   const { addLayer } = useLayer();
-  const { addLayer: addDoubleLayer } = useDoubleLayer();
+  const { addLayer: addDoubleLayer, resetLayerState } = useDoubleLayer();
 
   useEffect(() => {
-    if (!viewer) return;
+    if (!viewer || viewer.isDestroyed()) return;
     const doubleEarth = createEarth("doubleEarth", {
       baseLayer: new ImageryLayer(
         new UrlTemplateImageryProvider({
@@ -101,6 +101,7 @@ export default function DoubleEarth({
 
     return () => {
       SyncViewerTool.destroy();
+      resetLayerState();
       removeEarth("doubleEarth");
     };
   }, [viewer]);

@@ -2390,6 +2390,7 @@ export const GeomorphologyLayers: API.Layer[] = [
     subjects: ["Geomorphology"],
     srs: "EPSG:3857",
     maximumLevel: 16,
+    minimumLevel: 1,
   },
 ];
 

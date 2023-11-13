@@ -155,6 +155,26 @@
     },
     "doubleEarth": {
       "age": "地质年代：{age} 百万年前"
+    },
+    "layerSplit": {
+      "add2Split": "添加到卷帘",
+      "cancelSplit": "取消卷帘",
+      "coverLeft": "当前图层可能被",
+      "coverRight": "遮挡，点击置顶",
+      "desc": "在地图应用中，有时候会涉及到两期栅格图或者矢量图的对比。一般我们可以用到卷帘效果，如果卷帘效果不太满足需求或者更多期数据要同时对比，可以通过定义多个map并且配合联动来实现多期数据对比的需求。",
+      "follow": "跟随主视角",
+      "inner.baseMap": "底图",
+      "inner.exit.content": "退出工具将默认移除效果",
+      "inner.exit.title": "是否保存当前设置",
+      "inner.multiView": "多屏联动",
+      "inner.selectLayer": "选择卷帘图层",
+      "inner.selectMultiViewLayer": "选择多屏联动图层",
+      "placeTop": "置顶",
+      "title": "卷帘与多屏联动",
+      "unFollow": "解除视角锁定",
+      "layerCompare": "加入卷帘并比较两个图层",
+      "noLayerCompare": "当前无可卷帘的图层",
+      "exitLayerCompare": "退出卷帘"
     }
   }
 }

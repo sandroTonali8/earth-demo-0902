@@ -90,10 +90,8 @@ export default function LineChart() {
 
         axisLabel: {
           show: true,
-          textStyle: {
-            color: "rgba(255, 255, 255, 0.60)",
-            fontSize: "12px",
-          },
+          color: "rgba(255, 255, 255, 0.60)",
+          fontSize: "12px",
           margin: 8,
         },
       },
@@ -108,11 +106,8 @@ export default function LineChart() {
             color: "rgba(255, 255, 255, 0.70)",
           },
           axisLabel: {
-            show: true,
-            textStyle: {
-              color: "rgba(255, 255, 255, 0.60)",
-              fontSize: "12px",
-            },
+            color: "rgba(255, 255, 255, 0.60)",
+            fontSize: "12px",
             margin: -40, //轴线上的文字与线的距离
           },
           axisLine: {
@@ -134,10 +129,8 @@ export default function LineChart() {
           },
           axisLabel: {
             show: true,
-            textStyle: {
-              color: "rgba(255, 255, 255, 0.60)",
-              fontSize: "12px",
-            },
+            color: "rgba(255, 255, 255, 0.60)",
+            fontSize: "12px",
             margin: -6, //轴线上的文字与线的距离
           },
           axisLine: {
