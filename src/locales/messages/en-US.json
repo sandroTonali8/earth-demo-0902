@@ -156,6 +156,27 @@
     },
     "doubleEarth": {
       "age": "Geological age: {age} Ma"
+    },
+    "layerSplit": {
+      "add2Split": "Add to split",
+      "cancelSplit": "Cancel split",
+      "click2top": "Click top",
+      "coverLeft": "Current layer may be covered by",
+      "coverRight": "click top",
+      "desc": "In map application sometimes it involves the comparison of two periods of grid map or vector map. Generally we can use the roller shutter effect. If the roller shutter effect does not meet the demand or more period data need to be compared at the same time we can define multiple maps and cooperate with linkage to realize the demand of multi period data comparison.",
+      "follow": "Follow main perspective",
+      "inner.baseMap": "BaseMap",
+      "inner.exit.content": "Exiting the tool will remove the effect",
+      "inner.exit.title": "Save current settings",
+      "inner.multiView": "Multi-screen Linkage",
+      "inner.selectLayer": "Choose the top layer",
+      "inner.selectMultiViewLayer": "Select Multi-screen Linkage layer",
+      "placeTop": "Topping",
+      "title": "Split screen and multi-screen linkage",
+      "unFollow": "Unfollow main perspective",
+      "layerCompare": "Enable side-by-side comparison between two different layers",
+      "noLayerCompare": "Currently no layers that can be compared against",
+      "exitLayerCompare": "Exit the roller shutter"
     }
   }
 }

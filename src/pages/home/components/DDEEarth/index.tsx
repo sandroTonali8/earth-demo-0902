@@ -16,6 +16,7 @@ import { useAtom } from "jotai";
 
 import { addEarth, doubleEarth, earth, removeEarth } from "@/globals/earth";
 import { geotimeAtom } from "@/globals/geotime";
+import { splitLayersAtom } from "@/globals/splitLayers";
 import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
 import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
@@ -27,6 +28,7 @@ import { setViewPort } from "@/utils/map";
 
 import DoubleEarth from "./DoubleEarth";
 import EntityPickQuery from "./EntityPickQuery";
+import LayerSplit, { LayerCompareBtn } from "./LayerSplit";
 import LoopBar from "./LoopBar";
 import RightToolsAndPanels from "./RightToolsAndPanels";
 import SelectionIndicator from "./SelectionIndicator";
@@ -40,6 +42,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const { allLayers, resetLayerState } = useLayer();
   const { allLayers: allDoubleLayers } = useDoubleLayer();
   const [queryParams] = useUrlState();
+  const [splitLayers] = useAtom(splitLayersAtom);
 
   const showDoubleEarth = useMemo(() => {
     return !(queryParams.double === "false");
@@ -128,6 +131,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
               })}
             </div>
           )}
+          {splitLayers.length > 0 && <LayerSplit />}
         </div>
         <DoubleEarth
           className={clsx(
@@ -151,6 +155,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
       </div>
       <div className="absolute right-5 bottom-[110px] z-10">
         <div className="right-tools rounded-[20px] bg-component-background flex flex-col gap-2 px-1 py-3 border-[0.5px] border-white/20">
+          <LayerCompareBtn />
           <ViewerModeSwitchBtn />
         </div>
       </div>
