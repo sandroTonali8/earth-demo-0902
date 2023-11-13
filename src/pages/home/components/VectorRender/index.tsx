@@ -93,6 +93,28 @@ const VectorRender = (props) => {
             }
           />
         </div>
+        {geoType === "point" &&
+          clusterRenderOption &&
+          mode.key !== "height" && (
+            <div className={style["option-item"]}>
+              <TitleBefore>{t(clusterRenderOption.label)}</TitleBefore>
+              <RenderForm<Record<string, any>>
+                config={clusterRenderOption.form}
+                initialValue={
+                  (initialValues as any)?.cluster ??
+                  clusterRenderOption.initialValues
+                }
+                onChange={(val) =>
+                  onValuesChange &&
+                  !isEqual(val, layer.renderOptions?.symbol) &&
+                  onValuesChange({
+                    cluster: val,
+                  } as any)
+                }
+                layer={layer}
+              />
+            </div>
+          )}
       </div>
     </div>
   );

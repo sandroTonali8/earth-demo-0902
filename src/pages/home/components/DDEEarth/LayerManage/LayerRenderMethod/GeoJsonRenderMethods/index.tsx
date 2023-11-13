@@ -12,7 +12,7 @@ import type { GeoJsonStyle } from "cesium-extends";
 type GeoJSONRenderMethodsProps = {
   geoType: "polygon" | "line" | "point" | "mix";
   layer: Layer.Layer;
-  onChange?: (values: GeoJsonStyle) => void;
+  onValuesChange?: (values: GeoJsonStyle) => void;
   initialValues?: GeoJsonStyle;
   value?: GeoJsonStyle;
 };
