@@ -62,6 +62,7 @@ export default function EntityPickQuery() {
       PopupObj.current = new Popup(viewer, {
         position: null,
         element,
+        offset: [0, -5],
       });
     }
     return () => {
@@ -89,8 +90,10 @@ export default function EntityPickQuery() {
       } )`}</p>
       <div className="absolute right-0 top-0">
         <Text
-          className="cursor-pointer fill-white"
-          icon={<IconClose />}
+          className="cursor-pointer"
+          icon={
+            <IconClose className="text-white/80 hover:text-white transition-all" />
+          }
           onClick={() => {
             if (PopupObj.current) PopupObj.current.position = null;
           }}
@@ -104,8 +107,16 @@ export default function EntityPickQuery() {
           "No Properties"
         )}
       </div>
-      <div className="pop-arrow">
-        <span className="pop-arrow-content" />
+      <div className="absolute -bottom-[5px] left-1/2 -translate-x-1/2">
+        <svg
+          className="fill-component-background"
+          width="10"
+          height="5"
+          viewBox="0 0 30 10"
+          preserveAspectRatio="none"
+        >
+          <polygon points="0,0 30,0 15,10"></polygon>
+        </svg>
       </div>
     </div>
   );
