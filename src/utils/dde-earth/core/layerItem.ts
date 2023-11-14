@@ -80,7 +80,7 @@ export namespace LayerItem {
   export interface Options<
     Lyr extends LayerManager.BaseLayer = LayerManager.BaseLayer,
   > {
-    defaultRenderOptions: Lyr["renderOptions"];
+    defaultRenderOptions?: Lyr["renderOptions"];
   }
 
   export type ZoomToOptions = {

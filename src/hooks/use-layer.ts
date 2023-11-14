@@ -277,11 +277,7 @@ export const useLayer = () => {
    * @param id 图层id
    * @param options 渲染配置
    */
-  async function renderLayer(
-    id: string,
-    options: Layer.RenderOptions,
-    forceMethod: string,
-  ) {
+  async function renderLayer(id: string, options: Layer.RenderOptions) {
     if (!earth || !options) return false;
     const obj = getLayerById(id);
     if (obj === null) {
@@ -299,10 +295,7 @@ export const useLayer = () => {
 
     const newLayer: API.Layer = {
       ...layerItem.layer,
-      renderOptions:
-        forceMethod === "geojson"
-          ? { ...layerItem.layer.renderOptions, ...options }
-          : options,
+      renderOptions: options,
     };
 
     const { renderOptions: newRenderOptions } = newLayer;
@@ -322,7 +315,7 @@ export const useLayer = () => {
     layerItem.show = true;
     setLayerManageItems((old) => {
       const temp = [...old];
-      temp[obj.index] = layerItem;
+      layerManageItems[obj.index] = layerItem;
       return temp;
     });
     return true;

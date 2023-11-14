@@ -18,21 +18,32 @@ import ProfileBtn from "./ProfileBtn.svg?react";
 import RightBtn from "./RightBtn.svg?react";
 import Search from "./Search.svg?react";
 import Setting from "./Setting.svg?react";
+import SubjectApplied from "./SubjectApplied.svg?react";
+import SubjectDrilling from "./SubjectDrilling.svg?react";
 import SubjectEcon from "./SubjectEcon.svg?react";
+import SubjectEngineer from "./SubjectEngineer.svg?react";
 import SubjectGeoMap from "./SubjectGeoMap.svg?react";
 import SubjectGeoc from "./SubjectGeoc.svg?react";
 import SubjectGeochemistry from "./SubjectGeochemistry.svg?react";
 import SubjectGeomagnetism from "./SubjectGeomagnetism.svg?react";
 import SubjectGeomorphology from "./SubjectGeomorphology.svg?react";
 import SubjectGeophysic from "./SubjectGeophysic.svg?react";
+import SubjectGeothermics from "./SubjectGeothermics.svg?react";
+import SubjectHydrogeology from "./SubjectHydrogeology.svg?react";
 import SubjectLgne from "./SubjectLgne.svg?react";
+import SubjectMarine from "./SubjectMarine.svg?react";
 import SubjectMath from "./SubjectMath.svg?react";
+import SubjectMathematical from "./SubjectMathematical.svg?react";
 import SubjectMeta from "./SubjectMeta.svg?react";
 import SubjectMin from "./SubjectMin.svg?react";
+import SubjectNaoacc from "./SubjectNaoacc.svg?react";
 import SubjectPal from "./SubjectPal.svg?react";
 import SubjectPaleoclimate from "./SubjectPaleoclimate.svg?react";
 import SubjectPaleogeography from "./SubjectPaleogeography.svg?react";
 import SubjectPetroleum from "./SubjectPetroleum.svg?react";
+import SubjectPhotogrammetry from "./SubjectPhotogrammetry.svg?react";
+import SubjectPlanetaryGeology from "./SubjectPlanetaryGeology.svg?react";
+import SubjectRemote from "./SubjectRemote.svg?react";
 import SubjectSedimentology from "./SubjectSedimentology.svg?react";
 import SubjectStru from "./SubjectStru.svg?react";
 import SubjectTect from "./SubjectTect.svg?react";
@@ -50,6 +61,17 @@ import ListModeIcon from "./listMode.svg?react";
 import Logo from "./logo.svg?react";
 
 export default {
+  SubjectPlanetaryGeology,
+  SubjectPhotogrammetry,
+  SubjectApplied,
+  SubjectRemote,
+  SubjectMarine,
+  SubjectNaoacc,
+  SubjectEngineer,
+  SubjectGeothermics,
+  SubjectHydrogeology,
+  SubjectDrilling,
+  SubjectMathematical,
   Geology,
   ProfileBtn,
   RightBtn,

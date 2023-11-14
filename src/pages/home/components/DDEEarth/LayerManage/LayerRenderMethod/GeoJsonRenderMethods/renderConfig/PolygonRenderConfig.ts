@@ -1,31 +1,33 @@
 import { DefaultColor } from "./ConstantEnum";
 
 import type {
+  RenderConfigFormType,
+  RenderConfigOptionType,
+  RenderConfigType,
+} from "@/pages/home/components/VectorRender/typing";
+import type {
   PolygonCommonOptions,
   PolygonHeightStyle,
   PolygonSectionStyle,
   PolygonSingleStyle,
   PolygonValueStyle,
-  RenderConfigFormType,
-  RenderConfigOptionType,
-  RenderConfigType,
-} from "./typing";
+} from "cesium-extends";
 
 const PolygonCommonConfig: RenderConfigFormType<PolygonCommonOptions>[] = [
   {
-    key: "outline-color",
+    field: "outline-color",
     label: "outlineColor",
     type: "color",
   },
   {
-    key: "outline-width",
+    field: "outline-width",
     label: "outlineWidth",
     type: "number",
     step: 0.1,
     range: [0, 10],
   },
   {
-    key: "opacity",
+    field: "opacity",
     label: "opacity",
     type: "number",
     step: 0.01,
@@ -46,17 +48,17 @@ export const PolygonSingleOption: RenderConfigOptionType<
   label: "fill",
   form: [
     {
-      key: "color",
+      field: "color",
       label: "color",
       type: "color",
     },
     {
-      key: "outline-color",
+      field: "outline-color",
       label: "outlineColor",
       type: "color",
     },
     {
-      key: "outline-width",
+      field: "outline-width",
       label: "outlineWidth",
       type: "number",
       step: 0.1,
@@ -76,12 +78,12 @@ export const PolygonSectionOption: RenderConfigOptionType<
   label: "section",
   form: [
     {
-      key: "field",
+      field: "field",
       label: "field",
       type: "fieldSelectNumber",
     },
     {
-      key: "section-type",
+      field: "section-type",
       label: "sectionType",
       type: "select",
       options: [
@@ -96,7 +98,7 @@ export const PolygonSectionOption: RenderConfigOptionType<
       ],
     },
     {
-      key: "color",
+      field: "color",
       label: "color",
       type: "colorBar",
       custom: ["field", "section-type"],
@@ -118,12 +120,12 @@ export const PolygonValueOption: RenderConfigOptionType<
   label: "fill",
   form: [
     {
-      key: "field",
+      field: "field",
       label: "valueField",
       type: "fieldSelect",
     },
     {
-      key: "color",
+      field: "color",
       label: "color",
       type: "colorBar",
       custom: ["field"],
@@ -144,12 +146,12 @@ export const PolygonHeightOption: RenderConfigOptionType<
   label: "heightRender",
   form: [
     {
-      key: "field",
+      field: "field",
       label: "valueField",
       type: "fieldSelectNumber",
     },
     {
-      key: "section-type",
+      field: "section-type",
       label: "sectionType",
       type: "select",
       options: [
@@ -164,13 +166,13 @@ export const PolygonHeightOption: RenderConfigOptionType<
       ],
     },
     {
-      key: "color",
+      field: "color",
       label: "color",
       type: "colorBar",
       custom: ["field", "section-type"],
     },
     {
-      key: "height-range",
+      field: "height-range",
       label: "heightRange",
       type: "numberRange",
       range: [0, 1000],

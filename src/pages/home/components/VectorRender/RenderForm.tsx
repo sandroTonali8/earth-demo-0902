@@ -16,12 +16,13 @@ import { geojsonStatisticQuery } from "@/services/dataCentral";
 
 import CustomColor from "./CustomColor";
 
-import type { RenderConfigFormType } from "../DDEEarth/LayerManage/LayerRenderMethod/GeoJsonRenderMethods/renderConfig/typing";
+import type { GeoJsonLayerItem } from "@/utils/EarthPlugins/plugin-geojson-loader";
 import type { CustomColorProps, SpriteOption } from "./CustomColor";
+import type { RenderConfigFormType } from "./typing";
 
 type RenderformProps<T = any> = {
   config: RenderConfigFormType<T>[];
-  layer?: any;
+  layer?: GeoJsonLayerItem;
   value?: T;
   initialValue?: Partial<T>;
   /** 初始值更新时是否调用onChange */
@@ -54,7 +55,7 @@ const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
     spriteOption,
   } = props;
 
-  const t = useT("map.geojson");
+  const t = useT("map.geojson") as any;
   switch (type) {
     case "radio":
       return options ? (
@@ -243,7 +244,7 @@ const RenderForm = <T,>(props: RenderformProps<T>) => {
   }, [initialValue]);
 
   const RenderFormItem = useCallback(
-    (item: RenderConfigFormType<T>) => {
+    (item: GetRenderFormItemProps) => {
       return <GetRenderFormItem {...item} />;
     },
     [config],
@@ -278,7 +279,7 @@ const RenderForm = <T,>(props: RenderformProps<T>) => {
         return (
           <RenderFormItem
             values={values}
-            value={values?.[item.key]}
+            value={values?.[item.field]}
             onChange={(
               val: any | undefined,
               otherValues: Record<string, any> = {},
@@ -288,7 +289,8 @@ const RenderForm = <T,>(props: RenderformProps<T>) => {
                 ...values,
                 ...otherValues,
               };
-              if (val !== undefined && val !== null) newValues[item.key] = val;
+              if (val !== undefined && val !== null)
+                newValues[item.field] = val;
 
               const { delayChange } = item;
               if (delayChange) {
@@ -304,10 +306,10 @@ const RenderForm = <T,>(props: RenderformProps<T>) => {
               }
               handleValueChange(cloneDeep(newValues), bool);
             }}
-            columns={layer?.columns}
+            columns={layer?.summary?.columns}
             spatialQuery={getSpatialQueryFunc}
             {...item}
-            key={item.key.toString()}
+            field={item.field.toString() as any}
             spriteOption={spriteOption}
           />
         );

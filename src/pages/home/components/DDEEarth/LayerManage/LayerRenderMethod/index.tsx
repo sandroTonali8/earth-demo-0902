@@ -1,5 +1,5 @@
 import { Form, Spin, Toast } from "@douyinfe/semi-ui";
-import _ from "lodash";
+import _, { debounce } from "lodash";
 import { useState } from "react";
 
 import { useLayer } from "@/hooks/use-layer";
@@ -11,6 +11,7 @@ import { RasterRenderFormItem } from "./RasterRenderMethods";
 import { TIFFRenderFormItem } from "./TIFFRenderMethods";
 
 import type { Layer } from "@/typings/layer";
+import type { GeoJsonLayerItem } from "@/utils/EarthPlugins/plugin-geojson-loader";
 import type { TIFFLayerItem } from "@/utils/EarthPlugins/plugin-tiff-loader";
 
 type RenderMethodProps = {
@@ -25,10 +26,10 @@ const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
   const { renderLayer } = useLayer();
   const [rendering, setRendering] = useState(false);
   const { renderOptions, method } = layerItem.layer;
-  const onValuesChange = (values: Layer.RenderOptions) => {
+  const onValuesChange = debounce((values: Layer.RenderOptions) => {
     if (rendering) return;
     setRendering(true);
-    renderLayer(layerItem.id, values, method)
+    renderLayer(layerItem.id, values)
       .then(() => {
         setRendering(false);
       })
@@ -36,7 +37,7 @@ const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
         Toast.error(e.toString());
         setRendering(false);
       });
-  };
+  }, 50);
 
   return (
     <Spin spinning={rendering}>
@@ -58,14 +59,19 @@ const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
           )}
           {method === "geojson" && (
             <GeoJsonRenderFormItem
-              geoType={(layerItem.layerObj as any)?._type}
+              geoType={(layerItem.layerObj as GeoJsonLayerItem)?.type}
               initValue={renderOptions}
               field="geojson"
               noLabel
               onChange={(values) => {
-                onValuesChange(values);
+                onValuesChange({
+                  ...values,
+                  sprite: {
+                    url: "https://resource.deep-time.org/resource/mapViewPic/spriteIcon/sprite",
+                  },
+                });
               }}
-              layer={layerItem.layer}
+              layer={layerItem.layerObj as GeoJsonLayerItem}
             />
           )}
           {["tiff", "tms", "wmts", "wms"].indexOf(method) > -1 && (

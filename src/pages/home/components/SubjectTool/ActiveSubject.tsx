@@ -5,14 +5,14 @@ import { useEffect, useState } from "react";
 
 import Icons from "@/components/Icons";
 import { Input } from "@/components/ui/input";
-import useT from "@/hooks/use-t.ts";
+import useT from "@/hooks/use-t";
 import { getDataAtom, getDataSet } from "@/services/search";
-import { cn } from "@/utils/shadcn.ts";
+import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
-import AtomLi from "./AtomLi.tsx";
-import GeoTime from "./GeoTime.tsx";
+import AtomLi from "./AtomLi";
+import GeoTime from "./GeoTime";
 
 const ActiveSubject = ({
   currentSubject,

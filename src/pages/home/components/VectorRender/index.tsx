@@ -10,34 +10,44 @@ import style from "./index.module.scss";
 
 import RenderForm from "./RenderForm";
 
-import type { RenderConfigType } from "../DDEEarth/LayerManage/LayerRenderMethod/GeoJsonRenderMethods/renderConfig/typing";
+import type { GeoJsonLayerItem } from "@/utils/EarthPlugins/plugin-geojson-loader";
+import type { ReactNode } from "react";
+import type { GeoJSONRenderMethodsProps } from "../DDEEarth/LayerManage/LayerRenderMethod/GeoJsonRenderMethods";
+import type { RenderConfigOptionType, RenderConfigType } from "./typing";
 
-const VectorRender = (props) => {
-  const {
-    geoType,
-    layer,
-    onChange: onValuesChange,
-    renderConfig,
-    clusterRenderOption,
-    symbolRenderOption,
-    otherModes,
-  } = props;
+export type VectorRenderProps = {
+  renderConfig: Record<GeoJsonLayerItem["type"], RenderConfigType[]>;
+  clusterRenderOption?: RenderConfigOptionType;
+  symbolRenderOption: RenderConfigOptionType;
+  otherModes?: ReactNode;
+} & GeoJSONRenderMethodsProps;
+
+export default function VectorRender({
+  geoType,
+  layer,
+  onChange,
+  renderConfig,
+  clusterRenderOption,
+  symbolRenderOption,
+  initialValues: initValues,
+}: VectorRenderProps) {
   const Config: RenderConfigType[] = renderConfig[geoType];
-  const t = useT("map.geojson");
+  const t = useT("map.geojson") as any;
 
-  const [initialValues, setInitialValues] = useState(props.initialValues);
+  const [initialValues, setInitialValues] = useState(initValues);
 
   const [mode, setMode] = useState(
-    Config?.find((item) => item.key === props.initialValues?.type) ?? Config[0],
+    Config?.find((item) => item.key === initValues?.type) ?? Config[0],
   );
 
-  const onChange = (values: any) => {
-    if (onValuesChange && !isEqual(values, layer.renderOptions?.config)) {
-      onValuesChange({
-        type: mode.key,
-        config: values,
-      });
-    }
+  const onValuesChange = (values: any) => {
+    onChange?.({
+      type: mode.key,
+      config: {
+        ...layer.renderOptions?.config,
+        ...values,
+      },
+    });
   };
 
   return (
@@ -78,12 +88,8 @@ const VectorRender = (props) => {
           <TitleBefore>{t(mode.option.label)}</TitleBefore>
           <RenderForm
             config={mode.option.form}
-            initialValue={
-              !!layer?.cacheRenderOptions && layer?.cacheRenderOptions[mode.key]
-                ? layer?.cacheRenderOptions[mode.key]
-                : initialValues?.config ?? mode.option.initialValues
-            }
-            onChange={onChange}
+            initialValue={initialValues?.config ?? mode.option.initialValues}
+            onChange={onValuesChange}
             layer={layer}
             submitOnInitialChange
             spriteOption={
@@ -105,9 +111,9 @@ const VectorRender = (props) => {
                   clusterRenderOption.initialValues
                 }
                 onChange={(val) => {
-                  onValuesChange &&
+                  onChange &&
                     !isEqual(val, layer.renderOptions?.symbol) &&
-                    onValuesChange({
+                    onChange({
                       cluster: val,
                     } as any);
                 }}
@@ -115,7 +121,7 @@ const VectorRender = (props) => {
               />
             </div>
           )}
-        {!!layer.columns?.length && (
+        {!!layer.summary?.columns?.length && (
           <div className={style["option-item"]}>
             <TitleBefore>{t(symbolRenderOption.label)}</TitleBefore>
             <RenderForm<Record<string, any>>
@@ -124,7 +130,7 @@ const VectorRender = (props) => {
                 initialValues?.symbol ?? symbolRenderOption.initialValues
               }
               onChange={(val) =>
-                onValuesChange &&
+                onChange &&
                 !isEqual(val, layer.renderOptions?.symbol) &&
                 onValuesChange({
                   symbol: val,
@@ -138,6 +144,4 @@ const VectorRender = (props) => {
       </div>
     </div>
   );
-};
-
-export default VectorRender;
+}
