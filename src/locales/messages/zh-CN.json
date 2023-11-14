@@ -17,6 +17,20 @@
     "export": "输出",
     "day": "天"
   },
+  "tiff": {
+    "default": "默认样式",
+    "single": "单波段",
+    "multi": "多波段",
+    "rgb": "RGB",
+    "selectBand": "选择波段",
+    "colorType": "色带类型",
+    "custom": "自定义",
+    "expression": "表达式",
+    "mode": "模式",
+    "color": "颜色",
+    "bandSet": "波段设置",
+    "expressionPlaceholder": "设置要在绘图上评估的数学表达式。表达式可以包含具有整数/浮点值、波段标识符或带有单个参数的GLSL支持函数的数学运算。按下回车后生效。"
+  },
   "map": {
     "SubjectTool": {
       "searchSubject": "搜索学科",

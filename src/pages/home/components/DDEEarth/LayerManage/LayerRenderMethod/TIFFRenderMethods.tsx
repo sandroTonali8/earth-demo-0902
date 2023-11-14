@@ -1,9 +1,24 @@
-import { Col, Divider, Form, Radio, Row, withField } from "@douyinfe/semi-ui";
+import {
+  Col,
+  Divider,
+  Form,
+  InputNumber,
+  Radio,
+  RadioGroup,
+  Row,
+  Select,
+  Slider,
+  TextArea,
+  withField,
+} from "@douyinfe/semi-ui";
 import { debounce } from "lodash";
 import { useEffect, useMemo, useRef, useState } from "react";
 import React from "react";
 
 import { MultiColorInputItem } from "@/components/ColorBarInput";
+import { FormItem } from "@/components/FormComponents";
+import useT from "@/hooks/use-t";
+import { cn } from "@/utils/shadcn";
 
 import styles from "./TIFFRenderMethods.module.scss";
 
@@ -28,6 +43,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
   onChange,
   imageryProvider,
 }) => {
+  const t = useT("tiff");
   const formRef = useRef<Form<any> | null>(null);
   const [mode, setMode] = useState<"default" | "single" | "multi" | "rgb">(
     "default",
@@ -50,6 +66,19 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
     noData: imageryProvider?.noData,
     ...value?.single,
   });
+
+  const currentBand = useMemo(() => {
+    return imageryProvider?.bands[single?.band ?? 1];
+  }, [imageryProvider, single]);
+
+  const [domain, setDomain] = useState<[number, number]>([
+    currentBand.min,
+    currentBand.max,
+  ]);
+  const [displayRange, setDisplayRange] = useState<[number, number]>([
+    currentBand.min,
+    currentBand.max,
+  ]);
 
   const [multi, setMulti] = useState<
     MultiBandRenderOptions & { noData?: number }
@@ -100,94 +129,116 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
   }, [mode, single, defaultStyle, multi]);
 
   const bandsList = useMemo(() => {
-    return Object.keys(imageryProvider?.bands ?? {}).map((item) => ({
-      value: Number(item),
-      label: `band ${item}`,
-      otherKey: Number(item),
-    }));
+    return imageryProvider?.bands
+      ? Object.keys(imageryProvider?.bands ?? {}).map((item) => ({
+          value: Number(item),
+          label: `band ${item}`,
+          otherKey: Number(item),
+        }))
+      : [];
   }, [imageryProvider]);
 
-  const currentBand = useMemo(() => {
-    return imageryProvider?.bands[single?.band ?? 1];
-  }, [imageryProvider, single]);
+  useEffect(
+    debounce(() => {
+      setSingle((old) => ({ ...old, domain }));
+    }, 400),
+    [domain],
+  );
+  useEffect(
+    debounce(() => {
+      setSingle((old) => ({ ...old, displayRange }));
+    }, 400),
+    [displayRange],
+  );
+
+  const colStyle = {
+    label: 6,
+    input: 13,
+  };
 
   return (
     <div className={styles.tiffRenderContainer}>
       <div className={styles.mode}>
         <Radio.Group value={mode} onChange={(e) => setMode(e.target.value)}>
-          <Radio value={"default"}>默认样式</Radio>
-          <Radio value={"single"}>单波段</Radio>
+          <Radio value={"default"}>{t("default")}</Radio>
+          <Radio value={"single"}>{t("single")}</Radio>
         </Radio.Group>
       </div>
-
-      <div className={mode === "single" ? styles.show : styles.hide}>
-        <Form<SingleBandRenderOptions>
-          labelPosition="left"
-          ref={formRef}
-          labelAlign="right"
-          onValueChange={debounce((single) => {
-            const singleValue = JSON.parse(
-              JSON.stringify({ ...single, ribbonType: undefined }),
-            );
-            setSingle(singleValue);
-          }, 300)}
-          initValues={single}
-          style={{
-            margin: "10px 0",
-          }}
-          labelWidth={"22%"}
-        >
-          {({ formState }) => (
-            <React.Fragment>
-              <Form.Select
-                field={"band"}
-                placeholder="band"
-                // defaultValue={bandsList[0]}
-                style={{ width: 180 }}
-                optionList={bandsList}
-              />
-              {/* <Form.RadioGroup label={"colorType:"} field={"ribbonType"}>
-                <Radio value={"default"}>Default</Radio>
-                <Radio value={"custom"}>Custom</Radio>
-              </Form.RadioGroup> */}
-              {/* {formState.values.ribbonType === "default" ? ( */}
-              <Form.RadioGroup label={"模式:"} field={"type"}>
-                {["continuous", "discrete"].map((item) => (
-                  <Form.Radio key={item} value={item}>
-                    {item}
-                  </Form.Radio>
-                ))}
-              </Form.RadioGroup>
-              {/* ) : null} */}
-              <MultiColorInputItem
-                field="colors"
-                initialValue={value?.single?.colors as any}
-                noLabel
-              />
-              <Form.Slider
-                label={"domain:"}
-                field={"domain"}
-                min={currentBand?.min ?? 0}
-                max={currentBand?.max ?? 255}
-                range
-              ></Form.Slider>
-              <Form.Slider
-                label={"displayRange:"}
-                field={"displayRange"}
-                min={currentBand?.min ?? 0}
-                max={currentBand?.max ?? 255}
-                range
-              ></Form.Slider>
-              <Form.TextArea
-                style={{ height: 70 }}
-                field="expression"
-                label="Expression:"
-                placeholder="expression"
-              />
-              <Form.InputNumber field="noData" label="noData:" />
-            </React.Fragment>
+      <div
+        className={cn(
+          "!flex flex-col gap-1",
+          mode === "single" ? styles.show : styles.hide,
+        )}
+      >
+        <FormItem col={colStyle} label={t("selectBand")}>
+          {bandsList.length && (
+            <Select
+              placeholder="band"
+              style={{ width: "150px" }}
+              optionList={bandsList}
+              value={single.band}
+              onChange={(val) => {
+                setSingle((old) => ({ ...old, bands: val }));
+              }}
+            />
           )}
-        </Form>
+        </FormItem>
+        <FormItem col={colStyle} label={t("mode")}>
+          <RadioGroup
+            defaultValue={"continuous"}
+            onChange={(e) => {
+              setSingle((val) => ({ ...val, type: e.target.value }));
+            }}
+          >
+            {["continuous", "discrete"].map((item) => (
+              <Radio key={item} value={item}>
+                {item}
+              </Radio>
+            ))}
+          </RadioGroup>
+        </FormItem>
+        <MultiColorInputItem
+          field="colors"
+          onChange={(colors) => setSingle((old) => ({ ...old, colors }))}
+          initialValue={value?.single?.colors as any}
+          noLabel
+        />
+        <FormItem col={colStyle} label={"domain"}>
+          <Slider
+            min={currentBand?.min ?? 0}
+            max={currentBand?.max ?? 255}
+            value={domain}
+            onChange={(val: any) => setDomain(val)}
+            range
+          ></Slider>
+        </FormItem>
+        <FormItem col={colStyle} label={"display Range"}>
+          <Slider
+            min={currentBand?.min ?? 0}
+            max={currentBand?.max ?? 255}
+            value={displayRange}
+            onChange={(val: any) => setDisplayRange(val)}
+            range
+          ></Slider>
+        </FormItem>
+        <FormItem col={colStyle} label={"expression"}>
+          <TextArea
+            placeholder={t("expressionPlaceholder")}
+            rows={4}
+            onEnterPress={(e: any) =>
+              setSingle((old) => ({ ...old, expression: e.target.value }))
+            }
+            style={{ height: 100, width: 200 }}
+          />
+        </FormItem>
+        <FormItem col={colStyle} label={"NoData"}>
+          <InputNumber
+            defaultValue={single.noData}
+            onChange={(val) =>
+              setSingle((old) => ({ ...old, noData: Number(val) }))
+            }
+          />
+        </FormItem>
       </div>
 
       <div className={mode === "multi" ? styles.show : styles.hide}>

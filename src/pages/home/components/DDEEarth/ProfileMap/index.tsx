@@ -8,6 +8,9 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
+import lineData from "./lineData";
+import Icons from "./tooltipIcons";
+
 const ProfileMap = () => {
   // const t = useT("map.deepTimeGeo");
 
@@ -81,11 +84,52 @@ const ProfileMap = () => {
         color: color,
       });
     });
-
+    const iconColor = [
+      "#00B42A",
+      "#14C9C9",
+      "#57A9FB",
+      "#A871E3",
+      "#D91AD9",
+      "#CB272D",
+    ];
     const options = {
       backgroundColor: "#414B4E",
       tooltip: {
         trigger: "axis",
+        // 设置浮层的 css 样式
+        extraCssText:
+          "width:180px;height:auto;border: none;background-color:rgba(0,0,0,0.8);color:#fff;padding: 10px;display: flex; flex-direction: column;",
+        formatter: function (params) {
+          let str = "";
+          const msgList = [
+            {
+              name: "海拔",
+              val: params[0].data.value + "米",
+              icon: Icons.Altitude,
+            },
+            {
+              name: "地貌",
+              val: params[0].data.landforms,
+              icon: Icons.Mountain,
+            },
+            {
+              name: "年代",
+              val: params[0].data.years,
+              icon: Icons.Time,
+            },
+          ];
+          for (const item of msgList) {
+            str += `<div style='display: flex;justify-content: space-between;align-items: center;margin-bottom: 4px;'><label style='color: #C0C2C3;'><span style='display:inline-block;width:10px;height:10px;margin: 0 6px 1px 0;'>${item.icon}</span>${item.name}</label><span>${item.val}</span></div>`;
+          }
+
+          str += `<div  style='width: 100%;height: 1px;background: #42494B;margin: 10px 0;'></div>`;
+          let _i = 0;
+          for (const item of params[0].data.data) {
+            str += `<div style='display: flex;justify-content: space-between;align-items: center;margin-bottom: 4px;'><label style='color: #C0C2C3;'><span style='display:inline-block;width:8px;height:8px;background:${iconColor[_i]};margin: 0 6px 4px 0;'></span>${item.name}</label><span>${item.val}</span></div>`;
+            _i += 1;
+          }
+          return str;
+        },
       },
       grid: {
         left: 0,
@@ -95,6 +139,36 @@ const ProfileMap = () => {
         containLabel: true, // 将标签算作图表的一部分
       },
       xAxis: [
+        {
+          name: "山脉", // x轴名称
+          type: "category",
+          data: [
+            "",
+            "中起伏山地",
+            "",
+            "大起伏山地",
+            "中起伏山地",
+            "小起伏山地",
+            "丘陵",
+            "平原",
+          ],
+          boundaryGap: true,
+          axisLine: {
+            lineStyle: {
+              color: "#fff",
+            },
+          },
+          z: 1,
+          axisLabel: {
+            show: true,
+            inside: true,
+            margin: 12,
+            shadowColor: "rgba(255, 255, 255, 0.20)",
+          },
+          axisTick: {
+            show: false,
+          },
+        },
         {
           name: "时间段", // x轴名称
           type: "category",
@@ -180,20 +254,12 @@ const ProfileMap = () => {
           type: "line",
           symbolSize: 0,
           width: 6,
-          data: [
-            854, 2488, 1616, 2330, 1585, 4043, 2130, 1269, 2049, 2055, 680,
-            1322, 1911, 3716, 2928, 4734, 631, 4314, 2575, 1636, 3749, 3669,
-            3540, 3884, 1715, 2443, 4989, 3568, 1573, 3755, 2113, 1679, 1175,
-            716, 3035, 3501, 2561, 4451, 4326, 1773, 3967, 830,
-          ],
+          data: lineData,
+          xAxisIndex: 1,
           lineStyle: {
             width: 4,
           },
-          tooltip: {
-            valueFormatter: function (value: string) {
-              return value + "米";
-            },
-          },
+
           areaStyle: {
             color: "#414B4E",
             origin: "end",
@@ -201,6 +267,9 @@ const ProfileMap = () => {
           },
           markArea: {
             silent: false,
+            emphasis: {
+              disabled: true,
+            },
             data: markAreaCfg.map((cfg) => [
               {
                 xAxis: cfg.range[0],
@@ -244,9 +313,11 @@ const ProfileMap = () => {
     <div
       className={cn("w-[740px] min-h-[600px] rounded-md ", style.profileMap)}
     >
+      <label className="text-base text-white">Geoinfomation Profile Tupu</label>
+
       <ReactECharts
         option={ChartOptions}
-        className="relative z-[1]"
+        className=" mt-5 relative z-[1]"
         style={{
           width: "100%",
           height: 500,
