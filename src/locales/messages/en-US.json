@@ -177,6 +177,9 @@
       "layerCompare": "Enable side-by-side comparison between two different layers",
       "noLayerCompare": "Currently no layers that can be compared against",
       "exitLayerCompare": "Exit the roller shutter"
+    },
+    "spatialQuery": {
+      "noData": "No data is available here - try another location."
     }
   }
 }

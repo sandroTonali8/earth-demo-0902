@@ -9,12 +9,14 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
+import type { Layer } from "@/typings/layer";
+
 const AtomLi = ({
   data,
   type,
 }:
   | {
-      data: API.Layer;
+      data: Layer.Layer;
       type: "dataAtom";
     }
   | {

@@ -1,6 +1,6 @@
 import { Color, JulianDate } from "cesium";
 
-import { geojsonStatisticQuery } from "@/services/mapview/dataCentral";
+import { geojsonStatisticQuery } from "@/services/dataCentral";
 
 import { DefaultColor } from "../renderConfig";
 import { NoDataColor } from "../renderConfig/ConstantEnum";

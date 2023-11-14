@@ -28,6 +28,7 @@ import { setViewPort } from "@/utils/map";
 
 import DoubleEarth from "./DoubleEarth";
 import EntityPickQuery from "./EntityPickQuery";
+import LayerGetFeaturesInfo from "./LayerGetFeaturesInfo";
 import LayerSplit, { LayerCompareBtn } from "./LayerSplit";
 import LoopBar from "./LoopBar";
 import RightToolsAndPanels from "./RightToolsAndPanels";
@@ -118,6 +119,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
         <div id="mainEarth" className="relative w-full h-full">
           <div className="absolute right-5 bottom-[110px] z-10"></div>
           {viewer && <SelectionIndicator />}
+          {viewer && <LayerGetFeaturesInfo />}
           {viewer && <EntityPickQuery />}
           {showDoubleEarth && PaleoLayers.length > 0 && (
             <div className="absolute right-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow max-h-[10rem] overflow-auto">

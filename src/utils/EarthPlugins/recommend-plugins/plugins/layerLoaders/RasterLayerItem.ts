@@ -80,6 +80,8 @@ export namespace RasterLayerItem {
     Render extends Record<string, any> = any,
   > = LayerManager.BaseLayer<Method, Render> & {
     srs?: string;
+    minimumLevel?: number;
+    maximumLevel?: number;
   };
 
   export interface RenderOptions {

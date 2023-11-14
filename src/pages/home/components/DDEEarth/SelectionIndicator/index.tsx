@@ -3,15 +3,18 @@ import { Popup } from "cesium-extends";
 import { useAtom } from "jotai";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { earth } from "@/globals/earth";
 import { viewerAtom } from "@/globals/viewer";
 
 import styles from "./index.module.scss";
+
+import type { Subscriber } from "@/utils/EarthPlugins/recommend-plugins";
 
 export default function SelectionIndicator() {
   const PopupObj = useRef<Popup>();
   const [animation, setAnimation] = useState(false);
   const [viewer] = useAtom(viewerAtom);
-  const [queryParams] = useUrlState();
+  const [queryParams, setQueryParams] = useUrlState();
   const pos = useMemo(
     () =>
       queryParams.lon && queryParams.lat
@@ -20,16 +23,10 @@ export default function SelectionIndicator() {
     [queryParams],
   );
 
-  const reset = () => {
-    PopupObj.current?.destroy();
-    PopupObj.current = undefined;
-  };
-
   useEffect(() => {
     if (!viewer || viewer.isDestroyed()) {
       return;
     }
-    reset();
     const element = document.getElementById("selection-indicator");
 
     if (element) {
@@ -39,8 +36,23 @@ export default function SelectionIndicator() {
         offset: [0, 25],
       });
     }
+
+    const func = (move: Subscriber.EventArgs) => {
+      const { lonLat } = move;
+      if (lonLat) {
+        setQueryParams({
+          lon: +lonLat[0].toFixed(6),
+          lat: +lonLat[1].toFixed(6),
+        });
+      }
+    };
+
+    earth?.on("LEFT_CLICK", func);
+
     return () => {
-      reset();
+      PopupObj.current?.destroy();
+      PopupObj.current = undefined;
+      earth?.off("LEFT_CLICK", func);
     };
   }, [viewer]);
 

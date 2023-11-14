@@ -2,7 +2,7 @@ import type { GeoJsonRenderConfig } from "cesium-extends";
 
 export type GeoJsonType = "polygon" | "line" | "point" | "mix";
 
-export const DefaultRenderOptions: Record<
+export const DefaultGeoJsonRenderOptions: Record<
   GeoJsonRenderConfig["type"],
   GeoJsonRenderConfig["style"]
 > = {

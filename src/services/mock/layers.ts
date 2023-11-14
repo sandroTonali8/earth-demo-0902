@@ -1,6 +1,8 @@
 import { generateUUID } from "@/utils/dde-earth";
 
-export const PaleogeographyLayers: API.Layer[] = [
+import type { Layer } from "@/typings/layer";
+
+export const PaleogeographyLayers: Layer.Layer[] = [
   {
     layerName: "Present-day  (Holocene, 0 Ma)",
     geologicAge: 0,
@@ -1101,7 +1103,7 @@ export const PaleogeographyLayers: API.Layer[] = [
     }) as any,
 );
 
-export const TMSPaleogeographyLayers: API.Layer[] = [
+export const TMSPaleogeographyLayers: Layer.Layer[] = [
   {
     id: "2485",
     layerName: "Present-day  (Holocene, 0 Ma)",
@@ -2313,7 +2315,7 @@ export const TMSPaleogeographyLayers: API.Layer[] = [
         layerName: item.layerName + " (TMS)",
         srs: "EPSG:4326",
         maximumLevel: 3,
-      }) as API.Layer,
+      }) as Layer.Layer,
   );
 
 export async function getPaleogeographyLayers() {
@@ -2322,7 +2324,7 @@ export async function getPaleogeographyLayers() {
   )
     .then((res) => res.json())
     .then((res) => res.data.list);
-  const res: API.Layer[] = [];
+  const res: Layer.Layer[] = [];
   layers.map((item: any) => {
     res.push({
       id: String(item.id),
@@ -2339,7 +2341,7 @@ export async function getPaleogeographyLayers() {
   return res;
 }
 
-export const PaleoclimateLayers: API.Layer[] = Array.from(
+export const PaleoclimateLayers: Layer.Layer[] = Array.from(
   { length: 55 },
   (_, index) => index,
 ).map((index) => {
@@ -2348,7 +2350,7 @@ export const PaleoclimateLayers: API.Layer[] = Array.from(
     layerName: `paleo-precipitation_${index}ma`,
     tags: "paleoclimate modeling, Phanerozoic, precipitation",
     desc: " One of 55 snapshot simulations for the past 540 million years, with a 10-million-year interval, which is the global distributions of monthly precipitation, with a nominal 1° horizontal resolution of 0.9375° × 1.25° in latitude and longitude.",
-    subjects: ["Paleoclimate"],
+    subjects: ["Meteorology, atmospheric physics and chemistry, climatology"],
     geologicAge: index,
     method: "tiff",
     url: `/cog/ts-a/ts-a_${index}.tif`,
@@ -2360,7 +2362,7 @@ export const PaleoclimateLayers: API.Layer[] = Array.from(
   };
 });
 
-export const IgneousPetrologyLayers: API.Layer[] = [
+export const IgneousPetrologyLayers: Layer.Layer[] = [
   {
     id: "ad9a88f8-e32d-4645-9de2-a50c47aacf2a",
     layerName: "1:5M Geological Map",
@@ -2376,7 +2378,7 @@ export const IgneousPetrologyLayers: API.Layer[] = [
   },
 ];
 
-export const GeomorphologyLayers: API.Layer[] = [
+export const GeomorphologyLayers: Layer.Layer[] = [
   {
     id: "a2180c57-63a2-46a1-a13a-a2ab98e552f6",
     layerName: "Global basic landform units（GBLU）secondary level",
@@ -2394,7 +2396,7 @@ export const GeomorphologyLayers: API.Layer[] = [
   },
 ];
 
-export const GeophysicLayers: API.Layer[] = [
+export const GeophysicLayers: Layer.Layer[] = [
   {
     id: "earthquakes",
     layerName: "earthquakes",

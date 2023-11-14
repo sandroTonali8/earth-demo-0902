@@ -7,7 +7,13 @@ import { summaryGeoJSON } from "./func";
 
 import type { LayerManager } from "@/utils/dde-earth";
 import type { DataSource } from "cesium";
-import type { GeoJsonStyle } from "cesium-extends";
+import type {
+  GeoJsonCommonStyle,
+  GeoJsonLineStyle,
+  GeoJsonMixStyle,
+  GeoJsonPointStyle,
+  GeoJsonPolygonStyle,
+} from "cesium-extends";
 import type { GeoJsonType } from "./constant";
 import type { Summary } from "./func";
 
@@ -50,7 +56,7 @@ export class GeoJsonLayerItem extends LayerItem<
     }
     const summary = summaryGeoJSON(geojson);
     this._summary = summary;
-    const type = summary?.type ?? "mix";
+    const type = data.type ?? summary?.type ?? "mix";
 
     this._type = type;
     const dataSource: DataSource = await GeoJsonDataSource.load(geojson);
@@ -109,11 +115,29 @@ export namespace GeoJsonLayerItem {
 
   export type Type = GeoJsonType;
 
-  export type Data = LayerManager.BaseLayer<Method, RenderOptions> & {
+  type GeoJsonRenderConfig =
+    | {
+        type: "point";
+        renderOptions?: GeoJsonCommonStyle & GeoJsonPointStyle;
+      }
+    | {
+        type: "line";
+        renderOptions?: GeoJsonCommonStyle & GeoJsonLineStyle;
+      }
+    | {
+        type: "polygon";
+        renderOptions?: GeoJsonCommonStyle & GeoJsonPolygonStyle;
+      }
+    | {
+        type: "mix";
+        renderOptions?: GeoJsonCommonStyle & GeoJsonMixStyle;
+      };
+
+  export type Data = Omit<LayerManager.BaseLayer<Method>, "renderOptions"> & {
     url: any;
     headers?: any;
     queryParameters?: any;
-  };
+  } & Partial<GeoJsonRenderConfig>;
 
-  export type RenderOptions = GeoJsonStyle;
+  export type RenderOptions = Data["renderOptions"];
 }
