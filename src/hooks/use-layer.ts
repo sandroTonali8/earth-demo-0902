@@ -48,12 +48,10 @@ export const useLayer = () => {
       const originTargetIndex = layerManageItems.findIndex(
         (item) => item.id === dropLayer.id,
       );
-      setLayerManageItems((old) => {
-        const temp = [...old];
-        const item = temp.splice(originSourceIndex, 1);
-        temp.splice(originTargetIndex, 0, item[0]);
-        return temp;
-      });
+      const temp = [...layerManageItems];
+      const item = temp.splice(originSourceIndex, 1);
+      temp.splice(originTargetIndex, 0, item[0]);
+      setLayerManageItems(temp);
     }
     return bool;
   };
@@ -127,7 +125,7 @@ export const useLayer = () => {
         };
         lay.show = show;
         if (zoom) lay.zoomTo();
-        setLayerManageItems((old) => [layerItem, ...old]);
+        setLayerManageItems([layerItem, ...layerManageItems]);
         if (showMessage) {
           showMsg(layer.layerName, "添加");
         }
@@ -265,11 +263,9 @@ export const useLayer = () => {
       });
       return;
     }
-    setLayerManageItems((old) => {
-      const temp = [...old];
-      temp[layer.index] = newLayer;
-      return temp;
-    });
+    const temp = [...layerManageItems];
+    temp[layer.index] = newLayer;
+    setLayerManageItems(temp);
   }
 
   /**
@@ -277,11 +273,7 @@ export const useLayer = () => {
    * @param id 图层id
    * @param options 渲染配置
    */
-  async function renderLayer(
-    id: string,
-    options: Layer.RenderOptions,
-    forceMethod: string,
-  ) {
+  async function renderLayer(id: string, options: Layer.RenderOptions) {
     if (!earth || !options) return false;
     const obj = getLayerById(id);
     if (obj === null) {
@@ -299,10 +291,7 @@ export const useLayer = () => {
 
     const newLayer: API.Layer = {
       ...layerItem.layer,
-      renderOptions:
-        forceMethod === "geojson"
-          ? { ...layerItem.layer.renderOptions, ...options }
-          : options,
+      renderOptions: options,
     };
 
     const { renderOptions: newRenderOptions } = newLayer;
@@ -320,11 +309,9 @@ export const useLayer = () => {
     newLayer.method = layerItem.layer.method;
     layerItem.layer = newLayer;
     layerItem.show = true;
-    setLayerManageItems((old) => {
-      const temp = [...old];
-      temp[obj.index] = layerItem;
-      return temp;
-    });
+    const temp = [...layerManageItems];
+    layerManageItems[obj.index] = layerItem;
+    setLayerManageItems(temp);
     return true;
   }
 

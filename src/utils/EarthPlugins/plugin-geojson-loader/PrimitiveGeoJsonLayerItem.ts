@@ -6,7 +6,7 @@ import { LayerItem } from "@/utils/dde-earth";
 import { getGeoJsonViewPort, summaryGeoJSON } from "./func";
 
 import type { LayerManager } from "@/utils/dde-earth";
-import type { GeoJsonRenderConfig } from "cesium-extends";
+import type { GeoJsonRenderConfig, GeoJsonStyle } from "cesium-extends";
 import type { GeoJsonType } from "./constant";
 
 export class PrimitiveGeojsonLayerItem extends LayerItem<
@@ -53,8 +53,13 @@ export class PrimitiveGeojsonLayerItem extends LayerItem<
     const renderOptions =
       data.renderOptions ?? this.options.defaultRenderOptions[this.type];
     this.defaultRenderOptions = renderOptions;
+    this._renderOptions = renderOptions;
 
-    if (renderOptions) await renderPrimitiveGeoJson(primitive, renderOptions);
+    if (renderOptions)
+      await renderPrimitiveGeoJson(primitive, {
+        type,
+        style: renderOptions,
+      } as any);
     this.earth.viewer.scene.primitives.add(primitive);
     return primitive;
   }
@@ -63,7 +68,17 @@ export class PrimitiveGeojsonLayerItem extends LayerItem<
     options: PrimitiveGeojsonLayerItem.Data["renderOptions"],
     instance = this.instance,
   ) {
-    if (instance && options) renderPrimitiveGeoJson(instance, options);
+    if (instance && options) {
+      this._renderOptions = {
+        ...this._renderOptions,
+        ...options,
+      } as PrimitiveGeojsonLayerItem.RenderOptions;
+      renderPrimitiveGeoJson(instance, {
+        type: this.type,
+        style: this._renderOptions,
+      } as any);
+    }
+    this.earth.viewer.scene.requestRender();
     return instance;
   }
 
@@ -95,6 +110,7 @@ export class PrimitiveGeojsonLayerItem extends LayerItem<
 
 export namespace PrimitiveGeojsonLayerItem {
   export type Method = "primitiveGeojson";
+  export type Type = GeoJsonType;
 
   export type Data = LayerManager.BaseLayer<Method, RenderOptions> & {
     url: any;
@@ -102,5 +118,5 @@ export namespace PrimitiveGeojsonLayerItem {
     queryParameters?: any;
   };
 
-  export type RenderOptions = GeoJsonRenderConfig;
+  export type RenderOptions = GeoJsonStyle;
 }

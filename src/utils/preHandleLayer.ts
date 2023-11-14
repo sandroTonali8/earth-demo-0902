@@ -8,14 +8,6 @@ export default async function preHandleLayer(
   const { method } = layer;
   switch (method) {
     case "geojson":
-      // eslint-disable-next-line no-case-declarations
-      const style = {
-        ...layer.renderOptions,
-        sprite: {
-          url: "https://resource.deep-time.org/resource/mapViewPic/spriteIcon/sprite",
-        },
-      };
-      layer.renderOptions = style;
       return layer;
     default:
       return {

@@ -6,15 +6,14 @@ import GeoJsonRenderConfig from "./renderConfig";
 import GeoJsonClusterRenderOption from "./renderConfig/ClusterRenderConfig";
 import GeoJsonSymbolRenderOption from "./renderConfig/SymbolRenderConfig";
 
-import type { Layer } from "@/typings/layer";
-import type { GeoJsonStyle } from "cesium-extends";
+import type { GeoJsonLayerItem } from "@/utils/EarthPlugins/plugin-geojson-loader";
 
-type GeoJSONRenderMethodsProps = {
-  geoType: "polygon" | "line" | "point" | "mix";
-  layer: Layer.Layer;
-  onChange?: (values: GeoJsonStyle) => void;
-  initialValues?: GeoJsonStyle;
-  value?: GeoJsonStyle;
+export type GeoJSONRenderMethodsProps = {
+  geoType: GeoJsonLayerItem["type"];
+  layer: GeoJsonLayerItem;
+  onChange?: (values: GeoJsonLayerItem["renderOptions"]) => void;
+  initialValues?: GeoJsonLayerItem["renderOptions"];
+  value?: GeoJsonLayerItem["renderOptions"];
 };
 
 const GeoJsonRender: React.FC<GeoJSONRenderMethodsProps> = (props) => {

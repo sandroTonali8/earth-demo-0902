@@ -1,8 +1,8 @@
 import type {
-  GeoJsonMixStyle,
   RenderConfigOptionType,
   RenderConfigType,
-} from "./typing";
+} from "@/pages/home/components/VectorRender/typing";
+import type { GeoJsonMixStyle } from "cesium-extends";
 
 export const MixSingleOption: RenderConfigOptionType<
   GeoJsonMixStyle["config"]
@@ -11,12 +11,12 @@ export const MixSingleOption: RenderConfigOptionType<
   label: "fill",
   form: [
     {
-      key: "fill",
+      field: "fill",
       label: "color",
       type: "color",
     },
     {
-      key: "label-type",
+      field: "label-type",
       label: "labelType",
       type: "radio",
       options: [
@@ -32,30 +32,30 @@ export const MixSingleOption: RenderConfigOptionType<
       default: "vector",
     },
     {
-      key: "markerSymbol",
+      field: "markerSymbol",
       label: "icon",
       type: "imageSelect",
       relation: ["label-type", "icon"],
     },
     {
-      key: "markerColor",
+      field: "markerColor",
       label: "point-color",
       type: "color",
     },
     {
-      key: "markerSize",
+      field: "markerSize",
       label: "point-size",
       type: "number",
       step: 0.1,
       range: [1, 20],
     },
     {
-      key: "stroke",
+      field: "stroke",
       label: "strokeColor",
       type: "color",
     },
     {
-      key: "strokeWidth",
+      field: "strokeWidth",
       label: "strokeWidth",
       type: "number",
       step: 0.1,
