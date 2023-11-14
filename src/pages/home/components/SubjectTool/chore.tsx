@@ -70,12 +70,6 @@ const subjectList = [
     id: 70,
   },
   {
-    name: "Mathematical Geosciences",
-    number: 0,
-    icon: (props: any) => <Icons.SubjectMath {...props} />,
-    id: 71,
-  },
-  {
     name: "Geochemistry",
     number: 0,
     icon: (props: any) => <Icons.SubjectGeochemistry {...props} />,

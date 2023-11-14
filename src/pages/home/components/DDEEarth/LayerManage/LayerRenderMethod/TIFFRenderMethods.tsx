@@ -66,7 +66,6 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
     noData: imageryProvider?.noData,
     ...value?.single,
   });
-  console.log("imageryProvider", imageryProvider);
 
   const currentBand = useMemo(() => {
     return imageryProvider?.bands[single?.band ?? 1];
