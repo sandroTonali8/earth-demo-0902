@@ -31,6 +31,16 @@ const AtomLi = ({
       : dataSet.findIndex((item) => item.name === data.name) > -1;
   }, [allLayers, dataSet, data]);
 
+  const thumbnail = useMemo(() => {
+    if (type === "dataAtom") {
+      return data.image ? data.image : "/default.jpg";
+    }
+    if (type === "dataSet") {
+      return data.thumbnailUrl ? data.thumbnailUrl : "/default.jpg";
+    }
+    return "/default.jpg";
+  }, [data]);
+
   const iconClick = () => {
     if (type === "dataAtom") {
       if (!isAdded) {
@@ -56,16 +66,7 @@ const AtomLi = ({
       )}
     >
       <div className="flex items-center justify-between h-full">
-        <Image
-          className="min-w-[80px]"
-          src={
-            type === "dataAtom"
-              ? "/default.jpg"
-              : data.thumbnailUrl
-              ? data.thumbnailUrl
-              : "/default.jpg"
-          }
-        />
+        <Image className="min-w-[80px]" src={thumbnail} />
         <div className="flex flex-col h-full  py-3 justify-between mx-2">
           <div
             title={type === "dataAtom" ? data.layerName : data.name}
