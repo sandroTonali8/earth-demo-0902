@@ -1,3 +1,5 @@
+import request from "@/utils/request";
+
 import { dataSets } from "./mock/dataSets";
 import { layers } from "./mock/layers";
 
@@ -142,3 +144,11 @@ export function getSubjectMessages() {
   });
   return messages;
 }
+
+export const getSubjectNumbers = (params: Record<string, string> = {}) => {
+  return request({
+    method: "POST",
+    url: "http://8.218.63.141:8087/config/subjectResStat",
+    data: params,
+  });
+};
