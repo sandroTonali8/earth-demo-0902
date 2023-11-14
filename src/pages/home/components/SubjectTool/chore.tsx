@@ -8,11 +8,12 @@ const subjectList = [
     icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
     id: 30,
   },
-  // {
-  //   name: "Paleoclimate",
-  //   number: 55,
-  //   icon: (props: any) => <Icons.SubjectPaleoclimate {...props} />,
-  // },
+
+  {
+    name: "Paleoclimate",
+    number: 55,
+    icon: (props: any) => <Icons.SubjectPaleoclimate {...props} />,
+  },
 
   {
     name: "Sedimentology",
