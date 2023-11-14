@@ -1,4 +1,5 @@
-import type { ClusterOptions, RenderConfigOptionType } from "./typing";
+import type { RenderConfigOptionType } from "@/pages/home/components/VectorRender/typing";
+import type { ClusterOptions } from "cesium-extends";
 
 export const GeoJsonClusterRenderOption: RenderConfigOptionType<ClusterOptions> =
   {
@@ -6,7 +7,7 @@ export const GeoJsonClusterRenderOption: RenderConfigOptionType<ClusterOptions> 
     label: "cluster",
     form: [
       {
-        key: "enable",
+        field: "enable",
         label: "cluster-enable",
         type: "radio",
         options: [
@@ -22,40 +23,40 @@ export const GeoJsonClusterRenderOption: RenderConfigOptionType<ClusterOptions> 
         default: false,
       },
       {
-        key: "pixelRange",
+        field: "pixelRange",
         label: "cluster-pixelRange",
         type: "number",
         step: 1,
         range: [10, 100],
       },
       {
-        key: "minimumClusterSize",
+        field: "minimumClusterSize",
         label: "cluster-minimumClusterSize",
         type: "number",
         step: 1,
         range: [0, 10],
       },
       {
-        key: "colorBar",
+        field: "colorBar",
         label: "cluster-colorBar",
         type: "colorBar",
       },
       {
-        key: "alpha",
+        field: "alpha",
         label: "cluster-alpha",
         type: "number",
         step: 0.1,
         range: [0, 1],
       },
       {
-        key: "scale",
+        field: "scale",
         label: "cluster-scale",
         type: "number",
         step: 0.1,
         range: [0, 2],
       },
       {
-        key: "maxNum",
+        field: "maxNum",
         label: "cluster-maxNum",
         type: "number",
         step: 1,

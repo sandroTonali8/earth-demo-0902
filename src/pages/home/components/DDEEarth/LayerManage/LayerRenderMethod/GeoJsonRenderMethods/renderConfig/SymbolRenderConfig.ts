@@ -1,4 +1,5 @@
-import type { RenderConfigOptionType, SymbolStyle } from "./typing";
+import type { RenderConfigOptionType } from "@/pages/home/components/VectorRender/typing";
+import type { SymbolStyle } from "cesium-extends";
 
 export const fontFamaliyCh = [
   {
@@ -79,49 +80,49 @@ export const GeoJsonSymbolRenderOption: RenderConfigOptionType<SymbolStyle> = {
   label: "map.pbf.label.label",
   form: [
     {
-      key: "text-field",
+      field: "text-field",
       label: "map.pbf.label.labelField",
       type: "fieldSelect",
     },
     {
-      key: "text-font",
+      field: "text-font",
       label: "map.pbf.label.textFont",
       type: "select",
       options: [...fontFamaliyOptions, ...fontFamaliyCh],
     },
     {
-      key: "text-size",
+      field: "text-size",
       label: "map.pbf.label.textSize",
       type: "number",
       range: [10, 60],
       step: 1,
     },
     {
-      key: "text-offsetX",
+      field: "text-offsetX",
       label: "map.pbf.label.offsetX",
       type: "number",
       range: [-100, 100],
       step: 1,
     },
     {
-      key: "text-offsetY",
+      field: "text-offsetY",
       label: "map.pbf.label.offsetY",
       type: "number",
       range: [-100, 100],
       step: 1,
     },
     {
-      key: "text-color",
+      field: "text-color",
       label: "map.pbf.label.textColor",
       type: "color",
     },
     {
-      key: "text-halo-color",
+      field: "text-halo-color",
       label: "map.pbf.label.textHaloColor",
       type: "color",
     },
     {
-      key: "text-halo-width",
+      field: "text-halo-width",
       label: "map.pbf.label.textHaloWidth",
       type: "number",
       range: [0, 5],

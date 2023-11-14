@@ -1,25 +1,27 @@
 import { DefaultColor } from "./ConstantEnum";
 
 import type {
+  RenderConfigFormType,
+  RenderConfigOptionType,
+  RenderConfigType,
+} from "@/pages/home/components/VectorRender/typing";
+import type {
   PointBubbleStyle,
   PointCommonOptions,
   PointHeightStyle,
   PointSectionStyle,
   PointSingleStyle,
   PointValueStyle,
-  RenderConfigFormType,
-  RenderConfigOptionType,
-  RenderConfigType,
-} from "./typing";
+} from "cesium-extends";
 
 const commonForm: RenderConfigFormType<PointCommonOptions>[] = [
   {
-    key: "circle-stroke-color",
+    field: "circle-stroke-color",
     label: "strokeColor",
     type: "color",
   },
   {
-    key: "circle-stroke-width",
+    field: "circle-stroke-width",
     label: "strokeWidth",
     type: "number",
     step: 0.1,
@@ -40,7 +42,7 @@ export const PointSingleOption: RenderConfigOptionType<
   label: "label",
   form: [
     {
-      key: "label-type",
+      field: "label-type",
       label: "labelType",
       type: "radio",
       options: [
@@ -56,18 +58,18 @@ export const PointSingleOption: RenderConfigOptionType<
       default: "vector",
     },
     {
-      key: "color",
+      field: "color",
       label: "point-color",
       type: "color",
     },
     {
-      key: "icon-image",
+      field: "icon-image",
       label: "icon",
       type: "imageSelect",
       relation: ["label-type", "icon"],
     },
     {
-      key: "label-size",
+      field: "label-size",
       label: "point-size",
       type: "number",
       step: 0.1,
@@ -90,12 +92,12 @@ export const PointSectionOption: RenderConfigOptionType<
   label: "section",
   form: [
     {
-      key: "field",
+      field: "field",
       label: "field",
       type: "fieldSelectNumber",
     },
     {
-      key: "section-type",
+      field: "section-type",
       label: "sectionType",
       type: "select",
       options: [
@@ -110,20 +112,20 @@ export const PointSectionOption: RenderConfigOptionType<
       ],
     },
     {
-      key: "color",
+      field: "color",
       label: "point-color",
       type: "colorBar",
       custom: ["field", "section-type"],
     },
     {
-      key: "label-size",
+      field: "label-size",
       label: "point-size",
       type: "number",
       step: 0.1,
       range: [1, 50],
     },
     {
-      key: "opacity",
+      field: "opacity",
       label: "opacity",
       type: "number",
       step: 0.01,
@@ -147,25 +149,25 @@ export const PointValueOption: RenderConfigOptionType<
   label: "label",
   form: [
     {
-      key: "field",
+      field: "field",
       label: "field",
       type: "fieldSelect",
     },
     {
-      key: "color",
+      field: "color",
       label: "point-color",
       type: "colorBar",
       custom: ["field"],
     },
     {
-      key: "label-size",
+      field: "label-size",
       label: "point-size",
       type: "number",
       step: 0.1,
       range: [1, 50],
     },
     {
-      key: "opacity",
+      field: "opacity",
       label: "opacity",
       type: "number",
       step: 0.01,
@@ -188,12 +190,12 @@ export const PointBubbleOption: RenderConfigOptionType<
   label: "point-bubble",
   form: [
     {
-      key: "field",
+      field: "field",
       label: "field",
       type: "fieldSelectNumber",
     },
     {
-      key: "section-type",
+      field: "section-type",
       label: "sectionType",
       type: "select",
       options: [
@@ -212,7 +214,7 @@ export const PointBubbleOption: RenderConfigOptionType<
       ],
     },
     {
-      key: "section-num",
+      field: "section-num",
       label: "sectionNum",
       type: "number",
       range: [2, 20],
@@ -221,14 +223,14 @@ export const PointBubbleOption: RenderConfigOptionType<
       delayChange: ["fill-type", "multi"],
     },
     {
-      key: "label-size",
+      field: "label-size",
       label: "point-size",
       type: "numberRange",
       range: [2, 100],
       step: 0.1,
     },
     {
-      key: "fill-type",
+      field: "fill-type",
       label: "fill-type",
       type: "radio",
       options: [
@@ -246,14 +248,14 @@ export const PointBubbleOption: RenderConfigOptionType<
       delayChange: ["fill-type", "multi"],
     },
     {
-      key: "color",
+      field: "color",
       label: "point-color",
       type: "color",
       relation: (values) =>
         values["fill-type"] === "single" || values["section-type"] === "auto",
     },
     {
-      key: "colors",
+      field: "colors",
       label: "point-color",
       type: "colorBar",
       custom: ["field", "section-type"],
@@ -262,7 +264,7 @@ export const PointBubbleOption: RenderConfigOptionType<
       colorNums: "section-num",
     },
     {
-      key: "opacity",
+      field: "opacity",
       label: "opacity",
       type: "number",
       step: 0.01,
@@ -290,12 +292,12 @@ export const PointHeightOption: RenderConfigOptionType<
   label: "heightRender",
   form: [
     {
-      key: "field",
+      field: "field",
       label: "valueField",
       type: "fieldSelectNumber",
     },
     {
-      key: "section-type",
+      field: "section-type",
       label: "sectionType",
       type: "select",
       options: [
@@ -310,27 +312,27 @@ export const PointHeightOption: RenderConfigOptionType<
       ],
     },
     {
-      key: "color",
+      field: "color",
       label: "color",
       type: "colorBar",
       custom: ["field", "section-type"],
     },
     {
-      key: "height-range",
+      field: "height-range",
       label: "heightRange",
       type: "numberRange",
       range: [1, 1000],
       step: 1,
     },
     {
-      key: "radius-size",
+      field: "radius-size",
       label: "point-radius",
       type: "number",
       step: 1,
       range: [1, 20],
     },
     {
-      key: "opacity",
+      field: "opacity",
       label: "opacity",
       type: "number",
       step: 0.01,

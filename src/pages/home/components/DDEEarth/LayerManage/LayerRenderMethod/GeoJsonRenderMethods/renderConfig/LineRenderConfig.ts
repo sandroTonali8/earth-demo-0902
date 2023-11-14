@@ -1,25 +1,27 @@
 import { DefaultColor } from "./ConstantEnum";
 
 import type {
+  RenderConfigFormType,
+  RenderConfigOptionType,
+  RenderConfigType,
+} from "@/pages/home/components/VectorRender/typing";
+import type {
   LineCommonOptions,
   LineSectionStyle,
   LineSingleStyle,
   LineValueStyle,
-  RenderConfigFormType,
-  RenderConfigOptionType,
-  RenderConfigType,
-} from "./typing";
+} from "cesium-extends";
 
 const LineCommonConfig: RenderConfigFormType<LineCommonOptions>[] = [
   {
-    key: "line-width",
+    field: "line-width",
     label: "lineWidth",
     type: "number",
     step: 1,
     range: [1, 10],
   },
   {
-    key: "opacity",
+    field: "opacity",
     label: "opacity",
     type: "number",
     step: 0.01,
@@ -39,12 +41,12 @@ export const LineSingleOption: RenderConfigOptionType<
   label: "line",
   form: [
     {
-      key: "color",
+      field: "color",
       label: "lineColor",
       type: "color",
     },
     {
-      key: "line-width",
+      field: "line-width",
       label: "lineWidth",
       type: "number",
       step: 1,
@@ -64,12 +66,12 @@ export const LineSectionOption: RenderConfigOptionType<
   label: "section",
   form: [
     {
-      key: "field",
+      field: "field",
       label: "field",
       type: "fieldSelectNumber",
     },
     {
-      key: "section-type",
+      field: "section-type",
       label: "sectionType",
       type: "select",
       options: [
@@ -84,7 +86,7 @@ export const LineSectionOption: RenderConfigOptionType<
       ],
     },
     {
-      key: "color",
+      field: "color",
       label: "color",
       type: "colorBar",
       custom: ["field", "section-type"],
@@ -105,12 +107,12 @@ export const LineValueOption: RenderConfigOptionType<LineValueStyle["config"]> =
     label: "line",
     form: [
       {
-        key: "field",
+        field: "field",
         label: "valueField",
         type: "fieldSelect",
       },
       {
-        key: "color",
+        field: "color",
         label: "color",
         type: "colorBar",
         custom: ["field"],
