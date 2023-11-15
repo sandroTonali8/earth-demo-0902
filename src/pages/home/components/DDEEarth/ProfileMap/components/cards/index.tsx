@@ -38,7 +38,6 @@ export default function Cards() {
     },
     {
       name: "水文地质",
-      color: "#A1151E;",
       className: style.card_9,
     },
   ];
@@ -53,7 +52,7 @@ export default function Cards() {
           <div className={style.cardModel + " " + `${item.className}`}></div>
           <span
             className={`text-sm text-white z-10 text-center mt-[6px] cursor-pointer ${
-              !i ? "!mt-[48px]" : ""
+              !i ? "!mt-[45px]" : ""
             }`}
           >
             {item.name}

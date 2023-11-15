@@ -10,12 +10,12 @@ import classNames from "classnames";
 import { useRef, useState } from "react";
 
 import Tooltip from "@/components/Tooltip";
-import { useLayer } from "@/hooks/use-layer";
 
 import styles from "./index.module.scss";
 
 import LayerRenderMethod from "./LayerRenderMethod";
 
+import type { PropOptions } from "@/hooks/use-layer";
 import type { Layer } from "@/typings/layer";
 
 const { Text } = Typography;
@@ -26,7 +26,7 @@ export interface LayerItemTools {
   detailMsg?: boolean;
   tiffQuery?: boolean;
 }
-interface LayerItemControlProps {
+export interface LayerItemControlProps {
   layerItem: Layer.layerManageItem;
   dragHandle?: React.ReactNode;
   moreTool?: LayerItemTools;
@@ -36,16 +36,27 @@ interface LayerItemControlProps {
     zoom?: boolean;
     delete?: boolean;
   };
+  removeLayer: (
+    id: string,
+    options?: PropOptions | undefined,
+  ) => Promise<boolean>;
+  updateLayer: (newLayer: Layer.layerManageItem) => void;
+  renderLayer: (id: string, options: any) => Promise<boolean>;
 }
 
 /**
  * 图层控制
  */
-const LayerItemControl = (props: LayerItemControlProps) => {
-  const { layerItem, dragHandle, hideTools } = props;
+export default function LayerItemControl({
+  layerItem,
+  dragHandle,
+  hideTools,
+  removeLayer,
+  updateLayer,
+  renderLayer,
+}: LayerItemControlProps) {
   const [showRender, setShowRender] = useState(false);
 
-  const { removeLayer, updateLayer } = useLayer();
   const ref = useRef(null);
 
   const onChangeShow = (val: boolean) => {
@@ -118,10 +129,8 @@ const LayerItemControl = (props: LayerItemControlProps) => {
           [styles.open]: showRender,
         })}
       >
-        <LayerRenderMethod layerItem={layerItem} />
+        <LayerRenderMethod layerItem={layerItem} renderLayer={renderLayer} />
       </div>
     </div>
   );
-};
-
-export default LayerItemControl;
+}

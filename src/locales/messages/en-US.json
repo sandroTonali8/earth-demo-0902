@@ -63,7 +63,9 @@
     },
     "menu": {
       "tool": "Tools",
-      "layer": "Layer Manager",
+      "layerManager": "Layer Manager",
+      "leftLayerManager": "Left earth layer manager",
+      "rightLayerManger": "Right earth layer manager",
       "analysis": "Analysis",
       "app": "Applications",
       "baseMap": "Base map settings",

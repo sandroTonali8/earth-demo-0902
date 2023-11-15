@@ -6,14 +6,30 @@ import styles from "./index.module.scss";
 
 import DragableLayerItems from "./DragableLayerItems";
 
-const LayerManage = ({ className }: { className?: string }) => {
-  const { allLayers, moveLayer } = useLayer();
+import type { Layer } from "@/typings/layer";
+import type { LayerItemControlProps } from "./LayerItemControl";
 
+export interface LayerMangeProps {
+  className?: string;
+  layers: Layer.layerManageItem[];
+  moveLayer: (sourceIndex: number, targetIndex: number) => boolean;
+  removeLayer: LayerItemControlProps["removeLayer"];
+  updateLayer: LayerItemControlProps["updateLayer"];
+  renderLayer: LayerItemControlProps["renderLayer"];
+}
+
+const LayerManage = ({
+  className,
+  layers,
+  moveLayer,
+  ...props
+}: LayerMangeProps) => {
   return (
     <div className={clsx(styles.layerMangeContainer, className)}>
       <DragableLayerItems
-        layers={allLayers}
+        layers={layers}
         onDrop={(startIndex, endIndex) => moveLayer(startIndex, endIndex)}
+        {...props}
       />
     </div>
   );
