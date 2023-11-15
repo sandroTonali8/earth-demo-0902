@@ -50,14 +50,10 @@ export default function Cards() {
       <div className="h-[500px] w-[500px] absolute rounded-[50%] bg-[#3F4B4F] z-1 right-[-132%]"></div>
       {cardList.map((item, i) => (
         <>
-          <div
-            className={
-              style.cardModel + " " + `bg-[${item.color}]  ${item.className}`
-            }
-          ></div>
+          <div className={style.cardModel + " " + `${item.className}`}></div>
           <span
             className={`text-sm text-white z-10 text-center mt-[6px] cursor-pointer ${
-              !i ? "mt-[48px]" : ""
+              !i ? "!mt-[48px]" : ""
             }`}
           >
             {item.name}
