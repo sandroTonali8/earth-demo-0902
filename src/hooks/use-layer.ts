@@ -10,6 +10,19 @@ import type { Layer } from "@/typings/layer";
 
 const AddingKeys: Map<string, boolean> = new Map();
 
+export type PropOptions = {
+  /** 添加后是否显示 */
+  show?: boolean;
+  /** 是否显示添加成功/失败信息 */
+  showMessage?: boolean;
+  /** 添加完成后是否缩放到地图范围，默认不缩放 */
+  zoom?: boolean;
+  /** 添加到某个id图层下方 */
+  topLayerId?: string;
+  /** 是否对图层进行后处理, 默认为true */
+  preHandle?: boolean;
+};
+
 export const useLayer = () => {
   const [layerManageItems, setLayerManageItems] = useAtom(layerItemsAtom);
 
@@ -56,19 +69,6 @@ export const useLayer = () => {
       });
     }
     return bool;
-  };
-
-  type PropOptions = {
-    /** 添加后是否显示 */
-    show?: boolean;
-    /** 是否显示添加成功/失败信息 */
-    showMessage?: boolean;
-    /** 添加完成后是否缩放到地图范围，默认不缩放 */
-    zoom?: boolean;
-    /** 添加到某个id图层下方 */
-    topLayerId?: string;
-    /** 是否对图层进行后处理, 默认为true */
-    preHandle?: boolean;
   };
 
   /**

@@ -16,14 +16,14 @@ import type { TIFFLayerItem } from "@/utils/EarthPlugins/plugin-tiff-loader";
 
 type RenderMethodProps = {
   layerItem: Layer.layerManageItem;
+  renderLayer: (id: string, options: any) => Promise<boolean>;
 };
 
 /**
  * 根据数据类型生成渲染方案
  * @param props
  */
-const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
-  const { renderLayer } = useLayer();
+const LayerRenderMethod = ({ layerItem, renderLayer }: RenderMethodProps) => {
   const [rendering, setRendering] = useState(false);
   const { renderOptions, method } = layerItem.layer;
   const onValuesChange = (values: Layer.RenderOptions) => {

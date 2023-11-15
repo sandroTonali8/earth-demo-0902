@@ -1,6 +1,6 @@
 import useUrlState from "@ahooksjs/use-url-state";
 import clsx from "clsx";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
@@ -10,7 +10,7 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
-import DataManager from "../DataManager";
+import DataManager, { DoubleEarthDataManager } from "../DataManager";
 import DeepTimeGeo from "../DeepTimeGeo";
 import ProfileMap from "../ProfileMap";
 import TimeSeries from "../TimeSeries";
@@ -25,6 +25,7 @@ export type PanelItem<T = string> = {
   relates?: string[];
   noTitle?: boolean;
   position?: "left" | "default";
+  show?: boolean;
 };
 
 export default function RightToolsAndPanels() {
@@ -32,19 +33,33 @@ export default function RightToolsAndPanels() {
   const [activeMenu, setActiveMenu] = useState<string>();
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
 
-  const Menus: PanelItem[] = [
-    {
-      name: t("layer"),
-      key: "layer",
-      icon: <Icons.Layer className="text-lg" />,
-      component: <DataManager />,
-    },
-    {
-      name: t("tool"),
-      key: "tool",
-      icon: <Icons.Tool className="text-lg" />,
-    },
-  ];
+  const showDoubleEarth = useMemo(() => {
+    return !(queryParams.double === "false");
+  }, [queryParams.double]);
+
+  const Menus = useMemo(() => {
+    return [
+      {
+        name: showDoubleEarth ? t("leftLayerManager") : t("layerManager"),
+        key: "layer",
+        icon: <Icons.Layer className="text-lg" />,
+        component: <DataManager />,
+      },
+      showDoubleEarth
+        ? {
+            name: t("rightLayerManger"),
+            key: "doubleLayer",
+            icon: <Icons.LayerManager2 className="text-lg" />,
+            component: <DoubleEarthDataManager />,
+          }
+        : undefined,
+      {
+        name: t("tool"),
+        key: "tool",
+        icon: <Icons.Tool className="text-lg" />,
+      },
+    ].filter((item) => !!item) as PanelItem[];
+  }, [showDoubleEarth]);
 
   const Tools: PanelItem[] = [
     {
