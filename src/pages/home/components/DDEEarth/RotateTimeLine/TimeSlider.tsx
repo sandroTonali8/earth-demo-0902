@@ -149,59 +149,6 @@ const TimeSlider = (props: TimeSliderProps) => {
         id="scale_panel"
         className="w-[calc(100%-100px)] h-[35px] absolute left-[80px] bottom-[5px]"
       >
-        <div
-          id="timeScale"
-          className="flex justify-around absolute top-[6px] w-[100%]"
-        >
-          {
-            <TimeScale
-              content={"045 Modeling precipitation"}
-              onClick={(e) => {
-                moveToYear(45);
-              }}
-            />
-          }
-          {
-            <TimeScale
-              content={"135 Modeling precipitation"}
-              onClick={(e) => {
-                moveToYear(135);
-              }}
-            />
-          }
-          {
-            <TimeScale
-              content={"225 Modeling precipitation"}
-              onClick={(e) => {
-                moveToYear(225);
-              }}
-            />
-          }
-          {
-            <TimeScale
-              content={"315 Modeling precipitation"}
-              onClick={(e) => {
-                moveToYear(315);
-              }}
-            />
-          }
-          {
-            <TimeScale
-              content={"405 Modeling precipitation"}
-              onClick={(e) => {
-                moveToYear(405);
-              }}
-            />
-          }
-          {
-            <TimeScale
-              content={"496 Modeling precipitation"}
-              onClick={(e) => {
-                moveToYear(496);
-              }}
-            />
-          }
-        </div>
         <div>
           <div
             id="title"
@@ -260,6 +207,67 @@ const TimeSlider = (props: TimeSliderProps) => {
             ref={scaleBtn}
             style={{ left: `${btnOffsetX}px` }}
           ></span>
+        </div>
+        <div
+          id="timeScale"
+          className="flex justify-around absolute top-[6px] w-[100%]"
+        >
+          {
+            <TimeScale
+              content={"039 Modeling precipitation"}
+              onClick={(e) => {
+                moveToYear(39);
+              }}
+            />
+          }
+          {
+            <TimeScale
+              content={"116 Modeling precipitation"}
+              onClick={(e) => {
+                moveToYear(116);
+              }}
+            />
+          }
+          {
+            <TimeScale
+              content={"194 Modeling precipitation"}
+              onClick={(e) => {
+                moveToYear(194);
+              }}
+            />
+          }
+          {
+            <TimeScale
+              content={"271 Modeling precipitation"}
+              onClick={(e) => {
+                moveToYear(271);
+              }}
+            />
+          }
+          {
+            <TimeScale
+              content={"348 Modeling precipitation"}
+              onClick={(e) => {
+                moveToYear(348);
+              }}
+            />
+          }
+          {
+            <TimeScale
+              content={"425 Modeling precipitation"}
+              onClick={(e) => {
+                moveToYear(425);
+              }}
+            />
+          }
+          {
+            <TimeScale
+              content={"503 Modeling precipitation"}
+              onClick={(e) => {
+                moveToYear(503);
+              }}
+            />
+          }
         </div>
       </div>
     </>
