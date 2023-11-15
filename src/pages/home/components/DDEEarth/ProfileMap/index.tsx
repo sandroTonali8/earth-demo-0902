@@ -9,6 +9,7 @@ import { cn } from "@/utils/shadcn";
 import style from "./index.module.scss";
 
 import Cards from "./components/cards";
+import Legend from "./components/legend";
 import lineData from "./config/lineData";
 import Icons from "./config/tooltipIcons";
 
@@ -301,6 +302,7 @@ const ProfileMap = () => {
       <label className="text-base text-white">Geoinfomation Profile Tupu</label>
       <div className="w-full flex flex-row">
         <div className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5">
+          <Legend />
           <div className="w-full min-h-[600px] rounded">
             <ReactECharts
               option={ChartOptions}
