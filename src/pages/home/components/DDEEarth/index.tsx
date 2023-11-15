@@ -118,8 +118,10 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
       >
         <div id="mainEarth" className="relative w-full h-full">
           <div className="absolute right-5 bottom-[110px] z-10"></div>
-          {viewer && <SelectionIndicator />}
-          {viewer && <LayerGetFeaturesInfo />}
+          {viewer && <SelectionIndicator viewer={viewer} earth={earth} />}
+          {viewer && (
+            <LayerGetFeaturesInfo viewer={viewer} layers={allLayers} />
+          )}
           {viewer && <EntityPickQuery />}
           {showDoubleEarth && PaleoLayers.length > 0 && (
             <div className="absolute right-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow max-h-[10rem] overflow-auto">
@@ -141,6 +143,15 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
             !showDoubleEarth && "hidden",
           )}
         >
+          {doubleViewer && (
+            <SelectionIndicator viewer={doubleViewer} earth={doubleEarth} />
+          )}
+          {doubleViewer && (
+            <LayerGetFeaturesInfo
+              viewer={doubleViewer}
+              layers={allDoubleLayers}
+            />
+          )}
           {showDoubleEarth && allDoubleLayers.length > 0 && (
             <div className="absolute left-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow max-h-[10rem] overflow-auto">
               {allDoubleLayers.map((layer) => {

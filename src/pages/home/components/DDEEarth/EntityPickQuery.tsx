@@ -101,11 +101,7 @@ export default function EntityPickQuery() {
         />
       </div>
       <div className="min-w-[12rem] max-w-[25rem] p-1 overflow-auto rounded">
-        {properties ? (
-          <JSONCard json={properties} theme="dark" />
-        ) : (
-          "No Properties"
-        )}
+        {properties ? <JSONCard json={properties} /> : "No Properties"}
       </div>
       <div className="absolute -bottom-[5px] left-1/2 -translate-x-1/2">
         <svg

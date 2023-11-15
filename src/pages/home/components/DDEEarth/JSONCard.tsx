@@ -7,7 +7,6 @@ interface JSONCardProps {
   json: Record<string, any> | null | undefined;
   style?: React.CSSProperties;
   itemStyle?: React.CSSProperties;
-  theme?: "dark";
 }
 export const JSONCard: React.FC<JSONCardProps> = ({
   json,

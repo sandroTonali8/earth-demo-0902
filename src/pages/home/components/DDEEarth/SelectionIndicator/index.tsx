@@ -1,19 +1,24 @@
 import useUrlState from "@ahooksjs/use-url-state";
 import { Popup } from "cesium-extends";
-import { useAtom } from "jotai";
+import { uniqueId } from "lodash";
 import { useEffect, useMemo, useRef, useState } from "react";
-
-import { earth } from "@/globals/earth";
-import { viewerAtom } from "@/globals/viewer";
 
 import styles from "./index.module.scss";
 
 import type { Subscriber } from "@/utils/EarthPlugins/recommend-plugins";
+import type { Earth } from "@/utils/dde-earth";
+import type { Viewer } from "cesium";
 
-export default function SelectionIndicator() {
+export default function SelectionIndicator({
+  viewer,
+  earth,
+}: {
+  viewer: Viewer;
+  earth?: Earth;
+}) {
   const PopupObj = useRef<Popup>();
+  const Id = useRef(uniqueId());
   const [animation, setAnimation] = useState(false);
-  const [viewer] = useAtom(viewerAtom);
   const [queryParams, setQueryParams] = useUrlState();
   const pos = useMemo(
     () =>
@@ -27,7 +32,7 @@ export default function SelectionIndicator() {
     if (!viewer || viewer.isDestroyed()) {
       return;
     }
-    const element = document.getElementById("selection-indicator");
+    const element = document.getElementById(Id.current);
 
     if (element) {
       PopupObj.current = new Popup(viewer, {
@@ -74,7 +79,7 @@ export default function SelectionIndicator() {
       className={`${styles["selection-indicator"]} ${
         animation ? styles.animation : ""
       }`}
-      id="selection-indicator"
+      id={Id.current}
     >
       <svg
         viewBox="0 0 1024 1024"

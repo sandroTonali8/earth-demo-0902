@@ -17,9 +17,16 @@ import type { ImageryLayerFeatureInfo, ImageryProvider, Viewer } from "cesium";
 
 const { Panel } = Collapse;
 
-const LayerGetFeaturesInfo: React.FC = () => {
+export interface LayerGetFeaturesInfoProps {
+  layers: Layer.layerManageItem[];
+  viewer: Viewer;
+}
+
+export default function LayerGetFeaturesInfo({
+  layers,
+  viewer,
+}: LayerGetFeaturesInfoProps) {
   const t = useT("map.spatialQuery");
-  const [viewer] = useAtom(viewerAtom);
   const [queryParams, setQueryParams] = useUrlState();
   const pos = useMemo(
     () =>
@@ -38,7 +45,6 @@ const LayerGetFeaturesInfo: React.FC = () => {
   const [activeKey, setActiveKey] = useState<string | string[]>();
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
-  const { allLayers } = useLayer();
 
   const Providers = useMemo(() => {
     setFeaturesInfo([]);
@@ -49,7 +55,7 @@ const LayerGetFeaturesInfo: React.FC = () => {
       layer: Layer.layerManageItem;
       imageryProvider: ImageryProvider;
     }[] = [];
-    allLayers.map((layer) => {
+    layers.map((layer) => {
       if (
         layer.show &&
         layer.layerObj.instance instanceof ImageryLayer &&
@@ -62,7 +68,7 @@ const LayerGetFeaturesInfo: React.FC = () => {
       }
     });
     return result;
-  }, [allLayers]);
+  }, [layers]);
 
   useEffect(() => {
     if (!pos || !viewer || Providers.length === 0) {
@@ -128,7 +134,7 @@ const LayerGetFeaturesInfo: React.FC = () => {
   return (
     <DragablePanel
       visible={visible}
-      className="absolute top-10 right-28 z-10 w-80 p-2 bg-component-background text-white shadow-lg rounded-lg"
+      className="semi-always-dark absolute top-14 right-28 z-10 w-80 p-2 bg-component-background shadow-lg rounded-lg"
       bounds={{ top: -30, right: 90 }}
       onClose={() => {
         setVisible(false);
@@ -148,12 +154,8 @@ const LayerGetFeaturesInfo: React.FC = () => {
             {featuresInfo.map((item) => (
               <Panel
                 itemKey={item.layer.id}
-                header={
-                  <h3 className="break-words text-white">
-                    {item.layer.layerName}
-                  </h3>
-                }
-                className="!border-none text-white"
+                header={<h3 className="break-words">{item.layer.layerName}</h3>}
+                className="!border-none"
                 key={item.layer.id}
               >
                 <QueryResultCard features={item.featureInfo} />
@@ -164,6 +166,4 @@ const LayerGetFeaturesInfo: React.FC = () => {
       </Spin>
     </DragablePanel>
   );
-};
-
-export default LayerGetFeaturesInfo;
+}
