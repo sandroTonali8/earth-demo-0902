@@ -8,6 +8,7 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
+import PerformanceCharts from "./PerformanceCharts";
 import Cards from "./components/cards";
 import Legend from "./components/legend";
 import lineData from "./config/lineData";
@@ -303,7 +304,7 @@ const ProfileMap = () => {
       <div className="w-full flex flex-row">
         <div className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5">
           <Legend />
-          <div className="w-full min-h-[600px] rounded">
+          <div className="w-full rounded">
             <ReactECharts
               option={ChartOptions}
               className=" mt-5 relative z-[1]"
@@ -313,7 +314,9 @@ const ProfileMap = () => {
               }}
             />
           </div>
-          <div className="">{/* 颜色条 */}</div>
+          <div className="">
+            <PerformanceCharts />
+          </div>
         </div>
         <div className="w-[330px] h-full flex flex-col">
           <div className="w-full h-[300px] mb-2.5 rounded bg-white">

@@ -88,9 +88,7 @@ const ActiveSubject = ({
 
   return (
     <>
-      <div className="text-sm flex flex-col text-white/[0.8]">
-        {currentSubject}
-      </div>
+      <div className="text-sm text-white/[0.8]">{currentSubject}</div>
       <Input
         type="search"
         placeholder={t("searchData")}
@@ -133,8 +131,8 @@ const ActiveSubject = ({
         </div>
       </div>
 
-      <div className="h-[calc(100%-90px)] flex flex-col justify-between">
-        <div className="mt-4 h-[calc(100%-45px)] w-full text-white/[0.8] text-sm flex gap-2">
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <div className="w-full h-full flex-1 overflow-hidden text-white/[0.8] text-sm flex gap-2">
           <Tabs
             type="line"
             size="small"
@@ -143,7 +141,9 @@ const ActiveSubject = ({
             onChange={(activeKey: string) => setCurrentTab(activeKey)}
           >
             <TabPane tab="dataSet" itemKey="dataSet">
-              <div className={cn("h-full overflow-y-auto")}>
+              <div
+                className={cn("h-full overflow-y-auto flex flex-col gap-2 p-2")}
+              >
                 {dataSetData?.list.map((item, index) => (
                   <AtomLi
                     type="dataSet"
@@ -154,7 +154,9 @@ const ActiveSubject = ({
               </div>
             </TabPane>
             <TabPane tab="dataAtom" itemKey="dataAtom">
-              <div className={cn("h-full overflow-y-auto")}>
+              <div
+                className={cn("h-full overflow-y-auto flex flex-col gap-2 p-2")}
+              >
                 {atomData?.list.map((item, index) => (
                   <AtomLi
                     type="dataAtom"
