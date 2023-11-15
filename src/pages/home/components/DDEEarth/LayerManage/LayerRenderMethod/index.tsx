@@ -26,7 +26,7 @@ const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
   const { renderLayer } = useLayer();
   const [rendering, setRendering] = useState(false);
   const { renderOptions, method } = layerItem.layer;
-  const onValuesChange = debounce((values: Layer.RenderOptions) => {
+  const onValuesChange = (values: Layer.RenderOptions) => {
     if (rendering) return;
     setRendering(true);
     renderLayer(layerItem.id, values)
@@ -37,7 +37,7 @@ const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
         Toast.error(e.toString());
         setRendering(false);
       });
-  }, 50);
+  };
 
   return (
     <Spin spinning={rendering}>
