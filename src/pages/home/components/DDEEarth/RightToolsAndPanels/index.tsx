@@ -26,6 +26,7 @@ export type PanelItem<T = string> = {
   noTitle?: boolean;
   position?: "left" | "default";
   show?: boolean;
+  extend?: React.ReactNode | null;
 };
 
 export default function RightToolsAndPanels() {
@@ -92,6 +93,12 @@ export default function RightToolsAndPanels() {
       position: "left",
       icon: <Icons.ProfileBtn className="text-lg" />,
       component: <ProfileMap />,
+      extend: (
+        <div className="flex justify-center items-center w-full h-6 h-[40px] cursor-pointer">
+          <Icons.DrawLine className="text-lg" />
+          <span className="text-[13px] text-[#D2D4D5] ml-1.5">绘制切线</span>
+        </div>
+      ),
     },
   ];
 
@@ -163,7 +170,7 @@ export default function RightToolsAndPanels() {
             const active = queryParams[item.key] === "true";
             return (
               <Tooltip key={item.key} content={item.name}>
-                <div className="group">
+                <div className={"group " + item.extend ? style.extendBox : ""}>
                   <div
                     className={cn(
                       " bg-component-background border-[0.5px] border-white/20 !rounded-full cursor-pointer flex items-center h-10 px-[0.125rem] parent:hover",
@@ -184,6 +191,7 @@ export default function RightToolsAndPanels() {
                       {item.name}
                     </div>
                   </div>
+                  {item.extend ? item.extend : ""}
                 </div>
               </Tooltip>
             );
