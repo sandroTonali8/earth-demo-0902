@@ -28,6 +28,7 @@ import { setViewPort } from "@/utils/map";
 
 import DoubleEarth from "./DoubleEarth";
 import EntityPickQuery from "./EntityPickQuery";
+import LayerGetFeaturesInfo from "./LayerGetFeaturesInfo";
 import LayerSplit, { LayerCompareBtn } from "./LayerSplit";
 import LoopBar from "./LoopBar";
 import RightToolsAndPanels from "./RightToolsAndPanels";
@@ -46,7 +47,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
 
   const showDoubleEarth = useMemo(() => {
     return !(queryParams.double === "false");
-  }, [queryParams]);
+  }, [queryParams.double]);
 
   useEffect(() => {
     const earth = createEarth("mainEarth");
@@ -102,10 +103,12 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   }, [geotime]);
 
   const PaleoLayers = useMemo(() => {
+    if (!allDoubleLayers[0]) return [];
     return allLayers.filter(
-      (item) => item.layer.subjects?.includes("Paleoclimate"),
+      (item) =>
+        item.layer.subjects?.[0] === allDoubleLayers[0]?.layer.subjects?.[0],
     );
-  }, [allLayers]);
+  }, [allLayers, allDoubleLayers]);
 
   return (
     <div className="w-full h-full relative" id="earth">
@@ -117,7 +120,10 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
       >
         <div id="mainEarth" className="relative w-full h-full">
           <div className="absolute right-5 bottom-[110px] z-10"></div>
-          {viewer && <SelectionIndicator />}
+          {viewer && <SelectionIndicator viewer={viewer} earth={earth} />}
+          {viewer && (
+            <LayerGetFeaturesInfo viewer={viewer} layers={allLayers} />
+          )}
           {viewer && <EntityPickQuery />}
           {showDoubleEarth && PaleoLayers.length > 0 && (
             <div className="absolute right-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow max-h-[10rem] overflow-auto">
@@ -139,6 +145,15 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
             !showDoubleEarth && "hidden",
           )}
         >
+          {doubleViewer && (
+            <SelectionIndicator viewer={doubleViewer} earth={doubleEarth} />
+          )}
+          {doubleViewer && (
+            <LayerGetFeaturesInfo
+              viewer={doubleViewer}
+              layers={allDoubleLayers}
+            />
+          )}
           {showDoubleEarth && allDoubleLayers.length > 0 && (
             <div className="absolute left-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow max-h-[10rem] overflow-auto">
               {allDoubleLayers.map((layer) => {

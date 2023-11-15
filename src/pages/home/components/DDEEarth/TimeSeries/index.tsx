@@ -1,32 +1,24 @@
 import useUrlState from "@ahooksjs/use-url-state";
 import { InputNumber, Select, Spin, Toast } from "@douyinfe/semi-ui";
-import { useAtom } from "jotai";
 import { useEffect, useMemo, useState } from "react";
 
-import { earth } from "@/globals/earth";
-import { viewerAtom } from "@/globals/viewer";
 import { useDataSet } from "@/hooks/use-dataset";
 import { getTifValueByPos } from "@/services/tiff";
-import { CartesiantoLonlat } from "@/utils/map";
 
 import SeriesCharts from "./SeriesChart";
 
-import type { Subscriber } from "@/utils/EarthPlugins/recommend-plugins";
-
 const TimeSeries = () => {
-  const [viewer] = useAtom(viewerAtom);
   const { dataSet } = useDataSet();
   const [data, setData] = useState<number[][]>([]);
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const [loading, setLoading] = useState(false);
-  const visible = queryParams.lineChart === "true";
 
   const NumPos = useMemo(
     () =>
       queryParams.lon && queryParams.lat
         ? [+queryParams.lon, +queryParams.lat]
         : undefined,
-    [queryParams],
+    [queryParams.lon, queryParams.lat],
   );
 
   const selectedDataSet = useMemo(() => {
@@ -68,26 +60,6 @@ const TimeSeries = () => {
     const newtext = textArr.join("");
     setNewTitle(text.length > 36 ? newtext : text);
   }, [selectedDataSet, NumPos]);
-
-  useEffect(() => {
-    if (!viewer) return;
-
-    const func = (move: Subscriber.EventArgs) => {
-      const { lonLat } = move;
-      if (lonLat) {
-        setQueryParams({
-          lon: +lonLat[0].toFixed(6),
-          lat: +lonLat[1].toFixed(6),
-        });
-      }
-    };
-
-    earth?.on("LEFT_CLICK", func);
-
-    return () => {
-      earth?.off("LEFT_CLICK", func);
-    };
-  }, [viewer]);
 
   return (
     <div className="semi-always-dark">

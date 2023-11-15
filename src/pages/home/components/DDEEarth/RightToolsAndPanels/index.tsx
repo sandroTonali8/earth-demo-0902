@@ -52,7 +52,7 @@ export default function RightToolsAndPanels() {
       key: "lineChart",
       icon: <Icons.LineChart className="text-lg" />,
       component: <TimeSeries />,
-      relates: ["dataset", "lon", "lat"],
+      relates: ["dataset"],
     },
     {
       name: t("app"),
@@ -184,7 +184,7 @@ export default function RightToolsAndPanels() {
             key={"panel" + item.key}
             open={active}
             onClose={() => setActiveMenu(undefined)}
-            className="absolute right-24 top-20 z-10"
+            className="absolute right-24 top-20 z-20"
             title={item.name}
           >
             {item.component}

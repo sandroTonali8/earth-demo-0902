@@ -77,7 +77,7 @@ export const useLayer = () => {
    * @param options 添加参数，是否显示添加成功信息，是否缩放
    * @returns layerManageItem | null
    */
-  async function addLayer(layer: API.Layer, options?: PropOptions) {
+  async function addLayer(layer: Layer.Layer, options?: PropOptions) {
     if (!earth) return null;
     Toast.destroyAll();
     if (!layer || !layer.url) {
@@ -293,7 +293,7 @@ export const useLayer = () => {
       return true;
     }
 
-    const newLayer: API.Layer = {
+    const newLayer: Layer.Layer = {
       ...layerItem.layer,
       renderOptions: options,
     };

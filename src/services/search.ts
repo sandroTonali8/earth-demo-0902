@@ -3,6 +3,8 @@ import request from "@/utils/request";
 import { dataSets } from "./mock/dataSets";
 import { layers } from "./mock/layers";
 
+import type { Layer } from "@/typings/layer";
+
 export async function getDataAtom(params: {
   keyword: string;
   subject: string;
@@ -10,7 +12,7 @@ export async function getDataAtom(params: {
   page?: number;
   pageSize?: number;
 }): Promise<{
-  list: API.Layer[];
+  list: Layer.Layer[];
   total: number;
 }> {
   const { keyword, subject, geologicAge, page = 1, pageSize = 10 } = params;

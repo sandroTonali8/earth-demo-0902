@@ -189,6 +189,9 @@
       "layerCompare": "加入卷帘并比较两个图层",
       "noLayerCompare": "当前无可卷帘的图层",
       "exitLayerCompare": "退出卷帘"
+    },
+    "spatialQuery": {
+      "noData": "该坐标未查询到信息，请尝试其他位置。"
     }
   }
 }

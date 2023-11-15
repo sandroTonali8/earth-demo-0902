@@ -1,6 +1,6 @@
 import { BasePlugin } from "@/utils/dde-earth";
 
-import { DefaultRenderOptions } from "./constant";
+import { DefaultGeoJsonRenderOptions } from "./constant";
 
 import type { Earth } from "@/utils/dde-earth";
 import type { GeoJsonLayerItem } from "./GeoJsonLayerItem";
@@ -10,7 +10,7 @@ export class GeoJsonLayerLoader extends BasePlugin {
   constructor(options?: GeoJsonLayerLoader.Options) {
     super(options);
   }
-  defaultRenderOptions = DefaultRenderOptions;
+  defaultRenderOptions = DefaultGeoJsonRenderOptions;
 
   init(earth: Earth) {
     this._init(earth);
@@ -36,7 +36,7 @@ export class GeoJsonLayerLoader extends BasePlugin {
 
 export namespace GeoJsonLayerLoader {
   export interface Options extends BasePlugin.Options {
-    defaultRenderOptions?: typeof DefaultRenderOptions;
+    defaultRenderOptions?: typeof DefaultGeoJsonRenderOptions;
   }
   export interface Loaders {
     geojson: (
