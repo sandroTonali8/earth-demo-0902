@@ -8,8 +8,9 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
-import lineData from "./lineData";
-import Icons from "./tooltipIcons";
+import Cards from "./components/cards";
+import lineData from "./config/lineData";
+import Icons from "./config/tooltipIcons";
 
 const ProfileMap = () => {
   // const t = useT("map.deepTimeGeo");
@@ -284,25 +285,6 @@ const ProfileMap = () => {
             ]),
           },
         },
-        // {
-        //   name: "Datasize",
-        //   type: "line",
-        //   barWidth: "20",
-        //   yAxisIndex: 1,
-        //   data: Datasize[subName] || [0, 7, 2, 5, 1, 3, 6, 2, 6, 1],
-        //   tooltip: {
-        //     valueFormatter: function (value: string) {
-        //       return value + " TB";
-        //     },
-        //   },
-        //   itemStyle: {
-        //     color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-        //       { offset: 0, color: "rgba(240, 90, 40, 1)" },
-        //       { offset: 0.5, color: "#823F29" },
-        //       { offset: 1, color: "rgba(25, 38, 42, 1)" },
-        //     ]),
-        //   },
-        // },
       ],
     };
 
@@ -311,18 +293,35 @@ const ProfileMap = () => {
 
   return (
     <div
-      className={cn("w-[740px] min-h-[600px] rounded-md ", style.profileMap)}
+      className={cn(
+        "w-[1120px] min-h-[700px] rounded-md flex flex-col",
+        style.profileMap,
+      )}
     >
       <label className="text-base text-white">Geoinfomation Profile Tupu</label>
-
-      <ReactECharts
-        option={ChartOptions}
-        className=" mt-5 relative z-[1]"
-        style={{
-          width: "100%",
-          height: 500,
-        }}
-      />
+      <div className="w-full flex flex-row">
+        <div className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5">
+          <div className="w-full min-h-[600px] rounded">
+            <ReactECharts
+              option={ChartOptions}
+              className=" mt-5 relative z-[1]"
+              style={{
+                width: "100%",
+                height: 500,
+              }}
+            />
+          </div>
+          <div className="">{/* 颜色条 */}</div>
+        </div>
+        <div className="w-[330px] h-full flex flex-col">
+          <div className="w-full h-[300px] mb-2.5 rounded bg-white">
+            {/* 切片图 */}
+          </div>
+          <div className="w-full h-[310px] rounded">
+            <Cards />
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

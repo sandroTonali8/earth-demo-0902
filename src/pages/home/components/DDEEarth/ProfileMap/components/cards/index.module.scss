@@ -1,0 +1,34 @@
+// .cardModel{
+//   width: 100px;
+//   height: 100px;
+//   transform: rotate(45deg);
+// //   border-image-slice: 2;
+//   border-radius: 12px;
+//   overflow: hidden;
+//   background: linear-gradient(0deg, #d7c79ba9 0%, #a084318c 97.9381%);
+
+// }
+
+// .insideCard {
+//     margin-top: 2px;
+//     margin-left: 2px;
+//     width: 96px;
+//     height: 96px;
+//     background-color: rgba(247, 186, 30, 0.60);
+//     border-radius: 9px;
+//     z-index: 1;
+// }
+
+
+.cardModel{
+    width: 100px;
+    height: 100px;
+    text-align: center;
+    color: white;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background-image: linear-gradient(#fee, pink),linear-gradient(to right, red, yellow);
+    background-origin: border-box;
+    -webkit-background-clip: content-box,border-box;
+    background-clip: content-box,border-box;
+}
