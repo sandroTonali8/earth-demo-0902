@@ -129,7 +129,7 @@ const PerformanceCharts = () => {
       top: 0,
       left: 0,
       right: "4%",
-      bottom: "3%",
+      bottom: 0,
       containLabel: true,
     },
     xAxis: {
@@ -153,7 +153,7 @@ const PerformanceCharts = () => {
     <ReactECharts
       option={ChartOptions}
       style={{
-        height: 300,
+        height: 200,
       }}
       onEvents={{
         mousemove: (info) => {

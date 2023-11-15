@@ -295,22 +295,21 @@ const ProfileMap = () => {
 
   return (
     <div
-      className={cn(
-        "w-[1120px] min-h-[700px] rounded-md flex flex-col",
-        style.profileMap,
-      )}
+      className={cn("w-[1080px] rounded-md flex flex-col", style.profileMap)}
     >
-      <label className="text-base text-white">Geoinfomation Profile Tupu</label>
+      <label className="text-4 text-white font-medium mb-2.5 mt-[-15px]">
+        Geoinfomation Profile Tupu
+      </label>
       <div className="w-full flex flex-row">
-        <div className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5">
+        <div className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5 relative pt-[52px]">
           <Legend />
-          <div className="w-full rounded">
+          <div className="w-[670px] rounded ml-5">
             <ReactECharts
               option={ChartOptions}
               className=" mt-5 relative z-[1]"
               style={{
                 width: "100%",
-                height: 500,
+                height: 340,
               }}
             />
           </div>
