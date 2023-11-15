@@ -8,6 +8,7 @@ import styles from "./index.module.scss";
 import type { Subscriber } from "@/utils/EarthPlugins/recommend-plugins";
 import type { Earth } from "@/utils/dde-earth";
 import type { Viewer } from "cesium";
+import type { MoveResult } from "../EntityPickQuery";
 
 export default function SelectionIndicator({
   viewer,
@@ -42,7 +43,8 @@ export default function SelectionIndicator({
       });
     }
 
-    const func = (move: Subscriber.EventArgs) => {
+    const func = (move: Subscriber.EventArgs, result: MoveResult) => {
+      if (result) return;
       const { lonLat } = move;
       if (lonLat) {
         setQueryParams({

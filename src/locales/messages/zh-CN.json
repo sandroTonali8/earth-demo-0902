@@ -17,21 +17,21 @@
     "export": "输出",
     "day": "天"
   },
-  "tiff": {
-    "default": "默认样式",
-    "single": "单波段",
-    "multi": "多波段",
-    "rgb": "RGB",
-    "selectBand": "选择波段",
-    "colorType": "色带类型",
-    "custom": "自定义",
-    "expression": "表达式",
-    "mode": "模式",
-    "color": "颜色",
-    "bandSet": "波段设置",
-    "expressionPlaceholder": "设置要在绘图上评估的数学表达式。表达式可以包含具有整数/浮点值、波段标识符或带有单个参数的GLSL支持函数的数学运算。按下回车后生效。"
-  },
   "map": {
+    "tiff": {
+      "default": "默认样式",
+      "single": "单波段",
+      "multi": "多波段",
+      "rgb": "RGB",
+      "selectBand": "选择波段",
+      "colorType": "色带类型",
+      "custom": "自定义",
+      "expression": "表达式",
+      "mode": "模式",
+      "color": "颜色",
+      "bandSet": "波段设置",
+      "expressionPlaceholder": "设置要在绘图上评估的数学表达式。表达式可以包含具有整数/浮点值、波段标识符或带有单个参数的GLSL支持函数的数学运算。按下回车后生效。"
+    },
     "SubjectTool": {
       "searchSubject": "搜索学科",
       "searchData": "搜索数据",
@@ -44,7 +44,13 @@
       "reset": "重置",
       "submit": "提交",
       "equidistance": "等距",
-      "UnequallySpaced": "非等距"
+      "UnequallySpaced": "非等距",
+      "add": "添加图层",
+      "remove": "移除图层",
+      "add2left": "添加到左球",
+      "add2right": "添加到右球",
+      "removeFromLeft": "从左球移除",
+      "removeFromRight": "从右球移除"
     },
     "measure": {
       "measure": "量算",

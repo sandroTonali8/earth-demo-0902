@@ -103,10 +103,12 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   }, [geotime]);
 
   const PaleoLayers = useMemo(() => {
+    if (!allDoubleLayers[0]) return [];
     return allLayers.filter(
-      (item) => item.layer.subjects?.includes("Paleoclimate"),
+      (item) =>
+        item.layer.subjects?.[0] === allDoubleLayers[0]?.layer.subjects?.[0],
     );
-  }, [allLayers]);
+  }, [allLayers, allDoubleLayers]);
 
   return (
     <div className="w-full h-full relative" id="earth">

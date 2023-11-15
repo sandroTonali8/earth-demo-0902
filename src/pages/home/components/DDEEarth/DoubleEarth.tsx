@@ -66,7 +66,7 @@ export default function DoubleEarth({
           },
           alpha: 0.5,
         },
-      },
+      } as any,
       {
         showMessage: false,
         zoom: false,
@@ -92,7 +92,7 @@ export default function DoubleEarth({
           },
           alpha: 0.5,
         },
-      },
+      } as any,
       {
         showMessage: false,
         zoom: false,

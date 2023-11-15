@@ -85,7 +85,7 @@ const SubjectTool = () => {
         />
         <div
           className={cn(
-            "mt-4 w-full h-[calc(100%-78px)]	overflow-y-auto",
+            "mt-4 w-full h-[calc(100%-78px)] pr-2	overflow-y-auto",
             currentMode === "list" ? "block" : "hidden",
           )}
         >
@@ -132,8 +132,8 @@ const SubjectTool = () => {
       </div>
       <div
         className={cn(
-          "w-[318px] rounded-md border border-gray-200 border-opacity-25  p-3  bg-opacity-80 bg-[#142428CC]",
-          currentSubject ? "block" : "hidden",
+          "w-[318px] overflow-hidden h-full flex flex-col rounded-md border border-gray-200 border-opacity-25 p-3 bg-[#142428E5]/90",
+          currentSubject ? "flex" : "hidden",
         )}
       >
         <ActiveSubject currentSubject={currentSubject} />

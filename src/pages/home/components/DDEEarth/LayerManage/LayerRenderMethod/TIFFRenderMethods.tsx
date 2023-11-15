@@ -12,7 +12,7 @@ import {
   withField,
 } from "@douyinfe/semi-ui";
 import { debounce } from "lodash";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import React from "react";
 
 import { MultiColorInputItem } from "@/components/ColorBarInput";
@@ -43,8 +43,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
   onChange,
   imageryProvider,
 }) => {
-  const t = useT("tiff");
-  const formRef = useRef<Form<any> | null>(null);
+  const t = useT("map.tiff");
   const [mode, setMode] = useState<"default" | "single" | "multi" | "rgb">(
     "default",
   );
@@ -141,13 +140,13 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
   useEffect(
     debounce(() => {
       setSingle((old) => ({ ...old, domain }));
-    }, 400),
+    }, 50),
     [domain],
   );
   useEffect(
     debounce(() => {
       setSingle((old) => ({ ...old, displayRange }));
-    }, 400),
+    }, 50),
     [displayRange],
   );
 

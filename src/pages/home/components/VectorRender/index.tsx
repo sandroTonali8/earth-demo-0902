@@ -1,4 +1,4 @@
-import { isEqual } from "lodash";
+import { debounce, isEqual } from "lodash";
 import { useEffect, useState } from "react";
 
 import TitleBefore from "@/components/TitleBefore";
@@ -40,7 +40,7 @@ export default function VectorRender({
     Config?.find((item) => item.key === initValues?.type) ?? Config[0],
   );
 
-  const onValuesChange = (values: any) => {
+  const onValuesChange = debounce((values: any) => {
     onChange?.({
       type: mode.key,
       config: {
@@ -48,7 +48,7 @@ export default function VectorRender({
         ...values,
       },
     });
-  };
+  }, 50);
 
   return (
     <div className={style["vector-render"]}>

@@ -204,11 +204,11 @@ export function mockDataFun() {
               (col) => col.effectValue === effectValue,
             ).itemStyle.color;
           } else {
-            color = newColors[item][colorIndex];
+            color = colors[colorIndex];
             colorIndex++;
           }
         } else {
-          color = newColors[item][colorIndex];
+          color = colors[colorIndex];
           colorIndex++;
         }
 

@@ -17,21 +17,21 @@
     "export": "Export",
     "day": "Day"
   },
-  "tiff": {
-    "default": "Default",
-    "single": "Single",
-    "multi": "Multi",
-    "rgb": "RGB",
-    "selectBand": "Select Band",
-    "colorType": "Color Type",
-    "custom": "Custom",
-    "mode": "Mode",
-    "color": "Color",
-    "bandSet": "Set band",
-    "expression": "Expression",
-    "expressionPlaceholder": "Set the mathematical expression to evaluate on the plot. Expressions can contain mathematical operations with integer/floating-point values, band identifiers, or GLSL support functions with a single parameter.Press Enter to take effect."
-  },
   "map": {
+    "tiff": {
+      "default": "Default",
+      "single": "Single",
+      "multi": "Multi",
+      "rgb": "RGB",
+      "selectBand": "Select Band",
+      "colorType": "Color Type",
+      "custom": "Custom",
+      "mode": "Mode",
+      "color": "Color",
+      "bandSet": "Set band",
+      "expression": "Expression",
+      "expressionPlaceholder": "Set the mathematical expression to evaluate on the plot. Expressions can contain mathematical operations with integer/floating-point values, band identifiers, or GLSL support functions with a single parameter.Press Enter to take effect."
+    },
     "measure": {
       "measure": "measure",
       "area": "Horizontal area",
@@ -53,7 +53,13 @@
       "reset": "Reset",
       "submit": "Submit",
       "equidistance": "Equidistant",
-      "UnequallySpaced": "Unequal distance"
+      "UnequallySpaced": "Unequal distance",
+      "add": "Add layer",
+      "remove": "Remove layer",
+      "add2left": "Add to left earth",
+      "add2right": "Add to right earth",
+      "removeFromLeft": "Remove from left earth",
+      "removeFromRight": "Remove from right earth"
     },
     "menu": {
       "tool": "Tools",

@@ -45,7 +45,7 @@ const LayerItemControl = (props: LayerItemControlProps) => {
   const { layerItem, dragHandle, hideTools } = props;
   const [showRender, setShowRender] = useState(false);
 
-  const { removeLayer: deleteLayer, updateLayer } = useLayer();
+  const { removeLayer, updateLayer } = useLayer();
   const ref = useRef(null);
 
   const onChangeShow = (val: boolean) => {
@@ -105,7 +105,7 @@ const LayerItemControl = (props: LayerItemControlProps) => {
               <Text
                 icon={<IconCrossStroked />}
                 onClick={() => {
-                  deleteLayer(layerItem.id);
+                  removeLayer(layerItem.id);
                 }}
               />
             </Tooltip>
