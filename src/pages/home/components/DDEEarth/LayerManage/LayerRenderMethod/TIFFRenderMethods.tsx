@@ -43,7 +43,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
   onChange,
   imageryProvider,
 }) => {
-  const t = useT("tiff");
+  const t = useT("map.tiff");
   const [mode, setMode] = useState<"default" | "single" | "multi" | "rgb">(
     "default",
   );
