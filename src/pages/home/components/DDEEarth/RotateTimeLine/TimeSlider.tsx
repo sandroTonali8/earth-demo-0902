@@ -8,6 +8,29 @@ type TimeSliderProps = {
   onChange: (cvalue: number) => void;
 };
 
+//时间轴整体
+type TimeScaleProps = {
+  content?: string;
+  onClick?: (e: any) => void;
+};
+
+const TimeScale = (props: TimeScaleProps) => {
+  const { content = "test", onClick } = props;
+  return (
+    <div>
+      <div className="flex justify-center items-center relative top-[6px]">
+        <div className="absolute w-[1px] h-[10px] bg-white/50"></div>
+      </div>
+      <div
+        className="text-white leading-[16.8px] text-[12px] font-[400] text-center cursor-pointer relative top-[8px]"
+        onClick={onClick}
+      >
+        {content}
+      </div>
+    </div>
+  );
+};
+
 const TimeSlider = (props: TimeSliderProps) => {
   const { value, play = false, speed = 30, onChange } = props;
   const [cvalue, setCvalue] = useState(0);
@@ -73,6 +96,17 @@ const TimeSlider = (props: TimeSliderProps) => {
     }
   };
 
+  //移动到指定年份的函数
+  const moveToYear = (year: number) => {
+    if (scale.current) {
+      const value = year / 541;
+      const min = scale.current?.offsetLeft;
+      const max = scale.current?.offsetWidth;
+      setCvalue(Math.min(1, Math.max(0, value)));
+      setBtnOffsetX(Math.min(max - 8, Math.max(-8, (max - min) * value - 8)));
+    }
+  };
+
   //当cvalue发生变化时，执行传入的onChange函数。
   useEffect(() => {
     onChange(cvalue);
@@ -113,8 +147,61 @@ const TimeSlider = (props: TimeSliderProps) => {
     <>
       <div
         id="scale_panel"
-        className="w-[calc(100%-100px)] h-[37px]  absolute left-[80px] bottom-0"
+        className="w-[calc(100%-100px)] h-[35px] absolute left-[80px] bottom-[5px]"
       >
+        <div
+          id="timeScale"
+          className="flex justify-around absolute top-[6px] w-[100%]"
+        >
+          {
+            <TimeScale
+              content={"045 Modeling precipitation"}
+              onClick={(e) => {
+                moveToYear(45);
+              }}
+            />
+          }
+          {
+            <TimeScale
+              content={"135 Modeling precipitation"}
+              onClick={(e) => {
+                moveToYear(135);
+              }}
+            />
+          }
+          {
+            <TimeScale
+              content={"225 Modeling precipitation"}
+              onClick={(e) => {
+                moveToYear(225);
+              }}
+            />
+          }
+          {
+            <TimeScale
+              content={"315 Modeling precipitation"}
+              onClick={(e) => {
+                moveToYear(315);
+              }}
+            />
+          }
+          {
+            <TimeScale
+              content={"405 Modeling precipitation"}
+              onClick={(e) => {
+                moveToYear(405);
+              }}
+            />
+          }
+          {
+            <TimeScale
+              content={"496 Modeling precipitation"}
+              onClick={(e) => {
+                moveToYear(496);
+              }}
+            />
+          }
+        </div>
         <div>
           <div
             id="title"
@@ -150,7 +237,7 @@ const TimeSlider = (props: TimeSliderProps) => {
         </div>
         <div
           id="scale"
-          className="bg-[#23383D]/80 w-[100%] h-[6px] rounded-lg absolute cursor-pointer"
+          className="bg-[#23383D]/80 top-0 w-[100%] h-[6px] rounded-lg absolute cursor-pointer"
           ref={scale}
           onClick={onMouseClick}
           onMouseDown={onMouseDown}
