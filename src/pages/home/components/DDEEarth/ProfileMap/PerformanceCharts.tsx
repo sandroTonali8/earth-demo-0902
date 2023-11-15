@@ -122,7 +122,7 @@ const PerformanceCharts = () => {
       triggerOn: "mousemove", // 仅在鼠标移动时触发 Tooltip
       formatter: function (params) {
         if (window.currentBoxInfo)
-          return `name: ${window.currentBoxInfo.name} </br> drop: ${window.currentBoxInfo.dropName} </br> value: ${window.currentBoxInfo.value} `;
+          return `name: ${window.currentBoxInfo.name} </br> drop: ${window.currentBoxInfo.dropName} </br> value: ${window.currentBoxInfo.value} </br> jIndex: ${window.currentBoxInfo.jIndex} `;
       },
     },
     grid: {
@@ -161,6 +161,7 @@ const PerformanceCharts = () => {
             dropName: info.seriesName,
             name: info.name,
             value: info.data.effectValue,
+            jIndex: info.data.jIndex,
           };
         },
         mouseout: (info) => {

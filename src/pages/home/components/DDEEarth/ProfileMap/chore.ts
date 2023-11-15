@@ -117,72 +117,133 @@ export const colors = [
   "#9ACD32",
 ];
 
-function generateColorShades(baseColor) {
-  // 将传入的颜色值转换为 RGB 格式
-  const rgbBaseColor = hexToRgb(baseColor);
-
-  // 逐步减少亮度值以生成更深的颜色
-  const step = Math.floor(255 / 50);
-
-  const colorShades = [];
-  for (let i = 0; i < 50; i++) {
-    // 计算新的亮度值
-    const newLightness = rgbBaseColor.r - step * i;
-
-    // 将新的亮度值应用于 RGB 值
-    const newRgbColor = {
-      r: newLightness,
-      g: newLightness,
-      b: newLightness,
-    };
-
-    // 将 RGB 颜色转换为十六进制格式
-    const newHexColor = rgbToHex(newRgbColor);
-
-    // 将生成的颜色添加到结果数组中
-    colorShades.push(newHexColor);
-  }
-
-  return colorShades;
-}
-
-// 辅助函数：将十六进制颜色转换为 RGB 格式
-function hexToRgb(hexColor) {
-  const hex = hexColor.replace("#", "");
-  const bigint = parseInt(hex, 16);
-  const r = (bigint >> 16) & 255;
-  const g = (bigint >> 8) & 255;
-  const b = bigint & 255;
-  return { r, g, b };
-}
-
-// 辅助函数：将 RGB 颜色转换为十六进制格式
-function rgbToHex(rgbColor) {
-  const { r, g, b } = rgbColor;
-  const hexR = r.toString(16).padStart(2, "0");
-  const hexG = g.toString(16).padStart(2, "0");
-  const hexB = b.toString(16).padStart(2, "0");
-  return `#${hexR}${hexG}${hexB}`;
-}
-
-// 示例使用
-const baseColor = "#FFFFFF"; // 白色
-const shades = generateColorShades(baseColor);
-console.log(shades);
-
-const newColors = [
-  0,
-  generateColorShades("red"),
-  generateColorShades("#FFCC22"),
-  generateColorShades("#99FF33"),
-  generateColorShades("#33FFFF"),
-  generateColorShades("#5599FF"),
-  generateColorShades("#E93EFF"),
+const color1 = [
+  "#0ebeff",
+  "#10b5f2",
+  "#11ace6",
+  "#13a3d9",
+  "#159acc",
+  "#1692bf",
+  "#1889b3",
+  "#1a80a6",
+  "#1b7799",
+  "#1d6e8d",
+  "#1e6580",
+  "#205c73",
+  "#225367",
+  "#234b5a",
+  "#25424d",
+  "#273940",
+  "#283034",
+  "#2a2727",
 ];
+const color2 = [
+  "#ff0f0f",
+  "#ff1d1d",
+  "#ff2b2b",
+  "#ff3939",
+  "#ff4747",
+  "#ff5656",
+  "#ff6464",
+  "#ff7272",
+  "#ff8080",
+  "#ff8e8e",
+  "#ff9c9c",
+  "#ffaaaa",
+  "#ffb8b8",
+  "#ffc7c7",
+  "#ffd5d5",
+  "#ffe3e3",
+  "#fff1f1",
+  "#ffffff",
+];
+const color3 = [
+  "#fb0fff",
+  "#fb1dff",
+  "#fb2bff",
+  "#fc39ff",
+  "#fc47ff",
+  "#fc56ff",
+  "#fc64ff",
+  "#fd72ff",
+  "#fd80ff",
+  "#fd8eff",
+  "#fd9cff",
+  "#feaaff",
+  "#feb8ff",
+  "#fec7ff",
+  "#fed5ff",
+  "#ffe3ff",
+  "#fff1ff",
+  "#ffffff",
+];
+const color4 = [
+  "#0008f5",
+  "#0008e7",
+  "#0107d8",
+  "#0107ca",
+  "#0106bb",
+  "#0106ad",
+  "#02059f",
+  "#020590",
+  "#020482",
+  "#030473",
+  "#030365",
+  "#030356",
+  "#040248",
+  "#04023a",
+  "#04012b",
+  "#04011d",
+  "#05000e",
+  "#050000",
+];
+const color5 = [
+  "#04f500",
+  "#13e700",
+  "#22d800",
+  "#30ca00",
+  "#3fBb00",
+  "#4eAd00",
+  "#5d9f00",
+  "#6b9000",
+  "#7a8200",
+  "#897300",
+  "#986500",
+  "#a65600",
+  "#b54800",
+  "#c43a00",
+  "#d32b00",
+  "#e11d00",
+  "#f00e00",
+  "#ff0000",
+];
+const color6 = [
+  "#f1f500",
+  "#edea03",
+  "#e9df07",
+  "#e6d40a",
+  "#e2c90d",
+  "#debe11",
+  "#dab314",
+  "#d7a817",
+  "#d39d1b",
+  "#cf911e",
+  "#cb8622",
+  "#c87b25",
+  "#c47028",
+  "#c0652c",
+  "#bc5a2f",
+  "#b94f32",
+  "#b54436",
+  "#b13939",
+];
+
+const newColors = [color1, color1, color2, color3, color4, color5, color6];
 
 export function mockDataFun() {
   const arr: any[] = [];
-  let colorIndex = 0;
+  const colorIndex = [0, 0, 0, 0, 0, 0, 0];
+
   for (let i = 1; i <= 50; i++) {
     arr.push({
       name: `current-${i}`,
@@ -197,23 +258,23 @@ export function mockDataFun() {
         if (i > 1) {
           const beforeRow = arr.findIndex(
             (row) =>
-              row.data.findIndex((col) => col.effectValue === effectValue) > -1,
+              row.data.findIndex(
+                (col) => col.effectValue === effectValue && col.jIndex === item,
+              ) > -1,
           );
           if (beforeRow > -1) {
             color = arr[beforeRow].data.find(
-              (col) => col.effectValue === effectValue,
+              (col) => col.effectValue === effectValue && col.jIndex === item,
             ).itemStyle.color;
           } else {
-            color = colors[colorIndex];
-            colorIndex++;
+            color = newColors[item][colorIndex[item]++];
           }
         } else {
-          color = colors[colorIndex];
-          colorIndex++;
+          color = newColors[item][colorIndex[item]++];
         }
-
         return {
           value: 2,
+          jIndex: item,
           itemStyle: { color },
           years: i,
           effectValue,

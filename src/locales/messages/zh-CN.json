@@ -62,7 +62,9 @@
     },
     "menu": {
       "tool": "工具",
-      "layer": "图层管理",
+      "layerManager": "图层管理",
+      "leftLayerManager": "左球图层管理",
+      "rightLayerManger": "右球图层管理",
       "analysis": "分析",
       "app": "应用",
       "lineChart": "时间序列分析",
