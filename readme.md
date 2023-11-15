@@ -3,7 +3,9 @@
 ## deploy
 
 ```bash
-bash deploy.sh
+yarn run build
+docker build -t . earth-explorer
+docker run -d -p 8080:80 earth-explorer
 ```
 
-访问http://8.217.88.120/
+访问http:localhost:8080
