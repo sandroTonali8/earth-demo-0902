@@ -35,7 +35,6 @@ const QueryResultCard: React.FC<QueryResultCardProps> = ({ features }) => {
         total={features.length}
         hideOnSinglePage
       />
-      <h3>{features[current - 1]?.name}</h3>
       <div className="w-full max-h-80 overflow-auto">
         {features[current - 1]?.data.properties ? (
           <JSONCard json={features[current - 1]?.data.properties} />

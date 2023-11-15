@@ -20,7 +20,7 @@ export default function SelectionIndicator() {
       queryParams.lon && queryParams.lat
         ? [+queryParams.lon, +queryParams.lat]
         : undefined,
-    [queryParams],
+    [queryParams.lon, queryParams.lat],
   );
 
   useEffect(() => {
@@ -43,6 +43,11 @@ export default function SelectionIndicator() {
         setQueryParams({
           lon: +lonLat[0].toFixed(6),
           lat: +lonLat[1].toFixed(6),
+        });
+      } else {
+        setQueryParams({
+          lon: undefined,
+          lat: undefined,
         });
       }
     };

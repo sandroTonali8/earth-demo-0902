@@ -47,7 +47,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
 
   const showDoubleEarth = useMemo(() => {
     return !(queryParams.double === "false");
-  }, [queryParams]);
+  }, [queryParams.double]);
 
   useEffect(() => {
     const earth = createEarth("mainEarth");

@@ -18,7 +18,7 @@ const TimeSeries = () => {
       queryParams.lon && queryParams.lat
         ? [+queryParams.lon, +queryParams.lat]
         : undefined,
-    [queryParams],
+    [queryParams.lon, queryParams.lat],
   );
 
   const selectedDataSet = useMemo(() => {

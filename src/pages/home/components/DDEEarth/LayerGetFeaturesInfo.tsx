@@ -26,7 +26,7 @@ const LayerGetFeaturesInfo: React.FC = () => {
       queryParams.lon && queryParams.lat
         ? [+queryParams.lon, +queryParams.lat]
         : undefined,
-    [queryParams],
+    [queryParams.lon, queryParams.lat],
   );
 
   const [featuresInfo, setFeaturesInfo] = useState<
@@ -138,9 +138,9 @@ const LayerGetFeaturesInfo: React.FC = () => {
           lat: undefined,
         });
       }}
+      title={`Lon/Lat (${pos && pos[0] + ", " + pos[1]})`}
     >
       <Spin spinning={loading}>
-        <p>{`Lon/Lat (${pos && pos[0] + ", " + pos[1]})`}</p>
         {featuresInfo?.length === 0 ? (
           t("noData")
         ) : (
