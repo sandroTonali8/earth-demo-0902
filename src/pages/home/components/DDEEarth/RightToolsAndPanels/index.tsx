@@ -52,7 +52,7 @@ export default function RightToolsAndPanels() {
       key: "lineChart",
       icon: <Icons.LineChart className="text-lg" />,
       component: <TimeSeries />,
-      relates: ["dataset", "lon", "lat"],
+      relates: ["dataset"],
     },
     {
       name: t("app"),
