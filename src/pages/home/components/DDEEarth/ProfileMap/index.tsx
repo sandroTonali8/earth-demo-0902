@@ -8,6 +8,7 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
+import PerformanceCharts from "./PerformanceCharts";
 import lineData from "./lineData";
 import Icons from "./tooltipIcons";
 
@@ -323,6 +324,7 @@ const ProfileMap = () => {
           height: 500,
         }}
       />
+      <PerformanceCharts />
     </div>
   );
 };
