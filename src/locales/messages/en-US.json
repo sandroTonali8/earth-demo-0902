@@ -216,7 +216,11 @@
       "hydrogeololgy": "Hydrogeololgy",
       "altitude": "Altitude",
       "Meters": "M",
-      "Geoinfomation": "Geoinfomation "
+      "Geoinfomation": "Geoinfomation ",
+      "legend": "legend",
+      "All": "All",
+      "retract": "Retract",
+      "geologicmMap": "Geologicm Map"
     }
   }
 }

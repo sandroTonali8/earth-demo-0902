@@ -1,3 +1,4 @@
+import { Button } from "@douyinfe/semi-ui";
 import { fail } from "assert";
 import * as echarts from "echarts";
 import ReactECharts from "echarts-for-react";
@@ -298,7 +299,16 @@ const ProfileMap = () => {
     <div
       className={cn("w-[1080px] rounded-md flex flex-col", style.profileMap)}
     >
-      <label className="text-4 text-white font-medium mb-2.5 mt-[-15px]">
+      <Button
+        theme="solid"
+        className="downloadbtn"
+        onClick={() => ""}
+        type="tertiary"
+        icon={""}
+      >
+        {"下载图谱"}
+      </Button>
+      <label className="text-4 text-white font-medium mb-2.5 mt-[-15px] pt-2">
         {t("Geoinfomation") + t2("ProfileMap")}
       </label>
       <div className="w-full flex flex-row">

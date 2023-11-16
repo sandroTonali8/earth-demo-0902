@@ -214,7 +214,11 @@
       "hydrogeololgy": "水文地质",
       "altitude": "海拔",
       "Meters": "米",
-      "Geoinfomation": "地理信息"
+      "Geoinfomation": "地理信息",
+      "legend": "图例",
+      "All": "全部",
+      "retract": "收起",
+      "geologicmMap": "地质图"
     }
   }
 }
