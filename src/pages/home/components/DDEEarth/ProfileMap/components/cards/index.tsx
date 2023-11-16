@@ -1,43 +1,47 @@
 import { type ReactNode, useMemo } from "react";
 
+import useT from "@/hooks/use-t";
+
 import style from "./index.module.scss";
 
 export default function Cards() {
+  const t = useT("map.ProfileMap");
+
   const cardList = [
     {
-      name: "地形",
+      name: t("terrain"),
       className: style.card_1,
     },
     {
-      name: "地貌",
+      name: t("landforms"),
       className: style.card_2,
     },
     {
-      name: "岩性",
+      name: t("lithology"),
       className: style.card_3,
     },
     {
-      name: "年代",
+      name: t("years"),
       className: style.card_4,
     },
     {
-      name: "沉积物",
+      name: t("sediment"),
       className: style.card_5,
     },
     {
-      name: "岩浆岩",
+      name: t("magmaticRock"),
       className: style.card_6,
     },
     {
-      name: "地壳厚度",
+      name: t("crustalThickness"),
       className: style.card_7,
     },
     {
-      name: "重力",
+      name: t("gravity"),
       className: style.card_8,
     },
     {
-      name: "水文地质",
+      name: t("hydrogeololgy"),
       className: style.card_9,
     },
   ];

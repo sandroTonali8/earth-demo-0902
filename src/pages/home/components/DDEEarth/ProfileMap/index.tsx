@@ -1,3 +1,4 @@
+import { Button } from "@douyinfe/semi-ui";
 import { fail } from "assert";
 import * as echarts from "echarts";
 import ReactECharts from "echarts-for-react";
@@ -18,7 +19,8 @@ import lineData from "./config/lineData";
 import Icons from "./config/tooltipIcons";
 
 const ProfileMap = () => {
-  // const t = useT("map.deepTimeGeo");
+  const t = useT("map.ProfileMap");
+  const t2 = useT("map.menu");
 
   const disCountRef = useRef<any>(null);
 
@@ -106,22 +108,22 @@ const ProfileMap = () => {
         trigger: "axis",
         // 设置浮层的 css 样式
         extraCssText:
-          "width:180px;height:auto;border: none;background-color:rgba(0,0,0,0.8);color:#fff;padding: 10px;display: flex; flex-direction: column;",
+          "width:180px;height:auto;border: none;background-color:rgba(0,0,0,0.8);color:#fff;padding: 10px;display: flex; flex-direction: column; z-index: 150;",
         formatter: function (params) {
           let str = "";
           const msgList = [
             {
-              name: "海拔",
-              val: params[0].data.value + "米",
+              name: t("altitude"),
+              val: params[0].data.value + t("Meters"),
               icon: Icons.Altitude,
             },
             {
-              name: "地貌",
+              name: t("landforms"),
               val: params[0].data.landforms,
               icon: Icons.Mountain,
             },
             {
-              name: "年代",
+              name: t("years"),
               val: params[0].data.years,
               icon: Icons.Time,
             },
@@ -197,7 +199,7 @@ const ProfileMap = () => {
         },
       ],
       yAxis: {
-        name: "海拔(米)",
+        name: t("altitude") + `(${t("Meters")})`,
         type: "value",
 
         minorTick: {
@@ -317,23 +319,31 @@ const ProfileMap = () => {
 
   return (
     <div
-      className={cn(
-        "w-[1120px] min-h-[700px] rounded-md flex flex-col",
-        style.profileMap,
-      )}
+      className={cn("w-[1080px] rounded-md flex flex-col", style.profileMap)}
     >
-      <label className="text-base text-white">Geoinfomation Profile Tupu</label>
+      <Button
+        theme="solid"
+        className="downloadbtn"
+        onClick={() => ""}
+        type="tertiary"
+        icon={""}
+      >
+        {"下载图谱"}
+      </Button>
+      <label className="text-4 text-white font-medium mb-2.5 mt-[-15px] pt-2">
+        {t("Geoinfomation") + t2("ProfileMap")}
+      </label>
       <div className="w-full flex flex-row">
-        <div className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5">
+        <div className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5 relative pt-[52px]">
           <Legend />
-          <div className="w-full rounded">
+          <div className="w-[670px] rounded ml-5">
             <ReactECharts
               option={ChartOptions}
               ref={disCountRef}
               className=" mt-5 relative z-[1]"
               style={{
                 width: "100%",
-                height: 500,
+                height: 338,
               }}
               onEvents={{
                 click: (info) => {
