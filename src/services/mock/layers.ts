@@ -2386,7 +2386,7 @@ export const GeomorphologyLayers: Layer.Layer[] = [
     image:
       "https://deeptimeorg-prod-global.oss-cn-hongkong.aliyuncs.com/workspace/f14ae958-af60-4406-a34b-982bc72fd7bd/share/thumbnail/beffbf54-59d4-42c4-b743-1b7849d4ec1f.jpg",
     tags: "DDE,Geomorphology,Landform",
-    url: "https://gltile.deep-time.org/v1.0/ptp_code2?z={z}&x={x}&y={y}",
+    url: "https://gltile.deep-time.org/v1.0/ptp_code1?z={z}&x={x}&y={y}",
     method: "tms",
     geologicAge: 0,
     subjects: ["Geomorphology"],
