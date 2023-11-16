@@ -13,6 +13,7 @@ import style from "./index.module.scss";
 import DataManager, { DoubleEarthDataManager } from "../DataManager";
 import DeepTimeGeo from "../DeepTimeGeo";
 import ProfileMap from "../ProfileMap";
+import RotateTimeLine from "../RotateTimeLine";
 import TimeSeries from "../TimeSeries";
 import Panel from "./Panel";
 
@@ -230,19 +231,47 @@ export default function RightToolsAndPanels() {
         const position = item?.position
           ? positions[item?.position]
           : positions.default;
-        return (
-          <DragablePanel
-            className={clsx("absolute", position)}
-            key={"panel" + item.key}
-            visible={active}
-            onClose={() => {
-              onSwitchTool(item.key, false);
-            }}
-            title={!item.noTitle ? item.name : null}
-          >
-            {active && item.component}
-          </DragablePanel>
-        );
+        switch (item.key) {
+          case "deepTimeGeo":
+            return (
+              <>
+                <DragablePanel
+                  className={clsx("absolute", position)}
+                  key={"panel" + item.key}
+                  visible={active}
+                  onClose={() => {
+                    onSwitchTool(item.key, false);
+                  }}
+                  title={!item.noTitle ? item.name : null}
+                >
+                  {active && item.component}
+                </DragablePanel>
+                {active && (
+                  <div className="fixed bottom-0 w-[100%] h-[80px] z-50">
+                    <RotateTimeLine
+                      onChange={(cvalue) => {
+                        console.log(cvalue);
+                      }}
+                    />
+                  </div>
+                )}
+              </>
+            );
+          default:
+            return (
+              <DragablePanel
+                className={clsx("absolute", position)}
+                key={"panel" + item.key}
+                visible={active}
+                onClose={() => {
+                  onSwitchTool(item.key, false);
+                }}
+                title={!item.noTitle ? item.name : null}
+              >
+                {active && item.component}
+              </DragablePanel>
+            );
+        }
       })}
     </>
   );

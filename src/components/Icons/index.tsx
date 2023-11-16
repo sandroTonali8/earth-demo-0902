@@ -20,6 +20,7 @@ import ProfileBtn from "./ProfileBtn.svg?react";
 import RightBtn from "./RightBtn.svg?react";
 import Search from "./Search.svg?react";
 import Setting from "./Setting.svg?react";
+import SpeedSelect from "./SpeedSelect.svg?react";
 import SubjectApplied from "./SubjectApplied.svg?react";
 import SubjectDrilling from "./SubjectDrilling.svg?react";
 import SubjectEcon from "./SubjectEcon.svg?react";
@@ -118,6 +119,7 @@ export default {
   LayerManager2,
   BaseMap,
   LineChart,
+  SpeedSelect,
   Tool,
   Drag,
   Swap,
