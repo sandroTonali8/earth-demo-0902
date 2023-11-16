@@ -1,8 +1,12 @@
+import { Button } from "@douyinfe/semi-ui";
 import { fail } from "assert";
 import * as echarts from "echarts";
 import ReactECharts from "echarts-for-react";
-import { useEffect, useMemo, useState } from "react";
+import EChartsReact from "echarts-for-react";
+import { useAtom } from "jotai";
+import { LegacyRef, useEffect, useMemo, useRef, useState } from "react";
 
+import { hoverIngItem } from "@/globals/profile";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
@@ -15,7 +19,10 @@ import lineData from "./config/lineData";
 import Icons from "./config/tooltipIcons";
 
 const ProfileMap = () => {
-  // const t = useT("map.deepTimeGeo");
+  const t = useT("map.ProfileMap");
+  const t2 = useT("map.menu");
+
+  const disCountRef = useRef<any>(null);
 
   const ChartOptions = useMemo(() => {
     const timeSpan = [
@@ -106,17 +113,17 @@ const ProfileMap = () => {
           let str = "";
           const msgList = [
             {
-              name: "海拔",
-              val: params[0].data.value + "米",
+              name: t("altitude"),
+              val: params[0].data.value + t("Meters"),
               icon: Icons.Altitude,
             },
             {
-              name: "地貌",
+              name: t("landforms"),
               val: params[0].data.landforms,
               icon: Icons.Mountain,
             },
             {
-              name: "年代",
+              name: t("years"),
               val: params[0].data.years,
               icon: Icons.Time,
             },
@@ -192,7 +199,7 @@ const ProfileMap = () => {
         },
       ],
       yAxis: {
-        name: "海拔(米)",
+        name: t("altitude") + `(${t("Meters")})`,
         type: "value",
 
         minorTick: {
@@ -292,13 +299,39 @@ const ProfileMap = () => {
 
     return options;
   }, []);
+  const [hoverItem] = useAtom(hoverIngItem);
+
+  useEffect(() => {
+    const { dataIndex, seriesIndex } = hoverItem;
+    const echarts = disCountRef.current.getEchartsInstance();
+    if (dataIndex && seriesIndex) {
+      echarts.dispatchAction({
+        type: "showTip",
+        seriesIndex: 0,
+        dataIndex: 9,
+      });
+    } else {
+      echarts.dispatchAction({
+        type: "hideTip",
+      });
+    }
+  }, [hoverItem]);
 
   return (
     <div
       className={cn("w-[1080px] rounded-md flex flex-col", style.profileMap)}
     >
-      <label className="text-4 text-white font-medium mb-2.5 mt-[-15px]">
-        Geoinfomation Profile Tupu
+      <Button
+        theme="solid"
+        className="downloadbtn"
+        onClick={() => ""}
+        type="tertiary"
+        icon={""}
+      >
+        {"下载图谱"}
+      </Button>
+      <label className="text-4 text-white font-medium mb-2.5 mt-[-15px] pt-2">
+        {t("Geoinfomation") + t2("ProfileMap")}
       </label>
       <div className="w-full flex flex-row">
         <div className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5 relative pt-[52px]">
@@ -306,10 +339,16 @@ const ProfileMap = () => {
           <div className="w-[670px] rounded ml-5">
             <ReactECharts
               option={ChartOptions}
+              ref={disCountRef}
               className=" mt-5 relative z-[1]"
               style={{
                 width: "100%",
-                height: 340,
+                height: 338,
+              }}
+              onEvents={{
+                click: (info) => {
+                  console.log("info", info);
+                },
               }}
             />
           </div>

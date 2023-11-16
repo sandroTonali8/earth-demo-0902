@@ -147,10 +147,34 @@ export function getSubjectMessages() {
   return messages;
 }
 
-export const getSubjectNumbers = (params: Record<string, string> = {}) => {
+export const getSubjectNumbers = (params: Record<string, any> = {}) => {
   return request({
     method: "POST",
-    url: "http://8.218.63.141:8087/config/subjectResStat",
+    url: "http://8.218.63.141:8087/config/subject/dataAtomStat",
     data: params,
+  });
+};
+
+export const getDataAtoms = (
+  params: API.GetAtomOrSetParams,
+  data: API.GetAtomOrSetData,
+) => {
+  return request({
+    method: "POST",
+    url: "http://8.218.63.141:8087/dataAtom/list/public",
+    params,
+    data,
+  });
+};
+
+export const getDataSets = (
+  params: API.GetAtomOrSetParams,
+  data: API.GetAtomOrSetData,
+) => {
+  return request({
+    method: "POST",
+    url: "http://8.218.63.141:8087/dataAtom/dataset/list/public",
+    params,
+    data,
   });
 };

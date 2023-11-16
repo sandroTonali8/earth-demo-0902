@@ -1,112 +1,13 @@
 import * as echarts from "echarts";
 import ReactECharts from "echarts-for-react";
+import { useAtom } from "jotai";
+
+import { hoverIngItem } from "@/globals/profile";
 
 import { colors, mockDataFun } from "./chore";
 
 const PerformanceCharts = () => {
-  const servers = [
-    {
-      name: "岩性 1:5M地质图",
-      type: "bar",
-      stack: "total",
-      emphasis: {
-        focus: "series",
-      },
-      data: [
-        {
-          value: 2,
-          itemStyle: { color: "red" },
-        },
-      ],
-    },
-    {
-      name: "沉积物 One-sediment",
-      type: "bar",
-      stack: "total",
-      emphasis: {
-        focus: "series",
-      },
-      data: [
-        {
-          value: 2,
-          itemStyle: { color: "black" },
-        },
-      ],
-    },
-    {
-      name: "岩浆岩 One-petrology",
-      type: "bar",
-      stack: "total",
-      emphasis: {
-        focus: "series",
-      },
-      data: [
-        {
-          value: 2,
-          itemStyle: { color: "white" },
-        },
-      ],
-    },
-    {
-      name: "地壳厚度",
-      type: "bar",
-      stack: "total",
-      emphasis: {
-        focus: "series",
-      },
-      data: [
-        {
-          value: 2,
-          itemStyle: { color: "red" },
-        },
-      ],
-    },
-    {
-      name: "重力",
-      type: "bar",
-      stack: "total",
-      emphasis: {
-        focus: "series",
-      },
-      data: [
-        {
-          value: 2,
-          itemStyle: { color: "black" },
-        },
-      ],
-    },
-    {
-      name: "水文地质",
-      type: "bar",
-      stack: "total",
-      emphasis: {
-        focus: "series",
-      },
-      data: [
-        {
-          value: 2,
-          itemStyle: { color: "red" },
-        },
-      ],
-    },
-  ];
-
-  const dataTemp = (num: number, index: number) => {
-    const arr = [];
-    for (let i = 0; i < num; i++) {
-      arr.push({
-        value: 2,
-        itemStyle: { color: colors[index] },
-      });
-    }
-    return arr;
-  };
-
-  const arr = servers
-    .reduce((pre, cur) => {
-      return pre.concat(servers);
-    }, servers)
-    .map((item, index) => ({ ...item, data: dataTemp(6, index) }));
+  const [{ dataIndex, seriesIndex }, setHoverIngItem] = useAtom(hoverIngItem);
 
   const ChartOptions = {
     tooltip: {
@@ -163,9 +64,23 @@ const PerformanceCharts = () => {
             value: info.data.effectValue,
             jIndex: info.data.jIndex,
           };
+          if (
+            info &&
+            dataIndex !== info.dataIndex &&
+            seriesIndex !== info.seriesIndex
+          ) {
+            setHoverIngItem({
+              dataIndex: info.dataIndex,
+              seriesIndex: info.seriesIndex,
+            });
+          }
         },
         mouseout: (info) => {
           window.currentBoxInfo = null;
+          setHoverIngItem({
+            dataIndex: null,
+            seriesIndex: null,
+          });
         },
       }}
     />

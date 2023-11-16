@@ -27,4 +27,17 @@ declare namespace API {
     min: number;
     max: number;
   };
+  type GetAtomOrSetData = {
+    spatial?: any;
+    base?: string;
+    top?: string;
+    keywords?: string;
+    subjectId: number;
+  };
+  type GetAtomOrSetParams = {
+    pageSize?: number;
+    pageNum?: number;
+    orderByColumn?: string;
+    isAsc?: string;
+  };
 }

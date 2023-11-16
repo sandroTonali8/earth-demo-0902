@@ -1,9 +1,14 @@
 import Icon, { IconChevronDown } from "@douyinfe/semi-icons";
+import { Button } from "@douyinfe/semi-ui";
 import { useState } from "react";
+
+import useT from "@/hooks/use-t";
 
 import style from "./index.module.scss";
 
 export default function Legend() {
+  const t = useT("map.ProfileMap");
+
   const arr1 = [
     {
       name: "平原",
@@ -115,23 +120,30 @@ export default function Legend() {
         style.legendBox
       }
     >
-      <div
-        className="absolute w-[86px] h-[26px] px-2 py-1 text-[#C6CACA] text-xs top-3 right-2.5 bg-[#414D50] flex items-center cursor-pointer"
+      <Button
+        theme="solid"
+        iconPosition="right"
         onClick={() => changeOpen()}
+        className="absolute w-[86px] h-[26px] px-2 py-1 text-[#C6CACA] text-xs top-3 right-2.5 bg-[#414D50] flex items-center cursor-pointer"
+        type="tertiary"
+        icon={
+          <IconChevronDown
+            className={`${isOpen ? "rotate-180" : ""} transition-all`}
+          />
+        }
       >
-        全部图例{" "}
-        <IconChevronDown
-          className={`${isOpen ? "rotate-180" : ""} transition-all`}
-        />
-      </div>
+        {t(isOpen ? "retract" : "All") + t("legend")}
+      </Button>
       <div className="w-[600px] flex">
         {isOpen ? (
           <div className="text-xs min-w-[80px] flex flex-col">
-            <label className="text-[#D4D7D8] mb-1">地貌</label>
+            <label className="text-[#D4D7D8] mb-1">{t("landforms")}</label>
             <span className="text-[#90979A]">GBLU</span>
           </div>
         ) : (
-          <div className="text-[#D4D7D8] text-xs mr-2">地貌（GBLU）</div>
+          <div className="text-[#D4D7D8] text-xs mr-2">
+            {t("landforms")}(GBLU)
+          </div>
         )}
         <div className="flex flex-wrap">
           {arr1.concat(isOpen ? arr2 : []).map((item, i) => (
@@ -145,11 +157,13 @@ export default function Legend() {
       <div className="w-[600px] flex">
         {isOpen ? (
           <div className="text-xs min-w-[80px] flex flex-col">
-            <label className="text-[#D4D7D8] mb-1">年代</label>
-            <span className="text-[#90979A]">1:5M地质图</span>
+            <label className="text-[#D4D7D8] mb-1">{t("years")}</label>
+            <span className="text-[#90979A]">1:5M{t("geologicmMap")}</span>
           </div>
         ) : (
-          <div className="text-[#D4D7D8] text-xs mr-2">年代（1:5M地质图）</div>
+          <div className="text-[#D4D7D8] text-xs mr-2">
+            {t("years")}(1:5M{t("geologicmMap")})
+          </div>
         )}
 
         <div className="flex flex-wrap">
