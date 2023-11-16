@@ -71,7 +71,8 @@
       "baseMap": "底图设置",
       "layerSplit": "卷帘分析",
       "deepTimeGeo": "深时地质",
-      "ProfileMap": "剖面图谱"
+      "ProfileMap": "剖面图谱",
+      "DrawLine": "绘制切线"
     },
     "deepTimeGeo": {
       "dataTypes": "数据类型"
@@ -200,6 +201,20 @@
     },
     "spatialQuery": {
       "noData": "该坐标未查询到信息，请尝试其他位置。"
+    },
+    "ProfileMap": {
+      "terrain": "地形",
+      "landforms": "地貌",
+      "lithology": "岩性",
+      "years": "年代",
+      "sediment": "沉积物",
+      "magmaticRock": "岩浆岩",
+      "crustalThickness": "地壳厚度",
+      "gravity": "重力",
+      "hydrogeololgy": "水文地质",
+      "altitude": "海拔",
+      "Meters": "米",
+      "Geoinfomation": "地理信息"
     }
   }
 }

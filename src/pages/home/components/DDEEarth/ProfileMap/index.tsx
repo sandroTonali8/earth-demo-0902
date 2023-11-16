@@ -15,7 +15,8 @@ import lineData from "./config/lineData";
 import Icons from "./config/tooltipIcons";
 
 const ProfileMap = () => {
-  // const t = useT("map.deepTimeGeo");
+  const t = useT("map.ProfileMap");
+  const t2 = useT("map.menu");
 
   const ChartOptions = useMemo(() => {
     const timeSpan = [
@@ -106,17 +107,17 @@ const ProfileMap = () => {
           let str = "";
           const msgList = [
             {
-              name: "海拔",
-              val: params[0].data.value + "米",
+              name: t("altitude"),
+              val: params[0].data.value + t("Meters"),
               icon: Icons.Altitude,
             },
             {
-              name: "地貌",
+              name: t("landforms"),
               val: params[0].data.landforms,
               icon: Icons.Mountain,
             },
             {
-              name: "年代",
+              name: t("years"),
               val: params[0].data.years,
               icon: Icons.Time,
             },
@@ -192,7 +193,7 @@ const ProfileMap = () => {
         },
       ],
       yAxis: {
-        name: "海拔(米)",
+        name: t("altitude") + `(${t("Meters")})`,
         type: "value",
 
         minorTick: {
@@ -298,7 +299,7 @@ const ProfileMap = () => {
       className={cn("w-[1080px] rounded-md flex flex-col", style.profileMap)}
     >
       <label className="text-4 text-white font-medium mb-2.5 mt-[-15px]">
-        Geoinfomation Profile Tupu
+        {t("Geoinfomation") + t2("ProfileMap")}
       </label>
       <div className="w-full flex flex-row">
         <div className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5 relative pt-[52px]">
@@ -309,7 +310,7 @@ const ProfileMap = () => {
               className=" mt-5 relative z-[1]"
               style={{
                 width: "100%",
-                height: 340,
+                height: 338,
               }}
             />
           </div>

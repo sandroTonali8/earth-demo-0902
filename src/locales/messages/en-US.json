@@ -72,7 +72,8 @@
       "lineChart": "Time series analysis",
       "layerSplit": "Layer split",
       "deepTimeGeo": "Deep time geology",
-      "ProfileMap": "Profile Map"
+      "ProfileMap": "Profile Map",
+      "DrawLine": "Draw Tangents"
     },
     "deepTimeGeo": {
       "dataTypes": "Data Types"
@@ -202,6 +203,20 @@
     },
     "spatialQuery": {
       "noData": "No data is available here - try another location."
+    },
+    "ProfileMap": {
+      "terrain": "Terrain",
+      "landforms": "Landforms",
+      "lithology": "Lithology",
+      "years": "years",
+      "sediment": "Sediment",
+      "magmaticRock": "Magmatic Rock",
+      "crustalThickness": "Crustal Thickness",
+      "gravity": "Gravity",
+      "hydrogeololgy": "Hydrogeololgy",
+      "altitude": "Altitude",
+      "Meters": "M",
+      "Geoinfomation": "Geoinfomation "
     }
   }
 }
