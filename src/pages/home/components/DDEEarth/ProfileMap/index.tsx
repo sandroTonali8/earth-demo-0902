@@ -1,8 +1,11 @@
 import { fail } from "assert";
 import * as echarts from "echarts";
 import ReactECharts from "echarts-for-react";
-import { useEffect, useMemo, useState } from "react";
+import EChartsReact from "echarts-for-react";
+import { useAtom } from "jotai";
+import { LegacyRef, useEffect, useMemo, useRef, useState } from "react";
 
+import { hoverIngItem } from "@/globals/profile";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
@@ -16,6 +19,8 @@ import Icons from "./config/tooltipIcons";
 
 const ProfileMap = () => {
   // const t = useT("map.deepTimeGeo");
+
+  const disCountRef = useRef<any>(null);
 
   const ChartOptions = useMemo(() => {
     const timeSpan = [
@@ -292,6 +297,23 @@ const ProfileMap = () => {
 
     return options;
   }, []);
+  const [hoverItem] = useAtom(hoverIngItem);
+
+  useEffect(() => {
+    const { dataIndex, seriesIndex } = hoverItem;
+    const echarts = disCountRef.current.getEchartsInstance();
+    if (dataIndex && seriesIndex) {
+      echarts.dispatchAction({
+        type: "showTip",
+        seriesIndex: 0,
+        dataIndex: 9,
+      });
+    } else {
+      echarts.dispatchAction({
+        type: "hideTip",
+      });
+    }
+  }, [hoverItem]);
 
   return (
     <div
@@ -307,10 +329,16 @@ const ProfileMap = () => {
           <div className="w-full rounded">
             <ReactECharts
               option={ChartOptions}
+              ref={disCountRef}
               className=" mt-5 relative z-[1]"
               style={{
                 width: "100%",
                 height: 500,
+              }}
+              onEvents={{
+                click: (info) => {
+                  console.log("info", info);
+                },
               }}
             />
           </div>

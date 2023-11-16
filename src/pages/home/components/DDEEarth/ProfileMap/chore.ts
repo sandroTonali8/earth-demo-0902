@@ -244,7 +244,7 @@ export function mockDataFun() {
   const arr: any[] = [];
   const colorIndex = [0, 0, 0, 0, 0, 0, 0];
 
-  for (let i = 1; i <= 50; i++) {
+  for (let i = 1; i <= 100; i++) {
     arr.push({
       name: `current-${i}`,
       type: "bar",
