@@ -218,7 +218,8 @@
       "legend": "图例",
       "All": "全部",
       "retract": "收起",
-      "geologicmMap": "地质图"
+      "geologicmMap": "地质图",
+      "DownloadGraph": "下载图谱"
     }
   }
 }

@@ -4,6 +4,7 @@ import * as echarts from "echarts";
 import ReactECharts from "echarts-for-react";
 import { useEffect, useMemo, useState } from "react";
 
+import IconsAll from "@/components/Icons";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
@@ -77,7 +78,7 @@ const ProfileMap = () => {
       `#BFDFB9`,
     ];
 
-    const markAreaCfg = [];
+    const markAreaCfg: { range: string[]; color: string }[] = [];
     let end = "";
     markColor.forEach((color, idx) => {
       const startTime = idx === 0 ? xData[idx] : end;
@@ -304,9 +305,9 @@ const ProfileMap = () => {
         className="downloadbtn"
         onClick={() => ""}
         type="tertiary"
-        icon={""}
+        icon={<IconsAll.Download />}
       >
-        {"下载图谱"}
+        {t("DownloadGraph")}
       </Button>
       <label className="text-4 text-white font-medium mb-2.5 mt-[-15px] pt-2">
         {t("Geoinfomation") + t2("ProfileMap")}

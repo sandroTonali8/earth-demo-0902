@@ -220,7 +220,8 @@
       "legend": "legend",
       "All": "All",
       "retract": "Retract",
-      "geologicmMap": "Geologicm Map"
+      "geologicmMap": "Geologicm Map",
+      "DownloadGraph": "Download Graph"
     }
   }
 }

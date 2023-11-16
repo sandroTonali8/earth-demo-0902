@@ -5,6 +5,7 @@ import BaseMap from "./BaseMap.svg?react";
 import Close from "./Close.svg?react";
 import DistanceMeasure from "./DistanceMeasure.svg?react";
 import DoubleEarth from "./DoubleEarth.svg?react";
+import Download from "./Download.svg?react";
 import Drag from "./Drag.svg?react";
 import DrawLine from "./DrawLine.svg?react";
 import Earth from "./Earth.svg?react";
@@ -126,4 +127,5 @@ export default {
   DoubleEarth,
   LayerCompare,
   DrawLine,
+  Download,
 };
