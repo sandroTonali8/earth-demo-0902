@@ -27,6 +27,7 @@ import { createEarth } from "@/utils/createEarth";
 import { setViewPort } from "@/utils/map";
 
 import DoubleEarth from "./DoubleEarth";
+import EarthRotation from "./EarthRotation";
 import EntityPickQuery from "./EntityPickQuery";
 import LayerGetFeaturesInfo from "./LayerGetFeaturesInfo";
 import LayerSplit, { LayerCompareBtn } from "./LayerSplit";
@@ -171,6 +172,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
       <div className="absolute right-5 bottom-[110px] z-10">
         <div className="right-tools rounded-[20px] bg-component-background flex flex-col gap-2 px-1 py-3 border-[0.5px] border-white/20">
           <LayerCompareBtn />
+          <EarthRotation />
           <ViewerModeSwitchBtn />
         </div>
       </div>

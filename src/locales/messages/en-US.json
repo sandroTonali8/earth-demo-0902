@@ -73,7 +73,9 @@
       "layerSplit": "Layer split",
       "deepTimeGeo": "Deep time geology",
       "ProfileMap": "Profile Map",
-      "DrawLine": "Draw Tangents"
+      "DrawLine": "Draw Tangents",
+      "rotation": "Spin the Earth",
+      "stopRotation": "Stop Rotation"
     },
     "deepTimeGeo": {
       "dataTypes": "Data Types"

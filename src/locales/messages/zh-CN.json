@@ -72,7 +72,9 @@
       "layerSplit": "卷帘分析",
       "deepTimeGeo": "深时地质",
       "ProfileMap": "剖面图谱",
-      "DrawLine": "绘制切线"
+      "DrawLine": "绘制切线",
+      "rotation": "旋转地球",
+      "stopRotation": "停止旋转"
     },
     "deepTimeGeo": {
       "dataTypes": "数据类型"

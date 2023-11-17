@@ -9,6 +9,7 @@ import Download from "./Download.svg?react";
 import Drag from "./Drag.svg?react";
 import DrawLine from "./DrawLine.svg?react";
 import Earth from "./Earth.svg?react";
+import EarthRotate from "./EarthRotate.svg?react";
 import Geology from "./Geology.svg?react";
 import Globe from "./Globe.svg?react";
 import Layer from "./Layer.svg?react";
@@ -130,4 +131,5 @@ export default {
   LayerCompare,
   DrawLine,
   Download,
+  EarthRotate,
 };
