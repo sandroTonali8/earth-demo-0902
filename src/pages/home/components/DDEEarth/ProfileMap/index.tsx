@@ -23,7 +23,7 @@ const ProfileMap = () => {
   const t = useT("map.ProfileMap");
   const t2 = useT("map.menu");
 
-  const disCountRef = useRef<any>(null);
+  // const disCountRef = useRef<any>(null);
 
   const ChartOptions = useMemo(() => {
     const timeSpan = [
@@ -110,7 +110,7 @@ const ProfileMap = () => {
         // 设置浮层的 css 样式
         extraCssText:
           "width:180px;height:auto;border: none;background-color:rgba(0,0,0,0.8);color:#fff;padding: 10px;display: flex; flex-direction: column; z-index: 150;",
-        formatter: function (params) {
+        formatter: function (params: any) {
           let str = "";
           const msgList = [
             {
@@ -340,17 +340,17 @@ const ProfileMap = () => {
           <div className="w-[670px] rounded ml-5">
             <ReactECharts
               option={ChartOptions}
-              ref={disCountRef}
+              // ref={disCountRef}
               className=" mt-5 relative z-[1]"
               style={{
                 width: "100%",
                 height: 338,
               }}
-              onEvents={{
-                click: (info) => {
-                  console.log("info", info);
-                },
-              }}
+              // onEvents={{
+              //   click: (info) => {
+              //     console.log("info", info);
+              //   },
+              // }}
             />
           </div>
           <div className="">

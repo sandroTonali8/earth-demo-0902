@@ -6,6 +6,7 @@ import Icons from "@/components/Icons";
 import { viewerAtom } from "@/globals/viewer";
 import useT from "@/hooks/use-t";
 import { CartesiantoLonlat } from "@/utils/map";
+import { cn } from "@/utils/shadcn";
 
 import type { PropsWithChildren } from "react";
 
@@ -58,12 +59,15 @@ export default function DrawLineBtn({
 
   return (
     <div
-      className="flex justify-center items-center w-full h-10 cursor-pointer text-white"
+      className={cn(
+        "flex justify-center items-center w-full h-10 cursor-pointer text-white hover:text-primary/80 transition-colors",
+        working && "text-primary",
+      )}
       onClick={() => {
         setWorking((val) => !val);
       }}
     >
-      <Icons.DrawLine className="text-lg" />
+      <Icons.DrawLine className={cn("text-lg")} />
       <span className="text-[13px] ml-1.5 font-medium">{t("DrawLine")}</span>
     </div>
   );
