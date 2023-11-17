@@ -45,7 +45,7 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
   ];
 
   return (
-    <div className="bg-gradient-to-t from-[#142428]/80 to-[#142428]/0 absolute w-[calc(100%-222px)] h-[80px] bottom-0 flex justify-center items-center">
+    <div className="bg-gradient-to-t from-[#142428]/80 to-[#142428]/0 absolute w-full h-[80px] bottom-0 flex justify-center items-center">
       <div className="absolute top-[-30px] left-[20px] h-[40px] w-[300px] rounded-[15px] flex justify-around items-center">
         <div className="bg-[#142428]/80 w-[80px] h-[30px] rounded-[15px] flex justify-center items-center">
           <Select
