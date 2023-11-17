@@ -155,7 +155,9 @@ const AtomLi = ({
               )}
               onClick={() => {
                 if (!isDoubleAdded) {
-                  addDoubleLayer(data);
+                  addDoubleLayer(data, {
+                    zoom: false,
+                  });
                 } else {
                   removeDoubleLayer(data?.id);
                 }

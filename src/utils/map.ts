@@ -37,8 +37,8 @@ export function CartesiantoLonlat(
       cartesian3 as Cartesian3,
     );
     // 将弧度转为度的十进制度表示
-    const lon = +CMath.toDegrees(cartographic.longitude);
-    const lat = +CMath.toDegrees(cartographic.latitude);
+    const lon = +CMath.toDegrees(cartographic.longitude).toFixed(6);
+    const lat = +CMath.toDegrees(cartographic.latitude).toFixed(6);
     pos = [lon, lat, height ?? cartographic.height];
   }
   return pos;
