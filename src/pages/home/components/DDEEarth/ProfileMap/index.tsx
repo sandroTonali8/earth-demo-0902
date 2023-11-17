@@ -13,6 +13,7 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
+import LineEarth from "./LineEarth";
 import PerformanceCharts from "./PerformanceCharts";
 import Cards from "./components/cards";
 import Legend from "./components/legend";
@@ -358,8 +359,8 @@ const ProfileMap = () => {
           </div>
         </div>
         <div className="w-[330px] h-full flex flex-col">
-          <div className="w-full h-[300px] mb-2.5 rounded bg-white">
-            {/* 切片图 */}
+          <div className="w-full h-[300px] mb-2.5 rounded">
+            <LineEarth />
           </div>
           <div className="w-full h-[310px] rounded">
             <Cards />

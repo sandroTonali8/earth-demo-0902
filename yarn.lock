@@ -2826,7 +2826,7 @@ ajv@^6.12.4:
 
 animated-tailwindcss@^4.0.0:
   version "4.0.0"
-  resolved "https://registry.npmmirror.com/animated-tailwindcss/-/animated-tailwindcss-4.0.0.tgz#017eca1fdaf2e77c040225c24aa5a44fc564a4c2"
+  resolved "https://registry.npmjs.org/animated-tailwindcss/-/animated-tailwindcss-4.0.0.tgz#017eca1fdaf2e77c040225c24aa5a44fc564a4c2"
   integrity sha512-sJquGVOQkdRuEJiDKX/bjjuXgGTpXBiNKiYD3ef+hoNdpWnjDrOVInOHB9QJC/Q7Ir5Ae+KEAg/ZW/ZBS6KcSw==
 
 ansi-escapes@^5.0.0:

@@ -47,7 +47,7 @@ export default function DrawLineBtn({
             setWorking(false);
             return;
           } else {
-            finishDraw?.(coors as number[][]);
+            finishDraw?.((coors as number[][]).map((pos) => [pos[0], pos[1]]));
             setWorking(false);
           }
         },

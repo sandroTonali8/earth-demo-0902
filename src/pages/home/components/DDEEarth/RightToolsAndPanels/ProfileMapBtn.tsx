@@ -6,7 +6,7 @@ import Tooltip from "@/components/Tooltip";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
-import DrawLineBtn from "./components/drawLineBtn";
+import DrawLineBtn from "./drawLineBtn";
 
 export default function ProfileMapBtn() {
   const t = useT("map.menu");
