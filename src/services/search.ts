@@ -178,3 +178,21 @@ export const getDataSets = (
     data,
   });
 };
+
+export const getDataSetDetail = (
+  resId: number,
+  params: { pageSize: number; pageNum: number } = { pageSize: 10, pageNum: 1 },
+) => {
+  return request({
+    method: "POST",
+    url: `http://8.218.63.141:8087/dataAtom/dataset/detail/${resId}`,
+    params,
+  });
+};
+
+export const getAtomDetail = (resId: number) => {
+  return request({
+    method: "POST",
+    url: `http://8.218.63.141:8087/resource/detail/${resId}`,
+  });
+};
