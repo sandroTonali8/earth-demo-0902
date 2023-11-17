@@ -18,7 +18,7 @@ export function initData() {
       altitude: getRandomValue(10, 20),
       geologicalAge: getRandomValue(10, 20),
       landform: getRandomValue(10, 20) + "m",
-      lithology: getRandomLetter() + "岩",
+      lithology: getRandomLetter() + "-rock",
     };
 
     array.push(obj);

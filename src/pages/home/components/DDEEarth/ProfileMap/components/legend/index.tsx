@@ -12,11 +12,11 @@ export default function Legend() {
 
   const arr1 = [
     {
-      name: "plain",
+      name: "Plain",
       color: "#009F00",
     },
     {
-      name: "hills",
+      name: "Hills",
       color: "#F1F274",
     },
     {
@@ -28,11 +28,24 @@ export default function Legend() {
       color: "#670011",
     },
     {
-      name: "Extremely undulating mountainous areas",
+      name: "Karst",
       color: "#FFF",
     },
   ];
-
+  const arr2 = [
+    {
+      name: "River Erosion",
+      color: "#5F940A",
+    },
+    {
+      name: "Proluvial",
+      color: "#03616C",
+    },
+    {
+      name: "Glacier",
+      color: "#F8EB17",
+    },
+  ];
   const arr3 = [
     {
       name: "Archean",
@@ -40,44 +53,35 @@ export default function Legend() {
     },
     {
       name: "Lower Devonian",
-      color: "#F1F274",
+      color: "#D7AE5C",
     },
     {
       name: "Phanerozoic",
-      color: "#9F3421",
+      color: "#ADD7DC",
     },
     {
       name: "Middle Devonian",
-      color: "#670011",
+      color: "#E6C975",
     },
     {
       name: "Silurian",
-      color: "#FFF",
+      color: "#BFDFB9",
     },
   ];
   const arr4 = [
     {
-      name: "Archean",
-      color: "#D4347E",
+      name: "Eonothem",
+      color: "#206CCF",
     },
     {
-      name: "Lower Devonian",
+      name: "Erathem",
       color: "#F1F274",
     },
     {
-      name: "Phanerozoic",
-      color: "#9F3421",
-    },
-    {
-      name: "Middle Devonian",
-      color: "#670011",
-    },
-    {
-      name: "Silurian",
-      color: "#FFF",
+      name: "Series",
+      color: "#D91AD9",
     },
   ];
-
   const [isOpen, setOpen] = useState(false);
   const changeOpen = () => {
     setOpen(!isOpen);
@@ -94,7 +98,7 @@ export default function Legend() {
         theme="solid"
         iconPosition="right"
         onClick={() => changeOpen()}
-        className="absolute w-[86px] h-[26px] px-2 py-1 text-[#C6CACA] text-xs top-3 right-2.5 bg-[#414D50] flex items-center cursor-pointer"
+        className="absolute !w-auto h-[26px] px-2 py-1 text-[#C6CACA] text-xs top-3 right-2.5 bg-[#414D50] flex items-center cursor-pointer"
         type="tertiary"
         icon={
           <IconChevronDown
@@ -116,10 +120,11 @@ export default function Legend() {
           </div>
         )}
         <div className="flex flex-wrap">
-          {arr1.map((item, i) => (
+          {arr1.concat(isOpen ? arr2 : []).map((item, i) => (
             <div className="flex items-center mr-2.5 mb-2.5">
               <span
-                className={cn("block w-2.5 h-0.5  mr-1", `bg-[${item.color}]`)}
+                className={cn("block w-2.5 h-0.5  mr-1")}
+                style={{ backgroundColor: item.color }}
               ></span>
               <label className="text-[#BFC3C4] text-xs">{item.name}</label>
             </div>
@@ -141,7 +146,10 @@ export default function Legend() {
         <div className="flex flex-wrap">
           {arr3.concat(isOpen ? arr4 : []).map((item, i) => (
             <div className="flex items-center mr-2.5 mb-2.5">
-              <span className={`block w-2 h-2 bg-[#D4347E] mr-1`}></span>
+              <span
+                className={`block w-2 h-2 mr-1`}
+                style={{ backgroundColor: item.color }}
+              ></span>
               <label className="text-[#BFC3C4] text-xs">{item.name}</label>
             </div>
           ))}

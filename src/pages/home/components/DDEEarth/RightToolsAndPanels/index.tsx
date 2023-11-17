@@ -222,23 +222,22 @@ export default function RightToolsAndPanels() {
           </div>
         </>
       )}
-      {queryParams.profileMap === "true" && (
-        <div
-          className={cn(
-            "absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 bg-component-background p-4 pt-8 z-20 rounded-lg",
-          )}
-        >
-          <CloseBtn
-            onClick={() => {
-              setQueryParams({
-                profileMap: undefined,
-                line: undefined,
-              });
-            }}
-          />
-          <ProfileMap />
-        </div>
-      )}
+      <div
+        className={cn(
+          "absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 bg-component-background p-4 pt-8 z-20 rounded-lg animate-faster animate-fadeIn",
+          queryParams.profileMap !== "true" && "hidden",
+        )}
+      >
+        <CloseBtn
+          onClick={() => {
+            setQueryParams({
+              profileMap: undefined,
+              line: undefined,
+            });
+          }}
+        />
+        <ProfileMap />
+      </div>
     </>
   );
 }

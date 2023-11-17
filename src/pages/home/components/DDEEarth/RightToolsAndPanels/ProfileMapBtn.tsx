@@ -6,7 +6,7 @@ import Tooltip from "@/components/Tooltip";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
-import DrawLineBtn from "./components/drawLineBtn";
+import DrawLineBtn from "./drawLineBtn";
 
 export default function ProfileMapBtn() {
   const t = useT("map.menu");
@@ -24,7 +24,7 @@ export default function ProfileMapBtn() {
       >
         <div
           className={cn(
-            "bg-component-background border-[0.5px] border-white/20 !rounded-full cursor-pointer px-[0.125rem] flex items-center h-10 parent:hover",
+            "border-[0.5px] border-white/20 !rounded-full cursor-pointer px-[0.125rem] flex items-center h-10 parent:hover",
           )}
           onClick={() => {
             if (active) {
