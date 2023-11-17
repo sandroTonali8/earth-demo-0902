@@ -49,7 +49,6 @@ export default function TopIcons() {
       },
       {
         key: "lang",
-        title: t("language"),
         icon: <LangSwitcher className="p-2" />,
       },
       {
@@ -69,8 +68,8 @@ export default function TopIcons() {
 
   return (
     <div className="flex absolute top-2.5 right-5 z-10 gap-2.5">
-      {IconList.map((item) => (
-        <Tooltip key={item.key} content={item.title}>
+      {IconList.map((item) => {
+        const Div = (
           <div
             className={clsx(
               "rounded-[20px] border-white/20 border-[0.5px] bg-component-background text-white flex justify-center items-center cursor-pointer hover:bg-primary/80",
@@ -83,8 +82,14 @@ export default function TopIcons() {
               <span className="text-sm text-white mr-2">{item.name}</span>
             )}
           </div>
-        </Tooltip>
-      ))}
+        );
+        if (!item.title) return Div;
+        return (
+          <Tooltip key={item.key} content={item.title}>
+            {Div}
+          </Tooltip>
+        );
+      })}
     </div>
   );
 }
