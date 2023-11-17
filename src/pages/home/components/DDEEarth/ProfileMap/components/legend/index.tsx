@@ -86,7 +86,7 @@ export default function Legend() {
   return (
     <div
       className={
-        "min-h-[52px] w-[720px] bg-[#2A383C] rounded-sm px-2.5 py-1.5 pb-0 absolute z-10 top-2.5 left-2.5 transition-all " +
+        "min-h-[52px] w-[720px] bg-[#2A383C] rounded-sm px-2.5 py-1.5 pb-0 absolute top-2.5 left-2.5 transition-all z-10 " +
         style.legendBox
       }
     >
