@@ -41,11 +41,5 @@ export default function TopGeotime() {
     renderTimeline("2020", false);
   }, []);
 
-  return (
-    <div className="w-full overflow-hidden h-full relative bg-transparent">
-      <div className="absolute w-full left-0  h-[160px] top-[-26px]">
-        <div className="w-full" id={id} />
-      </div>
-    </div>
-  );
+  return <div className="w-full h-full overflow-hidden bg-[#2B2D31]" id={id} />;
 }
