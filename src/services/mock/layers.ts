@@ -2353,7 +2353,7 @@ export const PaleoclimateLayers: Layer.Layer[] = Array.from(
     subjects: ["Meteorology, atmospheric physics and chemistry, climatology"],
     geologicAge: index,
     method: "tiff",
-    url: `/cog/ts-a/ts-a_${index}.tif`,
+    url: `/cog/ts-a/ts-a_${54 - index}.tif`,
     renderOptions: {
       single: {
         colorScale: "rainbow",
