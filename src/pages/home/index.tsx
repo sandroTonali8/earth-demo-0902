@@ -43,9 +43,10 @@ export default function Home() {
         unExpandedStyle={{ height: 0 }}
         position={"top"}
         changeExpanded={changeTopExpanded}
+        className="!fixed top-0 left-0 right-0 my-0 mx-auto z-[11]"
         defaultOpen={true}
       >
-        <div onClick={() => onClickOther()} className="w-full h-full 6666">
+        <div onClick={() => onClickOther()} className="w-full h-full">
           <TopGeotime />
         </div>
       </ScalablePanel>
