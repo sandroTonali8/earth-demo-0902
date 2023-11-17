@@ -331,7 +331,7 @@ const ProfileMap = () => {
       >
         {t("DownloadGraph")}
       </Button>
-      <label className="text-4 text-white font-medium mb-2.5 mt-[-15px] pt-2">
+      <label className="text-4 text-white font-medium mb-2.5 mt-[-15px] pt-2 w-[200px]">
         {t("Geoinfomation") + t2("ProfileMap")}
       </label>
       <div className="w-full flex flex-row">

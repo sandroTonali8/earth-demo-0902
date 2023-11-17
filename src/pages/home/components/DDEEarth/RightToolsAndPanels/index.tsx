@@ -1,6 +1,6 @@
 import useUrlState from "@ahooksjs/use-url-state";
 import clsx from "clsx";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
@@ -16,6 +16,7 @@ import ProfileMap from "../ProfileMap";
 import RotateTimeLine from "../RotateTimeLine";
 import TimeSeries from "../TimeSeries";
 import Panel from "./Panel";
+import DrawLineBtn from "./components/drawLineBtn";
 
 export type PanelItem<T = string> = {
   key: T;
@@ -34,6 +35,11 @@ export default function RightToolsAndPanels() {
   const t = useT("map.menu");
   const [activeMenu, setActiveMenu] = useState<string>();
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
+
+  const [isDrawLine, setIsDrawLine] = useState<boolean>(false);
+  const drawEnd = (coors: number[][]) => {
+    setIsDrawLine(true);
+  };
 
   const showDoubleEarth = useMemo(() => {
     return !(queryParams.double === "false");
@@ -94,14 +100,7 @@ export default function RightToolsAndPanels() {
       position: "left",
       icon: <Icons.ProfileBtn className="text-lg" />,
       component: <ProfileMap />,
-      extend: (
-        <div className="flex justify-center items-center w-full h-10 cursor-pointer text-white">
-          <Icons.DrawLine className="text-lg" />
-          <span className="text-[13px] ml-1.5 font-medium">
-            {t("DrawLine")}
-          </span>
-        </div>
-      ),
+      extend: <DrawLineBtn finishDraw={drawEnd} />,
     },
   ];
 
@@ -109,6 +108,8 @@ export default function RightToolsAndPanels() {
     const params: any = {
       [tool]: open ? "true" : undefined,
     };
+    if (tool === "profileMap") setIsDrawLine(false);
+
     /** 移除关联url参数 */
     if (!open)
       Tools.find((item) => item.key === tool)?.relates?.map((k) => {
@@ -185,7 +186,9 @@ export default function RightToolsAndPanels() {
                       className={cn(
                         style.bigToolIcon,
                         "inline-flex cursor-pointer items-center justify-center text-sm font-medium focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent relative rounded-full w-9 h-9 bg-white/[0.15] group-hover:bg-primary/80",
-                        active && "!bg-primary",
+                        ((item.key != "profileMap" && active) ||
+                          (item.key === "profileMap" && isDrawLine)) &&
+                          "!bg-primary",
                       )}
                     >
                       {item.icon}
@@ -194,7 +197,7 @@ export default function RightToolsAndPanels() {
                       {item.name}
                     </div>
                   </div>
-                  {item.extend ? item.extend : ""}
+                  {item.extend && active ? item.extend : ""}
                 </div>
               </Tooltip>
             );
@@ -262,7 +265,7 @@ export default function RightToolsAndPanels() {
               <DragablePanel
                 className={clsx("absolute", position)}
                 key={"panel" + item.key}
-                visible={active}
+                visible={item.extend && !isDrawLine ? false : active}
                 onClose={() => {
                   onSwitchTool(item.key, false);
                 }}
