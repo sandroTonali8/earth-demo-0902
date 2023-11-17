@@ -17,7 +17,7 @@ export function translateFunc(
   const keys = id.split("."); // 拆分字符串
   let value = messages;
   for (const key of keys) {
-    value = value[key];
+    value = (value ?? {})[key];
   }
   return replaceValues(value, values);
 }

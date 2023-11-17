@@ -9,6 +9,7 @@ import {
 import LayerItemControl from "./LayerItemControl";
 
 import type { Layer } from "@/typings/layer";
+import type { LayerItemControlProps } from "./LayerItemControl";
 
 type DragableLayerItemsProps = {
   layers: Layer.layerManageItem[];
@@ -21,11 +22,16 @@ type DragableLayerItemsProps = {
     delete?: boolean;
     detailMsg?: boolean;
   };
+  removeLayer: LayerItemControlProps["removeLayer"];
+  updateLayer: LayerItemControlProps["updateLayer"];
+  renderLayer: LayerItemControlProps["renderLayer"];
 };
 
-const DragableLayerItems = (props: DragableLayerItemsProps) => {
-  const { layers, onDrop, hideTools } = props;
-
+export default function DragableLayerItems({
+  layers,
+  onDrop,
+  ...props
+}: DragableLayerItemsProps) {
   const componentRef = useRef<HTMLDivElement>(null);
 
   return (
@@ -49,7 +55,7 @@ const DragableLayerItems = (props: DragableLayerItemsProps) => {
               <LayerItemControl
                 layerItem={item}
                 dragHandle={<DragHandle />}
-                hideTools={hideTools}
+                {...props}
               />
             }
           />
@@ -57,6 +63,4 @@ const DragableLayerItems = (props: DragableLayerItemsProps) => {
       </SortableListComp>
     </div>
   );
-};
-
-export default DragableLayerItems;
+}

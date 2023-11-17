@@ -99,6 +99,7 @@ export class LayerManager {
 
     this._layerList.push(layerItem);
     this.earth.emit("layer:add", layerItem);
+    this.earth.viewer.scene.requestRender();
 
     if (options?.zoom) {
       layerItem.zoomTo();
@@ -116,6 +117,7 @@ export class LayerManager {
     if (layerItem) {
       const bool = await layerItem.remove();
       if (bool) {
+        this.earth.viewer.scene.requestRender();
         this.earth.emit("layer:remove", layerItem.id);
         this._layerList = this._layerList.filter(
           (item) => item.id !== layerItem?.id,

@@ -1,31 +1,31 @@
 import { Form, Spin, Toast } from "@douyinfe/semi-ui";
-import _ from "lodash";
+import _, { debounce } from "lodash";
 import { useState } from "react";
 
 import { useLayer } from "@/hooks/use-layer";
 
 import styles from "../index.module.scss";
 
+import { GeoJsonRenderFormItem } from "./GeoJsonRenderMethods";
 import { RasterRenderFormItem } from "./RasterRenderMethods";
 import { TIFFRenderFormItem } from "./TIFFRenderMethods";
 
 import type { Layer } from "@/typings/layer";
+import type { GeoJsonLayerItem } from "@/utils/EarthPlugins/plugin-geojson-loader";
 import type { TIFFLayerItem } from "@/utils/EarthPlugins/plugin-tiff-loader";
 
 type RenderMethodProps = {
   layerItem: Layer.layerManageItem;
+  renderLayer: (id: string, options: any) => Promise<boolean>;
 };
 
 /**
  * 根据数据类型生成渲染方案
  * @param props
  */
-const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
-  const { renderLayer } = useLayer();
+const LayerRenderMethod = ({ layerItem, renderLayer }: RenderMethodProps) => {
   const [rendering, setRendering] = useState(false);
-
   const { renderOptions, method } = layerItem.layer;
-
   const onValuesChange = (values: Layer.RenderOptions) => {
     if (rendering) return;
     setRendering(true);
@@ -57,12 +57,33 @@ const LayerRenderMethod = ({ layerItem }: RenderMethodProps) => {
               }}
             />
           )}
-          <RasterRenderFormItem
-            initValue={renderOptions}
-            field="raster"
-            noLabel
-            onChange={(values, changedValues) => onValuesChange(changedValues)}
-          />
+          {method === "geojson" && (
+            <GeoJsonRenderFormItem
+              geoType={(layerItem.layerObj as GeoJsonLayerItem)?.type}
+              initValue={renderOptions}
+              field="geojson"
+              noLabel
+              onChange={(values) => {
+                onValuesChange({
+                  ...values,
+                  sprite: {
+                    url: "https://resource.deep-time.org/resource/mapViewPic/spriteIcon/sprite",
+                  },
+                });
+              }}
+              layer={layerItem.layerObj as GeoJsonLayerItem}
+            />
+          )}
+          {["tiff", "tms", "wmts", "wms"].indexOf(method) > -1 && (
+            <RasterRenderFormItem
+              initValue={renderOptions}
+              field="raster"
+              noLabel
+              onChange={(values, changedValues) =>
+                onValuesChange(changedValues)
+              }
+            />
+          )}
         </Form>
       </div>
     </Spin>

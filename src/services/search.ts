@@ -1,5 +1,9 @@
+import request from "@/utils/request";
+
 import { dataSets } from "./mock/dataSets";
 import { layers } from "./mock/layers";
+
+import type { Layer } from "@/typings/layer";
 
 export async function getDataAtom(params: {
   keyword: string;
@@ -8,7 +12,7 @@ export async function getDataAtom(params: {
   page?: number;
   pageSize?: number;
 }): Promise<{
-  list: API.Layer[];
+  list: Layer.Layer[];
   total: number;
 }> {
   const { keyword, subject, geologicAge, page = 1, pageSize = 10 } = params;
@@ -26,9 +30,9 @@ export async function getDataAtom(params: {
 
     // 根据关键字筛选 desc、name 和 tags 字段
     const keywordMatch =
-      keywordRegex.test(desc) ||
+      keywordRegex.test(desc ?? "") ||
       keywordRegex.test(name) ||
-      keywordRegex.test(tags);
+      keywordRegex.test(tags ?? "");
 
     // 根据 subject 筛选
     const subjectMatch = subjects?.includes(subject);
@@ -129,3 +133,24 @@ export async function getGeologicalList() {
   }));
   return res;
 }
+
+export function getSubjectMessages() {
+  const messages: Record<string, number> = {};
+  layers.map((item) => {
+    item.subjects?.map((subject) => {
+      if (!messages[subject]) {
+        messages[subject] = 0;
+      }
+      messages[subject]++;
+    });
+  });
+  return messages;
+}
+
+export const getSubjectNumbers = (params: Record<string, string> = {}) => {
+  return request({
+    method: "POST",
+    url: "http://8.218.63.141:8087/config/subjectResStat",
+    data: params,
+  });
+};

@@ -2,11 +2,12 @@ import { Earth } from "@/utils/dde-earth";
 
 type MapObjType = {
   name: string;
-  type: "main" | "other";
+  type: "main" | "double" | "other";
   obj: Earth;
 };
 
 export let earth: Earth | undefined = undefined;
+export let doubleEarth: Earth | undefined = undefined;
 export const MapObjs: Map<string, Earth> = new Map();
 
 export const addEarth = (mapObjItem: MapObjType) => {
@@ -24,9 +25,21 @@ export const addEarth = (mapObjItem: MapObjType) => {
     }
   }
 
+  if (mapObjItem.type === "double") {
+    if (doubleEarth) {
+      return false;
+    } else {
+      doubleEarth = mapObjItem.obj;
+    }
+  }
+
   MapObjs.set(mapObjItem.name, mapObjItem.obj);
   return true;
 };
+
+export function getEarth(name: string) {
+  return MapObjs.get(name);
+}
 
 export const removeEarth = (name: string) => {
   const mapObj = MapObjs.get(name);

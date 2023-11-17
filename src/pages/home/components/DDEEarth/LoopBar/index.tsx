@@ -16,10 +16,12 @@ import { useLayer } from "@/hooks/use-layer";
 
 import styles from "./index.module.scss";
 
+import type { Layer } from "@/typings/layer";
+
 const { Step } = Steps;
 const { Text } = Typography;
 
-let layerStack: API.Layer[] = [];
+let layerStack: Layer.Layer[] = [];
 let timer: any;
 const LoopBar = () => {
   const [album, setAlbum] = useAtom(albumAtom);
@@ -33,7 +35,10 @@ const LoopBar = () => {
 
   const { addLayer, removeLayer } = useLayer();
 
-  async function pushLayer(newLayer: API.Layer | null, during: number = speed) {
+  async function pushLayer(
+    newLayer: Layer.Layer | null,
+    during: number = speed,
+  ) {
     const oldStack = [...layerStack];
     if (newLayer) {
       for (let i = 0; i < layerStack.length; i += 1) {

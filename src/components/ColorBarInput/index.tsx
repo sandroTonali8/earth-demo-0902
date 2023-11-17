@@ -3,6 +3,7 @@ import { Button, Col, Row, Select, withField } from "@douyinfe/semi-ui";
 import { useEffect, useState } from "react";
 
 import Icons from "@/components/Icons";
+import useT from "@/hooks/use-t";
 
 import style from "./index.module.scss";
 
@@ -44,6 +45,17 @@ export type MultiColorInputProps = {
     reverse?: string;
     refresh?: string;
   };
+  spans?: {
+    numberSpan: {
+      label: number;
+      slider: number;
+      number: number;
+    };
+    rowSpan: {
+      label: number;
+      select: number;
+    };
+  };
 };
 
 const MultiColorInput: React.FC<MultiColorInputProps> = ({
@@ -53,7 +65,9 @@ const MultiColorInput: React.FC<MultiColorInputProps> = ({
   number,
   initialValue,
   locales,
+  spans,
 }) => {
+  const t = useT("map.color");
   const [colorNum, setColorNum] = useState(number ?? 2);
   const [selectedIndex, setselectedIndex] = useState(0);
   const [colorBars, setColorBars] = useState<string[][]>([]);
@@ -124,8 +138,13 @@ const MultiColorInput: React.FC<MultiColorInputProps> = ({
     <div className={style.multiColorInput}>
       {numberControl && (
         <NumberInput
+          span={{
+            label: spans?.numberSpan.label ?? 6,
+            slider: spans?.numberSpan.slider ?? 11,
+            number: spans?.numberSpan.number ?? 6,
+          }}
           item={{
-            label: locales?.numberControl ?? "数量",
+            label: locales?.numberControl ?? t("number"),
             min: 2,
             max: 20,
             step: 1,
@@ -135,10 +154,10 @@ const MultiColorInput: React.FC<MultiColorInputProps> = ({
         />
       )}
       <Row className={style.formItem}>
-        <Col span={4} className={style.label}>
-          颜色:
+        <Col span={spans?.rowSpan.label ?? 6} className={style.label}>
+          {t("color")}:
         </Col>
-        <Col span={18} className={style.input}>
+        <Col span={spans?.rowSpan.select ?? 16} className={style.input}>
           <Select
             value={selectedIndex}
             onChange={(val) => setselectedIndex(val as number)}
@@ -157,7 +176,7 @@ const MultiColorInput: React.FC<MultiColorInputProps> = ({
                   colors={colorBar}
                   extra={
                     index === selectedIndex || index === 0 ? (
-                      <Tooltip content={index ? "翻转" : "刷新"}>
+                      <Tooltip content={index ? t("reverse") : t("refresh")}>
                         <Button
                           onClick={(e) => {
                             e.preventDefault();

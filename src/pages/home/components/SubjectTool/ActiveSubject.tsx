@@ -1,23 +1,18 @@
-import { Pagination, TabPane, Tabs } from "@douyinfe/semi-ui";
+import { Pagination, Popover, TabPane, Tabs } from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
 import { debounce } from "lodash";
 import { useEffect, useState } from "react";
 
 import Icons from "@/components/Icons";
 import { Input } from "@/components/ui/input";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import useT from "@/hooks/use-t.ts";
+import useT from "@/hooks/use-t";
 import { getDataAtom, getDataSet } from "@/services/search";
-import { cn } from "@/utils/shadcn.ts";
+import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
-import AtomLi from "./AtomLi.tsx";
-import GeoTime from "./GeoTime.tsx";
+import AtomLi from "./AtomLi";
+import GeoTime from "./GeoTime";
 
 const ActiveSubject = ({
   currentSubject,
@@ -41,6 +36,7 @@ const ActiveSubject = ({
     manual: true,
   });
   const [isFirst, setIsFirst] = useState(true);
+  const [geoTimeVisible, setGeoTimeVisible] = useState(false);
   const [params, setParams] = useState({
     keyword: "",
     page: 1,
@@ -92,9 +88,7 @@ const ActiveSubject = ({
 
   return (
     <>
-      <div className="text-sm flex flex-col text-white/[0.8]">
-        {currentSubject}
-      </div>
+      <div className="text-sm text-white/[0.8]">{currentSubject}</div>
       <Input
         type="search"
         placeholder={t("searchData")}
@@ -103,19 +97,27 @@ const ActiveSubject = ({
       />
       <div className="flex justify-between items-center">
         <div className="flex justify-center items-center">
-          <Popover>
-            <PopoverTrigger>
-              <div
-                title={t("timeFilter")}
-                className="flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm"
-              >
-                <Icons.BallIcon />
-                <span>{(params?.base ?? 0) + " - " + (params?.top ?? 0)}</span>
+          <Popover
+            content={
+              <div className="w-[880px] p-3">
+                <GeoTime
+                  setParams={setTime}
+                  params={params}
+                  onSubmit={() => setGeoTimeVisible(false)}
+                />
               </div>
-            </PopoverTrigger>
-            <PopoverContent className="w-[880px]">
-              <GeoTime setParams={setTime} params={params} />
-            </PopoverContent>
+            }
+            visible={geoTimeVisible}
+            trigger="click"
+          >
+            <div
+              onClick={() => setGeoTimeVisible(true)}
+              title={t("timeFilter")}
+              className="flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm"
+            >
+              <Icons.BallIcon />
+              <span>{(params?.base ?? 0) + " - " + (params?.top ?? 0)}</span>
+            </div>
           </Popover>
 
           {/* <div className="ml-2 flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm">
@@ -129,8 +131,8 @@ const ActiveSubject = ({
         </div>
       </div>
 
-      <div className="h-[calc(100%-90px)] flex flex-col justify-between">
-        <div className="mt-4 h-[calc(100%-45px)] text-white/[0.8] text-sm flex gap-2">
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <div className="w-full h-full flex-1 overflow-hidden text-white/[0.8] text-sm flex gap-2">
           <Tabs
             type="line"
             size="small"
@@ -139,7 +141,9 @@ const ActiveSubject = ({
             onChange={(activeKey: string) => setCurrentTab(activeKey)}
           >
             <TabPane tab="dataSet" itemKey="dataSet">
-              <div className={cn("h-full overflow-y-auto")}>
+              <div
+                className={cn("h-full overflow-y-auto flex flex-col gap-2 p-2")}
+              >
                 {dataSetData?.list.map((item, index) => (
                   <AtomLi
                     type="dataSet"
@@ -150,7 +154,9 @@ const ActiveSubject = ({
               </div>
             </TabPane>
             <TabPane tab="dataAtom" itemKey="dataAtom">
-              <div className={cn("h-full overflow-y-auto")}>
+              <div
+                className={cn("h-full overflow-y-auto flex flex-col gap-2 p-2")}
+              >
                 {atomData?.list.map((item, index) => (
                   <AtomLi
                     type="dataAtom"

@@ -1,23 +1,59 @@
+import { Resource } from "cesium";
+
+import { DefaultGeoJsonRenderOptions } from "./EarthPlugins/plugin-geojson-loader";
+import { summaryGeoJSON } from "./EarthPlugins/plugin-geojson-loader/func";
+
 import type { Layer } from "@/typings/layer";
+
+export async function handleGeojson(layer: Layer.GeoJsonLayer) {
+  const { url, queryParameters, headers } = layer;
+  let geojson = url;
+  if (typeof geojson === "string") {
+    geojson = await Resource.fetchJson({
+      url: geojson,
+      queryParameters,
+      headers,
+    });
+  }
+  if (!layer.type) {
+    const summary = summaryGeoJSON(geojson);
+    layer.type = summary?.type ?? "mix";
+  }
+  if (!layer.renderOptions) {
+    const renderOptions = DefaultGeoJsonRenderOptions[layer.type];
+    layer.renderOptions = renderOptions;
+  }
+  return layer;
+}
 
 /**
  * 为不同类型的图层添加必要的属性
  * @param layer 图层元数据
  */
 export default async function preHandleLayer(
-  layer: API.Layer,
-): Promise<Layer.LayerItem | null> {
-  return {
-    ...layer,
-    method: layer.method as any,
-    renderOptions: {
-      brightness: 1,
-      alpha: 1,
-      gamma: 1,
-      saturation: 1,
-      contrast: 1,
-      hue: 0,
-      ...layer.renderOptions,
-    },
-  };
+  layer: Layer.Layer,
+): Promise<Layer.Layer> {
+  const { method } = layer;
+  let newLayer = { ...layer };
+  switch (method) {
+    case "geojson":
+    case "primitiveGeojson":
+      newLayer = await handleGeojson(layer);
+      break;
+    default:
+      newLayer = {
+        ...layer,
+        enablePickFeatures: true,
+        renderOptions: {
+          brightness: 1,
+          alpha: 1,
+          gamma: 1,
+          saturation: 1,
+          contrast: 1,
+          hue: 0,
+          ...layer.renderOptions,
+        },
+      } as any;
+  }
+  return newLayer;
 }

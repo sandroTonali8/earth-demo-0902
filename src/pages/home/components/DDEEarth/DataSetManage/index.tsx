@@ -22,6 +22,7 @@ import { useLayer } from "@/hooks/use-layer";
 
 import styles from "./index.module.scss";
 
+import type { Layer } from "@/typings/layer";
 import type { TreeNodeData } from "@douyinfe/semi-ui/lib/es/tree";
 
 type TreeDataProps = {
@@ -118,7 +119,7 @@ const DataSetManage = (props: DataSetManageProps) => {
   };
 
   const checkedKeys = useCallback(
-    (layers: API.Layer[] | undefined) => {
+    (layers: Layer.Layer[] | undefined) => {
       const keys: string[] = [];
       if (!layers) return keys;
       allLayers.map((layer) => {
@@ -236,7 +237,6 @@ const DataSetManage = (props: DataSetManageProps) => {
               className={
                 showRender ? `${styles.activeIcon}` : styles.rotateIcon
               }
-              onClick={() => setShowRender((oldval) => !oldval)}
             />
           </Tooltip>
           <div className="cursor-pointer">

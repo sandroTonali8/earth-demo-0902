@@ -1,15 +1,18 @@
 import useUrlState from "@ahooksjs/use-url-state";
 import clsx from "clsx";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
 import Tooltip from "@/components/Tooltip";
 import useT from "@/hooks/use-t";
+import { cn } from "@/utils/shadcn";
 
-import DataManager from "../DataManager";
-import DeepTimeGeo from "../DeepTimeGeo/index";
-import ProfileMap from "../ProfileMap/index";
+import style from "./index.module.scss";
+
+import DataManager, { DoubleEarthDataManager } from "../DataManager";
+import DeepTimeGeo from "../DeepTimeGeo";
+import ProfileMap from "../ProfileMap";
 import TimeSeries from "../TimeSeries";
 import Panel from "./Panel";
 
@@ -22,6 +25,7 @@ export type PanelItem<T = string> = {
   relates?: string[];
   noTitle?: boolean;
   position?: "left" | "default";
+  show?: boolean;
 };
 
 export default function RightToolsAndPanels() {
@@ -29,29 +33,33 @@ export default function RightToolsAndPanels() {
   const [activeMenu, setActiveMenu] = useState<string>();
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
 
-  const Menus: PanelItem[] = [
-    {
-      name: t("layer"),
-      key: "layer",
-      icon: <Icons.Layer className="text-lg" />,
-      component: <DataManager />,
-    },
-    {
-      name: t("tool"),
-      key: "tool",
-      icon: <Icons.Tool className="text-lg" />,
-    },
-    {
-      name: t("analysis"),
-      key: "analysis",
-      icon: <Icons.Analysis className="text-lg" />,
-    },
-    {
-      name: t("layerSplit"),
-      key: "layerSplit",
-      icon: <Icons.LayerSplit className="text-lg" />,
-    },
-  ];
+  const showDoubleEarth = useMemo(() => {
+    return !(queryParams.double === "false");
+  }, [queryParams.double]);
+
+  const Menus = useMemo(() => {
+    return [
+      {
+        name: showDoubleEarth ? t("leftLayerManager") : t("layerManager"),
+        key: "layer",
+        icon: <Icons.Layer className="text-lg" />,
+        component: <DataManager />,
+      },
+      showDoubleEarth
+        ? {
+            name: t("rightLayerManger"),
+            key: "doubleLayer",
+            icon: <Icons.LayerManager2 className="text-lg" />,
+            component: <DoubleEarthDataManager />,
+          }
+        : undefined,
+      {
+        name: t("tool"),
+        key: "tool",
+        icon: <Icons.Tool className="text-lg" />,
+      },
+    ].filter((item) => !!item) as PanelItem[];
+  }, [showDoubleEarth]);
 
   const Tools: PanelItem[] = [
     {
@@ -59,7 +67,7 @@ export default function RightToolsAndPanels() {
       key: "lineChart",
       icon: <Icons.LineChart className="text-lg" />,
       component: <TimeSeries />,
-      relates: ["dataset", "lon", "lat"],
+      relates: ["dataset"],
     },
     {
       name: t("app"),
@@ -74,15 +82,15 @@ export default function RightToolsAndPanels() {
       key: "deepTimeGeo",
       noTitle: true,
       position: "left",
-      icon: <Icons.Geo className="text-lg" />,
+      icon: <Icons.Geology className="text-lg" />,
       component: <DeepTimeGeo />,
     },
     {
-      name: "Profile map",
+      name: t("ProfileMap"),
       key: "profileMap",
       noTitle: true,
       position: "left",
-      icon: <Icons.Geo className="text-lg" />,
+      icon: <Icons.ProfileBtn className="text-lg" />,
       component: <ProfileMap />,
     },
   ];
@@ -104,7 +112,12 @@ export default function RightToolsAndPanels() {
 
   return (
     <>
-      <div className="absolute right-5 top-20 z-10 flex flex-col gap-3 items-end">
+      <div
+        className={cn(
+          "absolute right-5 top-20 z-10 flex flex-col gap-3 items-end",
+          style.menus,
+        )}
+      >
         <div className=" flex flex-col gap-3 w-fit">
           <div className={clsx(bgClass, "px-1 py-3")}>
             {Menus.map((item) => (
@@ -133,7 +146,7 @@ export default function RightToolsAndPanels() {
                   <div
                     className={clsx(
                       "btn relative",
-                      "!rounded-full !w-10 !h-10",
+                      "!rounded-full !w-10 !h-10 ",
                       active && "!bg-primary",
                     )}
                     onClick={() => onSwitchTool(item.key, !active)}
@@ -145,31 +158,34 @@ export default function RightToolsAndPanels() {
             );
           })}
         </div>
-        <div>
+        <div className="mt-8 flex flex-col gap-3">
           {bigTools.map((item) => {
             const active = queryParams[item.key] === "true";
             return (
-              <div
-                key={item.key}
-                className={clsx(
-                  "rounded-[10px] border-[0.5px] border-white/20 box-border  !w-[78px]",
-                  active && "!border-1 !border-orange-400",
-                )}
-              >
-                <Tooltip content={item.name}>
+              <Tooltip key={item.key} content={item.name}>
+                <div className="group">
                   <div
-                    className={clsx(
-                      "relative cursor-pointer flex items-center p-1 w-full",
+                    className={cn(
+                      " bg-component-background border-[0.5px] border-white/20 !rounded-full cursor-pointer flex items-center h-10 px-[0.125rem] parent:hover",
+                      style.bigTool,
                     )}
                     onClick={() => onSwitchTool(item.key, !active)}
                   >
-                    <div className="w-[30px] h-[30px]">{item.icon}</div>
-                    <div className="text-white text-center line-clamp-2">
+                    <div
+                      className={cn(
+                        style.bigToolIcon,
+                        "inline-flex cursor-pointer items-center justify-center text-sm font-medium focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent relative rounded-full w-9 h-9 bg-white/[0.15] group-hover:bg-primary/80",
+                        active && "!bg-primary",
+                      )}
+                    >
+                      {item.icon}
+                    </div>
+                    <div className="text-white flex-1 p-[11px] text-center">
                       {item.name}
                     </div>
                   </div>
-                </Tooltip>
-              </div>
+                </div>
+              </Tooltip>
             );
           })}
         </div>
@@ -183,7 +199,7 @@ export default function RightToolsAndPanels() {
             key={"panel" + item.key}
             open={active}
             onClose={() => setActiveMenu(undefined)}
-            className="absolute right-24 top-20 z-10"
+            className="absolute right-24 top-20 z-20"
             title={item.name}
           >
             {item.component}

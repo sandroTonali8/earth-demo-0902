@@ -1,71 +1,188 @@
 import Icons from "@/components/Icons";
+import { getSubjectMessages } from "@/services/search";
 
 const subjectList = [
   {
     name: "Paleogeography",
     number: 218,
-    icon: (props: any) => <Icons.SubjectIcon1 {...props} />,
+    icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
+    id: 30,
   },
+
   {
     name: "Paleoclimate",
     number: 55,
-    icon: (props: any) => <Icons.SubjectIcon2 {...props} />,
+    icon: (props: any) => <Icons.SubjectPaleoclimate {...props} />,
   },
+
   {
     name: "Sedimentology",
     number: 0,
-    icon: (props: any) => <Icons.SubjectIcon3 {...props} />,
+    icon: (props: any) => <Icons.SubjectSedimentology {...props} />,
+    id: 25,
   },
   {
-    name: "Paleogeographytest",
+    name: "Paleontology",
     number: 0,
-    icon: (props: any) => <Icons.SubjectIcon3 {...props} />,
+    icon: (props: any) => <Icons.SubjectPal {...props} />,
+    id: 2,
   },
   {
     name: "Mineralogy",
     number: 0,
-    icon: (props: any) => <Icons.SubjectIcon3 {...props} />,
+    icon: (props: any) => <Icons.SubjectMin {...props} />,
+    id: 35,
   },
   {
     name: "Igneous petrology",
     number: 0,
-    icon: (props: any) => <Icons.SubjectIcon3 {...props} />,
+    icon: (props: any) => <Icons.SubjectLgne {...props} />,
+    id: 41,
   },
   {
-    name: "Metamorphic",
+    name: "Metamorphic Petrology",
     number: 0,
-    icon: (props: any) => <Icons.SubjectIcon3 {...props} />,
+    icon: (props: any) => <Icons.SubjectMeta {...props} />,
+    id: 46,
   },
   {
-    name: "Economical Geol",
+    name: "Economical Geology",
     number: 0,
-    icon: (props: any) => <Icons.SubjectIcon3 {...props} />,
+    icon: (props: any) => <Icons.SubjectEcon {...props} />,
+    id: 57,
+  },
+  {
+    name: "Structure Geology",
+    number: 0,
+    icon: (props: any) => <Icons.SubjectStru {...props} />,
+    id: 62,
+  },
+  {
+    name: "Tectonics",
+    number: 0,
+    icon: (props: any) => <Icons.SubjectTect {...props} />,
+    id: 65,
   },
   {
     name: "Geochronology",
     number: 0,
-    icon: (props: any) => <Icons.SubjectIcon3 {...props} />,
+    icon: (props: any) => <Icons.SubjectGeoc {...props} />,
+    id: 70,
   },
   {
-    name: "rtr4trt",
+    name: "Geochemistry",
     number: 0,
-    icon: (props: any) => <Icons.SubjectIcon3 {...props} />,
+    icon: (props: any) => <Icons.SubjectGeochemistry {...props} />,
+    id: 76,
   },
   {
-    name: "rt3rtrt",
+    name: "Geological Mapping",
     number: 0,
-    icon: (props: any) => <Icons.SubjectIcon3 {...props} />,
+    icon: (props: any) => <Icons.SubjectGeoMap {...props} />,
+    id: 78,
   },
   {
-    name: "rtrtr1t",
+    name: "Geomagnetism and Paleomagnetism",
     number: 0,
-    icon: (props: any) => <Icons.SubjectIcon3 {...props} />,
+    icon: (props: any) => <Icons.SubjectGeomagnetism {...props} />,
+    id: 84,
   },
   {
-    name: "rtrt2rt",
+    name: "Geophysic",
     number: 0,
-    icon: (props: any) => <Icons.SubjectIcon3 {...props} />,
+    icon: (props: any) => <Icons.SubjectGeophysic {...props} />,
+    id: 94,
   },
-];
+  {
+    name: "Geomorphology",
+    number: 0,
+    icon: (props: any) => <Icons.SubjectGeomorphology {...props} />,
+    id: 104,
+  },
+  {
+    name: "Petroleum geology",
+    number: 0,
+    icon: (props: any) => <Icons.SubjectPetroleum {...props} />,
+    id: 112,
+  },
+  {
+    name: "Stratigraphy",
+    number: 0,
+    id: 15,
+    icon: (props: any) => <Icons.SubjectPaleoclimate {...props} />,
+  },
+  {
+    name: "Mathematical Geosciences",
+    number: 0,
+    icon: (props: any) => <Icons.SubjectMathematical {...props} />,
+    id: 71,
+  },
+  {
+    name: "Drilling and Well Logging",
+    number: 0,
+    icon: (props: any) => <Icons.SubjectDrilling {...props} />,
+    id: 116,
+  },
+  {
+    name: "Hydrogeology",
+    number: 0,
+    icon: (props: any) => <Icons.SubjectHydrogeology {...props} />,
+    id: 120,
+  },
+  {
+    name: "Geothermics",
+    number: 0,
+    icon: (props: any) => <Icons.SubjectGeothermics {...props} />,
+    id: 121,
+  },
+  {
+    name: "Engineer Geology",
+    number: 0,
+    icon: (props: any) => <Icons.SubjectEngineer {...props} />,
+    id: 124,
+  },
+  {
+    name: "Marine Geology",
+    number: 0,
+    icon: (props: any) => <Icons.SubjectMarine {...props} />,
+    id: 132,
+  },
+  {
+    name: "Meteorology, atmospheric physics and chemistry, climatology",
+    number: 0,
+    icon: (props: any) => <Icons.SubjectNaoacc {...props} />,
+    id: 142,
+  },
+  {
+    name: "Remote Sensing Infrastucture",
+    number: 0,
+    icon: (props: any) => <Icons.SubjectRemote {...props} />,
+    id: 145,
+  },
+  {
+    name: "Applied Remote Sensing",
+    number: 0,
+    icon: (props: any) => <Icons.SubjectApplied {...props} />,
+    id: 149,
+  },
+  {
+    name: "Photogrammetry",
+    number: 0,
+    icon: (props: any) => <Icons.SubjectPhotogrammetry {...props} />,
+    id: 154,
+  },
+  {
+    name: "Planetary Geology",
+    number: 0,
+    icon: (props: any) => <Icons.SubjectPlanetaryGeology {...props} />,
+    id: 155,
+  },
+]
+  .map((item) => {
+    const mesg = getSubjectMessages();
+    item.number = mesg[item.name] ?? 0;
+    return item;
+  })
+  .sort((a, b) => b.number - a.number);
 
 export default subjectList;

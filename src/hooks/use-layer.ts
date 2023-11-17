@@ -10,6 +10,19 @@ import type { Layer } from "@/typings/layer";
 
 const AddingKeys: Map<string, boolean> = new Map();
 
+export type PropOptions = {
+  /** 添加后是否显示 */
+  show?: boolean;
+  /** 是否显示添加成功/失败信息 */
+  showMessage?: boolean;
+  /** 添加完成后是否缩放到地图范围，默认不缩放 */
+  zoom?: boolean;
+  /** 添加到某个id图层下方 */
+  topLayerId?: string;
+  /** 是否对图层进行后处理, 默认为true */
+  preHandle?: boolean;
+};
+
 export const useLayer = () => {
   const [layerManageItems, setLayerManageItems] = useAtom(layerItemsAtom);
 
@@ -48,25 +61,14 @@ export const useLayer = () => {
       const originTargetIndex = layerManageItems.findIndex(
         (item) => item.id === dropLayer.id,
       );
-      const temp = [...layerManageItems];
-      const item = temp.splice(originSourceIndex, 1);
-      temp.splice(originTargetIndex, 0, item[0]);
-      setLayerManageItems(temp);
+      setLayerManageItems((old) => {
+        const temp = [...old];
+        const item = temp.splice(originSourceIndex, 1);
+        temp.splice(originTargetIndex, 0, item[0]);
+        return temp;
+      });
     }
     return bool;
-  };
-
-  type PropOptions = {
-    /** 添加后是否显示 */
-    show?: boolean;
-    /** 是否显示添加成功/失败信息 */
-    showMessage?: boolean;
-    /** 添加完成后是否缩放到地图范围，默认不缩放 */
-    zoom?: boolean;
-    /** 添加到某个id图层下方 */
-    topLayerId?: string;
-    /** 是否对图层进行后处理, 默认为true */
-    preHandle?: boolean;
   };
 
   /**
@@ -75,7 +77,7 @@ export const useLayer = () => {
    * @param options 添加参数，是否显示添加成功信息，是否缩放
    * @returns layerManageItem | null
    */
-  async function addLayer(layer: API.Layer, options?: PropOptions) {
+  async function addLayer(layer: Layer.Layer, options?: PropOptions) {
     if (!earth) return null;
     Toast.destroyAll();
     if (!layer || !layer.url) {
@@ -113,8 +115,7 @@ export const useLayer = () => {
       if (!layerPro) return null;
 
       // 添加到地图
-      const lay: Layer.LayerObj = await earth.addLayer(layerPro);
-      console.log(earth.layerManager.layerList);
+      const lay = await earth.addLayer(layerPro as any);
 
       if (lay) {
         const layerItem: Layer.layerManageItem = {
@@ -126,7 +127,7 @@ export const useLayer = () => {
         };
         lay.show = show;
         if (zoom) lay.zoomTo();
-        setLayerManageItems([layerItem, ...layerManageItems]);
+        setLayerManageItems((old) => [layerItem, ...old]);
         if (showMessage) {
           showMsg(layer.layerName, "添加");
         }
@@ -171,11 +172,11 @@ export const useLayer = () => {
       return false;
     }
     const layerName = layer.raw.layerName;
-    setLayerManageItems(layerManageItems.filter((item) => item !== layer.raw));
     if (await earth.removeLayer(layer.raw.layerObj)) {
       if (showMessage) {
         showMsg(layerName, "移除");
       }
+      setLayerManageItems((old) => old.filter((item) => item.id !== id));
       return true;
     }
 
@@ -187,7 +188,7 @@ export const useLayer = () => {
    * @param ids 图层id集合
    * @returns 未清除的id集合
    */
-  function removeLayerByIds(ids: string[], options?: PropOptions) {
+  async function removeLayerByIds(ids: string[], options?: PropOptions) {
     const { showMessage } = { showMessage: true, ...options };
 
     const temp: string[] = [];
@@ -201,13 +202,16 @@ export const useLayer = () => {
       return temp;
     }
     let i = 0;
-    ids.forEach((id) => {
-      if (!removeLayer(id, { showMessage: false })) {
-        temp.push(id);
-      } else {
-        i += 1;
-      }
-    });
+    await Promise.all(
+      ids.map(async (id) => {
+        if (!(await removeLayer(id, { showMessage: false }))) {
+          temp.push(id);
+        } else {
+          i += 1;
+        }
+      }),
+    );
+
     if (showMessage) {
       Toast.create({
         type: "success",
@@ -261,9 +265,11 @@ export const useLayer = () => {
       });
       return;
     }
-    const temp = [...layerManageItems];
-    temp[layer.index] = newLayer;
-    setLayerManageItems(temp);
+    setLayerManageItems((old) => {
+      const temp = [...old];
+      temp[layer.index] = newLayer;
+      return temp;
+    });
   }
 
   /**
@@ -307,9 +313,11 @@ export const useLayer = () => {
     newLayer.method = layerItem.layer.method;
     layerItem.layer = newLayer;
     layerItem.show = true;
-    const temp = [...layerManageItems];
-    layerManageItems[obj.index] = layerItem;
-    setLayerManageItems(temp);
+    setLayerManageItems((old) => {
+      const temp = [...old];
+      layerManageItems[obj.index] = layerItem;
+      return temp;
+    });
     return true;
   }
 

@@ -11,7 +11,7 @@ const DeepTimeGeo = () => {
   return (
     <div className={cn("w-[300px] min-h-[500px] rounded-md", style.dataTypes)}>
       <h1 className="text-white text-lg mb-2 pl-[8px] flex items-center gap-2">
-        <span className="w-[11px] h-[30px] bg-white" />
+        <span className="w-[4px] h-[24px] bg-orange-400" />
         {t("dataTypes")}{" "}
       </h1>
       <Collapse defaultActiveKey="1">

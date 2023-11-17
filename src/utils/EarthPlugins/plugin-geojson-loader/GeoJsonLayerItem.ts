@@ -3,12 +3,19 @@ import { renderGeoJson } from "cesium-extends";
 
 import { LayerItem } from "@/utils/dde-earth";
 
-import { GeoJSONTypeConvert } from "./func";
+import { summaryGeoJSON } from "./func";
 
 import type { LayerManager } from "@/utils/dde-earth";
 import type { DataSource } from "cesium";
-import type { GeoJsonRenderConfig } from "cesium-extends";
+import type {
+  GeoJsonCommonStyle,
+  GeoJsonLineStyle,
+  GeoJsonMixStyle,
+  GeoJsonPointStyle,
+  GeoJsonPolygonStyle,
+} from "cesium-extends";
 import type { GeoJsonType } from "./constant";
+import type { Summary } from "./func";
 
 export class GeoJsonLayerItem extends LayerItem<
   GeoJsonLayerItem.Data,
@@ -16,6 +23,7 @@ export class GeoJsonLayerItem extends LayerItem<
 > {
   defaultRenderOptions: undefined;
   private _type: GeoJsonType = "mix";
+  private _summary: Summary = null;
 
   get show() {
     return this.instance?.show ?? false;
@@ -24,11 +32,16 @@ export class GeoJsonLayerItem extends LayerItem<
   set show(value: boolean) {
     if (this.instance) {
       this.instance.show = value;
+      this.earth.viewer.scene.requestRender();
     }
   }
 
   get type() {
     return this._type;
+  }
+
+  get summary() {
+    return this._summary;
   }
 
   async init(data: GeoJsonLayerItem.Data): Promise<DataSource> {
@@ -41,30 +54,50 @@ export class GeoJsonLayerItem extends LayerItem<
         headers,
       });
     }
-    const type = GeoJSONTypeConvert(geojson).simpleType;
+    const summary = summaryGeoJSON(geojson);
+    this._summary = summary;
+    const type = data.type ?? summary?.type ?? "mix";
+
     this._type = type;
     const dataSource: DataSource = await GeoJsonDataSource.load(geojson);
     const renderOptions =
       data.renderOptions ?? this.options.defaultRenderOptions[this.type];
     this.defaultRenderOptions = renderOptions;
-
-    if (renderOptions) await renderGeoJson(dataSource, renderOptions);
+    this._renderOptions = renderOptions;
+    if (renderOptions)
+      await renderGeoJson(dataSource, {
+        type,
+        style: renderOptions,
+      } as any);
     this.earth.viewer.dataSources.add(dataSource);
     return dataSource;
   }
 
   async render(
-    options: GeoJsonLayerItem.Data["renderOptions"],
+    options: GeoJsonLayerItem.RenderOptions,
     instance = this.instance,
   ) {
-    if (instance && options) renderGeoJson(instance, options);
+    if (instance && options) {
+      this._renderOptions = {
+        ...this._renderOptions,
+        ...options,
+      } as GeoJsonLayerItem.RenderOptions;
+      console.log(this._renderOptions);
+      renderGeoJson(instance, {
+        type: this.type,
+        style: this._renderOptions,
+      } as any);
+    }
+    this.earth.viewer.scene.requestRender();
     return instance;
   }
 
   remove(): boolean | Promise<boolean> {
-    if (this.instance)
-      return this.earth.viewer.dataSources.remove(this.instance);
-    return true;
+    let bool = false;
+    if (this.instance) {
+      bool = this.earth.viewer.dataSources.remove(this.instance);
+    }
+    return bool;
   }
 
   zoomTo(options: LayerItem.ZoomToOptions = {}) {
@@ -80,11 +113,31 @@ export class GeoJsonLayerItem extends LayerItem<
 export namespace GeoJsonLayerItem {
   export type Method = "geojson";
 
-  export type Data = LayerManager.BaseLayer<Method, RenderOptions> & {
+  export type Type = GeoJsonType;
+
+  type GeoJsonRenderConfig =
+    | {
+        type: "point";
+        renderOptions?: GeoJsonCommonStyle & GeoJsonPointStyle;
+      }
+    | {
+        type: "line";
+        renderOptions?: GeoJsonCommonStyle & GeoJsonLineStyle;
+      }
+    | {
+        type: "polygon";
+        renderOptions?: GeoJsonCommonStyle & GeoJsonPolygonStyle;
+      }
+    | {
+        type: "mix";
+        renderOptions?: GeoJsonCommonStyle & GeoJsonMixStyle;
+      };
+
+  export type Data = Omit<LayerManager.BaseLayer<Method>, "renderOptions"> & {
     url: any;
     headers?: any;
     queryParameters?: any;
-  };
+  } & Partial<GeoJsonRenderConfig>;
 
-  export type RenderOptions = GeoJsonRenderConfig;
+  export type RenderOptions = Data["renderOptions"];
 }

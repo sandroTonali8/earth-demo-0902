@@ -1,5 +1,9 @@
+import { useAtom } from "jotai";
+import { useEffect, useState } from "react";
+
 import ScalablePanel from "@/components/ScalablePanel";
 import TopGeotime from "@/components/TopGeotime";
+import { subjectAtom } from "@/globals/subject";
 import { useDataSet } from "@/hooks/use-dataset";
 import { useLayer } from "@/hooks/use-layer";
 
@@ -9,8 +13,28 @@ import SubjectTool from "./components/SubjectTool";
 import TopIcons from "./components/TopIcons";
 
 export default function Home() {
-  const { allLayers } = useLayer();
-  const { dataSet } = useDataSet();
+  const [controlSwitch, setControlSwitch] = useState("hode");
+  const changeTopExpanded = (expand: any) => {
+    onClickOther();
+  };
+
+  const [{ name: subName }] = useAtom(subjectAtom);
+  const [subject, setSubject] = useState(subName);
+
+  useEffect(() => {
+    setSubject(subName);
+    if (subName) {
+      setControlSwitch("on");
+      setTimeout(() => {
+        setControlSwitch("on");
+      }, 0);
+    } else {
+      setControlSwitch("off");
+    }
+  }, [subName]);
+  const onClickOther = () => {
+    setControlSwitch("off");
+  };
 
   return (
     <div className="w-screen h-screen overflow-hidden flex flex-col">
@@ -18,11 +42,17 @@ export default function Home() {
         expandedStyle={{ height: 134 }}
         unExpandedStyle={{ height: 0 }}
         position={"top"}
-        defaultOpen={false}
+        changeExpanded={changeTopExpanded}
+        defaultOpen={true}
       >
-        <TopGeotime />
+        <div onClick={() => onClickOther()} className="w-full h-full 6666">
+          <TopGeotime />
+        </div>
       </ScalablePanel>
-      <div className="flex-1 overflow-hidden relative">
+      <div
+        className="flex-1 overflow-hidden relative"
+        onClick={() => onClickOther()}
+      >
         <TopIcons />
         <DDEEarth>
           <ScalablePanel
@@ -37,16 +67,17 @@ export default function Home() {
           </ScalablePanel>
         </DDEEarth>
       </div>
-      {allLayers.length === 0 && dataSet.length === 0 && (
-        <ScalablePanel
-          expandedStyle={{ height: 200 }}
-          unExpandedStyle={{ height: 0 }}
-          position={"bottom"}
-          className="!fixed bottom-0 left-0 right-0  my-0 mx-auto w-[76%]"
-        >
-          <LineChart />
-        </ScalablePanel>
-      )}
+
+      <ScalablePanel
+        expandedStyle={{ height: 220 }}
+        unExpandedStyle={{ height: 0 }}
+        defaultOpen={false}
+        controlSwitch={controlSwitch}
+        position={"bottom"}
+        className="!fixed bottom-0 left-0 right-0 my-0 mx-auto w-[calc(100%-700px)]"
+      >
+        <LineChart />
+      </ScalablePanel>
     </div>
   );
 }

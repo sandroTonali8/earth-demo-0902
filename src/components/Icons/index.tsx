@@ -1,23 +1,53 @@
 import Analysis from "./Analysis.svg?react";
 import App from "./App.svg?react";
 import AreaMeasure from "./AreaMeasure.svg?react";
+import BaseMap from "./BaseMap.svg?react";
 import Close from "./Close.svg?react";
 import DistanceMeasure from "./DistanceMeasure.svg?react";
 import DoubleEarth from "./DoubleEarth.svg?react";
 import Drag from "./Drag.svg?react";
 import Earth from "./Earth.svg?react";
+import Geology from "./Geology.svg?react";
 import Globe from "./Globe.svg?react";
 import Layer from "./Layer.svg?react";
-import LayerSplit from "./LayerSplit.svg?react";
+import LayerCompare from "./LayerCompare.svg?react";
+import LayerManager2 from "./LayerManager2.svg?react";
 import Line from "./Line.svg?react";
 import LineChart from "./LineChart.svg?react";
 import Measure from "./Measure.svg?react";
+import ProfileBtn from "./ProfileBtn.svg?react";
+import RightBtn from "./RightBtn.svg?react";
 import Search from "./Search.svg?react";
 import Setting from "./Setting.svg?react";
-import SubjectIcon2 from "./SubjectIcon2.svg?react";
-import SubjectIcon3 from "./SubjectIcon3.svg?react";
-import SubjectIcon4 from "./SubjectIcon4.svg?react";
-import SubjectIcon1 from "./SubjectIcon.svg?react";
+import SubjectApplied from "./SubjectApplied.svg?react";
+import SubjectDrilling from "./SubjectDrilling.svg?react";
+import SubjectEcon from "./SubjectEcon.svg?react";
+import SubjectEngineer from "./SubjectEngineer.svg?react";
+import SubjectGeoMap from "./SubjectGeoMap.svg?react";
+import SubjectGeoc from "./SubjectGeoc.svg?react";
+import SubjectGeochemistry from "./SubjectGeochemistry.svg?react";
+import SubjectGeomagnetism from "./SubjectGeomagnetism.svg?react";
+import SubjectGeomorphology from "./SubjectGeomorphology.svg?react";
+import SubjectGeophysic from "./SubjectGeophysic.svg?react";
+import SubjectGeothermics from "./SubjectGeothermics.svg?react";
+import SubjectHydrogeology from "./SubjectHydrogeology.svg?react";
+import SubjectLgne from "./SubjectLgne.svg?react";
+import SubjectMarine from "./SubjectMarine.svg?react";
+import SubjectMath from "./SubjectMath.svg?react";
+import SubjectMathematical from "./SubjectMathematical.svg?react";
+import SubjectMeta from "./SubjectMeta.svg?react";
+import SubjectMin from "./SubjectMin.svg?react";
+import SubjectNaoacc from "./SubjectNaoacc.svg?react";
+import SubjectPal from "./SubjectPal.svg?react";
+import SubjectPaleoclimate from "./SubjectPaleoclimate.svg?react";
+import SubjectPaleogeography from "./SubjectPaleogeography.svg?react";
+import SubjectPetroleum from "./SubjectPetroleum.svg?react";
+import SubjectPhotogrammetry from "./SubjectPhotogrammetry.svg?react";
+import SubjectPlanetaryGeology from "./SubjectPlanetaryGeology.svg?react";
+import SubjectRemote from "./SubjectRemote.svg?react";
+import SubjectSedimentology from "./SubjectSedimentology.svg?react";
+import SubjectStru from "./SubjectStru.svg?react";
+import SubjectTect from "./SubjectTect.svg?react";
 import SurfaceAreaMeasure from "./SurfaceAreaMeasure.svg?react";
 import SurfaceDistanceMeasure from "./SurfaceDistanceMeasure.svg?react";
 import Swap from "./Swap.svg?react";
@@ -27,13 +57,40 @@ import AddBtn from "./addbtn.svg?react";
 import BallIcon from "./ballIcon.svg?react";
 import DrawBtn from "./drawbtn.svg?react";
 import Expand from "./expand.svg?react";
-import Geo from "./geo.svg?react";
 import IconMode from "./iconMode.svg?react";
 import ListModeIcon from "./listMode.svg?react";
 import Logo from "./logo.svg?react";
 
 export default {
-  Geo,
+  SubjectPlanetaryGeology,
+  SubjectPhotogrammetry,
+  SubjectApplied,
+  SubjectRemote,
+  SubjectMarine,
+  SubjectNaoacc,
+  SubjectEngineer,
+  SubjectGeothermics,
+  SubjectHydrogeology,
+  SubjectDrilling,
+  SubjectMathematical,
+  Geology,
+  ProfileBtn,
+  RightBtn,
+  SubjectPal,
+  SubjectMin,
+  SubjectLgne,
+  SubjectMeta,
+  SubjectEcon,
+  SubjectStru,
+  SubjectTect,
+  SubjectGeoc,
+  SubjectMath,
+  SubjectGeochemistry,
+  SubjectGeoMap,
+  SubjectGeomagnetism,
+  SubjectGeophysic,
+  SubjectGeomorphology,
+  SubjectPetroleum,
   Logo,
   IconMode,
   BallIcon,
@@ -43,10 +100,9 @@ export default {
   ListModeIcon,
   AreaMeasure,
   DistanceMeasure,
-  SubjectIcon1,
-  SubjectIcon2,
-  SubjectIcon3,
-  SubjectIcon4,
+  SubjectPaleogeography,
+  SubjectPaleoclimate,
+  SubjectSedimentology,
   Measure,
   SurfaceAreaMeasure,
   SurfaceDistanceMeasure,
@@ -58,7 +114,8 @@ export default {
   App,
   Analysis,
   Layer,
-  LayerSplit,
+  LayerManager2,
+  BaseMap,
   LineChart,
   Tool,
   Drag,
@@ -66,4 +123,5 @@ export default {
   Close,
   Earth,
   DoubleEarth,
+  LayerCompare,
 };

@@ -1,37 +1,31 @@
 import useUrlState from "@ahooksjs/use-url-state";
 import { InputNumber, Select, Spin, Toast } from "@douyinfe/semi-ui";
-import { useAtom } from "jotai";
 import { useEffect, useMemo, useState } from "react";
 
-import { earth } from "@/globals/earth";
-import { viewerAtom } from "@/globals/viewer";
 import { useDataSet } from "@/hooks/use-dataset";
 import { getTifValueByPos } from "@/services/tiff";
-import { CartesiantoLonlat } from "@/utils/map";
 
 import SeriesCharts from "./SeriesChart";
 
-import type { Subscriber } from "@/utils/EarthPlugins/recommend-plugins";
-
 const TimeSeries = () => {
-  const [viewer] = useAtom(viewerAtom);
   const { dataSet } = useDataSet();
   const [data, setData] = useState<number[][]>([]);
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const [loading, setLoading] = useState(false);
-  const visible = queryParams.lineChart === "true";
 
   const NumPos = useMemo(
     () =>
       queryParams.lon && queryParams.lat
         ? [+queryParams.lon, +queryParams.lat]
         : undefined,
-    [queryParams],
+    [queryParams.lon, queryParams.lat],
   );
 
   const selectedDataSet = useMemo(() => {
     return dataSet.find((e) => e.id === queryParams.dataset);
   }, [dataSet, queryParams.dataset]);
+
+  const [newTitle, setNewTitle] = useState("");
 
   useEffect(() => {
     if (!NumPos || !selectedDataSet) return;
@@ -47,7 +41,7 @@ const TimeSeries = () => {
       })
         .then((values) => {
           const result = layers.map((item, index) => [
-            item.geologicAge,
+            item.geologicAge ?? 0,
             +values[index].toFixed(2),
           ]);
           setData(result);
@@ -59,27 +53,13 @@ const TimeSeries = () => {
     } else {
       Toast.warning("请选择有效的tiff数据集");
     }
+
+    const text = `${selectedDataSet?.name}时间序列图`;
+    const textArr = text.split("");
+    textArr.splice(36, 0, " \n");
+    const newtext = textArr.join("");
+    setNewTitle(text.length > 36 ? newtext : text);
   }, [selectedDataSet, NumPos]);
-
-  useEffect(() => {
-    if (!viewer) return;
-
-    const func = (move: Subscriber.EventArgs) => {
-      const val = CartesiantoLonlat(move.position, viewer);
-      if (val) {
-        setQueryParams({
-          lon: +val[0].toFixed(6),
-          lat: +val[1].toFixed(6),
-        });
-      }
-    };
-
-    earth?.on("LEFT_CLICK", func);
-
-    return () => {
-      earth?.off("LEFT_CLICK", func);
-    };
-  }, [viewer]);
 
   return (
     <div className="semi-always-dark">
@@ -140,7 +120,7 @@ const TimeSeries = () => {
           <SeriesCharts
             data={data}
             title={{
-              text: `${selectedDataSet?.name}时间序列图`,
+              text: newTitle,
               subtext: `经纬度：${NumPos[0]}, ${NumPos[1]}`,
               left: "center",
               textStyle: {

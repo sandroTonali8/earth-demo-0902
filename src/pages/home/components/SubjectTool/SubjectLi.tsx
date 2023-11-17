@@ -13,18 +13,22 @@ const SubjectLi = ({ data, liClick, currentSubject }: LiProps) => {
 
   return (
     <div
+      title={data.name}
       className={cn(
-        "rounded-md  flex transition-all duration-300 justify-between cursor-pointer items-center px-2 text-white h-8 w-full my-1 bg-white/[.15] ",
+        "rounded-md  flex transition-all justify-between cursor-pointer items-center px-2 text-white h-8 w-full my-1 bg-white/[.15] ",
         data.number === 0 && "cursor-not-allowed  bg-white/[.04]",
         data.number !== 0 &&
           data.name !== currentSubject &&
-          "hover:bg-[#f05a287f]",
-        data.name === currentSubject && "bg-[#F05A28]",
+          "hover:bg-primary/80",
+        data.name === currentSubject && "bg-primary",
       )}
       onClick={clickLi}
     >
       <div className={cn("flex items-center gap-1")}>
-        {data.icon({ style: { opacity: `${data.number === 0 ? 0.4 : 1}` } })}
+        {data.icon({
+          style: { opacity: `${data.number === 0 ? 0.4 : 1}` },
+          className: "w-5 h-5",
+        })}
         <div
           className={cn(
             "truncate w-[120px] text-sm",
