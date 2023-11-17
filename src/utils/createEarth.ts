@@ -29,6 +29,7 @@ export function createEarth(
 
   // @ts-ignore
   earth.viewer._cesiumWidget._creditContainer.style.display = "none";
+  earth.viewer.postProcessStages.fxaa.enabled = true;
 
   return earth;
 }
