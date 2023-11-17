@@ -3,6 +3,7 @@ import { Button } from "@douyinfe/semi-ui";
 import { useState } from "react";
 
 import useT from "@/hooks/use-t";
+import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
@@ -11,55 +12,24 @@ export default function Legend() {
 
   const arr1 = [
     {
-      name: "平原",
+      name: "plain",
       color: "#009F00",
     },
     {
-      name: "丘陵",
+      name: "hills",
       color: "#F1F274",
     },
     {
-      name: "小起伏山地",
+      name: "Small undulating mountains",
       color: "#9F3421",
     },
     {
-      name: "大起伏山地",
+      name: "Great undulating mountains",
       color: "#670011",
     },
     {
-      name: "极大起伏山地",
+      name: "Extremely undulating mountainous areas",
       color: "#FFF",
-    },
-    {
-      name: "丘陵",
-      color: "#F1F274",
-    },
-  ];
-
-  const arr2 = [
-    {
-      name: "平原",
-      color: "#009F00",
-    },
-    {
-      name: "丘陵",
-      color: "#F1F274",
-    },
-    {
-      name: "小起伏山地",
-      color: "#9F3421",
-    },
-    {
-      name: "大起伏山地",
-      color: "#670011",
-    },
-    {
-      name: "极大起伏山地",
-      color: "#FFF",
-    },
-    {
-      name: "丘陵",
-      color: "#F1F274",
     },
   ];
 
@@ -146,9 +116,11 @@ export default function Legend() {
           </div>
         )}
         <div className="flex flex-wrap">
-          {arr1.concat(isOpen ? arr2 : []).map((item, i) => (
+          {arr1.map((item, i) => (
             <div className="flex items-center mr-2.5 mb-2.5">
-              <span className={`block w-2.5 h-0.5 bg-[#009F00] mr-1`}></span>
+              <span
+                className={cn("block w-2.5 h-0.5  mr-1", `bg-[${item.color}]`)}
+              ></span>
               <label className="text-[#BFC3C4] text-xs">{item.name}</label>
             </div>
           ))}

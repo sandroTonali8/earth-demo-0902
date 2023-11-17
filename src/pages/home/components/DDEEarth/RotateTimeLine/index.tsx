@@ -1,7 +1,9 @@
-import { InputNumber, Switch } from "@douyinfe/semi-ui";
+import { InputNumber, Select, Switch } from "@douyinfe/semi-ui";
 import React, { InputHTMLAttributes, useEffect, useRef, useState } from "react";
 
 import Icons from "@/components/Icons";
+
+import style from "./index.module.scss";
 
 import TimeSlider from "./TimeSlider";
 
@@ -18,40 +20,64 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
   const [speed, setSpeed] = useState(1);
   const maInput = useRef<HTMLInputElement>(null);
   const speedSelect = useRef<HTMLSelectElement>(null);
+
+  const speedOpts = [
+    {
+      value: "0.25",
+      label: "0.25x",
+    },
+    {
+      value: "0.5",
+      label: "0.5x",
+    },
+    {
+      value: "1",
+      label: "1x",
+    },
+    {
+      value: "2",
+      label: "2x",
+    },
+    {
+      value: "4",
+      label: "4x",
+    },
+  ];
+
   return (
-    <div className="bg-gradient-to-t from-[#142428]/80 to-[#142428]/0 absolute w-[100%] h-[80px] bottom-0 flex justify-center items-center">
+    <div className="bg-gradient-to-t from-[#142428]/80 to-[#142428]/0 absolute w-[calc(100%-222px)] h-[80px] bottom-0 flex justify-center items-center">
       <div className="absolute top-[-30px] left-[20px] h-[40px] w-[300px] rounded-[15px] flex justify-around items-center">
         <div className="bg-[#142428]/80 w-[80px] h-[30px] rounded-[15px] flex justify-center items-center">
-          <select
-            className="appearance-none w-[35px] h-[20px] rounded-[10px] text-center font-[400] text-[13px] focus:outline-none"
-            ref={speedSelect}
-            onChange={() =>
-              setSpeed(
-                Number(
-                  speedSelect.current !== null ? speedSelect.current.value : 1,
-                ),
-              )
-            }
-          >
-            <option value="0.25">0.25x</option>
-            <option value="0.5">0.5x</option>
-            <option value="1" selected>
-              1x
-            </option>
-            <option value="2">2x</option>
-            <option value="4">4x</option>
-          </select>
+          <Select
+            defaultValue={"1"}
+            className={style.mySelect}
+            style={{
+              width: 45,
+              height: 20,
+              background: "#FFF",
+              color: "#fff",
+              overflow: "hidden",
+            }}
+            optionList={speedOpts}
+          ></Select>
+
           <Icons.SpeedSelect className="w-[30px]" />
         </div>
         <div className="bg-[#142428]/80 w-[100px] h-[30px] rounded-[15px] flex justify-center items-center">
-          <input
+          <InputNumber
             id="ma-input"
-            type="number"
             placeholder="Ma"
-            min="0"
-            max="541"
+            innerButtons={true}
+            size="small"
+            min={0}
+            max={541}
+            style={{
+              width: 52,
+              height: 20,
+              borderRadius: 10,
+              overflow: "hidden",
+            }}
             ref={maInput}
-            className="appearance-none bg-white w-[40px] h-[20px] rounded-[10px] text-center font-[400] text-[13px] focus:outline-none"
             onChange={() => {
               if (maInput.current) {
                 if (Number(maInput.current.value) < 0)
@@ -61,7 +87,7 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
                 //setToValue((old) => (old = Number(maInput.current.value)));
               }
             }}
-          ></input>
+          />
           <div
             className="text-white/80 font-[400] text-[13px] text-center w-[43px] cursor-pointer hover:text-[#F05A28] duration-100"
             onClick={() => {

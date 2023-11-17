@@ -16,7 +16,7 @@ const PerformanceCharts = () => {
           },
         },
         extraCssText:
-          "width:150px;height:auto;border: none;background-color:rgba(0,0,0,0.8);color:#fff;padding: 10px;display: flex; flex-direction: column;",
+          "height:auto;border: none;background-color:rgba(0,0,0,0.8);color:#fff;padding: 10px;display: flex; flex-direction: column;",
         triggerOn: "mousemove", // 仅在鼠标移动时触发 Tooltip
         formatter: function () {
           if ((window as any).currentBoxInfo)
@@ -38,7 +38,14 @@ const PerformanceCharts = () => {
       },
       yAxis: {
         type: "category",
-        data: ["水文地质", "重力", "地壳厚度", "岩浆岩", "沉积物", "岩性"],
+        data: [
+          "Hydrogeololgy",
+          "Gravity",
+          "Crustal Thickness",
+          "Magmatic Rock",
+          "Sediment",
+          "Lithology",
+        ],
         axisLabel: {
           color: "white",
           formatter: function (value: string, index: number) {
