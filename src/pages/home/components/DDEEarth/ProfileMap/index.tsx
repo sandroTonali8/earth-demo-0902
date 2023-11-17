@@ -300,23 +300,23 @@ const ProfileMap = () => {
 
     return options;
   }, []);
-  const [hoverItem] = useAtom(hoverIngItem);
+  // const [hoverItem] = useAtom(hoverIngItem);
 
-  useEffect(() => {
-    const { dataIndex, seriesIndex } = hoverItem;
-    const echarts = disCountRef.current.getEchartsInstance();
-    if (dataIndex && seriesIndex) {
-      echarts.dispatchAction({
-        type: "showTip",
-        seriesIndex: 0,
-        dataIndex: 9,
-      });
-    } else {
-      echarts.dispatchAction({
-        type: "hideTip",
-      });
-    }
-  }, [hoverItem]);
+  // useEffect(() => {
+  //   const { dataIndex, seriesIndex } = hoverItem;
+  //   const echarts = disCountRef.current.getEchartsInstance();
+  //   if (dataIndex && seriesIndex) {
+  //     echarts.dispatchAction({
+  //       type: "showTip",
+  //       seriesIndex: 0,
+  //       dataIndex: 9,
+  //     });
+  //   } else {
+  //     echarts.dispatchAction({
+  //       type: "hideTip",
+  //     });
+  //   }
+  // }, [hoverItem]);
 
   return (
     <div

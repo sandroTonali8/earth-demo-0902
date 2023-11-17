@@ -1,14 +1,9 @@
 import * as echarts from "echarts";
 import ReactECharts from "echarts-for-react";
-import { useAtom } from "jotai";
-
-import { hoverIngItem } from "@/globals/profile";
 
 import { colors, mockDataFun } from "./chore";
 
 const PerformanceCharts = () => {
-  const [{ dataIndex, seriesIndex }, setHoverIngItem] = useAtom(hoverIngItem);
-
   const ChartOptions = {
     tooltip: {
       trigger: "axis",
@@ -64,23 +59,9 @@ const PerformanceCharts = () => {
             value: info.data.effectValue,
             jIndex: info.data.jIndex,
           };
-          if (
-            info &&
-            dataIndex !== info.dataIndex &&
-            seriesIndex !== info.seriesIndex
-          ) {
-            setHoverIngItem({
-              dataIndex: info.dataIndex,
-              seriesIndex: info.seriesIndex,
-            });
-          }
         },
         mouseout: (info) => {
           window.currentBoxInfo = null;
-          setHoverIngItem({
-            dataIndex: null,
-            seriesIndex: null,
-          });
         },
       }}
     />

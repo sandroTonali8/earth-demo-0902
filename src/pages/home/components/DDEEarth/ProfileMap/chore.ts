@@ -286,3 +286,49 @@ export function mockDataFun() {
 
   return arr;
 }
+
+function initData() {
+  function getRandomValue(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  const array = [];
+
+  for (let i = 0; i < 100; i++) {
+    const obj = {
+      index: i,
+      lon: getRandomValue(-180, 180),
+      lat: getRandomValue(-90, 90),
+      altitude: getRandomValue(0, 1000),
+      geologicalAge: getRandomValue(0, 10),
+      landform: "Landform " + i,
+      lithology: "Lithology " + i,
+      sediment: getRandomValue(0, 100),
+      rock: getRandomValue(0, 100),
+      crustal: getRandomValue(0, 100),
+      gravity: getRandomValue(0, 100),
+      flow: getRandomValue(0, 100),
+    };
+
+    array.push(obj);
+  }
+  return array;
+}
+
+function generataData() {
+  const initList = initData();
+  return initList.map((item, index) => {
+    return {
+      name: `current-${i}`,
+      type: "bar",
+      stack: "total",
+      emphasis: {
+        // focus: "series",
+      },
+      // data: Object.keys(item).map((col => {
+
+      //   return
+      //  }))
+    };
+  });
+}
