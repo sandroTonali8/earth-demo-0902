@@ -1,227 +1,125 @@
-export const colors = [
-  "#A9A9A9",
-  "#006400",
-  "#BDB76B",
-  "#8B008B",
-  "#556B2F",
-  "#FF8C00",
-  "#9932CC",
-  "#8B0000",
-  "#E9967A",
-  "#8FBC8F",
-  "#483D8B",
-  "#2F4F4F",
-  "#00CED1",
-  "#9400D3",
-  "#FF1493",
-  "#00BFFF",
-  "#696969",
-  "#1E90FF",
-  "#B22222",
-  "#FFFAF0",
-  "#228B22",
-  "#FF00FF",
-  "#DCDCDC",
-  "#F8F8FF",
-  "#FFD700",
-  "#DAA520",
-  "#808080",
-  "#008000",
-  "#ADFF2F",
-  "#F0FFF0",
-  "#FF69B4",
-  "#CD5C5C",
-  "#4B0082",
-  "#FFFFF0",
-  "#F0E68C",
-  "#E6E6FA",
-  "#FFF0F5",
-  "#7CFC00",
-  "#FFFACD",
-  "#ADD8E6",
-  "#F08080",
-  "#E0FFFF",
-  "#FAFAD2",
-  "#D3D3D3",
-  "#90EE90",
-  "#FFB6C1",
-  "#FFA07A",
-  "#20B2AA",
-  "#87CEFA",
-  "#778899",
-  "#B0C4DE",
-  "#FFFFE0",
-  "#00FF00",
-  "#32CD32",
-  "#FAF0E6",
-  "#FF00FF",
-  "#800000",
-  "#66CDAA",
-  "#0000CD",
-  "#BA55D3",
-  "#9370DB",
-  "#3CB371",
-  "#7B68EE",
-  "#00FA9A",
-  "#48D1CC",
-  "#C71585",
-  "#191970",
-  "#F5FFFA",
-  "#FFE4E1",
-  "#FFE4B5",
-  "#FFDEAD",
-  "#000080",
-  "#FDF5E6",
-  "#808000",
-  "#6B8E23",
-  "#FFA500",
-  "#FF4500",
-  "#DA70D6",
-  "#EEE8AA",
-  "#98FB98",
-  "#AFEEEE",
-  "#DB7093",
-  "#FFEFD5",
-  "#FFDAB9",
-  "#CD853F",
-  "#FFC0CB",
-  "#DDA0DD",
-  "#B0E0E6",
-  "#800080",
-  "#FF0000",
-  "#BC8F8F",
-  "#4169E1",
-  "#8B4513",
-  "#FA8072",
-  "#F4A460",
-  "#2E8B57",
-  "#FFF5EE",
-  "#A0522D",
-  "#C0C0C0",
-  "#87CEEB",
-  "#6A5ACD",
-  "#708090",
-  "#FFFAFA",
-  "#00FF7F",
-  "#4682B4",
-  "#D2B48C",
-  "#008080",
-  "#D8BFD8",
-  "#FF6347",
-  "#40E0D0",
-  "#EE82EE",
-  "#F5DEB3",
-  "#FFFFFF",
-  "#F5F5F5",
-  "#FFFF00",
-  "#9ACD32",
-];
+import * as d3 from "d3";
 
-function generateColorShades(baseColor) {
-  // 将传入的颜色值转换为 RGB 格式
-  const rgbBaseColor = hexToRgb(baseColor);
-
-  // 逐步减少亮度值以生成更深的颜色
-  const step = Math.floor(255 / 50);
-
-  const colorShades = [];
-  for (let i = 0; i < 50; i++) {
-    // 计算新的亮度值
-    const newLightness = rgbBaseColor.r - step * i;
-
-    // 将新的亮度值应用于 RGB 值
-    const newRgbColor = {
-      r: newLightness,
-      g: newLightness,
-      b: newLightness,
-    };
-
-    // 将 RGB 颜色转换为十六进制格式
-    const newHexColor = rgbToHex(newRgbColor);
-
-    // 将生成的颜色添加到结果数组中
-    colorShades.push(newHexColor);
+export function initData() {
+  function getRandomValue(min: number, max: number) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
   }
 
-  return colorShades;
+  const array = [];
+  function getRandomLetter() {
+    const alphabet = "abcdefghijklmnopqrstuvwxyz";
+    const randomIndex = Math.floor(Math.random() * alphabet.length);
+    return alphabet[randomIndex];
+  }
+  for (let i = 0; i < 100; i++) {
+    const obj = {
+      lon: getRandomValue(10, 20),
+      lat: getRandomValue(10, 20),
+      altitude: getRandomValue(10, 20),
+      geologicalAge: getRandomValue(10, 20),
+      landform: getRandomValue(10, 20) + "m",
+      lithology: getRandomLetter() + "-rock",
+    };
+
+    array.push(obj);
+  }
+  return array;
 }
 
-// 辅助函数：将十六进制颜色转换为 RGB 格式
-function hexToRgb(hexColor) {
-  const hex = hexColor.replace("#", "");
-  const bigint = parseInt(hex, 16);
-  const r = (bigint >> 16) & 255;
-  const g = (bigint >> 8) & 255;
-  const b = bigint & 255;
-  return { r, g, b };
+function renderSegCount(list: any[]) {
+  const result: any = {};
+
+  Object.keys(list[0]).forEach((element) => {
+    const uniqueLonSet = new Set();
+    for (const obj of list) {
+      uniqueLonSet.add(obj[element]);
+    }
+    result[element] = uniqueLonSet.size;
+  });
+  return result;
 }
 
-// 辅助函数：将 RGB 颜色转换为十六进制格式
-function rgbToHex(rgbColor) {
-  const { r, g, b } = rgbColor;
-  const hexR = r.toString(16).padStart(2, "0");
-  const hexG = g.toString(16).padStart(2, "0");
-  const hexB = b.toString(16).padStart(2, "0");
-  return `#${hexR}${hexG}${hexB}`;
+interface BandItemType {
+  lon: number;
+  lat: number;
+  altitude: number;
+  geologicalAge: number;
+  landform: string;
+  lithology: string;
 }
 
-// 示例使用
-const baseColor = "#FFFFFF"; // 白色
-const shades = generateColorShades(baseColor);
-console.log(shades);
+type BandColType =
+  | "lon"
+  | "lat"
+  | "altitude"
+  | "geologicalAge"
+  | "landform"
+  | "lithology";
 
-const newColors = [
-  0,
-  generateColorShades("red"),
-  generateColorShades("#FFCC22"),
-  generateColorShades("#99FF33"),
-  generateColorShades("#33FFFF"),
-  generateColorShades("#5599FF"),
-  generateColorShades("#E93EFF"),
-];
+export function generataData(initList: BandItemType[]) {
+  const colorsss: any = {
+    // lon: ["#CB272D", "#FDCDC5"],
+    // lat: ["#42004D", "#FFE8FB"],
+    // altitude: ["#3C108F", "#F5E8FF"],
+    // geologicalAge: ["#063078", "#E8F7FF"],
+    // landform: ["#03616C", "#E8FFEA"],
+    // lithology: ["#5F940A", "#E8FFEA"],
+    lon: ["FireBrick", "#FDCDC5"],
+    lat: ["Indigo", "#FFE8FB"],
+    altitude: ["BlueViolet", "#F5E8FF"],
+    geologicalAge: ["DodgerBlue", "#E8F7FF"],
+    landform: ["DarkCyan", "#E8FFEA"],
+    lithology: ["DarkGreen", "#E8FFEA"],
+  };
 
-export function mockDataFun() {
-  const arr: any[] = [];
-  let colorIndex = 0;
-  for (let i = 1; i <= 50; i++) {
-    arr.push({
-      name: `current-${i}`,
+  const currentSegIndex: any = {};
+  Object.keys(initList[0]).forEach((item) => {
+    currentSegIndex[item] = 0;
+  });
+
+  const segCount = renderSegCount(initList);
+
+  const newArr: {
+    name: string;
+    type: string;
+    stack: string;
+    emphasis: {};
+    data: { value: number; itemStyle: { color: string }; effectValue: any }[];
+  }[] = [];
+
+  initList.forEach((item, index) => {
+    newArr.push({
+      name: `current-${index}`,
       type: "bar",
       stack: "total",
       emphasis: {
         // focus: "series",
       },
-      data: [1, 2, 3, 4, 5, 6].map((item) => {
-        const effectValue = Math.floor(Math.random() * 20);
+      data: Object.keys(item).map((col, jIndex) => {
         let color = "";
-        if (i > 1) {
-          const beforeRow = arr.findIndex(
-            (row) =>
-              row.data.findIndex((col) => col.effectValue === effectValue) > -1,
-          );
-          if (beforeRow > -1) {
-            color = arr[beforeRow].data.find(
-              (col) => col.effectValue === effectValue,
-            ).itemStyle.color;
-          } else {
-            color = colors[colorIndex];
-            colorIndex++;
-          }
+        const haveSameIndex = newArr.findIndex(
+          (before) =>
+            before.data[jIndex].effectValue ===
+            initList[index][col as BandColType],
+        );
+        if (haveSameIndex > -1) {
+          color = newArr[haveSameIndex].data[jIndex].itemStyle?.color;
         } else {
-          color = colors[colorIndex];
-          colorIndex++;
+          color = d3.interpolate(
+            colorsss[col][0],
+            colorsss[col][1],
+          )(currentSegIndex[col] / segCount[col]);
+          currentSegIndex[col] += 1;
         }
 
         return {
           value: 2,
+          colorValue: color,
           itemStyle: { color },
-          years: i,
-          effectValue,
+          effectValue: initList[index][col as BandColType],
         };
       }),
     });
-  }
-  // console.log('arr', arr);  i不同 j相同 的项中  effectValue值相同的->color设为相同
-
-  return arr;
+  });
+  return newArr;
 }

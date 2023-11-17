@@ -1,7 +1,9 @@
 import useUrlState from "@ahooksjs/use-url-state";
 import { Collapse, Spin } from "@douyinfe/semi-ui";
+import { usePrevious } from "ahooks";
 import { Cartographic, ImageryLayer } from "cesium";
 import { useAtom } from "jotai";
+import { isEqual } from "lodash";
 import { useEffect, useMemo, useState } from "react";
 
 import { DragablePanel } from "@/components/DragablePanel";
@@ -45,33 +47,27 @@ export default function LayerGetFeaturesInfo({
   const [activeKey, setActiveKey] = useState<string | string[]>();
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [imageLayerIds, setImageLayerIds] = useState<string[]>([]);
 
-  const Providers = useMemo(() => {
-    setFeaturesInfo([]);
-    setVisible(false);
-    setLoading(false);
-    setActiveKey(undefined);
-    const result: {
-      layer: Layer.layerManageItem;
-      imageryProvider: ImageryProvider;
-    }[] = [];
+  useEffect(() => {
+    const result: string[] = [];
     layers.map((layer) => {
       if (
         layer.show &&
         layer.layerObj.instance instanceof ImageryLayer &&
         ["wms", "wmts", "arcgis", "tiff"].indexOf(layer.layer.method) !== -1
       ) {
-        result.push({
-          layer,
-          imageryProvider: layer.layerObj.instance.imageryProvider,
-        });
+        result.push(layer.id);
       }
     });
-    return result;
+    if (!isEqual(imageLayerIds, result)) {
+      setImageLayerIds(result);
+    }
   }, [layers]);
 
   useEffect(() => {
-    if (!pos || !viewer || Providers.length === 0) {
+    const ImageLayer = layers.filter((item) => imageLayerIds.includes(item.id));
+    if (!pos || !viewer || ImageLayer.length === 0) {
       setFeaturesInfo([]);
       setVisible(false);
       return;
@@ -79,8 +75,8 @@ export default function LayerGetFeaturesInfo({
     setLoading(true);
     const level = getLevel(viewer);
     const cartographic = Cartographic.fromDegrees(pos[0], pos[1]);
-    const promise = Providers.map(async (item) => {
-      const provider = item.imageryProvider;
+    const promise = ImageLayer.map(async (item) => {
+      const provider = item.layerObj.instance.imageryProvider;
       const xy = provider.tilingScheme.positionToTileXY(cartographic, level);
       const res = await provider.pickFeatures(
         xy.x,
@@ -90,7 +86,7 @@ export default function LayerGetFeaturesInfo({
         cartographic.latitude,
       );
       return {
-        layer: item.layer,
+        layer: item,
         res,
       };
     });
@@ -111,7 +107,7 @@ export default function LayerGetFeaturesInfo({
         setActiveKey(info?.[0]?.layer.id);
       setLoading(false);
     });
-  }, [pos, Providers]);
+  }, [pos, imageLayerIds]);
 
   useEffect(() => {
     clearHeighLightGeo();

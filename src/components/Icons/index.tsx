@@ -5,10 +5,14 @@ import BaseMap from "./BaseMap.svg?react";
 import Close from "./Close.svg?react";
 import DistanceMeasure from "./DistanceMeasure.svg?react";
 import DoubleEarth from "./DoubleEarth.svg?react";
+import Download from "./Download.svg?react";
 import Drag from "./Drag.svg?react";
+import DrawLine from "./DrawLine.svg?react";
 import Earth from "./Earth.svg?react";
+import EarthRotate from "./EarthRotate.svg?react";
 import Geology from "./Geology.svg?react";
 import Globe from "./Globe.svg?react";
+import Language from "./Language.svg?react";
 import Layer from "./Layer.svg?react";
 import LayerCompare from "./LayerCompare.svg?react";
 import LayerManager2 from "./LayerManager2.svg?react";
@@ -19,6 +23,7 @@ import ProfileBtn from "./ProfileBtn.svg?react";
 import RightBtn from "./RightBtn.svg?react";
 import Search from "./Search.svg?react";
 import Setting from "./Setting.svg?react";
+import SpeedSelect from "./SpeedSelect.svg?react";
 import SubjectApplied from "./SubjectApplied.svg?react";
 import SubjectDrilling from "./SubjectDrilling.svg?react";
 import SubjectEcon from "./SubjectEcon.svg?react";
@@ -117,6 +122,7 @@ export default {
   LayerManager2,
   BaseMap,
   LineChart,
+  SpeedSelect,
   Tool,
   Drag,
   Swap,
@@ -124,4 +130,8 @@ export default {
   Earth,
   DoubleEarth,
   LayerCompare,
+  DrawLine,
+  Download,
+  EarthRotate,
+  Language,
 };

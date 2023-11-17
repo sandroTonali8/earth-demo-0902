@@ -4,7 +4,11 @@
   },
   "header": {
     "gohome": "Go home",
-    "login": "Login"
+    "login": "Login",
+    "language": "Switch language",
+    "graticule": "Switch graticlue",
+    "doubleEarth": "Switch double earth mode",
+    "setting": "Setting"
   },
   "theme": {
     "light": "Light",
@@ -72,7 +76,10 @@
       "lineChart": "Time series analysis",
       "layerSplit": "Layer split",
       "deepTimeGeo": "Deep time geology",
-      "ProfileMap": "Profile Map"
+      "ProfileMap": "Profile Map",
+      "DrawLine": "Draw Tangents",
+      "rotation": "Spin the Earth",
+      "stopRotation": "Stop Rotation"
     },
     "deepTimeGeo": {
       "dataTypes": "Data Types"
@@ -202,6 +209,25 @@
     },
     "spatialQuery": {
       "noData": "No data is available here - try another location."
+    },
+    "ProfileMap": {
+      "terrain": "Terrain",
+      "landforms": "Landforms",
+      "lithology": "Lithology",
+      "years": "years",
+      "sediment": "Sediment",
+      "magmaticRock": "Magmatic Rock",
+      "crustalThickness": "Crustal Thickness",
+      "gravity": "Gravity",
+      "hydrogeololgy": "Hydrogeololgy",
+      "altitude": "Altitude",
+      "Meters": "M",
+      "Geoinfomation": "Geoinfomation ",
+      "legend": "legend",
+      "All": "All",
+      "retract": "Retract",
+      "geologicmMap": "Geologicm Map",
+      "DownloadGraph": "Download Graph"
     }
   }
 }

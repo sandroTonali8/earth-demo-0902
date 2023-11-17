@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import ScalablePanel from "@/components/ScalablePanel";
 import TopGeotime from "@/components/TopGeotime";
 import { subjectAtom } from "@/globals/subject";
-import { useDataSet } from "@/hooks/use-dataset";
-import { useLayer } from "@/hooks/use-layer";
 
 import DDEEarth from "./components/DDEEarth";
 import LineChart from "./components/LineChart";
@@ -19,10 +17,8 @@ export default function Home() {
   };
 
   const [{ name: subName }] = useAtom(subjectAtom);
-  const [subject, setSubject] = useState(subName);
 
   useEffect(() => {
-    setSubject(subName);
     if (subName) {
       setControlSwitch("on");
       setTimeout(() => {
@@ -39,15 +35,12 @@ export default function Home() {
   return (
     <div className="w-screen h-screen overflow-hidden flex flex-col">
       <ScalablePanel
-        expandedStyle={{ height: 134 }}
         unExpandedStyle={{ height: 0 }}
         position={"top"}
         changeExpanded={changeTopExpanded}
         defaultOpen={true}
       >
-        <div onClick={() => onClickOther()} className="w-full h-full 6666">
-          <TopGeotime />
-        </div>
+        <TopGeotime />
       </ScalablePanel>
       <div
         className="flex-1 overflow-hidden relative"

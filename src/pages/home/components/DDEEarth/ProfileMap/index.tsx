@@ -1,13 +1,19 @@
+import { Button } from "@douyinfe/semi-ui";
 import { fail } from "assert";
 import * as echarts from "echarts";
 import ReactECharts from "echarts-for-react";
-import { useEffect, useMemo, useState } from "react";
+import EChartsReact from "echarts-for-react";
+import { useAtom } from "jotai";
+import { LegacyRef, useEffect, useMemo, useRef, useState } from "react";
 
+import IconsAll from "@/components/Icons";
+import { hoverIngItem } from "@/globals/profile";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
+import LineEarth from "./LineEarth";
 import PerformanceCharts from "./PerformanceCharts";
 import Cards from "./components/cards";
 import Legend from "./components/legend";
@@ -15,7 +21,10 @@ import lineData from "./config/lineData";
 import Icons from "./config/tooltipIcons";
 
 const ProfileMap = () => {
-  // const t = useT("map.deepTimeGeo");
+  const t = useT("map.ProfileMap");
+  const t2 = useT("map.menu");
+
+  // const disCountRef = useRef<any>(null);
 
   const ChartOptions = useMemo(() => {
     const timeSpan = [
@@ -75,7 +84,7 @@ const ProfileMap = () => {
       `#BFDFB9`,
     ];
 
-    const markAreaCfg = [];
+    const markAreaCfg: { range: string[]; color: string }[] = [];
     let end = "";
     markColor.forEach((color, idx) => {
       const startTime = idx === 0 ? xData[idx] : end;
@@ -102,21 +111,21 @@ const ProfileMap = () => {
         // 设置浮层的 css 样式
         extraCssText:
           "width:180px;height:auto;border: none;background-color:rgba(0,0,0,0.8);color:#fff;padding: 10px;display: flex; flex-direction: column;",
-        formatter: function (params) {
+        formatter: function (params: any) {
           let str = "";
           const msgList = [
             {
-              name: "海拔",
-              val: params[0].data.value + "米",
+              name: t("altitude"),
+              val: params[0].data.value + t("Meters"),
               icon: Icons.Altitude,
             },
             {
-              name: "地貌",
+              name: t("landforms"),
               val: params[0].data.landforms,
               icon: Icons.Mountain,
             },
             {
-              name: "年代",
+              name: t("years"),
               val: params[0].data.years,
               icon: Icons.Time,
             },
@@ -142,36 +151,36 @@ const ProfileMap = () => {
         containLabel: true, // 将标签算作图表的一部分
       },
       xAxis: [
-        {
-          name: "山脉", // x轴名称
-          type: "category",
-          data: [
-            "",
-            "中起伏山地",
-            "",
-            "大起伏山地",
-            "中起伏山地",
-            "小起伏山地",
-            "丘陵",
-            "平原",
-          ],
-          boundaryGap: true,
-          axisLine: {
-            lineStyle: {
-              color: "#fff",
-            },
-          },
-          z: 1,
-          axisLabel: {
-            show: true,
-            inside: true,
-            margin: 12,
-            shadowColor: "rgba(255, 255, 255, 0.20)",
-          },
-          axisTick: {
-            show: false,
-          },
-        },
+        // {
+        //   name: "山脉", // x轴名称
+        //   type: "category",
+        //   data: [
+        //     "",
+        //     "中起伏山地",
+        //     "",
+        //     "大起伏山地",
+        //     "中起伏山地",
+        //     "小起伏山地",
+        //     "丘陵",
+        //     "平原",
+        //   ],
+        //   boundaryGap: true,
+        //   axisLine: {
+        //     lineStyle: {
+        //       color: "#fff",
+        //     },
+        //   },
+        //   z: 1,
+        //   axisLabel: {
+        //     show: true,
+        //     inside: true,
+        //     margin: 12,
+        //     shadowColor: "rgba(255, 255, 255, 0.20)",
+        //   },
+        //   axisTick: {
+        //     show: false,
+        //   },
+        // },
         {
           name: "时间段", // x轴名称
           type: "category",
@@ -192,7 +201,7 @@ const ProfileMap = () => {
         },
       ],
       yAxis: {
-        name: "海拔(米)",
+        name: t("altitude") + `(${t("Meters")})`,
         type: "value",
 
         minorTick: {
@@ -258,7 +267,7 @@ const ProfileMap = () => {
           symbolSize: 0,
           width: 6,
           data: lineData,
-          xAxisIndex: 1,
+          xAxisIndex: 0,
           lineStyle: {
             width: 4,
           },
@@ -292,26 +301,57 @@ const ProfileMap = () => {
 
     return options;
   }, []);
+  // const [hoverItem] = useAtom(hoverIngItem);
+
+  // useEffect(() => {
+  //   const { dataIndex, seriesIndex } = hoverItem;
+  //   const echarts = disCountRef.current.getEchartsInstance();
+  //   if (dataIndex && seriesIndex) {
+  //     echarts.dispatchAction({
+  //       type: "showTip",
+  //       seriesIndex: 0,
+  //       dataIndex: 9,
+  //     });
+  //   } else {
+  //     echarts.dispatchAction({
+  //       type: "hideTip",
+  //     });
+  //   }
+  // }, [hoverItem]);
 
   return (
     <div
-      className={cn(
-        "w-[1120px] min-h-[700px] rounded-md flex flex-col",
-        style.profileMap,
-      )}
+      className={cn("w-[1080px] rounded-md flex flex-col", style.profileMap)}
     >
-      <label className="text-base text-white">Geoinfomation Profile Tupu</label>
+      <Button
+        theme="solid"
+        className="downloadbtn !w-auto"
+        onClick={() => ""}
+        type="tertiary"
+        icon={<IconsAll.Download />}
+      >
+        {t("DownloadGraph")}
+      </Button>
+      <label className="text-4 text-white font-medium mb-2.5 mt-[-15px] pt-2 w-[200px]">
+        {t("Geoinfomation") + t2("ProfileMap")}
+      </label>
       <div className="w-full flex flex-row">
-        <div className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5">
+        <div className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5 relative pt-[52px]">
           <Legend />
-          <div className="w-full rounded">
+          <div className="w-[670px] rounded ml-5">
             <ReactECharts
               option={ChartOptions}
-              className=" mt-5 relative z-[1]"
+              // ref={disCountRef}
+              className=" mt-5 relative z-20"
               style={{
                 width: "100%",
-                height: 500,
+                height: 338,
               }}
+              // onEvents={{
+              //   click: (info) => {
+              //     console.log("info", info);
+              //   },
+              // }}
             />
           </div>
           <div className="">
@@ -319,8 +359,8 @@ const ProfileMap = () => {
           </div>
         </div>
         <div className="w-[330px] h-full flex flex-col">
-          <div className="w-full h-[300px] mb-2.5 rounded bg-white">
-            {/* 切片图 */}
+          <div className="w-full h-[300px] mb-2.5 rounded">
+            <LineEarth />
           </div>
           <div className="w-full h-[310px] rounded">
             <Cards />

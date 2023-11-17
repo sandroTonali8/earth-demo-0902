@@ -5,6 +5,7 @@ import { useAtom } from "jotai";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import Icons from "@/components/Icons";
+import Tooltip from "@/components/Tooltip";
 import { splitLayersAtom } from "@/globals/splitLayers";
 import { viewerAtom } from "@/globals/viewer";
 import { useLayer } from "@/hooks/use-layer";
@@ -191,15 +192,8 @@ export function LayerCompareBtn() {
   if (disable) return null;
 
   return (
-    <div
-      className={classNames(
-        "cesium-button",
-        "cesium-toolbar-button",
-        active && "!bg-primary",
-        disable && "disable",
-      )}
-      onClick={() => setSplitLayers(active ? [] : [imageryLayer[0]])}
-      title={
+    <Tooltip
+      content={
         disable
           ? t("noLayerCompare")
           : active
@@ -207,7 +201,17 @@ export function LayerCompareBtn() {
           : t("layerCompare")
       }
     >
-      <Icons.LayerCompare className="w-5 h-5 -rotate-90" />
-    </div>
+      <div
+        className={classNames(
+          "cesium-button",
+          "cesium-toolbar-button",
+          active && "!bg-primary",
+          disable && "disable",
+        )}
+        onClick={() => setSplitLayers(active ? [] : [imageryLayer[0]])}
+      >
+        <Icons.LayerCompare className="-rotate-90" />
+      </div>
+    </Tooltip>
   );
 }
