@@ -109,8 +109,8 @@ const ProfileMap = () => {
         trigger: "axis",
         // 设置浮层的 css 样式
         extraCssText:
-          "width:180px;height:auto;border: none;background-color:rgba(0,0,0,0.8);color:#fff;padding: 10px;display: flex; flex-direction: column; z-index: 1;",
-        formatter: function (params) {
+          "width:180px;height:auto;border: none;background-color:rgba(0,0,0,0.8);color:#fff;padding: 10px;display: flex; flex-direction: column; z-index: 150;",
+        formatter: function (params: any) {
           let str = "";
           const msgList = [
             {
