@@ -325,7 +325,7 @@ const ProfileMap = () => {
     >
       <Button
         theme="solid"
-        className="downloadbtn"
+        className="downloadbtn !w-auto"
         onClick={() => ""}
         type="tertiary"
         icon={<IconsAll.Download />}
