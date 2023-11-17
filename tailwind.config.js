@@ -1,7 +1,8 @@
 const { twinSemiPreset } = require("twin.semi");
+const { withAnimations } = require("animated-tailwindcss");
 
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+module.exports = withAnimations({
   darkMode: ["class"],
   content: [
     "./pages/**/*.{ts,tsx}",
@@ -86,4 +87,4 @@ module.exports = {
   },
   plugins: [require("tailwindcss-animate")],
   presets: [twinSemiPreset()],
-};
+});
