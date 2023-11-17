@@ -150,36 +150,36 @@ const ProfileMap = () => {
         containLabel: true, // 将标签算作图表的一部分
       },
       xAxis: [
-        {
-          name: "山脉", // x轴名称
-          type: "category",
-          data: [
-            "",
-            "中起伏山地",
-            "",
-            "大起伏山地",
-            "中起伏山地",
-            "小起伏山地",
-            "丘陵",
-            "平原",
-          ],
-          boundaryGap: true,
-          axisLine: {
-            lineStyle: {
-              color: "#fff",
-            },
-          },
-          z: 1,
-          axisLabel: {
-            show: true,
-            inside: true,
-            margin: 12,
-            shadowColor: "rgba(255, 255, 255, 0.20)",
-          },
-          axisTick: {
-            show: false,
-          },
-        },
+        // {
+        //   name: "山脉", // x轴名称
+        //   type: "category",
+        //   data: [
+        //     "",
+        //     "中起伏山地",
+        //     "",
+        //     "大起伏山地",
+        //     "中起伏山地",
+        //     "小起伏山地",
+        //     "丘陵",
+        //     "平原",
+        //   ],
+        //   boundaryGap: true,
+        //   axisLine: {
+        //     lineStyle: {
+        //       color: "#fff",
+        //     },
+        //   },
+        //   z: 1,
+        //   axisLabel: {
+        //     show: true,
+        //     inside: true,
+        //     margin: 12,
+        //     shadowColor: "rgba(255, 255, 255, 0.20)",
+        //   },
+        //   axisTick: {
+        //     show: false,
+        //   },
+        // },
         {
           name: "时间段", // x轴名称
           type: "category",
@@ -266,7 +266,7 @@ const ProfileMap = () => {
           symbolSize: 0,
           width: 6,
           data: lineData,
-          xAxisIndex: 1,
+          xAxisIndex: 0,
           lineStyle: {
             width: 4,
           },
@@ -309,7 +309,7 @@ const ProfileMap = () => {
       echarts.dispatchAction({
         type: "showTip",
         seriesIndex: 0,
-        dataIndex: 9,
+        dataIndex: 40,
       });
     } else {
       echarts.dispatchAction({
