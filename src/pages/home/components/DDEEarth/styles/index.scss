@@ -8,12 +8,18 @@
   .right-tools {
     .cesium-button {
       background-color: transparent;
+      font-size: 20px;
     }
     .cesium-button:hover {
       box-shadow: none;
       background: rgba($primary, 0.8);
     }
     .cesium-button:active {
+      color: #edffff;
+      fill: #edffff;
+      background: hsl(var(--primary));
+    }
+    .cesium-button .active {
       color: #edffff;
       fill: #edffff;
       background: hsl(var(--primary));

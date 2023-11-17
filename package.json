@@ -38,6 +38,7 @@
     "axios": "^1.6.1",
     "cesium": "1.108.0",
     "cesium-extends": "^1.8.5",
+    "cesium-graticule": "^0.3.3",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.0.0",
     "d3-scale-chromatic": "^3.0.0",

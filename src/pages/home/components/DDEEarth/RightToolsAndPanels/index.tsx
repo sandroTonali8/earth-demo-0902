@@ -95,7 +95,7 @@ export default function RightToolsAndPanels() {
       icon: <Icons.ProfileBtn className="text-lg" />,
       component: <ProfileMap />,
       extend: (
-        <div className="flex justify-center items-center w-full h-6 h-[40px] cursor-pointer text-[#fff]">
+        <div className="flex justify-center items-center w-full h-10 cursor-pointer text-white">
           <Icons.DrawLine className="text-lg" />
           <span className="text-[13px] ml-1.5 font-medium">
             {t("DrawLine")}

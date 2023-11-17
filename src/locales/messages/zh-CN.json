@@ -4,7 +4,11 @@
   },
   "header": {
     "gohome": "回到首页",
-    "login": "登录"
+    "login": "登录",
+    "language": "切换语言",
+    "graticule": "切换经纬网",
+    "doubleEarth": "切换双球模式",
+    "setting": "设置"
   },
   "theme": {
     "light": "亮色",
@@ -72,7 +76,9 @@
       "layerSplit": "卷帘分析",
       "deepTimeGeo": "深时地质",
       "ProfileMap": "剖面图谱",
-      "DrawLine": "绘制切线"
+      "DrawLine": "绘制切线",
+      "rotation": "旋转地球",
+      "stopRotation": "停止旋转"
     },
     "deepTimeGeo": {
       "dataTypes": "数据类型"

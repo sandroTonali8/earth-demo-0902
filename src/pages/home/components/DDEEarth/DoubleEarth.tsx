@@ -15,8 +15,8 @@ import {
   GeomorphologyLayers,
   PaleoclimateLayers,
 } from "@/services/mock/layers";
-import { Navigator } from "@/utils/EarthPlugins/Navigator";
 import SyncViewer from "@/utils/EarthPlugins/SyncViewer";
+import { Navigator } from "@/utils/EarthPlugins/plugin-navigator";
 import { createEarth } from "@/utils/createEarth";
 
 import type { PropsWithChildren } from "react";

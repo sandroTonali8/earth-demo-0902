@@ -2848,6 +2848,11 @@ cesium-extends@^1.8.5:
     "@cesium-extends/tooltip" "1.2.2"
     "@cesium-extends/zoom-control" "1.1.1"
 
+cesium-graticule@^0.3.3:
+  version "0.3.3"
+  resolved "https://registry.npmmirror.com/cesium-graticule/-/cesium-graticule-0.3.3.tgz#f9c252fbf2ff725acaad59c35782f965e90bf3a2"
+  integrity sha512-GnPS1b3humqPQoAQce7zCpEROn05wBrT2QXOMFN13x33ea8C1E02GHEHka5Vp8ZCW36siFsntovJ9rJlP0GT6Q==
+
 cesium@1.108.0:
   version "1.108.0"
   resolved "https://registry.npmmirror.com/cesium/-/cesium-1.108.0.tgz#a6b9301640c5c1c261cc116d4fad5a33a959ea1b"

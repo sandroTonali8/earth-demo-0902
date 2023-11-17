@@ -4,7 +4,7 @@ import { uniqueId } from "lodash";
 import { useEffect, useRef, useState } from "react";
 
 import useT from "@/hooks/use-t";
-import { getGeoTimeScaleByName } from "@/services/geoTime";
+import { getGeoTimeScale } from "@/services/geoTime";
 
 interface GeoTimeProps {
   setParams: (val: any) => void;
@@ -31,33 +31,29 @@ const GeoTime = ({
   const geotimeLine = useRef<GeoTimeScale>();
 
   const id = uniqueId();
-  const renderTimeline = async (version: "2020" | "2012", scale: boolean) => {
+  const renderTimeline = async (scale: boolean) => {
     const item = document.getElementById(id);
     if (!item) return;
     item.innerHTML = "";
-    const timeScale = await getGeoTimeScaleByName(
-      version === "2020" ? "GTS2020" : "GTS2012",
-    );
-    if (timeScale?.data) {
-      geotimeLine.current = new GeoTimeScale(item, timeScale.data, {
-        intervalSum: (d: { leaf: any; start: number; end: number }) =>
-          scale ? (d.leaf ? d.start - d.end : 0) : d.leaf ? 1 : 0,
-        onChange: (val: { data: { start: any; end: any } }) => {
-          formRef.current?.formApi?.setValues({
-            style: geoTimeType,
-            base: val.data.start,
-            top: val.data.end,
-          });
-        },
-        height: height || 250,
-        tickLength: 20,
-        neighborWidth: 80,
-      });
-    }
+    const timeScale = getGeoTimeScale();
+    geotimeLine.current = new GeoTimeScale(item, timeScale, {
+      intervalSum: (d) =>
+        scale ? (d.leaf ? d.start - d.end : 0) : d.leaf ? 1 : 0,
+      onChange: (val) => {
+        formRef.current?.formApi?.setValues({
+          style: geoTimeType,
+          base: val.data.start,
+          top: val.data.end,
+        });
+      },
+      height: height || 250,
+      tickLength: 20,
+      neighborWidth: 80,
+    });
   };
 
   useEffect(() => {
-    renderTimeline("2020", geoTimeType === "true");
+    renderTimeline(geoTimeType === "true");
   }, [geoTimeType]);
 
   const onSubmit = () => {
