@@ -5856,10 +5856,10 @@ thenify-all@^1.0.0:
   dependencies:
     any-promise "^1.0.0"
 
-tiff-imagery-provider@2.9.4:
-  version "2.9.4"
-  resolved "https://registry.npmmirror.com/tiff-imagery-provider/-/tiff-imagery-provider-2.9.4.tgz#80c7a21735d3a59bba139e500b37655d92d165b3"
-  integrity sha512-FCrMob9hUlr8ILVhlXy1wZyBLIF054gGMc5CMNM9xaWc/KjrDUpPs4pyrn6r3u/v/Nq/wVQcT1Ksx/YRmKAC5w==
+tiff-imagery-provider@^2.9.5:
+  version "2.9.5"
+  resolved "https://registry.npmjs.org/tiff-imagery-provider/-/tiff-imagery-provider-2.9.5.tgz#b04ba46adebc5b7d5893892a735e89e7bebeb7fe"
+  integrity sha512-iRD7ee2c2LqfGZHCrdJbukpzPRwO4Ip4G3lTqk3z0nXJFXeZGsEKGXZ5LyTlRMKajLmii1AFBWwduGAIHkNo+w==
   dependencies:
     geotiff "^2.0.7"
 
