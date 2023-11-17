@@ -92,6 +92,9 @@ const AtomLi = ({
         const { code, data: detailData } = setDetail.data;
 
         if (code === 200) {
+          if (!detailData.childrenTotal) {
+            return;
+          }
           const ids = detailData.children.map((item) => getAtomDetail(item.id));
           const idsData = await Promise.all(ids).then((resList: any[]) => {
             const setData = {
