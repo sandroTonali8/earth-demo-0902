@@ -419,7 +419,7 @@ export const LangSwitcher: React.FC<LangSwitcherProps> = (props) => {
         role={"button"}
         tabIndex={0}
       >
-        {icon ? icon : <Icons.Globe className="h-5 w-5" />}
+        {icon ? icon : <Icons.Language className="h-5 w-5" />}
       </div>
     </Dropdown>
   );

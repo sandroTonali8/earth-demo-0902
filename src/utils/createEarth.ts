@@ -1,11 +1,5 @@
-import {
-  GeographicTilingScheme,
-  ImageryLayer,
-  UrlTemplateImageryProvider,
-} from "cesium";
-
-import { Navigator } from "./EarthPlugins/Navigator";
 import { GeoJsonLayerLoader } from "./EarthPlugins/plugin-geojson-loader";
+import { Graticule } from "./EarthPlugins/plugin-graticule";
 import { TIFFLayerLoader } from "./EarthPlugins/plugin-tiff-loader";
 import {
   LayerLoaders,

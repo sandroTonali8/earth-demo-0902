@@ -4,7 +4,11 @@
   },
   "header": {
     "gohome": "Go home",
-    "login": "Login"
+    "login": "Login",
+    "language": "Switch language",
+    "graticule": "Switch graticlue",
+    "doubleEarth": "Switch double earth mode",
+    "setting": "Setting"
   },
   "theme": {
     "light": "Light",

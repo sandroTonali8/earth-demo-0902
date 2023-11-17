@@ -22,10 +22,11 @@ import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
 import { getGeoTimeLayer } from "@/services/geoTime";
-import { Navigator } from "@/utils/EarthPlugins/Navigator";
+import { Navigator } from "@/utils/EarthPlugins/plugin-navigator";
 import { createEarth } from "@/utils/createEarth";
 import { setViewPort } from "@/utils/map";
 
+import CesiumGraticule from "./CesiumGraticule";
 import DoubleEarth from "./DoubleEarth";
 import EarthRotation from "./EarthRotation";
 import EntityPickQuery from "./EntityPickQuery";
@@ -126,6 +127,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
             <LayerGetFeaturesInfo viewer={viewer} layers={allLayers} />
           )}
           {viewer && <EntityPickQuery />}
+          {viewer && <CesiumGraticule earth={earth} />}
           {showDoubleEarth && PaleoLayers.length > 0 && (
             <div className="absolute right-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow max-h-[10rem] overflow-auto">
               {PaleoLayers.map((layer) => {
@@ -149,6 +151,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
           {doubleViewer && (
             <SelectionIndicator viewer={doubleViewer} earth={doubleEarth} />
           )}
+          {doubleViewer && <CesiumGraticule earth={doubleEarth} />}
           {doubleViewer && (
             <LayerGetFeaturesInfo
               viewer={doubleViewer}

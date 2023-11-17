@@ -4,17 +4,21 @@ import { type ReactNode, useMemo } from "react";
 
 import Icons from "@/components/Icons";
 import { LangSwitcher } from "@/components/LangSwitcher";
+import Tooltip from "@/components/Tooltip";
+import useT from "@/hooks/use-t";
 
 export default function TopIcons() {
+  const t = useT("header");
   const [params, setParams] = useUrlState();
 
   const IconList = useMemo(() => {
     return [
       {
         key: "double",
+        title: t("doubleEarth"),
         icon: <Icons.DoubleEarth className="text-lg m-2" />,
         onClick: () => {
-          if (params["double"] == "false") {
+          if (params["double"] === "false") {
             setParams({
               double: undefined,
             });
@@ -27,16 +31,36 @@ export default function TopIcons() {
         active: params["double"] == undefined,
       },
       {
+        key: "graticule",
+        title: t("graticule"),
+        icon: <Icons.Globe className="text-lg m-2" />,
+        onClick: () => {
+          if (params["graticule"] === "true") {
+            setParams({
+              graticule: undefined,
+            });
+          } else {
+            setParams({
+              graticule: "true",
+            });
+          }
+        },
+        active: params["graticule"] === "true",
+      },
+      {
         key: "lang",
+        title: t("language"),
         icon: <LangSwitcher className="p-2" />,
       },
       {
         key: "setting",
+        title: t("setting"),
         icon: <Icons.Setting className="text-lg m-2" />,
       },
     ] as {
       key: string;
       icon: ReactNode;
+      title?: ReactNode;
       name?: string;
       onClick?: () => void;
       active?: boolean;
@@ -46,19 +70,21 @@ export default function TopIcons() {
   return (
     <div className="flex absolute top-2.5 right-5 z-10 gap-2.5">
       {IconList.map((item) => (
-        <div
-          key={item.key}
-          className={clsx(
-            "rounded-[20px] border-white/20 border-[0.5px] bg-component-background flex justify-center items-center cursor-pointer hover:bg-primary/80",
-            item.active && "!bg-primary",
-          )}
-          onClick={item.onClick}
-        >
-          {item.icon}
-          {!!item.name && (
-            <span className="text-sm text-white mr-2">{item.name}</span>
-          )}
-        </div>
+        <Tooltip content={item.title}>
+          <div
+            key={item.key}
+            className={clsx(
+              "rounded-[20px] border-white/20 border-[0.5px] bg-component-background text-white flex justify-center items-center cursor-pointer hover:bg-primary/80",
+              item.active && "!bg-primary",
+            )}
+            onClick={item.onClick}
+          >
+            {item.icon}
+            {!!item.name && (
+              <span className="text-sm text-white mr-2">{item.name}</span>
+            )}
+          </div>
+        </Tooltip>
       ))}
     </div>
   );
