@@ -181,7 +181,10 @@ export const getDataSets = (
 
 export const getDataSetDetail = (
   resId: number,
-  params: { pageSize: number; pageNum: number } = { pageSize: 10, pageNum: 1 },
+  params: { pageSize: number; pageNum: number } = {
+    pageSize: 1000,
+    pageNum: 1,
+  },
 ) => {
   return request({
     method: "POST",

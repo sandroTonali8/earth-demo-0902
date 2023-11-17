@@ -76,6 +76,7 @@ const AtomLi = ({
             id: "" + detailData.id,
             layerName: detailData.title,
             desc: detailData.desc,
+            srs: "EPSG:4326",
             url: detailData.eeData,
             method: detailData.payload.register.mapProtocol.toLowerCase(),
           };
@@ -91,23 +92,30 @@ const AtomLi = ({
         const { code, data: detailData } = setDetail.data;
 
         if (code === 200) {
-          const setData = {
-            id: "" + detailData.id,
-            name: detailData.title,
-            desc: detailData.desc,
-            tags: detailData.tags,
-            geologicAge: [],
-            layers: detailData.payload.list.map((item, index) => ({
-              id: "" + detailData.id + index,
-              layerName: detailData.title + "-" + index,
-              desc: "",
-              url: item.register.url,
-              method: item.register.mapProtocol.toLowerCase(),
-            })),
-            method:
-              detailData.payload.list[0].register.mapProtocol.toLowerCase(),
-          };
-          addDataSet(setData);
+          const ids = detailData.children.map((item) => getAtomDetail(item.id));
+          const idsData = await Promise.all(ids).then((resList: any[]) => {
+            const setData = {
+              id: "" + detailData.id,
+              name: detailData.title,
+              desc: detailData.desc,
+              tags: detailData.tags,
+              geologicAge: [],
+              layers: resList.map((item, index) => {
+                const { data: atomData } = item.data;
+                return {
+                  id: "" + atomData.id,
+                  layerName: atomData.title,
+                  desc: atomData.desc,
+                  url: atomData.eeData,
+                  srs: "EPSG:4326",
+                  method: atomData.payload.register.mapProtocol.toLowerCase(),
+                };
+              }),
+              method:
+                resList[0].data.data.payload.register.mapProtocol.toLowerCase(),
+            };
+            addDataSet(setData);
+          });
         }
       } else {
         removeDataSetById("" + data.id);
