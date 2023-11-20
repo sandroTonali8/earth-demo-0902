@@ -1,5 +1,6 @@
 import { Button } from "@douyinfe/semi-ui";
 import { fail } from "assert";
+import domtoimage from "dom-to-image";
 import * as echarts from "echarts";
 import ReactECharts from "echarts-for-react";
 import EChartsReact from "echarts-for-react";
@@ -325,6 +326,19 @@ const ProfileMap = () => {
   //   }
   // }, [hoverItem]);
 
+  async function downloadImg() {
+    const dom_policy = document.getElementById("ProfileMapBox");
+    if (dom_policy) {
+      await domtoimage.toPng(dom_policy).then((dataUrl: any) => {
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = "ProfileMap.png";
+        console.log("Checking", a);
+        a.click();
+      });
+    }
+  }
+
   return (
     <div
       className={cn("w-[1080px] rounded-md flex flex-col", style.profileMap)}
@@ -332,7 +346,7 @@ const ProfileMap = () => {
       <Button
         theme="solid"
         className="downloadbtn !w-auto"
-        onClick={() => ""}
+        onClick={() => downloadImg()}
         type="tertiary"
         icon={<IconsAll.Download />}
       >
@@ -342,7 +356,10 @@ const ProfileMap = () => {
         {t("Geoinfomation") + t2("ProfileMap")}
       </label>
       <div className="w-full flex flex-row">
-        <div className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5 relative pt-[52px]">
+        <div
+          className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5 relative pt-[52px]"
+          id="ProfileMapBox"
+        >
           <Legend />
           <div className="w-[670px] rounded ml-5">
             <ReactECharts

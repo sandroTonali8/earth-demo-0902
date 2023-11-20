@@ -126,7 +126,9 @@ export default function Legend() {
                 className={cn("block w-2.5 h-0.5  mr-1")}
                 style={{ backgroundColor: item.color }}
               ></span>
-              <label className="text-[#BFC3C4] text-xs">{item.name}</label>
+              <label className="text-[#BFC3C4] text-xs whitespace-nowrap">
+                {item.name}
+              </label>
             </div>
           ))}
         </div>
@@ -138,7 +140,7 @@ export default function Legend() {
             <span className="text-[#90979A]">1:5M{t("geologicmMap")}</span>
           </div>
         ) : (
-          <div className="text-[#D4D7D8] text-xs mr-2">
+          <div className="text-[#D4D7D8] text-xs mr-2 whitespace-nowrap">
             {t("years")}(1:5M{t("geologicmMap")})
           </div>
         )}
@@ -150,7 +152,9 @@ export default function Legend() {
                 className={`block w-2 h-2 mr-1`}
                 style={{ backgroundColor: item.color }}
               ></span>
-              <label className="text-[#BFC3C4] text-xs">{item.name}</label>
+              <label className="text-[#BFC3C4] text-xs whitespace-nowrap">
+                {item.name}
+              </label>
             </div>
           ))}
         </div>
