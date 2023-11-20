@@ -3,127 +3,127 @@ import type { SymbolStyle } from "cesium-extends";
 
 export const fontFamaliyCh = [
   {
-    label: "map.fonts.SimSun",
+    label: "fonts.SimSun",
     value: "SimSun",
   },
   {
-    label: "map.fonts.SimHei",
+    label: "fonts.SimHei",
     value: "SimHei",
   },
   {
-    label: "map.fonts.Microsoft YaHei",
+    label: "fonts.Microsoft YaHei",
     value: "Microsoft YaHei",
   },
   {
-    label: "map.fonts.FangSong",
+    label: "fonts.FangSong",
     value: "FangSong",
   },
   {
-    label: "map.fonts.KaiTi",
+    label: "fonts.KaiTi",
     value: "KaiTi",
   },
   {
-    label: "map.fonts.NSimSun",
+    label: "fonts.NSimSun",
     value: "NSimSun",
   },
   {
-    label: "map.fonts.LiSu",
+    label: "fonts.LiSu",
     value: "LiSu",
   },
   {
-    label: "map.fonts.YouYuan",
+    label: "fonts.YouYuan",
     value: "YouYuan",
   },
 ];
 
 export const fontFamaliyOptions = [
   {
-    label: "map.fonts.Ariel",
+    label: "fonts.Ariel",
     value: "Ariel",
   },
   {
-    label: "map.fonts.Calibri",
+    label: "fonts.Calibri",
     value: "Calibri",
   },
   {
-    label: "map.fonts.Georgia",
+    label: "fonts.Georgia",
     value: "Georgia",
   },
   {
-    label: "map.fonts.Helvetica",
+    label: "fonts.Helvetica",
     value: "Helvetica",
   },
   {
-    label: "map.fonts.Lucida Grande",
+    label: "fonts.Lucida Grande",
     value: "Lucida Grande",
   },
   {
-    label: "map.fonts.sans-serif",
+    label: "fonts.sans-serif",
     value: "sans-serif",
   },
   {
-    label: "map.fonts.Tahoma",
+    label: "fonts.Tahoma",
     value: "Tahoma",
   },
   {
-    label: "map.fonts.Times New Roman",
+    label: "fonts.Times New Roman",
     value: "Times New Roman",
   },
   {
-    label: "map.fonts.Verdana",
+    label: "fonts.Verdana",
     value: "Verdana",
   },
 ];
 
 export const GeoJsonSymbolRenderOption: RenderConfigOptionType<SymbolStyle> = {
   key: "label",
-  label: "map.pbf.label.label",
+  label: "label-label",
   form: [
     {
       field: "text-field",
-      label: "map.pbf.label.labelField",
+      label: "label-labelField",
       type: "fieldSelect",
     },
     {
       field: "text-font",
-      label: "map.pbf.label.textFont",
+      label: "label-textFont",
       type: "select",
       options: [...fontFamaliyOptions, ...fontFamaliyCh],
     },
     {
       field: "text-size",
-      label: "map.pbf.label.textSize",
+      label: "label-textSize",
       type: "number",
       range: [10, 60],
       step: 1,
     },
     {
       field: "text-offsetX",
-      label: "map.pbf.label.offsetX",
+      label: "label-offsetX",
       type: "number",
       range: [-100, 100],
       step: 1,
     },
     {
       field: "text-offsetY",
-      label: "map.pbf.label.offsetY",
+      label: "label-offsetY",
       type: "number",
       range: [-100, 100],
       step: 1,
     },
     {
       field: "text-color",
-      label: "map.pbf.label.textColor",
+      label: "label-textColor",
       type: "color",
     },
     {
       field: "text-halo-color",
-      label: "map.pbf.label.textHaloColor",
+      label: "label-textHaloColor",
       type: "color",
     },
     {
       field: "text-halo-width",
-      label: "map.pbf.label.textHaloWidth",
+      label: "label-textHaloWidth",
       type: "number",
       range: [0, 5],
       step: 0.1,

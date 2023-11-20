@@ -84,6 +84,25 @@
       "dataTypes": "数据类型"
     },
     "geojson": {
+      "fonts": {
+        "Ariel": "Ariel",
+        "Calibri": "Calibri",
+        "FangSong": "仿宋",
+        "Georgia": "Georgia",
+        "Helvetica": "Helvetica",
+        "KaiTi": "楷体",
+        "LiSu": "隶书",
+        "Lucida Grande": "Lucida Grande",
+        "Microsoft YaHei": "微软雅黑",
+        "NSimSun": "新宋体",
+        "sans-serif": "sans-serif",
+        "SimHei": "黑体",
+        "SimSun": "宋体",
+        "Tahoma": "Tahoma",
+        "Times New Roman": "Times New Roman",
+        "Verdana": "Verdana",
+        "YouYuan": "幼圆"
+      },
       "point-bubble": "尺度分段",
       "point-bubbleRender": "气泡图",
       "point-color": "符号颜色",

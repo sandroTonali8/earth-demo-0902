@@ -25,6 +25,7 @@ export default function ProfileMapBtn() {
         <div
           className={cn(
             "border-[0.5px] border-white/20 !rounded-full cursor-pointer px-[0.125rem] flex items-center h-10 parent:hover",
+            !extend && "bg-component-background",
           )}
           onClick={() => {
             if (active) {
