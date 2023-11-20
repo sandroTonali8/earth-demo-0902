@@ -361,7 +361,7 @@ const ProfileMap = () => {
           id="ProfileMapBox"
         >
           <Legend />
-          <div className="w-[670px] rounded ml-5">
+          <div className="w-[670px] rounded ml-5 pl-[46px]">
             <ReactECharts
               option={ChartOptions}
               // ref={disCountRef}
