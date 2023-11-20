@@ -91,6 +91,25 @@
       "refresh": "Refresh"
     },
     "geojson": {
+      "fonts": {
+        "Ariel": "Ariel",
+        "Calibri": "Calibri",
+        "FangSong": "FangSong",
+        "Georgia": "Georgia",
+        "Helvetica": "Helvetica",
+        "KaiTi": "KaiTi",
+        "LiSu": "LiSu",
+        "Lucida Grande": "Lucida Grande",
+        "Microsoft YaHei": "Microsoft YaHei",
+        "NSimSun": "NSimSun",
+        "sans-serif": "sans-serif",
+        "SimHei": "SimHei",
+        "SimSun": "SimSun",
+        "Tahoma": "Tahoma",
+        "Times New Roman": "Times New Roman",
+        "Verdana": "Verdana",
+        "YouYuan": "YouYuan"
+      },
       "point-bubble": "Scale segmentation",
       "point-bubbleRender": "Bubble",
       "point-color": "Label color",
