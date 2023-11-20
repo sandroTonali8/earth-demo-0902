@@ -72,12 +72,17 @@ const AtomLi = ({
         const atomDetail = await getAtomDetail(data.id);
         const { code, data: detailData } = atomDetail.data;
         if (code === 200) {
+          const url = detailData.eeData.includes(
+            "http://carto.deep-time.org/user/globallayer_ddeworld",
+          )
+            ? detailData.eeData.split("http://carto.deep-time.org")[1]
+            : detailData.eeData;
           const layerData = {
             id: "" + detailData.id,
             layerName: detailData.title,
             desc: detailData.desc,
             srs: "EPSG:4326",
-            url: detailData.eeData,
+            url,
             method: detailData.payload.register.mapProtocol.toLowerCase(),
           };
           addLayer(layerData);
