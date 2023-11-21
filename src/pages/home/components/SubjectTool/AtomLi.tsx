@@ -66,29 +66,55 @@ const AtomLi = ({
     return "/default.jpg";
   }, [data]);
 
-  const iconClick = async () => {
+  const iconClick = async (ballIndex: "first" | "double") => {
     if (type === "dataAtom") {
-      if (!isAdded) {
-        const atomDetail = await getAtomDetail(data.id);
-        const { code, data: detailData } = atomDetail.data;
-        if (code === 200) {
-          const url = detailData.eeData.includes(
-            "http://carto.deep-time.org/user/globallayer_ddeworld",
-          )
-            ? detailData.eeData.split("http://carto.deep-time.org")[1]
-            : detailData.eeData;
-          const layerData = {
-            id: "" + detailData.id,
-            layerName: detailData.title,
-            desc: detailData.desc,
-            srs: "EPSG:4326",
-            url,
-            method: detailData.payload.register.mapProtocol.toLowerCase(),
-          };
-          addLayer(layerData);
+      if (ballIndex === "first") {
+        if (!isAdded) {
+          const atomDetail = await getAtomDetail(data.id);
+          const { code, data: detailData } = atomDetail.data;
+          if (code === 200) {
+            const url = detailData.eeData.includes(
+              "http://carto.deep-time.org/user/globallayer_ddeworld",
+            )
+              ? detailData.eeData.split("http://carto.deep-time.org")[1]
+              : detailData.eeData;
+            const layerData = {
+              id: "" + detailData.id,
+              layerName: detailData.title,
+              desc: detailData.desc,
+              url,
+              method: detailData.payload.register.mapProtocol.toLowerCase(),
+            };
+            addLayer(layerData);
+          }
+        } else {
+          removeLayer("" + data?.id);
         }
-      } else {
-        removeLayer("" + data?.id);
+      }
+      if (ballIndex === "double") {
+        if (!isDoubleAdded) {
+          const atomDetail = await getAtomDetail(data.id);
+          const { code, data: detailData } = atomDetail.data;
+          if (code === 200) {
+            const url = detailData.eeData.includes(
+              "http://carto.deep-time.org/user/globallayer_ddeworld",
+            )
+              ? detailData.eeData.split("http://carto.deep-time.org")[1]
+              : detailData.eeData;
+            const layerData = {
+              id: "" + detailData.id,
+              layerName: detailData.title,
+              desc: detailData.desc,
+              url,
+              method: detailData.payload.register.mapProtocol.toLowerCase(),
+            };
+            addDoubleLayer(layerData, {
+              zoom: false,
+            });
+          }
+        } else {
+          removeDoubleLayer("" + data?.id);
+        }
       }
     }
     if (type === "dataSet") {
@@ -115,7 +141,6 @@ const AtomLi = ({
                   layerName: atomData.title,
                   desc: atomData.desc,
                   url: atomData.eeData,
-                  srs: "EPSG:4326",
                   method: atomData.payload.register.mapProtocol.toLowerCase(),
                 };
               }),
@@ -182,7 +207,7 @@ const AtomLi = ({
               "p-1 rounded-md hover:bg-white/[0.3] cursor-pointer",
               isAdded && "h-[26px] w-[26px] flex justify-center items-center ",
             )}
-            onClick={iconClick}
+            onClick={() => iconClick("first")}
           >
             {isAdded ? (
               // <IconCheckboxIndeterminate className="text-rose-600" />
@@ -204,13 +229,7 @@ const AtomLi = ({
                   "h-[26px] w-[26px] flex justify-center items-center ",
               )}
               onClick={() => {
-                if (!isDoubleAdded) {
-                  addDoubleLayer(data, {
-                    zoom: false,
-                  });
-                } else {
-                  removeDoubleLayer(data?.id);
-                }
+                iconClick("double");
               }}
             >
               {isDoubleAdded ? (
