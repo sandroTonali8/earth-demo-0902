@@ -32,6 +32,8 @@ const LoopBar = () => {
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(4000);
   const [retain, setRetain] = useState(true);
+  const [reverse, setReverse] = useState(false);
+  const [timer, setTimer] = useState<NodeJS.Timer>();
 
   const { addLayer, removeLayer } = useLayer();
 
@@ -100,19 +102,21 @@ const LoopBar = () => {
     }
     if (playing) {
       const { length } = albumLayers;
-      const newid = (current + 1) % length;
-      timer = setInterval(() => {
-        if (playing) {
-          setCurrent(newid);
-        }
-      }, speed);
+      const newid = (length + (reverse ? current - 1 : current + 1)) % length;
+      setTimer(
+        setInterval(() => {
+          if (playing) {
+            setCurrent(newid);
+          }
+        }, speed),
+      );
     }
     return () => {
       if (timer) {
         clearInterval(timer);
       }
     };
-  }, [albumLayers, current, playing, speed]);
+  }, [albumLayers, current, playing, speed, reverse]);
 
   const slowDown = () => {
     if (speed < 9000) {
@@ -157,9 +161,16 @@ const LoopBar = () => {
 
         <div className={styles.controlBar}>
           <div className={styles.configBtns}>
-            <Text style={{ marginRight: 10 }}>延迟删除 </Text>
-            <Switch checked={retain} onChange={setRetain} size="small" />
+            <div>
+              <Text style={{ marginRight: 10 }}>延迟删除 </Text>
+              <Switch checked={retain} onChange={setRetain} size="small" />
+            </div>
+            <div>
+              <Text style={{ marginRight: 10 }}>倒序播放 </Text>
+              <Switch checked={reverse} onChange={setReverse} size="small" />
+            </div>
           </div>
+
           <Button
             size="large"
             title={"减速"}

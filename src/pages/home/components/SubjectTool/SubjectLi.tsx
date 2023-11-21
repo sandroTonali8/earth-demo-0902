@@ -1,14 +1,16 @@
 import { cn } from "@/utils/shadcn";
 
+import type { SubjectLiType } from ".";
+
 interface LiProps {
-  data: { name: string; number: number; icon: (props: any) => JSX.Element };
-  liClick: (name: string | null) => void;
-  currentSubject: string | null;
+  data: SubjectLiType;
+  liClick: (name: SubjectLiType | null) => void;
+  currentSubject: SubjectLiType | null;
 }
 
 const SubjectLi = ({ data, liClick, currentSubject }: LiProps) => {
   const clickLi = () => {
-    liClick(data.number ? data.name : null);
+    liClick(data.number ? data : null);
   };
 
   return (
@@ -18,9 +20,9 @@ const SubjectLi = ({ data, liClick, currentSubject }: LiProps) => {
         "rounded-md  flex transition-all justify-between cursor-pointer items-center px-2 text-white h-8 w-full my-1 bg-white/[.15] ",
         data.number === 0 && "cursor-not-allowed  bg-white/[.04]",
         data.number !== 0 &&
-          data.name !== currentSubject &&
+          data.name !== currentSubject?.name &&
           "hover:bg-primary/80",
-        data.name === currentSubject && "bg-primary",
+        data.name === currentSubject?.name && "bg-primary",
       )}
       onClick={clickLi}
     >
