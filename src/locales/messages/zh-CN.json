@@ -246,5 +246,18 @@
       "geologicmMap": "地质图",
       "DownloadGraph": "下载图谱"
     }
+  },
+  "loopBar": {
+    "DelayedDeletion": "延迟删除",
+    "ReversePlayback": "倒序播放",
+    "Minimum_speed_reached": "已达到最小速度",
+    "Maximum_speed_reached": "已达到最大速度",
+    "current_speed": "当前速度是",
+    "moderate": "减速",
+    "suspend": "暂停",
+    "play": "播放",
+    "accelerate": "加速",
+    "exit": "退出",
+    "second": "秒"
   }
 }

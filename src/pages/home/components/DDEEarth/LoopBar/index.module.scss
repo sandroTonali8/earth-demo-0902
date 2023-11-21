@@ -23,14 +23,13 @@
       .configBtns {
         position: absolute;
         top: 10px;
-        left: 80px;
+        left: 60px;
         display: flex;
         align-items: center;
 
         > div {
           display: flex;
           align-items: center;
-          margin-left: 12px;
         }
       }
       button:nth-child(n + 2) {
