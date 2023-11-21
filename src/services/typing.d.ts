@@ -40,4 +40,35 @@ declare namespace API {
     orderByColumn?: string;
     isAsc?: string;
   };
+  type DataListLiType = {
+    id: number;
+    outid: string;
+    author: number;
+    authorName: string;
+    authorAvatar: string;
+    cover: string;
+    title: string;
+    desc: string;
+    subjects: string;
+    subjectNameList: string[];
+    tags: string;
+    tagNameList: string[];
+    privilege: number;
+    userId: number;
+    userName: string;
+    type: number;
+    publishTime: string;
+    views: number;
+    collectNum: number;
+    forkNum: number;
+    shareNum: number;
+    commentNum: number;
+    collected: number;
+    forked: number;
+    sort: number;
+    createDate: string;
+    updateDate: string;
+    official: number;
+    ext: Record<string, any>;
+  };
 }

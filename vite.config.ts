@@ -25,5 +25,16 @@ export default defineConfig(() => {
         "@": path.resolve(__dirname, "src"),
       },
     },
+    server: {
+      host: "127.0.0.1",
+      port: 3000,
+      https: false,
+      proxy: {
+        "/user/globallayer_ddeworld": {
+          target: "http://carto.deep-time.org",
+          changeOrigin: true,
+        },
+      },
+    },
   };
 });
