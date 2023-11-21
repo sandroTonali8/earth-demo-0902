@@ -15,6 +15,7 @@ import {
   GeomorphologyLayers,
   PaleoclimateLayers,
 } from "@/services/mock/layers";
+import { getAtomDetail } from "@/services/search";
 import SyncViewer from "@/utils/EarthPlugins/SyncViewer";
 import { Navigator } from "@/utils/EarthPlugins/plugin-navigator";
 import { createEarth } from "@/utils/createEarth";
@@ -57,47 +58,70 @@ export default function DoubleEarth({
       obj: doubleEarth,
     });
 
-    addLayer(
-      {
-        ...PaleoclimateLayers[0],
-        renderOptions: {
-          single: {
-            colorScale: "rainbow",
-          },
-          alpha: 0.5,
-        },
-      } as any,
-      {
-        showMessage: false,
-        zoom: false,
-      },
-    );
+    getAtomDetail(401).then((res) => {
+      const { code, data: detailData } = res.data;
+      if (code === 200) {
+        const method = detailData.payload.register.mapProtocol.toLowerCase();
+        const layerData = {
+          id: "" + detailData.id,
+          layerName: detailData.title,
+          desc: detailData.desc,
+          url: detailData.eeData,
+          method,
+        };
 
-    addLayer(
-      {
-        ...GeomorphologyLayers[0],
-      },
-      {
-        showMessage: false,
-        zoom: false,
-      },
-    );
-
-    addDoubleLayer(
-      {
-        ...PaleoclimateLayers[53],
-        renderOptions: {
-          single: {
-            colorScale: "rainbow",
+        addLayer(
+          {
+            ...layerData,
+            renderOptions:
+              method === "tiff"
+                ? {
+                    single: {
+                      colorScale: "rainbow",
+                    },
+                    alpha: 0.5,
+                  }
+                : {},
+          } as any,
+          {
+            showMessage: false,
+            zoom: false,
           },
-          alpha: 0.5,
-        },
-      } as any,
-      {
-        showMessage: false,
-        zoom: false,
-      },
-    );
+        );
+      }
+    });
+
+    getAtomDetail(348).then((res) => {
+      const { code, data: detailData } = res.data;
+      if (code === 200) {
+        const method = detailData.payload.register.mapProtocol.toLowerCase();
+        const layerData = {
+          id: "" + detailData.id,
+          layerName: detailData.title,
+          desc: detailData.desc,
+          url: detailData.eeData,
+          method,
+        };
+        addDoubleLayer(
+          {
+            ...layerData,
+            renderOptions:
+              method === "tiff"
+                ? {
+                    single: {
+                      colorScale: "rainbow",
+                    },
+                    alpha: 0.5,
+                  }
+                : {},
+          } as any,
+          {
+            showMessage: false,
+            zoom: false,
+          },
+        );
+      }
+    });
 
     return () => {
       SyncViewerTool.destroy();
