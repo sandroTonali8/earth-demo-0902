@@ -50,7 +50,7 @@ const ActiveSubject = ({
   useEffect(() => {
     if (currentSubject) {
       const paramData = {
-        keyword: params.keyword,
+        keywords: params.keyword,
         subjectId: currentSubject.id,
         // geologicAge: [params.top, params.base],
         top: params.top ? params.top : "",
