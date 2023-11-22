@@ -21,6 +21,12 @@
     "export": "输出",
     "day": "天"
   },
+  "rectDrawer": {
+    "addRect": "选择范围",
+    "changeRect": "更改范围",
+    "drawRect": "绘制矩形",
+    "zoomToRect": "缩放至范围"
+  },
   "map": {
     "tiff": {
       "default": "默认样式",

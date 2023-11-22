@@ -21,6 +21,12 @@
     "export": "Export",
     "day": "Day"
   },
+  "rectDrawer": {
+    "addRect": "Bound",
+    "changeRect": "Redraw",
+    "drawRect": "Drawing",
+    "zoomToRect": "Zoom to"
+  },
   "map": {
     "tiff": {
       "default": "Default",
