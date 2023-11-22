@@ -97,11 +97,12 @@ const AtomLi = ({
           const atomDetail = await getAtomDetail(data.id);
           const { code, data: detailData } = atomDetail.data;
           if (code === 200) {
-            const url = detailData.eeData.includes(
-              "http://carto.deep-time.org/user/globallayer_ddeworld",
-            )
-              ? detailData.eeData.split("http://carto.deep-time.org")[1]
-              : detailData.eeData;
+            // const url = detailData.eeData.includes(
+            //   "http://carto.deep-time.org/user/globallayer_ddeworld",
+            // )
+            //   ? detailData.eeData.split("http://carto.deep-time.org")[1]
+            //   : detailData.eeData;
+            const url = detailData.eeData;
             const layerData = {
               id: "" + detailData.id,
               layerName: detailData.title,
@@ -199,8 +200,8 @@ const AtomLi = ({
                 ? t("removeFromLeft")
                 : t("add2left")
               : isAdded
-              ? t("remove")
-              : t("add")
+                ? t("remove")
+                : t("add")
           }
         >
           <div
