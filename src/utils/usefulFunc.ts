@@ -65,3 +65,66 @@ export function judgeType(value: any) {
     } else return "object";
   }
 }
+
+/**
+ * 输入一串经纬度,计算四至
+ */
+export function calculateRange(coors: number[][]) {
+  return {
+    minLon: Math.min(...coors.map((item) => item[0])),
+    minLat: Math.min(...coors.map((item) => item[1])),
+    maxLon: Math.max(...coors.map((item) => item[0])),
+    maxLat: Math.max(...coors.map((item) => item[1])),
+  };
+}
+
+/**
+ * 经纬度四至转多边形
+ * @param rect 四至[最小大经度，最小大纬度]
+ * @returns {string} bound
+ */
+export function lnglatRange2Boundary(
+  rect:
+    | [minx: number, maxx: number, miny: number, maxy: number]
+    | null
+    | undefined,
+) {
+  if (!rect || rect.length !== 4) return undefined;
+  const bound =
+    "POLYGON((" +
+    [
+      [rect[0], rect[2]],
+      [rect[1], rect[2]],
+      [rect[1], rect[3]],
+      [rect[0], rect[3]],
+      [rect[0], rect[2]],
+    ]
+      .map((coor) => coor.join(" "))
+      .join(",") +
+    "))";
+  return bound;
+}
+
+/**
+ * 坐标串转多边形
+ * @param coors 坐标串
+ * @returns {string} bound
+ */
+export function coors2Boundary(coors: number[][]) {
+  if (!coors) return undefined;
+  if (coors.length === 2) {
+    const bbox = calculateRange(coors);
+    return lnglatRange2Boundary([
+      bbox.minLon,
+      bbox.maxLon,
+      bbox.minLat,
+      bbox.maxLat,
+    ]);
+  }
+  if (coors[coors.length - 1] !== coors[0]) {
+    coors.push(coors[0]);
+  }
+  const bound =
+    "POLYGON((" + coors.map((coor) => coor.join(" ")).join(",") + "))";
+  return bound;
+}

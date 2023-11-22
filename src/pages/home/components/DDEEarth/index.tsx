@@ -14,6 +14,7 @@ import {
 import clsx from "clsx";
 import { useAtom } from "jotai";
 
+import { currentBaseMap } from "@/globals/currentBaseMap";
 import { addEarth, doubleEarth, earth, removeEarth } from "@/globals/earth";
 import { geotimeAtom } from "@/globals/geotime";
 import { splitLayersAtom } from "@/globals/splitLayers";
@@ -46,6 +47,10 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const { allLayers: allDoubleLayers } = useDoubleLayer();
   const [queryParams] = useUrlState();
   const [splitLayers] = useAtom(splitLayersAtom);
+  const [
+    { first, double, firstDefaultPayload, doubleDefaultPayload },
+    setCurrentBaseMap,
+  ] = useAtom(currentBaseMap);
 
   const showDoubleEarth = useMemo(() => {
     return !(queryParams.double === "false");
@@ -92,7 +97,25 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
 
   useEffect(() => {
     const geoLayer = getGeoTimeLayer(geotime);
-    if (earth) {
+    if (earth && first.name === "Default") {
+      setCurrentBaseMap({
+        first,
+        double,
+        firstDefaultPayload: {
+          layerName: geoLayer.layerName,
+          url: geoLayer.url,
+          method: "tms",
+          srs: "EPSG: 4326",
+          maximumLevel: 3,
+        },
+        doubleDefaultPayload,
+      });
+      earth.layerManager.changeBaseLayer({
+        url: geoLayer.url,
+        method: "tms",
+        srs: "EPSG: 4326",
+        maximumLevel: 3,
+      });
       earth.layerManager.baseLayer = new ImageryLayer(
         new UrlTemplateImageryProvider({
           url: geoLayer.url,

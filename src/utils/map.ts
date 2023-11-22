@@ -1,3 +1,4 @@
+import * as turf from "@turf/turf";
 import { Math as CMath, Cartesian2, defined } from "cesium";
 import { Cartesian3 } from "cesium";
 
@@ -8,6 +9,7 @@ import preHandleLayer from "./preHandleLayer";
 import type { Viewer } from "cesium";
 import type { GeoJsonColor } from "cesium-extends";
 import type { GeoJsonLayerItem } from "./EarthPlugins/plugin-geojson-loader";
+import type { LayerItem } from "./dde-earth/core";
 
 /**
  * Cartesian2 坐标转经纬度
@@ -104,7 +106,7 @@ export function getLevel(viewer: Viewer) {
   }
 }
 
-let heighLightGeo: any[] = [];
+let heighLightGeo: LayerItem[] = [];
 
 const generateGeo = async (
   geo: any,
@@ -141,24 +143,46 @@ export const heighLightGeojson = (geos: any[], color?: GeoJsonColor) => {
   geos.map(async (geo) => {
     if (geo) {
       generateGeo(geo, color).then((data) => {
-        heighLightGeo.push(data);
+        data && heighLightGeo.push(data);
       });
     }
   });
   earth.viewer.scene.requestRender();
   return true;
 };
-
 /**
  * 清除已高亮的geojson
  */
 export const clearHeighLightGeo = () => {
   const temp: any[] = [];
   heighLightGeo.map((geo) => {
-    if (!earth?.viewer.dataSources.remove(geo)) {
+    if (!earth?.removeLayer(geo.id)) {
       temp.push(geo);
     }
   });
   earth?.viewer.scene.requestRender();
   heighLightGeo = temp;
+};
+
+export const zoomToHeighLightItem = () => {
+  if (!earth?.viewer) return false;
+  // earth?.viewer.flyTo(heighLightGeo);
+  heighLightGeo[0].zoomTo();
+};
+
+export const generateGeoJson = (boundarys: string[]) => {
+  if (!boundarys) return undefined;
+  const coordinates: number[][][] = [];
+  boundarys.map((bound) => {
+    const result = (bound ?? "").match(/\(\((.+?)\)/);
+    if (result) {
+      const coors = result[1]
+        .split(",")
+        .map((item) => item.split(" ").map((val) => Number(val)));
+      coordinates.push(coors);
+    }
+  });
+  if (!coordinates.length) return undefined;
+
+  return turf.polygon(coordinates);
 };

@@ -4,6 +4,7 @@ import { debounce } from "lodash";
 import { useEffect, useState } from "react";
 
 import Icons from "@/components/Icons";
+import RectDrawer from "@/components/RectDrawer/RectDrawer";
 import { Input } from "@/components/ui/input";
 import useT from "@/hooks/use-t";
 import { getDataAtoms, getDataSets } from "@/services/search";
@@ -15,6 +16,14 @@ import AtomLi from "./AtomLi";
 import GeoTime from "./GeoTime";
 
 import type { SubjectLiType } from ".";
+
+type SearchParamsType = {
+  keyword: string;
+  spatialWkt: string | null;
+  page: number;
+  top: number;
+  base: number;
+};
 
 const ActiveSubject = ({
   currentSubject,
@@ -40,8 +49,9 @@ const ActiveSubject = ({
     loadingDelay: 300,
   });
   const [geoTimeVisible, setGeoTimeVisible] = useState(false);
-  const [params, setParams] = useState({
+  const [params, setParams] = useState<SearchParamsType>({
     keyword: "",
+    spatialWkt: "",
     page: 1,
     top: 0,
     base: 0,
@@ -52,6 +62,7 @@ const ActiveSubject = ({
       const paramData = {
         keywords: params.keyword,
         subjectId: currentSubject.id,
+        spatial: params.spatialWkt,
         // geologicAge: [params.top, params.base],
         top: params.top ? params.top : "",
         base: params.base ? params.base : "",
@@ -119,11 +130,15 @@ const ActiveSubject = ({
               <span>{(params?.base ?? 0) + " - " + (params?.top ?? 0)}</span>
             </div>
           </Popover>
-
-          {/* <div className="ml-2 flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm">
-            <Icons.DrawBtn />
-            <span>{t("draw")}</span>
-          </div> */}
+          <RectDrawer
+            boundary={params.spatialWkt}
+            onChange={(bound) => {
+              setParams((old) => ({
+                ...old,
+                spatialWkt: bound,
+              }));
+            }}
+          />
         </div>
         <div className="text-white/[0.5] text-xs">
           {currentTab === "dataAtom"
@@ -152,7 +167,7 @@ const ActiveSubject = ({
                 {dataSetLoading ? (
                   <Spin size="large" />
                 ) : (
-                  dataSetData?.data.rows.map((item, index) => (
+                  dataSetData?.data.rows?.map((item: any, index: number) => (
                     <AtomLi
                       type="dataSet"
                       data={item}
@@ -172,7 +187,7 @@ const ActiveSubject = ({
                 {atomLoading ? (
                   <Spin size="large" />
                 ) : (
-                  atomData?.data.rows.map((item, index) => (
+                  atomData?.data?.rows?.map((item: any, index: number) => (
                     <AtomLi
                       type="dataAtom"
                       data={item}

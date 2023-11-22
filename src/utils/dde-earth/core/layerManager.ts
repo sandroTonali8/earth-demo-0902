@@ -77,6 +77,32 @@ export class LayerManager {
     return this._loaders[method];
   }
 
+  async changeBaseLayer<Method extends LayerManager.LoaderMethods>(
+    data: LayerManager.LoaderTypes[Method]["data"],
+  ) {
+    const { method } = data;
+
+    const loader = this.getLoaderByMethod(method);
+    if (!loader) {
+      throw new Error(
+        `Layer loader with method "${method}" not found, please add loader`,
+      );
+    }
+    const layerItem = await loader(this.earth, data as any);
+    await layerItem.readyPromise;
+    if (layerItem.instance instanceof ImageryLayer) {
+      this.earth.viewer.imageryLayers.lowerToBottom(layerItem.instance);
+      if (this._baseLayer) {
+        this.viewer.imageryLayers.remove(this._baseLayer);
+      }
+      this._baseLayer = layerItem.instance;
+    } else {
+      layerItem.destroy();
+      throw new Error(`Layer with method "${method}" is not ImageryLayer`);
+    }
+    this.earth.viewer.scene.requestRender();
+  }
+
   async addLayer<Method extends LayerManager.LoaderMethods>(
     data: LayerManager.LoaderTypes[Method]["data"],
     options?: LayerManager.AddLayerOptions,
@@ -154,7 +180,7 @@ export namespace LayerManager {
     Render extends Record<string, any> = any,
   > {
     id?: string;
-    layerName: string;
+    layerName?: string;
     method: Method;
     renderOptions?: Render;
   }
