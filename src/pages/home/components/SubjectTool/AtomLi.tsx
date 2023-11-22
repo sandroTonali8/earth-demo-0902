@@ -95,7 +95,7 @@ const AtomLi = ({
         <div className="flex flex-col h-full min-h-[6rem] gap-2 py-3 justify-between mx-2">
           <div
             title={type === "dataAtom" ? data.layerName : data.name}
-            className="text-xs line-clamp-3"
+            className="text-sm line-clamp-3"
           >
             {type === "dataAtom" ? data.layerName : data.name}
           </div>
