@@ -38,15 +38,13 @@ export default function DoubleEarth({
   useEffect(() => {
     if (!viewer || viewer.isDestroyed()) return;
     const doubleEarth = createEarth("doubleEarth", {
-      baseLayer: new ImageryLayer(
-        new UrlTemplateImageryProvider({
-          url: "https://deep-time.org/tms/Scotese2018/5304326/{z}/{x}/{reverseY}.png",
-          tilingScheme: new GeographicTilingScheme(),
-          maximumLevel: 3,
-        }),
-        {},
-      ),
       defaultViewPort: [116.3, 39.9, 10000000],
+    });
+    doubleEarth.layerManager.changeBaseLayer({
+      url: "https://deep-time.org/tms/Scotese2018/5304326/{z}/{x}/{reverseY}.png",
+      method: "tms",
+      srs: "EPSG: 4326",
+      maximumLevel: 3,
     });
     doubleEarth.usePlugin(new Navigator());
     setDoubleViewer(doubleEarth.viewer);

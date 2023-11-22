@@ -4,12 +4,12 @@ import { Cartesian3 } from "cesium";
 
 import { earth } from "@/globals/earth";
 
-import { ZoomToOptions } from "./dde-earth/core/layerItem";
 import preHandleLayer from "./preHandleLayer";
 
 import type { Viewer } from "cesium";
 import type { GeoJsonColor } from "cesium-extends";
 import type { GeoJsonLayerItem } from "./EarthPlugins/plugin-geojson-loader";
+import type { LayerItem } from "./dde-earth/core";
 
 /**
  * Cartesian2 坐标转经纬度
@@ -106,7 +106,7 @@ export function getLevel(viewer: Viewer) {
   }
 }
 
-let heighLightGeo: any[] = [];
+let heighLightGeo: LayerItem[] = [];
 
 const generateGeo = async (
   geo: any,
@@ -143,7 +143,7 @@ export const heighLightGeojson = (geos: any[], color?: GeoJsonColor) => {
   geos.map(async (geo) => {
     if (geo) {
       generateGeo(geo, color).then((data) => {
-        heighLightGeo.push(data);
+        data && heighLightGeo.push(data);
       });
     }
   });

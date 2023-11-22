@@ -93,6 +93,12 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   useEffect(() => {
     const geoLayer = getGeoTimeLayer(geotime);
     if (earth) {
+      earth.layerManager.changeBaseLayer({
+        url: geoLayer.url,
+        method: "tms",
+        srs: "EPSG: 4326",
+        maximumLevel: 3,
+      });
       earth.layerManager.baseLayer = new ImageryLayer(
         new UrlTemplateImageryProvider({
           url: geoLayer.url,
