@@ -7,6 +7,7 @@ import clsx from "clsx";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
 
+import { currentBaseMap } from "@/globals/currentBaseMap";
 import { addEarth, removeEarth } from "@/globals/earth";
 import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
 import { useDoubleLayer } from "@/hooks/use-double-layer";
@@ -34,18 +35,32 @@ export default function DoubleEarth({
   const [, setDoubleViewer] = useAtom(doubleViewerAtom);
   const { addLayer } = useLayer();
   const { addLayer: addDoubleLayer, resetLayerState } = useDoubleLayer();
+  const [
+    { first, double, firstDefaultPayload, doubleDefaultPayload },
+    setCurrentBaseMap,
+  ] = useAtom(currentBaseMap);
 
   useEffect(() => {
     if (!viewer || viewer.isDestroyed()) return;
     const doubleEarth = createEarth("doubleEarth", {
       defaultViewPort: [116.3, 39.9, 10000000],
     });
-    doubleEarth.layerManager.changeBaseLayer({
+    const baseInfo = {
       url: "https://deep-time.org/tms/Scotese2018/5304326/{z}/{x}/{reverseY}.png",
       method: "tms",
       srs: "EPSG: 4326",
       maximumLevel: 3,
+    };
+    setCurrentBaseMap({
+      first,
+      double,
+      firstDefaultPayload,
+      doubleDefaultPayload: {
+        ...baseInfo,
+        layerName: "Early Cambrian (middle Terreneuvian, 530 Ma)",
+      },
     });
+    doubleEarth.layerManager.changeBaseLayer(baseInfo as any);
     doubleEarth.usePlugin(new Navigator());
     setDoubleViewer(doubleEarth.viewer);
     const SyncViewerTool = new SyncViewer(viewer, doubleEarth.viewer);
