@@ -2,6 +2,7 @@ import useUrlState from "@ahooksjs/use-url-state";
 import clsx from "clsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import BaseMap from "@/components/BaseMap";
 import CloseBtn from "@/components/CloseBtn";
 import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
@@ -58,10 +59,16 @@ export default function RightToolsAndPanels() {
             component: <DoubleEarthDataManager />,
           }
         : undefined,
+      // {
+      //   name: t("tool"),
+      //   key: "tool",
+      //   icon: <Icons.Tool className="text-lg" />,
+      // },
       {
-        name: t("tool"),
-        key: "tool",
-        icon: <Icons.Tool className="text-lg" />,
+        name: t("baseMap"),
+        key: "baseMap",
+        icon: <Icons.BaseMap className="text-lg" />,
+        component: <BaseMap />,
       },
     ].filter((item) => !!item) as PanelItem[];
   }, [showDoubleEarth]);
