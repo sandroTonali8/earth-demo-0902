@@ -115,7 +115,7 @@ const AtomLi = ({
           </div>
         </div>
       </div>
-      <div className="h-full flex flex-col justify-end pb-4">
+      <div className="h-full flex flex-col justify-end pb-3.5">
         <Tooltip
           content={
             showDoubleEarth
@@ -138,7 +138,7 @@ const AtomLi = ({
               // <IconCheckboxIndeterminate className="text-rose-600" />
               <IconTickCircle />
             ) : (
-              <Icons.AddBtn />
+              <Icons.AddBtn className="w-[24px] h-[24px] font-bold" />
             )}
           </div>
         </Tooltip>
@@ -167,7 +167,7 @@ const AtomLi = ({
                 // <IconCheckboxIndeterminate className="text-rose-600" />
                 <IconTickCircle />
               ) : (
-                <Icons.AddBtn />
+                <Icons.AddBtn className="w-[24px] h-[24px] font-bold" />
               )}
             </div>
           </Tooltip>
