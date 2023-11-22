@@ -110,7 +110,7 @@ const ActiveSubject = ({
         <div className="flex justify-center items-center">
           <Popover
             content={
-              <div className="w-[880px] p-3">
+              <div className="w-[1100px] p-3">
                 <GeoTime
                   setParams={setTime}
                   params={params}
@@ -157,7 +157,7 @@ const ActiveSubject = ({
             activeKey={currentTab}
             onChange={(activeKey: string) => setCurrentTab(activeKey)}
           >
-            <TabPane tab="dataSet" itemKey="dataSet">
+            <TabPane tab="DataSet" itemKey="dataSet">
               <div
                 className={cn(
                   "h-full overflow-y-auto flex flex-col gap-2 p-2",
@@ -177,7 +177,7 @@ const ActiveSubject = ({
                 )}
               </div>
             </TabPane>
-            <TabPane tab="dataAtom" itemKey="dataAtom">
+            <TabPane tab="DataAtom" itemKey="dataAtom">
               <div
                 className={cn(
                   "h-full overflow-y-auto flex flex-col gap-2 p-2",

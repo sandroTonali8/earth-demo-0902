@@ -254,5 +254,18 @@
       "geologicmMap": "Geologicm Map",
       "DownloadGraph": "Download Graph"
     }
+  },
+  "loopBar": {
+    "DelayedDeletion": "Delayed Deletion",
+    "ReversePlayback": "Reverse",
+    "Minimum_speed_reached": "Minimum speed reached",
+    "Maximum_speed_reached": "Maximum speed reached",
+    "current_speed": "The current speed is",
+    "moderate": "Moderate",
+    "suspend": "Suspend",
+    "play": "Play",
+    "accelerate": "Accelerate",
+    "exit": "Exit",
+    "second": "S"
   }
 }
