@@ -89,7 +89,7 @@ const RectDrawer: React.FC<RectDrawerProps> = (props) => {
           setWorking((val) => !val);
         }}
       >
-        {!working && <Icons.DrawBtn />}
+        {!working && <Icons.Draw />}
         {working ? t("drawRect") : boundary ? t("changeRect") : t("addRect")}
       </div>
 
@@ -103,6 +103,7 @@ const RectDrawer: React.FC<RectDrawerProps> = (props) => {
           closable
           onClick={() => zoomToHeighLightItem()}
           onMouseEnter={() => boundary && HeightLightBoundary(boundary)}
+          // @ts-ignore
           onMouseLeave={() => clearHeighLightGeo()}
           onClose={() => {
             if (onChange) onChange("");
