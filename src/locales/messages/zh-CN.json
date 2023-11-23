@@ -84,7 +84,8 @@
       "ProfileMap": "剖面图谱",
       "DrawLine": "绘制切线",
       "rotation": "旋转地球",
-      "stopRotation": "停止旋转"
+      "stopRotation": "停止旋转",
+      "digitalOutcrop": "数字露头"
     },
     "deepTimeGeo": {
       "dataTypes": "数据类型"

@@ -18,6 +18,7 @@ import ProfileMap from "../ProfileMap";
 import RotateTimeLine from "../RotateTimeLine";
 import TimeSeries from "../TimeSeries";
 import DeeptimeGeoBtn from "./DeeptimeGeoBtn";
+import DigitalOutcropBtn from "./DigitalOutcropBtn";
 import Panel from "./Panel";
 import ProfileMapBtn from "./ProfileMapBtn";
 
@@ -170,6 +171,7 @@ export default function RightToolsAndPanels() {
         <div className="mt-8 flex flex-col gap-3">
           <DeeptimeGeoBtn />
           <ProfileMapBtn />
+          {/* <DigitalOutcropBtn /> 暂时隐藏*/}
         </div>
       </div>
 

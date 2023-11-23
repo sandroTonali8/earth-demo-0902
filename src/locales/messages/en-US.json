@@ -85,7 +85,8 @@
       "ProfileMap": "Profile Map",
       "DrawLine": "Draw Tangents",
       "rotation": "Spin the Earth",
-      "stopRotation": "Stop Rotation"
+      "stopRotation": "Stop Rotation",
+      "digitalOutcrop": "Digital Outcrop"
     },
     "deepTimeGeo": {
       "dataTypes": "Data Types"
