@@ -4,7 +4,7 @@
   :global {
     .semi-page-item{
       color: white
-    } 
+    }
   }
 }
 .tabs{
@@ -40,6 +40,13 @@
     }
   }
   
+}
+.emptyBox {
+  :global{
+    .semi-empty-description {
+      color: #fff;
+    }
+  }
 }
 // 滚动条样式
 ::-webkit-scrollbar {

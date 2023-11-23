@@ -1,4 +1,10 @@
-import { Tooltip } from "@douyinfe/semi-ui";
+import { IconLoading } from "@douyinfe/semi-icons";
+import {
+  IllustrationNoResult,
+  IllustrationNoResultDark,
+} from "@douyinfe/semi-illustrations";
+import { Button, Spin, Tooltip } from "@douyinfe/semi-ui";
+import { Empty } from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
 import { useAtom } from "jotai";
 import { debounce } from "lodash";
@@ -10,6 +16,8 @@ import { subjectAtom } from "@/globals/subject";
 import useT from "@/hooks/use-t";
 import { getDataAtoms, getSubjectNumbers } from "@/services/search";
 import { cn } from "@/utils/shadcn";
+
+import style from "./index.module.scss";
 
 import ActiveSubject from "./ActiveSubject";
 import SubjectLi from "./SubjectLi";
@@ -32,8 +40,18 @@ const SubjectTool = () => {
   const [list, setList] = useState<any[]>([]);
 
   const [initList, setInitList] = useState<any[]>([]);
+  const [isEmpty, setEmpty] = useState(false);
+  let timer: NodeJS.Timeout | any = null;
 
   useEffect(() => {
+    reserch();
+  }, []);
+
+  const reserch = () => {
+    setEmpty(false);
+    timer = setTimeout(() => {
+      setEmpty(true);
+    }, 20000);
     const idList = subjectList.map((item) => item.id);
     getSubjectNumbers({
       idList,
@@ -48,8 +66,10 @@ const SubjectTool = () => {
         }))
         .sort((a, b) => b.number - a.number);
       setInitList(newArr);
+      setEmpty(false);
+      clearTimeout(timer);
     });
-  }, []);
+  };
 
   useEffect(() => {
     setList(initList);
@@ -107,6 +127,7 @@ const SubjectTool = () => {
           className={cn(
             "mt-4 w-full h-[calc(100%-78px)] pr-2	overflow-y-auto",
             currentMode === "list" ? "block" : "hidden",
+            style.emptyBox,
           )}
         >
           {list.map((item) => (
@@ -117,6 +138,34 @@ const SubjectTool = () => {
               key={item.name}
             />
           ))}
+          {isEmpty ? (
+            <div className="flex flex-col items-center w-full">
+              <Empty
+                image={
+                  <IllustrationNoResult style={{ width: 150, height: 150 }} />
+                }
+                darkModeImage={
+                  <IllustrationNoResultDark
+                    style={{ width: 150, height: 150 }}
+                  />
+                }
+                description={"搜索无结果"}
+                style={{ padding: 30, color: "#fff" }}
+              />
+              <Button
+                theme="solid"
+                type="tertiary"
+                style={{ marginRight: 8 }}
+                onClick={reserch}
+              >
+                刷新
+              </Button>
+            </div>
+          ) : (
+            <div className="flex justify-center w-full pt-[200px] opacity-[0.5]">
+              <Spin size="large" indicator={<IconLoading />} />
+            </div>
+          )}
         </div>
         <div
           className={cn(
