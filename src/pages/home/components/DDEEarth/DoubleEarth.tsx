@@ -86,16 +86,7 @@ export default function DoubleEarth({
         addLayer(
           {
             ...layerData,
-            renderOptions:
-              method === "tiff"
-                ? {
-                    single: {
-                      colorScale: "rainbow",
-                    },
-                    alpha: 0.5,
-                  }
-                : {},
-          } as any,
+          },
           {
             showMessage: false,
             zoom: false,
@@ -118,15 +109,6 @@ export default function DoubleEarth({
         addDoubleLayer(
           {
             ...layerData,
-            renderOptions:
-              method === "tiff"
-                ? {
-                    single: {
-                      colorScale: "rainbow",
-                    },
-                    alpha: 0.5,
-                  }
-                : {},
           } as any,
           {
             showMessage: false,

@@ -40,6 +40,24 @@ export default async function preHandleLayer(
     case "primitiveGeojson":
       newLayer = await handleGeojson(layer);
       break;
+    case "tiff":
+      newLayer = {
+        ...layer,
+        enablePickFeatures: true,
+        renderOptions: {
+          single: {
+            colorScale: "rainbow",
+          },
+          brightness: 1,
+          alpha: 0.8,
+          gamma: 1,
+          saturation: 1,
+          contrast: 1,
+          hue: 0,
+          ...layer.renderOptions,
+        },
+      };
+      break;
     default:
       newLayer = {
         ...layer,
