@@ -187,7 +187,7 @@ export const getDataSetDetail = (
   },
 ) => {
   return request({
-    method: "POST",
+    method: "GET",
     url: `http://8.218.63.141:8087/dataAtom/dataset/detail/${resId}`,
     params,
   });
@@ -195,7 +195,7 @@ export const getDataSetDetail = (
 
 export const getAtomDetail = (resId: number) => {
   return request({
-    method: "POST",
+    method: "GET",
     url: `http://8.218.63.141:8087/resource/detail/${resId}`,
   });
 };
