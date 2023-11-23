@@ -46,7 +46,7 @@ export default async function preHandleLayer(
         enablePickFeatures: true,
         renderOptions: {
           single: {
-            colorScale: "rainbow",
+            colorScale: "jet",
           },
           brightness: 1,
           alpha: 0.8,
