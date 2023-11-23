@@ -7,8 +7,8 @@ import DistanceMeasure from "./DistanceMeasure.svg?react";
 import DoubleEarth from "./DoubleEarth.svg?react";
 import Download from "./Download.svg?react";
 import Drag from "./Drag.svg?react";
+import Draw from "./Draw.svg?react";
 import DrawLine from "./DrawLine.svg?react";
-import DrawBtn from "./Drawbtn.svg?react";
 import Earth from "./Earth.svg?react";
 import EarthRotate from "./EarthRotate.svg?react";
 import Geology from "./Geology.svg?react";
@@ -99,7 +99,7 @@ export default {
   Logo,
   IconMode,
   BallIcon,
-  DrawBtn,
+  Draw,
   AddBtn,
   Expand,
   ListModeIcon,
