@@ -171,7 +171,7 @@ export default function RightToolsAndPanels() {
         <div className="mt-8 flex flex-col gap-3">
           <DeeptimeGeoBtn />
           <ProfileMapBtn />
-          {/* <DigitalOutcropBtn /> 暂时隐藏*/}
+          <DigitalOutcropBtn />
         </div>
       </div>
 
