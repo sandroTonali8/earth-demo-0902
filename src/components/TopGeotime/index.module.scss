@@ -33,13 +33,17 @@
   padding: 0 20px;
   display: flex;
   justify-content: flex-start;
+  -webkit-user-select: none; /* Chrome/Safari/Opera */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+  user-select: none; 
 }
 .linebox {
   flex-grow: 1;
   height: 8px;
   width: 200px;
-  border-left: 1px solid #fff;
-  border-bottom: 1px solid #fff;
+  border-left: 1px solid #BABEBF;
+  border-bottom: 1px solid #BABEBF;
   position: relative;
   
   .scale {
@@ -48,17 +52,17 @@
     bottom: 0;
     height: 4px;
     width: 100%;
-    background: linear-gradient(to right, #fff 1px, transparent 1px), 
-    linear-gradient(to bottom, #fff 0px, transparent 0px);
+    background: linear-gradient(to right, #BABEBF 1px, transparent 1px), 
+    linear-gradient(to bottom, #BABEBF 0px, transparent 0px);
     background-size: 10px 100%, 100% 10px;
     background-position: 0 0;
   }
 }
 .linebox:last-child {
-  border-right: 1px solid #fff;
+  border-right: 1px solid #BABEBF;
 }
 .number,.number1 {
-  color: #fff;
+  color: #D1D4D4;
   position: absolute;
   top: -20px;
   right: -6px;
@@ -78,6 +82,7 @@
   font-size: 12px;
   border-radius: 2px;
   transform: translate(-50%, 0px);
+  color: #1E1E1E;
 
 }
 .firstTip::after {

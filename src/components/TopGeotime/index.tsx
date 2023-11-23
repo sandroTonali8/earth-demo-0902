@@ -3,7 +3,7 @@ import { GeoTimeScale } from "@zjugis/geo-timeline";
 import ReactECharts from "echarts-for-react";
 import { useAtom } from "jotai";
 import { uniqueId } from "lodash";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { geotimeAtom } from "@/globals/geotime";
 import { getGeoTimeScale } from "@/services/geoTime";
@@ -15,7 +15,12 @@ export default function TopGeotime() {
 
   const setTime = (val: { start: number; end: number }) => {
     setGeotime(val);
+    setVal1(val.start);
+    setVal2(val.end);
   };
+
+  const [val1, setVal1] = useState(0);
+  const [val2, setVal2] = useState(0);
 
   const geotimeLine = useRef<GeoTimeScale>();
   const id = uniqueId();
@@ -111,9 +116,6 @@ export default function TopGeotime() {
   const lineList = [
     3800, 3500, 570, 543, 505, 404, 410, 360, 325, 286, 245, 208, 146, 50, 1.8,
   ];
-
-  const val1 = 4000;
-  const val2 = 2202;
 
   return (
     <div className="w-full h-full overflow-hidden">
