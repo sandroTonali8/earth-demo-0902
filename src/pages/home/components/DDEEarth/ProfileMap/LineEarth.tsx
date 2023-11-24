@@ -12,8 +12,15 @@ import { createEarth } from "@/utils/createEarth";
 import preHandleLayer from "@/utils/preHandleLayer";
 
 import type { Earth } from "@/utils/dde-earth";
+import type { PropsWithChildren } from "react";
 
-export default function LineEarth() {
+export interface LineEarthProps {
+  getPositions?: (positions: number[][]) => void;
+}
+
+export default function LineEarth({
+  getPositions,
+}: PropsWithChildren<LineEarthProps>) {
   const [queryParams] = useUrlState<Record<string, any>>();
   const [earth, setEarth] = useState<Earth>();
 
@@ -26,6 +33,7 @@ export default function LineEarth() {
       result.push([arr[i], arr[i + 1]]);
       i += 2;
     }
+    getPositions?.(result);
     return result;
   }, [queryParams.line]);
 

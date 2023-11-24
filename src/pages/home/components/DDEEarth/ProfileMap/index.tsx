@@ -10,6 +10,7 @@ import { LegacyRef, useEffect, useMemo, useRef, useState } from "react";
 import IconsAll from "@/components/Icons";
 import { hoverIngItem } from "@/globals/profile";
 import useT from "@/hooks/use-t";
+import { getProfileMapData } from "@/services/profileMap";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
@@ -26,6 +27,9 @@ const ProfileMap = () => {
   const t2 = useT("map.menu");
 
   // const disCountRef = useRef<any>(null);
+  const [newMapData, setMapData] = useState([]);
+  const [landforms, setLandform] = useState([]);
+  const [lithology, setLithology] = useState([]);
 
   const ChartOptions = useMemo(() => {
     const timeSpan = [
@@ -72,18 +76,17 @@ const ProfileMap = () => {
       "16",
     ];
     const xData = timeSpan;
-    const markColor = [
-      `#D7AE5C`,
-      `#ADD7DC`,
-      `#BFDFB9`,
-      `#D4347E`,
-      `#D7AE5C`,
-      `#ADD7DC`,
-      `#BFDFC4`,
-      `#D7AE5C`,
-      `#F1F274`,
-      `#BFDFB9`,
-    ];
+    const markColor: string[] = [];
+    const xAxisLal: string[] = [];
+
+    landforms.slice(0, 10).forEach((item) => {
+      markColor.push(item.color);
+      xAxisLal.push(item.type);
+    });
+    const lineColor: string[] = [];
+    lithology.slice(0, 7).forEach((item) => {
+      lineColor.push(item.color);
+    });
 
     const markAreaCfg: { range: string[]; color: string }[] = [];
     let end = "";
@@ -155,16 +158,7 @@ const ProfileMap = () => {
         {
           name: "山脉", // x轴名称
           type: "category",
-          data: [
-            "",
-            "中起伏山地",
-            "",
-            "大起伏山地",
-            "中起伏山地",
-            "小起伏山地",
-            "丘陵",
-            "平原",
-          ],
+          data: xAxisLal.slice(0, 5),
           boundaryGap: true,
           axisLine: {
             lineStyle: {
@@ -172,7 +166,7 @@ const ProfileMap = () => {
               color: "#fff",
             },
           },
-          z: 1,
+          z: 4,
           axisLabel: {
             inside: true,
             margin: 12,
@@ -243,26 +237,36 @@ const ProfileMap = () => {
           pieces: [
             {
               lte: 6,
-              color: "#009F00",
+              color: lineColor[0],
             },
             {
               gt: 6,
               lte: 8,
-              color: "#338BB4",
+              color: lineColor[1],
             },
             {
               gt: 8,
               lte: 14,
-              color: "#2557C2",
+              color: lineColor[2],
             },
             {
               gt: 14,
               lte: 17,
-              color: "#2557C2",
+              color: lineColor[3],
             },
             {
               gt: 17,
-              color: "#8143B2",
+              lte: 28,
+              color: lineColor[4],
+            },
+            {
+              gt: 28,
+              lte: 35,
+              color: lineColor[5],
+            },
+            {
+              gt: 35,
+              color: lineColor[6],
             },
           ],
         },
@@ -273,7 +277,7 @@ const ProfileMap = () => {
           type: "line",
           symbolSize: 0,
           width: 6,
-          data: lineData,
+          data: newMapData,
           xAxisIndex: 1,
           lineStyle: {
             width: 4,
@@ -307,7 +311,7 @@ const ProfileMap = () => {
     };
 
     return options;
-  }, []);
+  }, [newMapData]);
   // const [hoverItem] = useAtom(hoverIngItem);
 
   // useEffect(() => {
@@ -339,6 +343,47 @@ const ProfileMap = () => {
     }
   }
 
+  const getNewData = (positions: number[][]) => {
+    getProfileMapData(positions).then((data: any) => {
+      setLandform(data.legend.landform);
+      setLithology(data.legend.lithology);
+      const newData = data.list.map((item: any) => {
+        return {
+          value: item.altitude,
+          landforms: item.landform,
+          years: "Middle Devonian",
+          data: [
+            {
+              name: t("lithology"),
+              val: item.lithology,
+            },
+            {
+              name: t("sediment"),
+              val: item.sediment + "m",
+            },
+            {
+              name: t("magmaticRock"),
+              val: "30%",
+            },
+            {
+              name: t("crustalThickness"),
+              val: item.crustal + "km",
+            },
+            {
+              name: t("gravity"),
+              val: item.gravity + "N/kg",
+            },
+            {
+              name: t("hydrogeololgy"),
+              val: "23m3/s",
+            },
+          ],
+        };
+      });
+      setMapData(newData);
+    });
+  };
+
   return (
     <div
       className={cn("w-[1080px] rounded-md flex flex-col", style.profileMap)}
@@ -360,7 +405,7 @@ const ProfileMap = () => {
           className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5 relative pt-[52px]"
           id="ProfileMapBox"
         >
-          <Legend />
+          <Legend LandformList={landforms} />
           <div className="w-[670px] rounded ml-5 pl-[46px]">
             <ReactECharts
               option={ChartOptions}
@@ -383,7 +428,7 @@ const ProfileMap = () => {
         </div>
         <div className="w-[330px] h-full flex flex-col">
           <div className="w-full h-[300px] mb-2.5 rounded">
-            <LineEarth />
+            <LineEarth getPositions={getNewData} />
           </div>
           <div className="w-full h-[310px] rounded">
             <Cards />

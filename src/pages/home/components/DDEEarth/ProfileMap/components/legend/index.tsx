@@ -1,87 +1,103 @@
 import Icon, { IconChevronDown } from "@douyinfe/semi-icons";
 import { Button } from "@douyinfe/semi-ui";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
-export default function Legend() {
+import type { PropsWithChildren } from "react";
+
+export interface LegendProps {
+  LandformList: any[];
+}
+
+export default function Legend({
+  LandformList,
+}: PropsWithChildren<LegendProps>) {
   const t = useT("map.ProfileMap");
 
-  const arr1 = [
+  const [landList1, setLandList1] = useState([
     {
-      name: "Plain",
+      type: "Plain",
       color: "#009F00",
     },
     {
-      name: "Hills",
+      type: "Hills",
       color: "#F1F274",
     },
     {
-      name: "Small undulating mountains",
+      type: "Small undulating mountains",
       color: "#9F3421",
     },
     {
-      name: "Great undulating mountains",
+      type: "Great undulating mountains",
       color: "#670011",
     },
     {
-      name: "Karst",
+      type: "Karst",
       color: "#FFF",
     },
-  ];
-  const arr2 = [
+  ]);
+  const [landList2, setLandList2] = useState([
     {
-      name: "River Erosion",
+      type: "River Erosion",
       color: "#5F940A",
     },
     {
-      name: "Proluvial",
+      type: "Proluvial",
       color: "#03616C",
     },
     {
-      name: "Glacier",
+      type: "Glacier",
       color: "#F8EB17",
     },
-  ];
+  ]);
+
   const arr3 = [
     {
-      name: "Archean",
+      type: "Archean",
       color: "#D4347E",
     },
     {
-      name: "Lower Devonian",
+      type: "Lower Devonian",
       color: "#D7AE5C",
     },
     {
-      name: "Phanerozoic",
+      type: "Phanerozoic",
       color: "#ADD7DC",
     },
     {
-      name: "Middle Devonian",
+      type: "Middle Devonian",
       color: "#E6C975",
     },
     {
-      name: "Silurian",
+      type: "Silurian",
       color: "#BFDFB9",
     },
   ];
   const arr4 = [
     {
-      name: "Eonothem",
+      type: "Eonothem",
       color: "#206CCF",
     },
     {
-      name: "Erathem",
+      type: "Erathem",
       color: "#F1F274",
     },
     {
-      name: "Series",
+      type: "Series",
       color: "#D91AD9",
     },
   ];
+
+  useEffect(() => {
+    console.log(6666, LandformList);
+    setLandList1(LandformList.slice(0, 7));
+    setLandList2(LandformList.slice(7));
+  }, [LandformList]);
+
   const [isOpen, setOpen] = useState(false);
   const changeOpen = () => {
     setOpen(!isOpen);
@@ -120,14 +136,14 @@ export default function Legend() {
           </div>
         )}
         <div className="flex flex-wrap">
-          {arr1.concat(isOpen ? arr2 : []).map((item, i) => (
+          {landList1.concat(isOpen ? landList2 : []).map((item, i) => (
             <div className="flex items-center mr-2.5 mb-2.5">
               <span
                 className={cn("block w-2.5 h-0.5  mr-1")}
                 style={{ backgroundColor: item.color }}
               ></span>
               <label className="text-[#BFC3C4] text-xs whitespace-nowrap">
-                {item.name}
+                {item.type}
               </label>
             </div>
           ))}
@@ -153,7 +169,7 @@ export default function Legend() {
                 style={{ backgroundColor: item.color }}
               ></span>
               <label className="text-[#BFC3C4] text-xs whitespace-nowrap">
-                {item.name}
+                {item.type}
               </label>
             </div>
           ))}
