@@ -75,3 +75,27 @@ export default async function preHandleLayer(
   }
   return newLayer;
 }
+
+/**
+ * 为不同类型的图层数据处理成layer类型
+ * @param layer 图层元数据
+ */
+export function preHandleAtom(detailData: API.DataAtomDetailType) {
+  const url = detailData.eeData;
+  const { register, baseInfo } = detailData.payload;
+  const layerData = {
+    id: "" + detailData.id,
+    layerName: detailData.title,
+    desc: detailData.desc,
+    url,
+    method: register.mapProtocol,
+    srs: baseInfo.coordinateReferenceSystem ?? "EPSG:4326",
+    geologicAge: Number(baseInfo.geologicAge),
+  };
+
+  switch (register.mapProtocol) {
+    default:
+      break;
+  }
+  return layerData;
+}
