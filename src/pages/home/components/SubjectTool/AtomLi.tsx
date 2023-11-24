@@ -213,9 +213,9 @@ const AtomLi = ({
           >
             {isAdded ? (
               // <IconCheckboxIndeterminate className="text-rose-600" />
-              <IconTickCircle />
+              <IconTickCircle size="large" />
             ) : iconLoading.first ? (
-              <IconSpin spin />
+              <IconSpin spin size="large" />
             ) : (
               <Icons.AddBtn className="w-[24px] h-[24px] font-bold" />
             )}
@@ -238,9 +238,9 @@ const AtomLi = ({
             >
               {isDoubleAdded ? (
                 // <IconCheckboxIndeterminate className="text-rose-600" />
-                <IconTickCircle />
+                <IconTickCircle size="large" />
               ) : iconLoading.double ? (
-                <IconSpin spin />
+                <IconSpin spin size="large" />
               ) : (
                 <Icons.AddBtn className="w-[24px] h-[24px] font-bold" />
               )}
