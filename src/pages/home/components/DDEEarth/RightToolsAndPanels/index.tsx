@@ -82,11 +82,11 @@ export default function RightToolsAndPanels() {
       component: <TimeSeries />,
       relates: ["dataset"],
     },
-    {
-      name: t("app"),
-      key: "app",
-      icon: <Icons.App className="text-lg" />,
-    },
+    // {
+    //   name: t("app"),
+    //   key: "app",
+    //   icon: <Icons.App className="text-lg" />,
+    // },
   ];
 
   const bigTools: PanelItem[] = [
