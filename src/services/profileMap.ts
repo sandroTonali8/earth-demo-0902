@@ -73,6 +73,36 @@ export async function getProfileMapData(positions: number[][]) {
     "Gypsum",
   ];
 
+  const colors = [
+    "#e54d42",
+    "#879bd7",
+    "#b2db9e",
+    "#fbd88a",
+    "#f39494",
+    "#9dd3e8",
+    "#1cbbb4",
+    "#f37b1d",
+    "#39b54a",
+    "#fbbd08",
+    "#8dc63f",
+    "#2C3E50",
+    "#6495ed",
+    "#b0c4de",
+    "#b0929f",
+    "#9D2933",
+    "#D24D57",
+    "#EAF2D3",
+    "#63dab0",
+    "#f68f16",
+    "#a9dff9",
+    "#4991ff",
+    "#5c7095",
+    "#fde696",
+    "#8a5be9",
+    "#e9837f",
+    "#2452b2",
+  ];
+
   const data: API.ProfileMapResult = {
     total: 100,
     source: {
@@ -105,11 +135,11 @@ export async function getProfileMapData(positions: number[][]) {
     legend: {
       landform: landforms.map((item) => ({
         type: item,
-        color: Color.fromRandom({ alpha: 1 }).toCssColorString(),
+        color: colors[Math.floor(Math.random() * colors.length)],
       })),
       lithology: rockTypes.map((item) => ({
         type: item,
-        color: Color.fromRandom({ alpha: 1 }).toCssColorString(),
+        color: colors[Math.floor(Math.random() * colors.length)],
       })),
     },
   };

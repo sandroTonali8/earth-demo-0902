@@ -19,7 +19,7 @@ import LineEarth from "./LineEarth";
 import PerformanceCharts from "./PerformanceCharts";
 import Cards from "./components/cards";
 import Legend from "./components/legend";
-import lineData from "./config/lineData";
+// import lineData from "./config/lineData";
 import Icons from "./config/tooltipIcons";
 
 const ProfileMap = () => {
@@ -236,11 +236,11 @@ const ProfileMap = () => {
           name: "海拔",
           type: "line",
           symbolSize: 0,
-          width: 6,
+          width: 2,
           data: newMapData,
           xAxisIndex: 1,
           lineStyle: {
-            width: 4,
+            width: 2.5,
           },
 
           areaStyle: {
