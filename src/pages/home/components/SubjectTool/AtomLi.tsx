@@ -1,7 +1,7 @@
 import useUrlState from "@ahooksjs/use-url-state";
-import { IconTickCircle } from "@douyinfe/semi-icons";
+import { IconLoading, IconSpin, IconTickCircle } from "@douyinfe/semi-icons";
 import { Image } from "@douyinfe/semi-ui";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 import Icons from "@/components/Icons";
 import Tooltip from "@/components/Tooltip";
@@ -40,7 +40,10 @@ const AtomLi = ({
   } = useDoubleLayer();
 
   const { addDataSet, dataSet, removeDataSetById } = useDataSet();
-
+  const [iconLoading, setIconLoading] = useState({
+    first: false,
+    double: false,
+  });
   const showDoubleEarth = useMemo(() => {
     return !(queryParams.double === "false");
   }, [queryParams.double]);
@@ -68,6 +71,10 @@ const AtomLi = ({
   }, [data]);
 
   const iconClick = async (ballIndex: "first" | "double") => {
+    setIconLoading((old) => ({
+      ...old,
+      [ballIndex]: true,
+    }));
     if (type === "dataAtom") {
       if (ballIndex === "first") {
         if (!isAdded) {
@@ -126,6 +133,10 @@ const AtomLi = ({
         removeDataSetById("" + data.id);
       }
     }
+    setIconLoading((old) => ({
+      ...old,
+      [ballIndex]: false,
+    }));
   };
 
   return (
@@ -184,6 +195,8 @@ const AtomLi = ({
             {isAdded ? (
               // <IconCheckboxIndeterminate className="text-rose-600" />
               <IconTickCircle />
+            ) : iconLoading.first ? (
+              <IconSpin spin />
             ) : (
               <Icons.AddBtn className="w-[24px] h-[24px] font-bold" />
             )}
@@ -207,6 +220,8 @@ const AtomLi = ({
               {isDoubleAdded ? (
                 // <IconCheckboxIndeterminate className="text-rose-600" />
                 <IconTickCircle />
+              ) : iconLoading.double ? (
+                <IconSpin spin />
               ) : (
                 <Icons.AddBtn className="w-[24px] h-[24px] font-bold" />
               )}
