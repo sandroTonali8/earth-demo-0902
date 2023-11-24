@@ -188,4 +188,50 @@ declare namespace API {
     userName: string;
     views: number;
   };
+
+  type ProfileMapResult = {
+    total: number;
+    source: {
+      /** gebco 的cogtiff链接 */
+      altitude: string;
+      /** 沉积物的cogtif链接 */
+      sediment: string;
+      /** 地壳的cogtif链接 */
+      crustal: string;
+      /** 重力的cogtif链接 */
+      gravity: string;
+    };
+    list: {
+      /** 采样的下标 */
+      index: number;
+      /** 经度 */
+      lon: number;
+      /** 纬度 */
+      lat: number;
+      /** 海拔 */
+      altitude?: number | null;
+      /** 地貌 */
+      landform?: string | null;
+      /** 岩性, 1:500万地质图 */
+      lithology?: string | null;
+      /** 沉积物 */
+      sediment?: number | null;
+      /** 地壳 */
+      crustal?: number | null;
+      /** 重力 */
+      gravity?: number | null;
+    }[];
+    legend: {
+      /** 地貌图例 */
+      landform: {
+        type: string;
+        color: string;
+      }[];
+      /** 岩性, 1:500万地质图图例 */
+      lithology: {
+        type: string;
+        color: string;
+      }[];
+    };
+  };
 }
