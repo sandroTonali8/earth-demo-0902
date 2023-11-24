@@ -1,3 +1,4 @@
+import { AmapLayerLoader } from "./EarthPlugins/plugin-amap-loader";
 import { GeoJsonLayerLoader } from "./EarthPlugins/plugin-geojson-loader";
 import { Graticule } from "./EarthPlugins/plugin-graticule";
 import { TIFFLayerLoader } from "./EarthPlugins/plugin-tiff-loader";
@@ -20,6 +21,7 @@ export function createEarth(
   earth.usePlugin(new LayerLoaders());
   earth.usePlugin(new TIFFLayerLoader());
   earth.usePlugin(new GeoJsonLayerLoader());
+  earth.usePlugin(new AmapLayerLoader());
   earth.usePlugin(new LayerSwitcher());
   earth.usePlugin(new Subscriber(), {
     pickResult: {

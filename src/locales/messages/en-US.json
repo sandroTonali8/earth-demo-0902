@@ -258,7 +258,8 @@
     "baseMap": {
       "title": "Base map settings",
       "leftBaseMap": "Left earth settings",
-      "rightBaseMap": "Right earth settings"
+      "rightBaseMap": "Right earth settings",
+      "amap": "Gaode street map"
     }
   },
   "loopBar": {
