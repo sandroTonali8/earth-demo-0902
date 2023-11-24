@@ -252,6 +252,11 @@
       "retract": "收起",
       "geologicmMap": "地质图",
       "DownloadGraph": "下载图谱"
+    },
+    "baseMap": {
+      "title": "底图管理",
+      "leftBaseMap": "左球设置",
+      "rightBaseMap": "右球设置"
     }
   },
   "loopBar": {

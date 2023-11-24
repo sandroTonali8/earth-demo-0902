@@ -26,7 +26,6 @@ export default defineConfig(() => {
       },
     },
     server: {
-      https: false,
       proxy: {
         "/user/globallayer_ddeworld": {
           target: "http://carto.deep-time.org",
