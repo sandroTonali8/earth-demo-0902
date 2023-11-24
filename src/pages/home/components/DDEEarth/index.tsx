@@ -5,16 +5,10 @@ import type { PropsWithChildren } from "react";
 import "./styles/index.scss";
 
 import useUrlState from "@ahooksjs/use-url-state";
-import {
-  Cartesian3,
-  GeographicTilingScheme,
-  ImageryLayer,
-  UrlTemplateImageryProvider,
-} from "cesium";
 import clsx from "clsx";
 import { useAtom } from "jotai";
 
-import { currentBaseMap } from "@/globals/currentBaseMap";
+import { earthConfigAtom } from "@/globals/config";
 import { addEarth, doubleEarth, earth, removeEarth } from "@/globals/earth";
 import { geotimeAtom } from "@/globals/geotime";
 import { splitLayersAtom } from "@/globals/splitLayers";
@@ -39,7 +33,6 @@ import SelectionIndicator from "./SelectionIndicator";
 import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
 
 export default function DDEEarth({ children }: PropsWithChildren<{}>) {
-  const t = useT("map.doubleEarth");
   const [viewer, setViewer] = useAtom(viewerAtom);
   const [doubleViewer] = useAtom(doubleViewerAtom);
   const [geotime] = useAtom(geotimeAtom);
@@ -47,10 +40,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const { allLayers: allDoubleLayers } = useDoubleLayer();
   const [queryParams] = useUrlState();
   const [splitLayers] = useAtom(splitLayersAtom);
-  const [
-    { first, double, firstDefaultPayload, doubleDefaultPayload },
-    setCurrentBaseMap,
-  ] = useAtom(currentBaseMap);
+  const [earthConfig, setEarthConfig] = useAtom(earthConfigAtom);
 
   const showDoubleEarth = useMemo(() => {
     return !(queryParams.double === "false");
@@ -65,6 +55,8 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
       type: "main",
       obj: earth,
     });
+
+    earth.layerManager.changeBaseLayer(earthConfig.baseMap as any);
 
     setViewer(earth.viewer);
 
@@ -97,43 +89,8 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
 
   useEffect(() => {
     const geoLayer = getGeoTimeLayer(geotime);
-    if (earth && first.name === "Default") {
-      setCurrentBaseMap({
-        first,
-        double,
-        firstDefaultPayload: {
-          layerName: geoLayer.layerName,
-          url: geoLayer.url,
-          method: "tms",
-          srs: "EPSG: 4326",
-          maximumLevel: 3,
-        },
-        doubleDefaultPayload,
-      });
-      earth.layerManager.changeBaseLayer({
-        url: geoLayer.url,
-        method: "tms",
-        srs: "EPSG: 4326",
-        maximumLevel: 3,
-      });
-      earth.layerManager.baseLayer = new ImageryLayer(
-        new UrlTemplateImageryProvider({
-          url: geoLayer.url,
-          tilingScheme: new GeographicTilingScheme(),
-          maximumLevel: 3,
-        }),
-        {},
-      );
-    }
-  }, [geotime]);
-
-  const PaleoLayers = useMemo(() => {
-    if (!allDoubleLayers[0]) return [];
-    return allLayers.filter(
-      (item) =>
-        item.layer.subjects?.[0] === allDoubleLayers[0]?.layer.subjects?.[0],
-    );
-  }, [allLayers, allDoubleLayers]);
+    setEarthConfig({ geoMap: geoLayer });
+  }, [geotime, setEarthConfig]);
 
   return (
     <div className="w-full h-full relative" id="earth">
@@ -151,18 +108,6 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
           )}
           {viewer && <EntityPickQuery />}
           {viewer && <CesiumGraticule earth={earth} />}
-          {showDoubleEarth && PaleoLayers.length > 0 && (
-            <div className="absolute right-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow max-h-[10rem] overflow-auto">
-              {PaleoLayers.map((layer) => {
-                return (
-                  <div key={layer.id}>
-                    <div>{t("age", { age: layer.layer.geologicAge })}</div>
-                    <div>{layer.layerName}</div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
           {splitLayers.length > 0 && <LayerSplit />}
         </div>
         <DoubleEarth
@@ -180,18 +125,6 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
               viewer={doubleViewer}
               layers={allDoubleLayers}
             />
-          )}
-          {showDoubleEarth && allDoubleLayers.length > 0 && (
-            <div className="absolute left-2 bottom-10 text-white z-10 bg-component-background rounded-lg p-2 shadow max-h-[10rem] overflow-auto">
-              {allDoubleLayers.map((layer) => {
-                return (
-                  <div key={layer.id}>
-                    <div>{t("age", { age: layer.layer.geologicAge })}</div>
-                    <div>{layer.layerName}</div>
-                  </div>
-                );
-              })}
-            </div>
           )}
         </DoubleEarth>
       </div>

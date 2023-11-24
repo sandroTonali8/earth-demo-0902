@@ -2,7 +2,6 @@ import useUrlState from "@ahooksjs/use-url-state";
 import clsx from "clsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import BaseMap from "@/components/BaseMap";
 import CloseBtn from "@/components/CloseBtn";
 import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
@@ -12,6 +11,7 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
+import BaseMap from "../BaseMap";
 import DataManager, { DoubleEarthDataManager } from "../DataManager";
 import DeepTimeGeo from "../DeepTimeGeo";
 import ProfileMap from "../ProfileMap";
@@ -60,11 +60,6 @@ export default function RightToolsAndPanels() {
             component: <DoubleEarthDataManager />,
           }
         : undefined,
-      // {
-      //   name: t("tool"),
-      //   key: "tool",
-      //   icon: <Icons.Tool className="text-lg" />,
-      // },
       {
         name: t("baseMap"),
         key: "baseMap",
@@ -87,21 +82,6 @@ export default function RightToolsAndPanels() {
     //   key: "app",
     //   icon: <Icons.App className="text-lg" />,
     // },
-  ];
-
-  const bigTools: PanelItem[] = [
-    {
-      name: t("deepTimeGeo"),
-      key: "deepTimeGeo",
-      noTitle: true,
-      icon: <Icons.Geology className="text-lg" />,
-      component: <DeepTimeGeo />,
-      onClick: () => {
-        setQueryParams({
-          deepTimeGeo: queryParams.deepTimeGeo === "true" ? undefined : "true",
-        });
-      },
-    },
   ];
 
   const onSwitchTool = (tool: string, open = true) => {

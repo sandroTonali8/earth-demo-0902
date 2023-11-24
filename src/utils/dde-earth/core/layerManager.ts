@@ -78,8 +78,14 @@ export class LayerManager {
   }
 
   async changeBaseLayer<Method extends LayerManager.LoaderMethods>(
-    data: LayerManager.LoaderTypes[Method]["data"],
+    data: LayerManager.LoaderTypes[Method]["data"] | null | undefined,
   ) {
+    if (!data) {
+      this.baseLayer = undefined;
+      this.earth.viewer.scene.requestRender();
+      return;
+    }
+
     const { method } = data;
 
     const loader = this.getLoaderByMethod(method);

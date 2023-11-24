@@ -70,6 +70,7 @@ const BaseMap = () => {
       doubleDefaultPayload,
     });
   };
+
   const dobuleItemClick = (data: baseMapType) => {
     setCurrentBaseMap({
       double: data,
@@ -87,7 +88,7 @@ const BaseMap = () => {
           showDoubleBaseMap ? "flex" : "hidden",
         )}
       >
-        <span className="inline-block w-[4px] h-[20px] bg-orange-400" />
+        <span className="inline-block w-1 h-5 bg-orange-400" />
         <span className="inline-block font-medium"> Left earth base map</span>
       </div>
 
@@ -96,7 +97,7 @@ const BaseMap = () => {
           return (
             <div
               className={cn(
-                "w-[100px] cursor-pointer transition-all ",
+                "w-24 cursor-pointer transition-all ",
                 first.name === item.name
                   ? "shadow-xl shadow-[rgba(252,76,2,.25)]"
                   : "hover:shadow-lg",
@@ -109,7 +110,7 @@ const BaseMap = () => {
                   : item.name
               }
             >
-              <img className="w-[100px] h-[80px]" src={item.bgImg} />
+              <img className="w-24 h-20" src={item.bgImg} />
               <div className="text-center mt-1 overflow-hidden text-sm break-words line-clamp-3">
                 {item.name === "Default"
                   ? firstDefaultPayload?.layerName
@@ -121,8 +122,8 @@ const BaseMap = () => {
       </div>
       <div className={cn("mt-[28px]", showDoubleBaseMap ? "block" : "hidden")}>
         <div className="flex align-center gap-2 mb-3">
-          <span className="inline-block w-[4px] h-[20px] bg-orange-400" />
-          <span className="inline-block font-medium"> right earth Basemap</span>
+          <span className="inline-block w-1 h-5 bg-orange-400" />
+          <span className="inline-block font-medium">right earth Basemap</span>
         </div>
         <div className="grid grid-cols-3">
           {baseList.map((item, index) => {
@@ -131,7 +132,7 @@ const BaseMap = () => {
                 className={cn(
                   "w-[100px] cursor-pointer transition-all ",
                   double.name === item.name
-                    ? "shadow-xl shadow-[rgba(252,76,2,.25)]"
+                    ? "shadow-xl shadow-primary/25"
                     : "hover:shadow-lg",
                 )}
                 key={new Date().getTime() + index.toString()}

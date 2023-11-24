@@ -254,6 +254,11 @@
       "retract": "Retract",
       "geologicmMap": "Geologicm Map",
       "DownloadGraph": "Download Graph"
+    },
+    "baseMap": {
+      "title": "Base map settings",
+      "leftBaseMap": "Left earth settings",
+      "rightBaseMap": "Right earth settings"
     }
   },
   "loopBar": {
