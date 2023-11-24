@@ -3,6 +3,7 @@ import { InputNumber, Select, Spin, Toast } from "@douyinfe/semi-ui";
 import { useEffect, useMemo, useState } from "react";
 
 import { useDataSet } from "@/hooks/use-dataset";
+import useT from "@/hooks/use-t";
 import { getTifValueByPos } from "@/services/tiff";
 
 import SeriesCharts from "./SeriesChart";
@@ -12,6 +13,8 @@ const TimeSeries = () => {
   const [data, setData] = useState<number[][]>([]);
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const [loading, setLoading] = useState(false);
+
+  const t = useT("timeSeries");
 
   const NumPos = useMemo(
     () =>
@@ -51,10 +54,10 @@ const TimeSeries = () => {
           setLoading(false);
         });
     } else {
-      Toast.warning("请选择有效的tiff数据集");
+      Toast.warning(t("Please_select_tiff"));
     }
 
-    const text = `${selectedDataSet?.name}时间序列图`;
+    const text = `${selectedDataSet?.name + t("Time_series_diagram")}`;
     const textArr = text.split("");
     textArr.splice(36, 0, " \n");
     const newtext = textArr.join("");
@@ -64,7 +67,7 @@ const TimeSeries = () => {
   return (
     <div className="semi-always-dark">
       <div className="text-white flex flex-col gap-2 mb-2">
-        <span className="text-base">选择数据集</span>
+        <span className="text-base">{t("Select_Dataset")}</span>
         <Select
           showArrow
           showClear
@@ -82,10 +85,10 @@ const TimeSeries = () => {
               value: item.id,
             }))}
         />
-        <span className="text-base">从地图上选点</span>
+        <span className="text-base">{t("Select_points_map")}</span>
         <div className="flex gap-2">
           <span>
-            经度：
+            {t("longitude")}：
             <InputNumber
               value={+queryParams?.lon}
               onChange={(val) =>
@@ -99,7 +102,7 @@ const TimeSeries = () => {
             />
           </span>
           <span>
-            纬度：
+            {t("latitude")}：
             <InputNumber
               value={+queryParams?.lat}
               onChange={(val) =>
@@ -121,7 +124,7 @@ const TimeSeries = () => {
             data={data}
             title={{
               text: newTitle,
-              subtext: `经纬度：${NumPos[0]}, ${NumPos[1]}`,
+              subtext: `${t("LonAndLat")}：${NumPos[0]}, ${NumPos[1]}`,
               left: "center",
               textStyle: {
                 color: "white",

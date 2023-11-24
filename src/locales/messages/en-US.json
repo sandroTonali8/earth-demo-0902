@@ -268,5 +268,14 @@
     "accelerate": "Accelerate",
     "exit": "Exit",
     "second": "S"
+  },
+  "timeSeries": {
+    "Please_select_tiff": "Please select a valid tiff dataset",
+    "Time_series_diagram": "Time series diagram",
+    "Select_Dataset": "Select Dataset",
+    "Select_points_map": "Select points from the map",
+    "longitude": "Longitude",
+    "latitude": "Latitude",
+    "LonAndLat": "Lon&Lat"
   }
 }
