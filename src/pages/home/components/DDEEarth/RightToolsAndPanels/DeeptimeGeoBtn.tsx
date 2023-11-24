@@ -23,13 +23,11 @@ export default function DeeptimeGeoBtn() {
           if (active) {
             setQueryParams({
               deepTimeGeo: undefined,
-              age: undefined,
               reconstructType: undefined,
             });
           } else {
             setQueryParams({
               deepTimeGeo: "true",
-              age: geoTime.end,
             });
           }
         }}

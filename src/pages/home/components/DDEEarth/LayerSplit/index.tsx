@@ -197,8 +197,8 @@ export function LayerCompareBtn() {
         disable
           ? t("noLayerCompare")
           : active
-          ? t("exitLayerCompare")
-          : t("layerCompare")
+            ? t("exitLayerCompare")
+            : t("layerCompare")
       }
     >
       <div

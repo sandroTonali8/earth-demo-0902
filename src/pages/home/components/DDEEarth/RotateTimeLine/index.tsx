@@ -7,9 +7,11 @@ import {
   Select,
   Switch,
 } from "@douyinfe/semi-ui";
-import { useRef, useState } from "react";
+import { useAtom } from "jotai";
+import { useEffect, useRef, useState } from "react";
 
 import Icons from "@/components/Icons";
+import { geoAgeAtom, geotimeAtom } from "@/globals/geotime";
 
 import style from "./index.module.scss";
 
@@ -17,12 +19,18 @@ import TimeSlider from "./TimeSlider";
 
 const RoatateTimeLine = () => {
   const [params, setParams] = useUrlState();
+  const [geoTime] = useAtom(geotimeAtom);
   const [play, setPlay] = useState(false);
   const [rewind, setRewind] = useState(false);
-  const [toValue, setToValue] = useState(+params.age ?? 0);
+  const [toValue, setToValue] = useAtom(geoAgeAtom);
   const [speed, setSpeed] = useState(1);
   const maInput = useRef<HTMLInputElement>(null);
-  const speedSelect = useRef<HTMLSelectElement>(null);
+
+  useEffect(() => {
+    if (!play && geoTime) {
+      setToValue(geoTime.end);
+    }
+  }, [geoTime]);
 
   const speedOpts = [
     {
@@ -62,7 +70,10 @@ const RoatateTimeLine = () => {
               overflow: "hidden",
             }}
             optionList={speedOpts}
-            onChange={(val) => setSpeed(val as number)}
+            onChange={(val) => {
+              console.log(val);
+              setSpeed(val as number);
+            }}
           ></Select>
 
           <Icons.SpeedSelect className="w-[30px]" />
@@ -155,9 +166,7 @@ const RoatateTimeLine = () => {
       <TimeSlider
         defaultValue={toValue / 541}
         onChange={(val) => {
-          setParams({
-            age: +(val * 541).toFixed(2),
-          });
+          setToValue(val);
         }}
         play={play}
         rewind={rewind}

@@ -3,6 +3,7 @@ import { Spin } from "@douyinfe/semi-ui";
 import { useAtom } from "jotai";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { geoAgeAtom } from "@/globals/geotime";
 import { viewerAtom } from "@/globals/viewer";
 import useT from "@/hooks/use-t";
 import {
@@ -17,6 +18,7 @@ import type { ReconstrucType } from "@/utils/geo-reconstruct";
 export default function GeoReconstructor() {
   const t = useT("map.reconstruct");
   const [viewer] = useAtom(viewerAtom);
+  const [age] = useAtom(geoAgeAtom);
   const [params] = useUrlState();
   const primitive = useRef<GeoReconstructPrimitive>();
   const [loading, setLoading] = useState(false);
@@ -25,7 +27,6 @@ export default function GeoReconstructor() {
     () => params.reconstructType ?? "Polyline",
     [params.reconstructType],
   );
-  const age: number = useMemo(() => +params.age ?? 0, [params.age]);
 
   const removePrimitive = () => {
     if (primitive.current) {
