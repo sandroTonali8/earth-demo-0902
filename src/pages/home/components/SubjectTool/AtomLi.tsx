@@ -85,9 +85,19 @@ const AtomLi = ({
           const atomDetail = await getAtomDetail(data.id);
           const { code, data: detailData } = atomDetail.data;
           const layerData = preHandleAtom(detailData);
-          addLayer(layerData);
+          addLayer(layerData).then(() => {
+            setIconLoading((old) => ({
+              ...old,
+              [ballIndex]: false,
+            }));
+          });
         } else {
-          removeLayer("" + data?.id);
+          removeLayer("" + data?.id).then(() => {
+            setIconLoading((old) => ({
+              ...old,
+              [ballIndex]: false,
+            }));
+          });
         }
       }
       if (ballIndex === "double") {
@@ -97,9 +107,19 @@ const AtomLi = ({
           const layerData = preHandleAtom(detailData);
           addDoubleLayer(layerData, {
             zoom: false,
+          }).then(() => {
+            setIconLoading((old) => ({
+              ...old,
+              [ballIndex]: false,
+            }));
           });
         } else {
-          removeDoubleLayer("" + data?.id);
+          removeDoubleLayer("" + data?.id).then(() => {
+            setIconLoading((old) => ({
+              ...old,
+              [ballIndex]: false,
+            }));
+          });
         }
       }
     }
@@ -124,14 +144,18 @@ const AtomLi = ({
           };
           addDataSet(setData);
         });
+        setIconLoading((old) => ({
+          ...old,
+          [ballIndex]: false,
+        }));
       } else {
         removeDataSetById("" + data.id);
+        setIconLoading((old) => ({
+          ...old,
+          [ballIndex]: false,
+        }));
       }
     }
-    setIconLoading((old) => ({
-      ...old,
-      [ballIndex]: false,
-    }));
   };
 
   return (
