@@ -134,7 +134,7 @@ declare namespace API {
       gisProtocol?: string;
       linkType?: string;
       mapHeaders?: string;
-      mapOtherParameters?: string;
+      mapOtherParameters: string;
       mapProtocol: Method;
       mapQueryParameters?: string;
       mapThumbnail?: string;

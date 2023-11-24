@@ -93,9 +93,31 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
     geologicAge: Number(baseInfo.geologicAge),
   };
 
+  const ruleWmtsParams = () => {
+    const otherParameters = JSON.parse(register.mapOtherParameters);
+    const arr = Object.keys(otherParameters.requestList[1]).map(
+      (item) => otherParameters.requestList[1][item].request,
+    );
+    const result: any = {};
+    for (const item of arr) {
+      if (item) {
+        const [key, value] = item.split("=");
+        const realKey = key.charAt(0).toLowerCase() + key.slice(1);
+        result[realKey] =
+          (key === "TileMatrixLabels" ? JSON.parse(value) : value) ?? "";
+      }
+    }
+    return result;
+  };
+
+  let newLayerData = null;
   switch (register.mapProtocol) {
+    case "WMTS":
+      newLayerData = { ...layerData, ...ruleWmtsParams() };
+      break;
     default:
+      newLayerData = layerData;
       break;
   }
-  return layerData;
+  return newLayerData;
 }
