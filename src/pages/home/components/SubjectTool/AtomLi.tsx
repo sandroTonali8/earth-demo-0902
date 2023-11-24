@@ -9,8 +9,12 @@ import { useDataSet } from "@/hooks/use-dataset";
 import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
-import { getAtomDetail, getDataSetDetail } from "@/services/search";
-import { preHandleAtom } from "@/utils/preHandleLayer";
+import {
+  batchAtomDetail,
+  getAtomDetail,
+  getDataSetDetail,
+} from "@/services/search";
+import { preHandleAtom, preHandleDataSet } from "@/utils/preHandleLayer";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
@@ -81,9 +85,19 @@ const AtomLi = ({
           const atomDetail = await getAtomDetail(data.id);
           const { code, data: detailData } = atomDetail.data;
           const layerData = preHandleAtom(detailData);
-          addLayer(layerData);
+          addLayer(layerData).then(() => {
+            setIconLoading((old) => ({
+              ...old,
+              [ballIndex]: false,
+            }));
+          });
         } else {
-          removeLayer("" + data?.id);
+          removeLayer("" + data?.id).then(() => {
+            setIconLoading((old) => ({
+              ...old,
+              [ballIndex]: false,
+            }));
+          });
         }
       }
       if (ballIndex === "double") {
@@ -93,9 +107,19 @@ const AtomLi = ({
           const layerData = preHandleAtom(detailData);
           addDoubleLayer(layerData, {
             zoom: false,
+          }).then(() => {
+            setIconLoading((old) => ({
+              ...old,
+              [ballIndex]: false,
+            }));
           });
         } else {
-          removeDoubleLayer("" + data?.id);
+          removeDoubleLayer("" + data?.id).then(() => {
+            setIconLoading((old) => ({
+              ...old,
+              [ballIndex]: false,
+            }));
+          });
         }
       }
     }
@@ -106,37 +130,32 @@ const AtomLi = ({
         if (!detailData.childrenTotal) {
           return;
         }
-        const ids = detailData.children.map((item) => getAtomDetail(item.id));
-        const idsData = await Promise.all(ids).then((resList: any[]) => {
+        const ids = detailData.children.map((item) => item.id);
+        const idsData = await batchAtomDetail(ids).then((res) => {
+          const layers = preHandleDataSet(res.data.data);
           const setData = {
             id: "" + detailData.id,
             name: detailData.title,
             desc: detailData.desc,
             tags: detailData.tags,
             geologicAge: [],
-            layers: resList.map((item, index) => {
-              const { data: atomData } = item.data;
-              return {
-                id: "" + atomData.id,
-                layerName: atomData.title,
-                desc: atomData.desc,
-                url: atomData.eeData,
-                method: atomData.payload.register.mapProtocol.toLowerCase(),
-              };
-            }),
-            method:
-              resList[0].data.data.payload.register.mapProtocol.toLowerCase(),
+            layers,
+            method: layers[0].method,
           };
           addDataSet(setData);
         });
+        setIconLoading((old) => ({
+          ...old,
+          [ballIndex]: false,
+        }));
       } else {
         removeDataSetById("" + data.id);
+        setIconLoading((old) => ({
+          ...old,
+          [ballIndex]: false,
+        }));
       }
     }
-    setIconLoading((old) => ({
-      ...old,
-      [ballIndex]: false,
-    }));
   };
 
   return (
@@ -194,9 +213,9 @@ const AtomLi = ({
           >
             {isAdded ? (
               // <IconCheckboxIndeterminate className="text-rose-600" />
-              <IconTickCircle />
+              <IconTickCircle size="large" />
             ) : iconLoading.first ? (
-              <IconSpin spin />
+              <IconSpin spin size="large" />
             ) : (
               <Icons.AddBtn className="w-[24px] h-[24px] font-bold" />
             )}
@@ -219,9 +238,9 @@ const AtomLi = ({
             >
               {isDoubleAdded ? (
                 // <IconCheckboxIndeterminate className="text-rose-600" />
-                <IconTickCircle />
+                <IconTickCircle size="large" />
               ) : iconLoading.double ? (
-                <IconSpin spin />
+                <IconSpin spin size="large" />
               ) : (
                 <Icons.AddBtn className="w-[24px] h-[24px] font-bold" />
               )}
