@@ -93,7 +93,6 @@ export default function Legend({
   ];
 
   useEffect(() => {
-    console.log(6666, LandformList);
     setLandList1(LandformList.slice(0, 7));
     setLandList2(LandformList.slice(7));
   }, [LandformList]);

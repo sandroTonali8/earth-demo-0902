@@ -32,50 +32,10 @@ const ProfileMap = () => {
   const [lithology, setLithology] = useState([]);
 
   const ChartOptions = useMemo(() => {
-    const timeSpan = [
-      `A`,
-      `B`,
-      `C`,
-      `D`,
-      `E`,
-      "F",
-      "G",
-      "H",
-      "I",
-      "J",
-      "K",
-      "L",
-      "M",
-      "N",
-      "O",
-      "P",
-      "Q",
-      "R",
-      "S",
-      "T",
-      "U",
-      "V",
-      "w",
-      "X",
-      "Y",
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-    ];
-    const xData = timeSpan;
+    const xData = [] as any[];
+    for (let i = 1; i <= 100; i++) {
+      xData.push(i + "");
+    }
     const markColor: string[] = [];
     const xAxisLal: string[] = [];
 
@@ -92,7 +52,7 @@ const ProfileMap = () => {
     let end = "";
     markColor.forEach((color, idx) => {
       const startTime = idx === 0 ? xData[idx] : end;
-      const endTime = xData[(idx + 1) * 4];
+      const endTime = xData[(idx + 1) * 10];
       end = endTime;
       // 色块在x轴的范围，色块颜色
       markAreaCfg.push({
@@ -128,11 +88,11 @@ const ProfileMap = () => {
               val: params[0].data.landforms,
               icon: Icons.Mountain,
             },
-            {
-              name: t("years"),
-              val: params[0].data.years,
-              icon: Icons.Time,
-            },
+            // {
+            //   name: t("years"),
+            //   val: params[0].data.years,
+            //   icon: Icons.Time,
+            // },
           ];
           for (const item of msgList) {
             str += `<div style='display: flex;justify-content: space-between;align-items: center;margin-bottom: 4px;'><label style='color: #C0C2C3;'><span style='display:inline-block;width:10px;height:10px;margin: 0 6px 1px 0;'>${item.icon}</span>${item.name}</label><span>${item.val}</span></div>`;
@@ -361,10 +321,10 @@ const ProfileMap = () => {
               name: t("sediment"),
               val: item.sediment + "m",
             },
-            {
-              name: t("magmaticRock"),
-              val: "30%",
-            },
+            // {
+            //   name: t("magmaticRock"),
+            //   val: "30%",
+            // },
             {
               name: t("crustalThickness"),
               val: item.crustal + "km",
@@ -373,10 +333,10 @@ const ProfileMap = () => {
               name: t("gravity"),
               val: item.gravity + "N/kg",
             },
-            {
-              name: t("hydrogeololgy"),
-              val: "23m3/s",
-            },
+            // {
+            //   name: t("hydrogeololgy"),
+            //   val: "23m3/s",
+            // },
           ],
         };
       });
