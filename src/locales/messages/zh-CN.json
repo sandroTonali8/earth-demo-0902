@@ -258,6 +258,9 @@
       "leftBaseMap": "左球设置",
       "rightBaseMap": "右球设置",
       "amap": "高德街道底图"
+    },
+    "reconstruct": {
+      "tip": "古地理重建中..."
     }
   },
   "loopBar": {

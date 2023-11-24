@@ -260,6 +260,9 @@
       "leftBaseMap": "Left earth settings",
       "rightBaseMap": "Right earth settings",
       "amap": "Gaode street map"
+    },
+    "reconstruct": {
+      "tip": "Reconstruction in progress..."
     }
   },
   "loopBar": {
