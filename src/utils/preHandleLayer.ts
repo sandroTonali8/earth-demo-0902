@@ -77,8 +77,7 @@ export default async function preHandleLayer(
 }
 
 /**
- * 为不同类型的图层数据处理成layer类型
- * @param layer 图层元数据
+ * 为不同类型的atom数据处理成layer类型
  */
 export function preHandleAtom(detailData: API.DataAtomDetailType) {
   const url = detailData.eeData;
@@ -91,6 +90,7 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
     method: register.mapProtocol.toLowerCase(),
     srs: baseInfo.coordinateReferenceSystem ?? "EPSG:4326",
     geologicAge: Number(baseInfo.geologicAge),
+    subjects: JSON.parse(detailData.subjects),
   };
 
   const ruleWmtsParams = () => {
@@ -120,4 +120,12 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
       break;
   }
   return newLayerData;
+}
+
+/**
+ * 为dataset原数据处理成可以添加的layers
+
+ */
+export function preHandleDataSet(atoms: API.DataAtomDetailType[]) {
+  return atoms.map((atom) => preHandleAtom(atom));
 }

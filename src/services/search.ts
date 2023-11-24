@@ -200,3 +200,13 @@ export const getAtomDetail = (resId: number) => {
     url: `http://8.218.63.141:8087/resource/detail/${resId}`,
   });
 };
+
+export const batchAtomDetail = (idList: number[]) => {
+  return request({
+    method: "POST",
+    url: `http://8.218.63.141:8087/dataAtom/batch/detail`,
+    data: {
+      idList,
+    },
+  });
+};

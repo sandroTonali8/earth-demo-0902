@@ -9,8 +9,12 @@ import { useDataSet } from "@/hooks/use-dataset";
 import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
-import { getAtomDetail, getDataSetDetail } from "@/services/search";
-import { preHandleAtom } from "@/utils/preHandleLayer";
+import {
+  batchAtomDetail,
+  getAtomDetail,
+  getDataSetDetail,
+} from "@/services/search";
+import { preHandleAtom, preHandleDataSet } from "@/utils/preHandleLayer";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
@@ -106,26 +110,17 @@ const AtomLi = ({
         if (!detailData.childrenTotal) {
           return;
         }
-        const ids = detailData.children.map((item) => getAtomDetail(item.id));
-        const idsData = await Promise.all(ids).then((resList: any[]) => {
+        const ids = detailData.children.map((item) => item.id);
+        const idsData = await batchAtomDetail(ids).then((res) => {
+          const layers = preHandleDataSet(res.data.data);
           const setData = {
             id: "" + detailData.id,
             name: detailData.title,
             desc: detailData.desc,
             tags: detailData.tags,
             geologicAge: [],
-            layers: resList.map((item, index) => {
-              const { data: atomData } = item.data;
-              return {
-                id: "" + atomData.id,
-                layerName: atomData.title,
-                desc: atomData.desc,
-                url: atomData.eeData,
-                method: atomData.payload.register.mapProtocol.toLowerCase(),
-              };
-            }),
-            method:
-              resList[0].data.data.payload.register.mapProtocol.toLowerCase(),
+            layers,
+            method: layers[0].method,
           };
           addDataSet(setData);
         });
