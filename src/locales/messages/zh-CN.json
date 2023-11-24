@@ -271,5 +271,14 @@
     "accelerate": "加速",
     "exit": "退出",
     "second": "秒"
+  },
+  "timeSeries": {
+    "Please_select_tiff": "请选择有效的tiff数据集",
+    "Time_series_diagram": "时间序列图",
+    "Select_Dataset": "选择数据集",
+    "Select_points_map": "从地图上选点",
+    "longitude": "经度",
+    "latitude": "纬度",
+    "LonAndLat": "经纬度"
   }
 }
