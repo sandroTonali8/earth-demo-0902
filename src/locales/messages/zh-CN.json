@@ -256,7 +256,8 @@
     "baseMap": {
       "title": "底图管理",
       "leftBaseMap": "左球设置",
-      "rightBaseMap": "右球设置"
+      "rightBaseMap": "右球设置",
+      "amap": "高德街道底图"
     }
   },
   "loopBar": {

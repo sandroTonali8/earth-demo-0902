@@ -21,16 +21,16 @@ export function BaseMapContent({
   config: EarthConfig;
   changeBaseMap: (layer: Layer.Layer) => void;
 }) {
+  const t = useT("map.baseMap");
+
   const List: Layer.Layer[] = [
     {
-      id: "tms_vec_w",
-      url: "https://t0.tianditu.gov.cn/vec_w/wmts?&tk=3686563411241d67b07f5c771e8fd645",
-      layerName: "Tianditu Topographic",
-      image: "/TiandituBg.jpg",
-      method: "wmts",
-      layer: "vec",
-      style: "",
-      tileMatrixSetID: "w",
+      id: "amap",
+      layerName: t("amap"),
+      method: "amap",
+      url: "https://webrd02.is.autonavi.com/appmaptile?lang=en&size=1&scale=1&style=8&x={x}&y={y}&z={z}",
+      image:
+        "https://resource.deep-time.org/resource/mapViewPic/baseMap-amap-vector-en.png",
     },
   ];
 
@@ -44,7 +44,7 @@ export function BaseMapContent({
         ...List,
       ];
     } else return List;
-  }, [config]);
+  }, [config, t]);
 
   return (
     <div className="mt-2">
@@ -55,15 +55,17 @@ export function BaseMapContent({
           return (
             <div
               className={cn(
-                "w-24 cursor-pointer transition-all hover:shadow-lg hover:shadow-primary/30",
-                active && "shadow-lg shadow-primary/30",
+                "w-1/2 cursor-pointer transition-all rounded box-border p-1 overflow-hidden shadow hover:shadow-lg",
+                active && "shadow-lg !shadow-primary/30",
               )}
               key={item.id}
               onClick={() => changeBaseMap(item)}
               title={item.layerName}
             >
-              <div className="w-24 h-20">
-                {!!item.image && <img src={item.image} />}
+              <div className="w-full h-24 overflow-hidden shadow-sm">
+                {!!item.image && (
+                  <img className="object-cover" src={item.image} />
+                )}
               </div>
               <div className="text-center mt-1 overflow-hidden text-sm break-words line-clamp-3">
                 {item.layerName}
