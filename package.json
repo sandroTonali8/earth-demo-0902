@@ -27,7 +27,7 @@
     "@ahooksjs/use-url-state": "^3.5.1",
     "@douyinfe/semi-icons": "^2.45.3",
     "@douyinfe/semi-ui": "^2.45.3",
-    "@semi-bot/semi-theme-dde": "1.0.2",
+    "@semi-bot/semi-theme-dde": "^1.0.2",
     "@turf/turf": "^6.5.0",
     "@types/d3": "^7.4.3",
     "@zjugis/geo-timeline": "^1.5.10",

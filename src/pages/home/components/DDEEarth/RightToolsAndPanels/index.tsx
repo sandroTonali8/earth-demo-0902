@@ -14,6 +14,7 @@ import style from "./index.module.scss";
 import BaseMap from "../BaseMap";
 import DataManager, { DoubleEarthDataManager } from "../DataManager";
 import DeepTimeGeo from "../DeepTimeGeo";
+import GeoReconstructor from "../GeoReconstructor";
 import ProfileMap from "../ProfileMap";
 import RotateTimeLine from "../RotateTimeLine";
 import TimeSeries from "../TimeSeries";
@@ -197,18 +198,17 @@ export default function RightToolsAndPanels() {
               onClick={() => {
                 setQueryParams({
                   deepTimeGeo: undefined,
+                  age: undefined,
+                  reconstructType: undefined,
                 });
               }}
             />
             <DeepTimeGeo />
           </div>
           <div className="fixed bottom-0 w-[calc(100%-230px)] h-[80px] z-50">
-            <RotateTimeLine
-              onChange={(cvalue) => {
-                console.log(cvalue);
-              }}
-            />
+            <RotateTimeLine />
           </div>
+          <GeoReconstructor />
         </>
       )}
       <div

@@ -25,6 +25,7 @@ import CesiumGraticule from "./CesiumGraticule";
 import DoubleEarth from "./DoubleEarth";
 import EarthRotation from "./EarthRotation";
 import EntityPickQuery from "./EntityPickQuery";
+import GeoReconstructor from "./GeoReconstructor";
 import LayerGetFeaturesInfo from "./LayerGetFeaturesInfo";
 import LayerSplit, { LayerCompareBtn } from "./LayerSplit";
 import LoopBar from "./LoopBar";
