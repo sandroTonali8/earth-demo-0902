@@ -1,6 +1,4 @@
-import useUrlState from "@ahooksjs/use-url-state";
-
-import Icons from "@/components/Icons";
+import DigitalOIcon from "@/components/Icons/DigitalOutcrop.png";
 import Tooltip from "@/components/Tooltip";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
@@ -18,10 +16,10 @@ export default function DigitalOutcropBtn() {
       >
         <div
           className={cn(
-            "inline-flex cursor-pointer items-center justify-center text-sm font-medium focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent relative rounded-full w-9 h-9 bg-white/[0.15] group-hover:bg-primary/80",
+            "inline-flex cursor-pointer items-center justify-center text-sm font-medium focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent relative rounded-full w-9 h-9 bg-white/[0.6] group-hover:bg-primary/80",
           )}
         >
-          <Icons.Geology className="text-lg" />
+          <img src={DigitalOIcon} alt="" />
         </div>
         <div className="text-white flex-1 p-[11px] text-center hover:!text-primary">
           {t("digitalOutcrop")}
