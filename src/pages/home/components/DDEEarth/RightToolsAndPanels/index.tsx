@@ -86,7 +86,7 @@ export default function RightToolsAndPanels() {
     //   name: t("app"),
     //   key: "app",
     //   icon: <Icons.App className="text-lg" />,
-    // },暂时隐藏
+    // },
   ];
 
   const bigTools: PanelItem[] = [

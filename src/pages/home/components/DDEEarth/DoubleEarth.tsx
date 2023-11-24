@@ -20,6 +20,7 @@ import { getAtomDetail } from "@/services/search";
 import SyncViewer from "@/utils/EarthPlugins/SyncViewer";
 import { Navigator } from "@/utils/EarthPlugins/plugin-navigator";
 import { createEarth } from "@/utils/createEarth";
+import { preHandleAtom } from "@/utils/preHandleLayer";
 
 import type { PropsWithChildren } from "react";
 
@@ -72,50 +73,31 @@ export default function DoubleEarth({
     });
 
     getAtomDetail(401).then((res) => {
-      const { code, data: detailData } = res.data;
-      if (code === 200) {
-        const method = detailData.payload.register.mapProtocol.toLowerCase();
-        const layerData = {
-          id: "" + detailData.id,
-          layerName: detailData.title,
-          desc: detailData.desc,
-          url: detailData.eeData,
-          method,
-        };
-
-        addLayer(
-          {
-            ...layerData,
-          },
-          {
-            showMessage: false,
-            zoom: false,
-          },
-        );
-      }
+      const { data: detailData } = res.data;
+      const layerData = preHandleAtom(detailData);
+      addLayer(
+        {
+          ...layerData,
+        },
+        {
+          showMessage: false,
+          zoom: false,
+        },
+      );
     });
 
     getAtomDetail(348).then((res) => {
-      const { code, data: detailData } = res.data;
-      if (code === 200) {
-        const method = detailData.payload.register.mapProtocol.toLowerCase();
-        const layerData = {
-          id: "" + detailData.id,
-          layerName: detailData.title,
-          desc: detailData.desc,
-          url: detailData.eeData,
-          method,
-        };
-        addDoubleLayer(
-          {
-            ...layerData,
-          } as any,
-          {
-            showMessage: false,
-            zoom: false,
-          },
-        );
-      }
+      const { data: detailData } = res.data;
+      const layerData = preHandleAtom(detailData);
+      addDoubleLayer(
+        {
+          ...layerData,
+        } as any,
+        {
+          showMessage: false,
+          zoom: false,
+        },
+      );
     });
 
     return () => {

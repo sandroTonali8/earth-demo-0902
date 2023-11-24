@@ -10,6 +10,7 @@ import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
 import { getAtomDetail, getDataSetDetail } from "@/services/search";
+import { preHandleAtom } from "@/utils/preHandleLayer";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
@@ -72,22 +73,8 @@ const AtomLi = ({
         if (!isAdded) {
           const atomDetail = await getAtomDetail(data.id);
           const { code, data: detailData } = atomDetail.data;
-          if (code === 200) {
-            // const url = detailData.eeData.includes(
-            //   "http://carto.deep-time.org/user/globallayer_ddeworld",
-            // )
-            //   ? detailData.eeData.split("http://carto.deep-time.org")[1]
-            //   : detailData.eeData;
-            const url = detailData.eeData;
-            const layerData = {
-              id: "" + detailData.id,
-              layerName: detailData.title,
-              desc: detailData.desc,
-              url,
-              method: detailData.payload.register.mapProtocol.toLowerCase(),
-            };
-            addLayer(layerData);
-          }
+          const layerData = preHandleAtom(detailData);
+          addLayer(layerData);
         } else {
           removeLayer("" + data?.id);
         }
@@ -96,24 +83,10 @@ const AtomLi = ({
         if (!isDoubleAdded) {
           const atomDetail = await getAtomDetail(data.id);
           const { code, data: detailData } = atomDetail.data;
-          if (code === 200) {
-            // const url = detailData.eeData.includes(
-            //   "http://carto.deep-time.org/user/globallayer_ddeworld",
-            // )
-            //   ? detailData.eeData.split("http://carto.deep-time.org")[1]
-            //   : detailData.eeData;
-            const url = detailData.eeData;
-            const layerData = {
-              id: "" + detailData.id,
-              layerName: detailData.title,
-              desc: detailData.desc,
-              url,
-              method: detailData.payload.register.mapProtocol.toLowerCase(),
-            };
-            addDoubleLayer(layerData, {
-              zoom: false,
-            });
-          }
+          const layerData = preHandleAtom(detailData);
+          addDoubleLayer(layerData, {
+            zoom: false,
+          });
         } else {
           removeDoubleLayer("" + data?.id);
         }
@@ -123,35 +96,32 @@ const AtomLi = ({
       if (!isAdded) {
         const setDetail = await getDataSetDetail(data.id);
         const { code, data: detailData } = setDetail.data;
-
-        if (code === 200) {
-          if (!detailData.childrenTotal) {
-            return;
-          }
-          const ids = detailData.children.map((item) => getAtomDetail(item.id));
-          const idsData = await Promise.all(ids).then((resList: any[]) => {
-            const setData = {
-              id: "" + detailData.id,
-              name: detailData.title,
-              desc: detailData.desc,
-              tags: detailData.tags,
-              geologicAge: [],
-              layers: resList.map((item, index) => {
-                const { data: atomData } = item.data;
-                return {
-                  id: "" + atomData.id,
-                  layerName: atomData.title,
-                  desc: atomData.desc,
-                  url: atomData.eeData,
-                  method: atomData.payload.register.mapProtocol.toLowerCase(),
-                };
-              }),
-              method:
-                resList[0].data.data.payload.register.mapProtocol.toLowerCase(),
-            };
-            addDataSet(setData);
-          });
+        if (!detailData.childrenTotal) {
+          return;
         }
+        const ids = detailData.children.map((item) => getAtomDetail(item.id));
+        const idsData = await Promise.all(ids).then((resList: any[]) => {
+          const setData = {
+            id: "" + detailData.id,
+            name: detailData.title,
+            desc: detailData.desc,
+            tags: detailData.tags,
+            geologicAge: [],
+            layers: resList.map((item, index) => {
+              const { data: atomData } = item.data;
+              return {
+                id: "" + atomData.id,
+                layerName: atomData.title,
+                desc: atomData.desc,
+                url: atomData.eeData,
+                method: atomData.payload.register.mapProtocol.toLowerCase(),
+              };
+            }),
+            method:
+              resList[0].data.data.payload.register.mapProtocol.toLowerCase(),
+          };
+          addDataSet(setData);
+        });
       } else {
         removeDataSetById("" + data.id);
       }
@@ -200,8 +170,8 @@ const AtomLi = ({
                 ? t("removeFromLeft")
                 : t("add2left")
               : isAdded
-                ? t("remove")
-                : t("add")
+              ? t("remove")
+              : t("add")
           }
         >
           <div
