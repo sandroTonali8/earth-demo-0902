@@ -148,6 +148,7 @@ export function getSubjectMessages() {
 }
 
 export const getSubjectNumbers = (params: Record<string, any> = {}) => {
+  request.defaults.timeout = 20000;
   return request({
     method: "POST",
     url: "http://8.218.63.141:8087/config/subject/dataAtomStat",

@@ -1,10 +1,4 @@
-import { IconLoading } from "@douyinfe/semi-icons";
-import {
-  IllustrationNoResult,
-  IllustrationNoResultDark,
-} from "@douyinfe/semi-illustrations";
-import { Button, Spin, Tooltip } from "@douyinfe/semi-ui";
-import { Empty } from "@douyinfe/semi-ui";
+import { Tooltip } from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
 import { useAtom } from "jotai";
 import { debounce } from "lodash";
@@ -20,6 +14,7 @@ import { cn } from "@/utils/shadcn";
 import style from "./index.module.scss";
 
 import ActiveSubject from "./ActiveSubject";
+import Empty from "./Empty";
 import SubjectLi from "./SubjectLi";
 import subjectList from "./chore";
 
@@ -41,7 +36,6 @@ const SubjectTool = () => {
 
   const [initList, setInitList] = useState<any[]>([]);
   const [isEmpty, setEmpty] = useState(false);
-  let timer: NodeJS.Timeout | any = null;
 
   useEffect(() => {
     reserch();
@@ -49,26 +43,26 @@ const SubjectTool = () => {
 
   const reserch = () => {
     setEmpty(false);
-    timer = setTimeout(() => {
-      setEmpty(true);
-    }, 20000);
     const idList = subjectList.map((item) => item.id);
     getSubjectNumbers({
       idList,
       type: "60001",
-    }).then((res) => {
-      const result = res.data.data;
-      const newArr = subjectList
-        .map((item) => ({
-          ...item,
-          number:
-            result.find((temp) => temp.id === item.id)?.dataAtomCount ?? 0,
-        }))
-        .sort((a, b) => b.number - a.number);
-      setInitList(newArr);
-      setEmpty(false);
-      clearTimeout(timer);
-    });
+    })
+      .then((res) => {
+        const result = res.data.data;
+        const newArr = subjectList
+          .map((item) => ({
+            ...item,
+            number:
+              result.find((temp) => temp.id === item.id)?.dataAtomCount ?? 0,
+          }))
+          .sort((a, b) => b.number - a.number);
+        setInitList(newArr);
+        setEmpty(false);
+      })
+      .catch((err) => {
+        setEmpty(true);
+      });
   };
 
   useEffect(() => {
@@ -138,34 +132,12 @@ const SubjectTool = () => {
               key={item.name}
             />
           ))}
-          {isEmpty ? (
-            <div className="flex flex-col items-center w-full">
-              <Empty
-                image={
-                  <IllustrationNoResult style={{ width: 150, height: 150 }} />
-                }
-                darkModeImage={
-                  <IllustrationNoResultDark
-                    style={{ width: 150, height: 150 }}
-                  />
-                }
-                description={"搜索无结果"}
-                style={{ padding: 30, color: "#fff" }}
-              />
-              <Button
-                theme="solid"
-                type="tertiary"
-                style={{ marginRight: 8 }}
-                onClick={reserch}
-              >
-                刷新
-              </Button>
-            </div>
-          ) : (
-            <div className="flex justify-center w-full pt-[200px] opacity-[0.5]">
-              <Spin size="large" indicator={<IconLoading />} />
-            </div>
-          )}
+          <Empty
+            isEmpty={isEmpty}
+            onReserch={() => {
+              reserch();
+            }}
+          ></Empty>
         </div>
         <div
           className={cn(
