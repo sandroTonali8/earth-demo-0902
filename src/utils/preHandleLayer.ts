@@ -88,7 +88,7 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
     layerName: detailData.title,
     desc: detailData.desc,
     url,
-    method: register.mapProtocol,
+    method: register.mapProtocol.toLowerCase(),
     srs: baseInfo.coordinateReferenceSystem ?? "EPSG:4326",
     geologicAge: Number(baseInfo.geologicAge),
   };
