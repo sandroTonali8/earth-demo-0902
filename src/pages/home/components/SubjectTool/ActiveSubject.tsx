@@ -57,7 +57,7 @@ const ActiveSubject = ({
     top: 0,
     base: 0,
   });
-  const [currentTab, setCurrentTab] = useState("dataSet");
+  const [currentTab, setCurrentTab] = useState("dataAtom");
   useEffect(() => {
     if (currentSubject) {
       const paramData = {

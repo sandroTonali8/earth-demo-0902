@@ -164,9 +164,9 @@ const RoatateTimeLine = () => {
         {play ? <IconPause /> : <IconPlay />}
       </div>
       <TimeSlider
-        defaultValue={toValue / 541}
+        value={toValue / 541}
         onChange={(val) => {
-          setToValue(val);
+          setToValue(val * 541);
         }}
         play={play}
         rewind={rewind}

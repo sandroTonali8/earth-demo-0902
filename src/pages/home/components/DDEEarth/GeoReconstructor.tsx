@@ -49,12 +49,16 @@ export default function GeoReconstructor() {
     if (!viewer || viewer.isDestroyed()) return;
 
     setLoading(true);
-    generatePrimitive(type, age).then((res) => {
-      setLoading(false);
-      primitive.current = res;
-      viewer.scene.primitives.add(res);
-      viewer.scene.requestRender();
-    });
+    generatePrimitive(type, age)
+      .then((res) => {
+        setLoading(false);
+        primitive.current = res;
+        viewer.scene.primitives.add(res);
+        viewer.scene.requestRender();
+      })
+      .catch(() => {
+        setLoading(false);
+      });
 
     return () => {
       removePrimitive();

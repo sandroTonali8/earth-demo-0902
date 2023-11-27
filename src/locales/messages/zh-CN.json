@@ -286,5 +286,18 @@
     "longitude": "经度",
     "latitude": "纬度",
     "LonAndLat": "经纬度"
+  },
+  "dataSetManage": {
+    "dataset": "数据集",
+    "play_dataset": "播放数据集",
+    "remove_dataset": "移除数据集",
+    "no_layer": "无图层",
+    "layer": "图层",
+    "altogether": "共",
+    "loaded": "已加载",
+    "clear_layers": "清除已加载图层",
+    "expand_panel": "展开面板",
+    "fold_panel": "收起面板",
+    "not_added": "尚未添加"
   }
 }
