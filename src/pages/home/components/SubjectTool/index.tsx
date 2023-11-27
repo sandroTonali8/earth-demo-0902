@@ -31,8 +31,10 @@ const SubjectTool = () => {
   const [currentSubject, setCurrentSubject] = useState<SubjectLiType | null>(
     null,
   );
-  // const [list, setList] = useState(subjectList);
-  const [list, setList] = useState<any[]>([]);
+  const [list, setList] = useState<SubjectLiType[]>(
+    subjectList as SubjectLiType[],
+  );
+  // const [list, setList] = useState<any[]>([]);
 
   const [initList, setInitList] = useState<any[]>([]);
   const [isEmpty, setEmpty] = useState(false);

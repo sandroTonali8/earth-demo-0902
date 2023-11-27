@@ -71,6 +71,7 @@ export default function TopIcons() {
       {IconList.map((item, i) => {
         const Div = (
           <div
+            key={item.key}
             className={clsx(
               "rounded-[20px] border-white/20 border-[0.5px] bg-component-background text-white flex justify-center items-center cursor-pointer hover:bg-primary/80",
               item.active && "!bg-primary",

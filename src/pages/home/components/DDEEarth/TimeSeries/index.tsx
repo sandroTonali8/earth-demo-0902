@@ -37,6 +37,7 @@ const TimeSeries = () => {
     );
     if (layers.length) {
       setLoading(true);
+      console.log(layers);
 
       getTifValueByPos({
         pos: NumPos,
