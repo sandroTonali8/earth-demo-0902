@@ -29,7 +29,7 @@ export default function Cards() {
       className: style.card_8,
     },
     {
-      name: t("crustalThickness"),
+      name: t("mohoDepth"),
       className: style.card_9,
     },
   ];

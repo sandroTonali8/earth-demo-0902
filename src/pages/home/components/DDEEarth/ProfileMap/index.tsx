@@ -95,7 +95,7 @@ const ProfileMap = () => {
             val: `${item.magnetism?.toFixed(2)}%`,
           },
           crustal: {
-            name: t("crustalThickness"),
+            name: t("mohoDepth"),
             val: item.crustal?.toFixed(2) + "km",
           },
           gravity: {
