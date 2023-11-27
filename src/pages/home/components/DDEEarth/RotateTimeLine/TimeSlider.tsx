@@ -46,7 +46,8 @@ const TimeSlider = (props: TimeSliderProps) => {
   } = props;
   const [cvalue, setCvalue] = useState(0);
   const [btnOffsetX, setBtnOffsetX] = useState(-8);
-  const opValue = Math.round(cvalue * 541);
+  //const opValue = Math.round(cvalue * 541);
+  const opValue = cvalue * 541;
   //计时器
   const cinterval = useRef<any>(null);
 
@@ -145,7 +146,7 @@ const TimeSlider = (props: TimeSliderProps) => {
               return 0;
             } else if (rewind && old <= 0) {
               return 1;
-            } else return rewind ? old - 0.001 : old + 0.001;
+            } else return rewind ? old - 0.001 * speed : old + 0.001 * speed;
           });
           setBtnOffsetX((old) => {
             if (!rewind && old >= max - min - 8) {
@@ -154,10 +155,11 @@ const TimeSlider = (props: TimeSliderProps) => {
               return -8;
             } else
               return rewind
-                ? old - 0.001 * (max - min)
-                : old + 0.001 * (max - min);
+                ? old - 0.001 * speed * (max - min)
+                : old + 0.001 * speed * (max - min);
           });
-        }, 30 / speed);
+          //console.log(speed);
+        }, 40);
       }
     }
     return () => {
