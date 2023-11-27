@@ -60,7 +60,9 @@
       "add2left": "添加到左球",
       "add2right": "添加到右球",
       "removeFromLeft": "从左球移除",
-      "removeFromRight": "从右球移除"
+      "removeFromRight": "从右球移除",
+      "search_no_results": "搜索无结果",
+      "refresh": "刷新"
     },
     "measure": {
       "measure": "量算",

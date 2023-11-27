@@ -31,7 +31,7 @@ const listEmpty = ({ isEmpty, onReserch }: GeoTimeProps) => {
             darkModeImage={
               <IllustrationNoResultDark style={{ width: 150, height: 150 }} />
             }
-            description={"搜索无结果"}
+            description={t("search_no_results")}
             style={{ padding: 30, color: "#fff" }}
           />
           <Button
@@ -40,7 +40,7 @@ const listEmpty = ({ isEmpty, onReserch }: GeoTimeProps) => {
             style={{ marginRight: 8 }}
             onClick={reserch}
           >
-            刷新
+            {t("refresh")}
           </Button>
         </div>
       ) : (

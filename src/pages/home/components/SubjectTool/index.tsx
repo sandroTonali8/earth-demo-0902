@@ -132,12 +132,16 @@ const SubjectTool = () => {
               key={item.name}
             />
           ))}
-          <Empty
-            isEmpty={isEmpty}
-            onReserch={() => {
-              reserch();
-            }}
-          ></Empty>
+          {!list.length ? (
+            <Empty
+              isEmpty={isEmpty}
+              onReserch={() => {
+                reserch();
+              }}
+            ></Empty>
+          ) : (
+            ""
+          )}
         </div>
         <div
           className={cn(

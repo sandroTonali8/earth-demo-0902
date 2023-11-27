@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import Icons from "@/components/Icons";
 import RectDrawer from "@/components/RectDrawer/RectDrawer";
+import TemplateSkeleton from "@/components/TemplateSkeleton";
 import { Input } from "@/components/ui/input";
 import useT from "@/hooks/use-t";
 import { getDataAtoms, getDataSets } from "@/services/search";
@@ -159,13 +160,10 @@ const ActiveSubject = ({
           >
             <TabPane tab="DataSet" itemKey="dataSet">
               <div
-                className={cn(
-                  "h-full overflow-y-auto flex flex-col gap-2 p-2",
-                  dataSetLoading && "items-center justify-center",
-                )}
+                className={cn("h-full overflow-y-auto flex flex-col gap-2 p-2")}
               >
                 {dataSetLoading ? (
-                  <Spin size="large" />
+                  <TemplateSkeleton />
                 ) : (
                   dataSetData?.data.rows?.map((item: any, index: number) => (
                     <AtomLi
@@ -179,13 +177,10 @@ const ActiveSubject = ({
             </TabPane>
             <TabPane tab="DataAtom" itemKey="dataAtom">
               <div
-                className={cn(
-                  "h-full overflow-y-auto flex flex-col gap-2 p-2",
-                  atomLoading && "items-center justify-center",
-                )}
+                className={cn("h-full overflow-y-auto flex flex-col gap-2 p-2")}
               >
                 {atomLoading ? (
-                  <Spin size="large" />
+                  <TemplateSkeleton />
                 ) : (
                   atomData?.data?.rows?.map((item: any, index: number) => (
                     <AtomLi
