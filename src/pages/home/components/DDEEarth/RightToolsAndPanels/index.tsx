@@ -205,7 +205,7 @@ export default function RightToolsAndPanels() {
             />
             <DeepTimeGeo />
           </div> */}
-          <div className="fixed bottom-0 w-[calc(100%-230px)] h-[80px] z-50">
+          <div className="fixed bottom-0 w-[calc(100%-230px)] h-[80px] z-20">
             <RotateTimeLine />
           </div>
           <GeoReconstructor />

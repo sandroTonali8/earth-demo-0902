@@ -1,14 +1,9 @@
 import { Button } from "@douyinfe/semi-ui";
-import { fail } from "assert";
 import domtoimage from "dom-to-image";
-import * as echarts from "echarts";
 import ReactECharts from "echarts-for-react";
-import EChartsReact from "echarts-for-react";
-import { useAtom } from "jotai";
-import { LegacyRef, useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 
 import IconsAll from "@/components/Icons";
-import { hoverIngItem } from "@/globals/profile";
 import useT from "@/hooks/use-t";
 import { getProfileMapData } from "@/services/profileMap";
 import { cn } from "@/utils/shadcn";
@@ -27,9 +22,23 @@ const ProfileMap = () => {
   const t2 = useT("map.menu");
 
   // const disCountRef = useRef<any>(null);
-  const [newMapData, setMapData] = useState([]);
-  const [landforms, setLandform] = useState([]);
-  const [lithology, setLithology] = useState([]);
+  const [newMapData, setMapData] = useState<
+    {
+      value: number | null | undefined;
+      landforms: string | null | undefined;
+      years: string;
+      data: {
+        name: any;
+        val: string | null | undefined;
+      }[];
+    }[]
+  >([]);
+  const [landforms, setLandform] = useState<
+    API.ProfileMapResult["legend"]["landform"]
+  >([]);
+  const [lithology, setLithology] = useState<
+    API.ProfileMapResult["legend"]["lithology"]
+  >([]);
 
   const ChartOptions = useMemo(() => {
     const xData = [] as any[];
@@ -325,10 +334,10 @@ const ProfileMap = () => {
   }
 
   const getNewData = (positions: number[][]) => {
-    getProfileMapData(positions).then((data: any) => {
+    getProfileMapData(positions).then((data) => {
       setLandform(data.legend.landform);
       setLithology(data.legend.lithology);
-      const newData = data.list.map((item: any) => {
+      const newData = data.list.map((item) => {
         return {
           value: item.altitude,
           landforms: item.landform,

@@ -36,12 +36,13 @@ export function convertFileContentToJson(content: string) {
       },
       relatedId: relatedId,
     };
+    const lastItem = res[plateId][res[plateId].length - 1];
+    if (lastItem?.age === data.age) {
+      lastItem.age -= 0.01;
+    }
     res[plateId].push(data);
   });
 
-  Object.keys(res).forEach((key) => {
-    res[key] = res[key].sort((a, b) => a.age - b.age);
-  });
   return res;
 }
 
