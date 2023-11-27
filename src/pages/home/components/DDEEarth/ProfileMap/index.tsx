@@ -44,7 +44,7 @@ const ProfileMap = () => {
       xAxisLal.push(item.type);
     });
     const lineColor: string[] = [];
-    lithology.slice(0, 7).forEach((item) => {
+    lithology.slice(0, 10).forEach((item) => {
       lineColor.push(item.color);
     });
 
@@ -196,37 +196,58 @@ const ProfileMap = () => {
           seriesIndex: 0, //第一部分数据
           pieces: [
             {
-              lte: 6,
+              lte: 12,
               color: lineColor[0],
             },
             {
-              gt: 6,
-              lte: 8,
+              gt: 12,
+              lte: 21,
               color: lineColor[1],
             },
             {
-              gt: 8,
-              lte: 14,
+              gt: 21,
+              lte: 32,
               color: lineColor[2],
             },
             {
-              gt: 14,
-              lte: 17,
+              gt: 32,
+              lte: 45,
               color: lineColor[3],
             },
             {
-              gt: 17,
-              lte: 28,
+              gt: 45,
+              lte: 52,
               color: lineColor[4],
             },
             {
-              gt: 28,
-              lte: 35,
+              gt: 52,
+              lte: 69,
               color: lineColor[5],
             },
             {
-              gt: 35,
+              gt: 69,
+              lte: 77,
               color: lineColor[6],
+            },
+            {
+              gt: 69,
+              lte: 77,
+              color: lineColor[7],
+            },
+            {
+              gt: 77,
+              lte: 85,
+              color: lineColor[8],
+            },
+            {
+              gt: 85,
+              lte: 92,
+              color: lineColor[9],
+            },
+            {
+              gt: 92,
+              lte: 100,
+              color: lineColor[10],
             },
           ],
         },

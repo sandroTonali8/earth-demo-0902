@@ -69,7 +69,9 @@
       "add2left": "Add to left earth",
       "add2right": "Add to right earth",
       "removeFromLeft": "Remove from left earth",
-      "removeFromRight": "Remove from right earth"
+      "removeFromRight": "Remove from right earth",
+      "search_no_results": "Search with no results",
+      "refresh": "Refresh"
     },
     "menu": {
       "tool": "Tools",
