@@ -121,7 +121,7 @@ export default function Legend({
           />
         }
       >
-        {t(isOpen ? "retract" : "All") + t("legend")}
+        {t(isOpen ? "retract" : "All") + "  " + t("legend")}
       </Button>
       <div className="w-[600px] flex">
         {isOpen ? (

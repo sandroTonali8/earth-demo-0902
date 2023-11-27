@@ -55,7 +55,7 @@ export default function Cards() {
         >
           <div className={style.cardModel + " " + `${item.className}`}></div>
           <span
-            className={`text-sm text-white z-10 text-center cursor-pointer`}
+            className={`text-sm text-white z-10 text-center cursor-pointer select-none`}
           >
             {item.name}
           </span>
