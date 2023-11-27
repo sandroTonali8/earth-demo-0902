@@ -134,15 +134,13 @@ const SubjectTool = () => {
               key={item.name}
             />
           ))}
-          {!list.length ? (
+          {!initList.length && (
             <Empty
               isEmpty={isEmpty}
               onReserch={() => {
                 reserch();
               }}
             ></Empty>
-          ) : (
-            ""
           )}
         </div>
         <div
