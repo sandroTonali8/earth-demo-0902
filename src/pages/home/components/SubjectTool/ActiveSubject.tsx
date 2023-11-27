@@ -28,8 +28,10 @@ type SearchParamsType = {
 
 const ActiveSubject = ({
   currentSubject,
+  showPanel,
 }: {
   currentSubject: SubjectLiType | null;
+  showPanel: "discipline" | "cases";
 }) => {
   const t = useT("map.SubjectTool");
 
@@ -59,7 +61,7 @@ const ActiveSubject = ({
   });
   const [currentTab, setCurrentTab] = useState("dataAtom");
   useEffect(() => {
-    if (currentSubject) {
+    if (currentSubject && showPanel === "discipline") {
       const paramData = {
         keywords: params.keyword,
         subjectId: currentSubject.id,
@@ -78,7 +80,7 @@ const ActiveSubject = ({
         runDataSet(param, paramData);
       }
     }
-  }, [currentSubject, currentTab, params]);
+  }, [currentSubject, showPanel, currentTab, params]);
 
   useEffect(() => {
     if (params.page !== 1) {

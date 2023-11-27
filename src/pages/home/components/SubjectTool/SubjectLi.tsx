@@ -17,7 +17,7 @@ const SubjectLi = ({ data, liClick, currentSubject }: LiProps) => {
     <div
       title={data.name}
       className={cn(
-        "rounded-md  flex transition-all justify-between cursor-pointer items-center px-2 text-white h-8 w-full my-1 bg-white/[.15] ",
+        "rounded-md  flex transition-all justify-between cursor-pointer items-center p-2 text-white h-8 w-full my-1 bg-white/[.15] ",
         data.number === 0 && "cursor-not-allowed  bg-white/[.04]",
         data.number !== 0 &&
           data.name !== currentSubject?.name &&

@@ -1,8 +1,8 @@
-import { Tooltip } from "@douyinfe/semi-ui";
+import { TabPane, Tabs, Tooltip } from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
 import { useAtom } from "jotai";
 import { debounce } from "lodash";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import Icons from "@/components/Icons";
 import { Input } from "@/components/ui/input";
@@ -13,7 +13,9 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
+import ActiveCase from "./ActiveCase";
 import ActiveSubject from "./ActiveSubject";
+import CasesList from "./CasesList";
 import Empty from "./Empty";
 import SubjectLi from "./SubjectLi";
 import subjectList from "./chore";
@@ -25,12 +27,16 @@ export interface SubjectLiType {
   id: number;
 }
 
+type CardType = "discipline" | "cases";
+
 const SubjectTool = () => {
   const t = useT("map.SubjectTool");
   const [currentMode, setCurrentMode] = useState<"list" | "icon">("list");
   const [currentSubject, setCurrentSubject] = useState<SubjectLiType | null>(
     null,
   );
+  const [cardTab, setcardTab] = useState<CardType>("discipline");
+  const [showPanel, setShowPanel] = useState<CardType>("discipline");
   const [list, setList] = useState<SubjectLiType[]>(
     subjectList as SubjectLiType[],
   );
@@ -38,6 +44,17 @@ const SubjectTool = () => {
 
   const [initList, setInitList] = useState<any[]>([]);
   const [isEmpty, setEmpty] = useState(false);
+  const caseList = useMemo(
+    () => [
+      {
+        name: "testName",
+        number: 3,
+        icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
+        id: 999,
+      },
+    ],
+    [],
+  );
 
   useEffect(() => {
     reserch();
@@ -81,6 +98,7 @@ const SubjectTool = () => {
       name: item?.name === currentSubject?.name ? null : item?.name ?? null,
     });
     setCurrentSubject(item?.id === currentSubject?.id ? null : item);
+    setShowPanel(cardTab);
   };
 
   const searchSubject = debounce((e: any) => {
@@ -94,94 +112,133 @@ const SubjectTool = () => {
   return (
     <div
       className={cn(
-        "h-full pl-4 pt-4 flex overflow-hidden transition-all duration-300 ease-in-out",
+        "h-full pl-4 pt-4 flex  overflow-hidden transition-all duration-300 ease-in-out",
       )}
     >
       <div
         className={cn(
-          "rounded-md border border-gray-200 border-opacity-25  p-3  bg-opacity-80 bg-[#142428CC]",
+          "rounded-md border border-gray-200 border-opacity-25 h-full  p-3  bg-opacity-80 bg-[#142428CC]",
           currentMode === "list" ? "w-[13.75rem]" : "w-[9.5rem]",
         )}
       >
         <div className="flex justify-between">
           <Icons.Logo />
-          <div className="cursor-pointer" onClick={modeChange}>
+          {/* <div className="cursor-pointer" onClick={modeChange}>
             {currentMode === "list" ? (
               <Icons.ListModeIcon />
             ) : (
               <Icons.IconMode />
             )}
-          </div>
+          </div> */}
         </div>
-        <Input
-          type="search"
-          placeholder={t("searchSubject")}
-          className="my-2 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
-          onChange={searchSubject}
-        />
-        <div
-          className={cn(
-            "mt-4 w-full h-[calc(100%-78px)] pr-2	overflow-y-auto",
-            currentMode === "list" ? "block" : "hidden",
-            style.emptyBox,
-          )}
+        <Tabs
+          type="card"
+          className={style.cardTabs}
+          activeKey={cardTab}
+          onChange={(activeKey: string) => setcardTab(activeKey as CardType)}
         >
-          {list.map((item) => (
-            <SubjectLi
-              data={item}
-              currentSubject={currentSubject}
-              liClick={liClick}
-              key={item.name}
-            />
-          ))}
-          {!initList.length && (
-            <Empty
-              isEmpty={isEmpty}
-              onReserch={() => {
-                reserch();
-              }}
-            ></Empty>
-          )}
-        </div>
-        <div
-          className={cn(
-            "grid grid-cols-2 pl-1 pr-2 gap-3 mt-4 w-full h-[calc(100%-78px)] overflow-x-hidden	overflow-y-auto text-white",
-            currentMode === "icon" ? "grid" : "hidden",
-          )}
-        >
-          {list.map((item) => (
-            <Tooltip
-              content={<article>{item.name}</article>}
-              arrowPointAtCenter={false}
-              position={"top"}
-              key={item.name}
-            >
+          <TabPane tab="Discipline" itemKey="discipline">
+            <div className="h-full overflow-y-auto flex flex-col">
+              <Input
+                type="search"
+                placeholder={t("searchSubject")}
+                className="my-2 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
+                onChange={searchSubject}
+              />
               <div
                 className={cn(
-                  "w-[50px] h-[50px] transition-all flex items-center justify-center rounded-md  cursor-pointer",
-                  item.number === 0 && "cursor-not-allowed bg-white/[0.08]",
-                  item.number !== 0 &&
-                    item.name !== currentSubject?.name &&
-                    "bg-white/[0.15] hover:bg-primary/80",
-                  item.name === currentSubject?.name && "bg-primary",
+                  "h-full flex flex-col	overflow-y-auto",
+                  currentMode === "list" ? "flex" : "hidden",
+                  style.emptyBox,
                 )}
-                onClick={() => liClick(item.number ? item : null)}
               >
-                {item.icon({
-                  style: { opacity: `${item.number === 0 ? 0.4 : 1}` },
-                })}
+                {list.map((item) => (
+                  <SubjectLi
+                    data={item}
+                    currentSubject={currentSubject}
+                    liClick={liClick}
+                    key={item.name}
+                  />
+                ))}
+                {!initList.length && (
+                  <Empty
+                    isEmpty={isEmpty}
+                    onReserch={() => {
+                      reserch();
+                    }}
+                  ></Empty>
+                )}
               </div>
-            </Tooltip>
-          ))}
-        </div>
+              <div
+                className={cn(
+                  "grid grid-cols-2 pl-1 pr-2 gap-3 mt-4 w-full h-[calc(100%-78px)] overflow-x-hidden	overflow-y-auto text-white",
+                  currentMode === "icon" ? "grid" : "hidden",
+                )}
+              >
+                {list.map((item) => (
+                  <Tooltip
+                    content={<article>{item.name}</article>}
+                    arrowPointAtCenter={false}
+                    position={"top"}
+                    key={item.name}
+                  >
+                    <div
+                      className={cn(
+                        "w-[50px] h-[50px] transition-all flex items-center justify-center rounded-md  cursor-pointer",
+                        item.number === 0 &&
+                          "cursor-not-allowed bg-white/[0.08]",
+                        item.number !== 0 &&
+                          item.name !== currentSubject?.name &&
+                          "bg-white/[0.15] hover:bg-primary/80",
+                        item.name === currentSubject?.name && "bg-primary",
+                      )}
+                      onClick={() => liClick(item.number ? item : null)}
+                    >
+                      {item.icon({
+                        style: { opacity: `${item.number === 0 ? 0.4 : 1}` },
+                      })}
+                    </div>
+                  </Tooltip>
+                ))}
+              </div>
+            </div>
+          </TabPane>
+          <TabPane tab="Cases" itemKey="cases">
+            <Input
+              type="search"
+              placeholder={"Search Cases"}
+              className="my-2 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
+            />
+            <div className={cn("mt-4 w-full flex-1	overflow-y-auto")}>
+              {caseList.map((item) => {
+                return (
+                  <SubjectLi
+                    data={item}
+                    currentSubject={currentSubject}
+                    liClick={liClick}
+                    key={item.name}
+                  />
+                );
+              })}
+            </div>
+          </TabPane>
+        </Tabs>
       </div>
+
       <div
         className={cn(
           "w-[318px] overflow-hidden h-full flex flex-col rounded-md border border-gray-200 border-opacity-25 p-3 bg-[#142428E5]/90",
           currentSubject ? "flex" : "hidden",
         )}
       >
-        <ActiveSubject currentSubject={currentSubject} />
+        {showPanel === "discipline" ? (
+          <ActiveSubject
+            showPanel={showPanel}
+            currentSubject={currentSubject}
+          />
+        ) : (
+          <ActiveCase showPanel={showPanel} currentSubject={currentSubject} />
+        )}
       </div>
     </div>
   );

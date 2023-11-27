@@ -180,6 +180,18 @@ export const getDataSets = (
   });
 };
 
+export const getCaseData = () => {
+  return new Promise((resolve, reject) => {
+    resolve({
+      data: {
+        row: [],
+        total: 3,
+      },
+      code: 200,
+    });
+  });
+};
+
 export const getDataSetDetail = (
   resId: number,
   params: { pageSize: number; pageNum: number } = {
