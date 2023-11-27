@@ -75,12 +75,12 @@ export default function Legend({
       type: "Middle Devonian",
       color: "#E6C975",
     },
+  ];
+  const arr4 = [
     {
       type: "Silurian",
       color: "#BFDFB9",
     },
-  ];
-  const arr4 = [
     {
       type: "Eonothem",
       color: "#206CCF",
@@ -96,8 +96,8 @@ export default function Legend({
   ];
 
   useEffect(() => {
-    setLandList1(LandformList.slice(0, 7));
-    setLandList2(LandformList.slice(7));
+    setLandList1(LandformList.slice(0, 3));
+    setLandList2(LandformList.slice(3));
   }, [LandformList]);
 
   const [isOpen, setOpen] = useState(false);
