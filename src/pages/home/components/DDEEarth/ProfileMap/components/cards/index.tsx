@@ -21,27 +21,15 @@ export default function Cards() {
       className: style.card_3,
     },
     {
-      name: t("years"),
-      className: style.card_4,
-    },
-    {
-      name: t("sediment"),
-      className: style.card_5,
-    },
-    {
-      name: t("magmaticRock"),
+      name: t("magnetism"),
       className: style.card_6,
-    },
-    {
-      name: t("crustalThickness"),
-      className: style.card_7,
     },
     {
       name: t("gravity"),
       className: style.card_8,
     },
     {
-      name: t("hydrogeololgy"),
+      name: t("crustalThickness"),
       className: style.card_9,
     },
   ];

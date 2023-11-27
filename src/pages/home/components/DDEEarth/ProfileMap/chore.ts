@@ -4,7 +4,7 @@ export function generataData(data: API.ProfileMapResult) {
   const colorBars: Record<string, string[]> = {
     magnetism: ["FireBrick", "#FDCDC5"],
     gravity: ["BlueViolet", "#F5E8FF"],
-    crustal: ["DarkGreen", "#E8FFEA"],
+    crustal: ["DodgerBlue", "#E8F7FF"],
   };
   const minMax: Record<string, { min: number; max: number }> = {};
   Object.keys(colorBars).map((type) => {
