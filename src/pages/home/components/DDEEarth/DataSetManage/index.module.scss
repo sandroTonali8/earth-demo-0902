@@ -5,8 +5,10 @@ $dataSet-height: 330px;
   // height: $dataSet-height + $header-height;
   margin: 10px 0 0 0;
   .header {
-    display: grid;
-    grid-template-columns: 170px auto;
+    // display: grid;
+    // grid-template-columns: 170px auto;
+    display: flex;
+    justify-content: space-between;
     height: $header-height;
     margin-bottom: 10px;
     padding: 0 10px;

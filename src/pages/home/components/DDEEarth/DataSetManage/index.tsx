@@ -19,6 +19,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { albumAtom } from "@/globals/album";
 import { useDataSet } from "@/hooks/use-dataset";
 import { useLayer } from "@/hooks/use-layer";
+import useT from "@/hooks/use-t";
 
 import styles from "./index.module.scss";
 
@@ -114,6 +115,8 @@ const DataSetManage = (props: DataSetManageProps) => {
   const [, setAlbum] = useAtom(albumAtom);
   const [showRender, setShowRender] = useState(true);
 
+  const t = useT("dataSetManage");
+
   const findDataSetLayersById = (id: string) => {
     return dataSet.find((item) => item.id === id)?.layers ?? [];
   };
@@ -150,14 +153,14 @@ const DataSetManage = (props: DataSetManageProps) => {
       <div className={styles.tool}>
         {!hideLayerPlayer && (
           <IconPlayCircle
-            title={"播放数据集"}
+            title={t("play_dataset")}
             onClick={() => startVideo(datasetItem.id)}
           />
         )}
 
         {!disableRemove && (
           <IconClose
-            title={"移除数据集"}
+            title={t("remove_dataset")}
             onClick={() => removeDataSetById(datasetItem.id)}
           />
         )}
@@ -198,13 +201,14 @@ const DataSetManage = (props: DataSetManageProps) => {
     const dataSetLayers = findDataSetLayersById(activeDataSetKey) as any;
     const loadedKeys = checkedKeys(dataSetLayers) as string[];
     if (!dataSetLayers.length) {
-      return <div className={styles.rightMsg}>{"无图层"}</div>;
+      return <div className={styles.rightMsg}>{t("no_layer")}</div>;
     }
     return (
       <div className={styles.rightMsg}>
-        图层 (共{dataSetLayers.length} , 已加载 {loadedKeys.length} )
+        {t("layer")} ({t("altogether") + dataSetLayers.length} , t{"loaded"}{" "}
+        {loadedKeys.length} )
         <div className={styles.tools}>
-          <Tooltip content={"清除已加载图层"}>
+          <Tooltip content={t("clear_layers")}>
             <span
               onClick={(e) => {
                 e.stopPropagation();
@@ -231,7 +235,7 @@ const DataSetManage = (props: DataSetManageProps) => {
         onClick={() => setShowRender((oldval) => !oldval)}
       >
         <div className={styles.leftMsg}>
-          <Tooltip content={!showRender ? "展开面板" : "收起面板"}>
+          <Tooltip content={!showRender ? t("expand_panel") : t("fold_panel")}>
             <IconChevronDownStroked
               style={{ cursor: "pointer" }}
               className={
@@ -240,8 +244,8 @@ const DataSetManage = (props: DataSetManageProps) => {
             />
           </Tooltip>
           <div className="cursor-pointer">
-            数据集(
-            {dataSet.length ? "已加载" + dataSet.length : "尚未添加"})
+            {t("dataset")}(
+            {dataSet.length ? t("loaded") + dataSet.length : t("not_added")})
           </div>
         </div>
         <RightMsg />
