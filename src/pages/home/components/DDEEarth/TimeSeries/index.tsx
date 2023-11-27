@@ -37,16 +37,15 @@ const TimeSeries = () => {
     );
     if (layers.length) {
       setLoading(true);
-      console.log(layers);
 
       getTifValueByPos({
-        pos: NumPos,
+        positions: [NumPos],
         urls: layers.map((item) => item.url),
       })
         .then((values) => {
           const result = layers.map((item, index) => [
             item.geologicAge ?? 0,
-            +values[index].toFixed(2),
+            +values[index][0].toFixed(2),
           ]);
           setData(result);
           setLoading(false);

@@ -4,7 +4,11 @@ import { useMemo } from "react";
 
 import { generataData, initData } from "./chore";
 
-const PerformanceCharts = () => {
+const PerformanceCharts = ({
+  data,
+}: {
+  data: API.ProfileMapResult["list"];
+}) => {
   const ChartOptions = useMemo(() => {
     return {
       tooltip: {

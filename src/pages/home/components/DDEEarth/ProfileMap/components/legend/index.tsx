@@ -10,7 +10,10 @@ import style from "./index.module.scss";
 import type { PropsWithChildren } from "react";
 
 export interface LegendProps {
-  LandformList: any[];
+  LandformList: {
+    type: string;
+    color: string;
+  }[];
 }
 
 export default function Legend({

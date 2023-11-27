@@ -255,7 +255,8 @@
       "All": "All",
       "retract": "Retract",
       "geologicmMap": "Geologicm Map",
-      "DownloadGraph": "Download Graph"
+      "DownloadGraph": "Download Graph",
+      "analysis": "Analyzing..."
     },
     "baseMap": {
       "title": "Base map settings",
