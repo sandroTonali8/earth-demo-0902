@@ -288,5 +288,18 @@
     "longitude": "Longitude",
     "latitude": "Latitude",
     "LonAndLat": "Lon&Lat"
+  },
+  "dataSetManage": {
+    "dataset": "Dataset",
+    "play_dataset": "Play Dataset",
+    "remove_dataset": "Remove Dataset",
+    "no_layer": "No layer",
+    "layer": "Layer",
+    "altogether": "Altogether",
+    "loaded": "Loaded",
+    "clear_layers": "Clear loaded layers",
+    "expand_panel": "Expand Panel",
+    "fold_panel": "Fold up the panel",
+    "not_added": "Not added yet"
   }
 }
