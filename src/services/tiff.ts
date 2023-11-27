@@ -63,7 +63,9 @@ export interface GetTifValueParams {
 }
 
 /** 根据图层id和点位查询tif影像的值 */
-export async function getTifValueByPos(data: GetTifValueParams) {
+export async function getTifValueByPos(
+  data: GetTifValueParams,
+): Promise<(number | null)[][]> {
   const pool = getWorkerPool();
   const res = await Promise.all(
     data.urls.map(async (url) => {

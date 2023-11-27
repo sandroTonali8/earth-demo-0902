@@ -112,6 +112,5 @@ export async function getProfileMap(points: number[][]) {
     },
   };
 
-  console.log(newResult);
   return newResult;
 }

@@ -19,8 +19,6 @@ import Legend from "./components/legend";
 // import lineData from "./config/lineData";
 import Icons from "./config/tooltipIcons";
 
-import type { EChartsOption } from "echarts";
-
 const ProfileMap = () => {
   const t = useT("map.ProfileMap");
   const t2 = useT("map.menu");
@@ -120,16 +118,14 @@ const ProfileMap = () => {
       lastIdx = 0;
 
     while (idx < mapData.length) {
-      const color = mapData[idx].data.landform.color;
-      if (
-        idx === mapData.length - 1 ||
-        color !== mapData[lastIdx].data.landform.color
-      ) {
+      const item = mapData[idx].data.landform;
+      const lastItem = mapData[lastIdx].data.landform;
+      if (idx === mapData.length - 1 || item.val !== lastItem.val) {
         areaData.push([
           {
             xAxis: lastIdx,
             itemStyle: {
-              color,
+              color: lastItem.color,
               opacity: 1,
             },
           },
@@ -187,7 +183,7 @@ const ProfileMap = () => {
       },
       grid: {
         left: 0,
-        right: 0,
+        right: 4,
         top: 32,
         bottom: 20,
         containLabel: true, // 将标签算作图表的一部分
@@ -321,7 +317,7 @@ const ProfileMap = () => {
                     (item) => ({ type: item[0], color: item[1] }),
                   )}
                 />
-                <div className="w-[670px] rounded ml-5 pl-[46px]">
+                <div className="w-full rounded pl-[30px]">
                   <ReactECharts
                     option={ChartOptions}
                     // ref={disCountRef}
@@ -333,7 +329,7 @@ const ProfileMap = () => {
                   />
                 </div>
                 <div className="">
-                  <PerformanceCharts data={data.list} />
+                  <PerformanceCharts data={data} />
                 </div>
               </>
             )}

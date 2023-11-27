@@ -195,28 +195,30 @@ declare namespace API {
     views: number;
   };
 
+  type ProfileMapItem = {
+    /** 采样的下标 */
+    index: number;
+    /** 经度 */
+    lon: number;
+    /** 纬度 */
+    lat: number;
+    /** 海拔 */
+    altitude: number | null;
+    /** 地貌 */
+    landform: string;
+    /** 岩性, 1:500万地质图 */
+    lithology: string;
+    /** 磁力 */
+    magnetism: number | null;
+    /** 地壳厚度 */
+    crustal: number | null;
+    /** 重力 */
+    gravity: number | null;
+  };
+
   type ProfileMapResult = {
     total: number;
-    list: {
-      /** 采样的下标 */
-      index: number;
-      /** 经度 */
-      lon: number;
-      /** 纬度 */
-      lat: number;
-      /** 海拔 */
-      altitude: number;
-      /** 地貌 */
-      landform: string;
-      /** 岩性, 1:500万地质图 */
-      lithology: string;
-      /** 磁力 */
-      magnetism: number | null;
-      /** 地壳厚度 */
-      crustal: number | null;
-      /** 重力 */
-      gravity: number | null;
-    }[];
+    list: ProfileMapItem[];
     legend: {
       /** 地貌图例 */
       landform: Record<string, string>;
