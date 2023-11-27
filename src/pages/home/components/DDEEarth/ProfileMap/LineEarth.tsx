@@ -8,6 +8,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 
 import { addEarth, getEarth } from "@/globals/earth";
+import { TMSPaleogeographyLayers } from "@/services/mock/layers";
 import { createEarth } from "@/utils/createEarth";
 import preHandleLayer from "@/utils/preHandleLayer";
 
@@ -42,15 +43,9 @@ export default function LineEarth({
     if (!obj) {
       obj = createEarth("lineEarth", {
         backgroundColor: "transparent",
-        baseLayer: new ImageryLayer(
-          new UrlTemplateImageryProvider({
-            url: "https://deep-time.org/tms/Scotese2018/04326/{z}/{x}/{reverseY}.png",
-            tilingScheme: new GeographicTilingScheme(),
-            maximumLevel: 3,
-          }),
-          {},
-        ),
+        defaultViewPort: [116.3, 39.9, 5000000],
       });
+      obj.layerManager.changeBaseLayer(TMSPaleogeographyLayers[0]);
       addEarth({
         name: "lineEarth",
         type: "other",

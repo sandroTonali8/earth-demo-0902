@@ -30,7 +30,7 @@ export namespace Layer {
       | AmapLayerItem.Data
     );
 
-  export type GeoJsonLayer = BasicLayer &
+  export type GeoJsonLayer = Omit<BasicLayer, "url"> &
     Omit<GeoJsonLayerItem.Data, "method"> & {
       method: "geojson" | "primitiveGeojson";
     };

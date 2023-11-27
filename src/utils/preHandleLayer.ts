@@ -34,11 +34,11 @@ export default async function preHandleLayer(
   layer: Layer.Layer,
 ): Promise<Layer.Layer> {
   const { method } = layer;
-  let newLayer = { ...layer };
+  let newLayer: any = { ...layer };
   switch (method) {
     case "geojson":
     case "primitiveGeojson":
-      newLayer = await handleGeojson(layer);
+      newLayer = await handleGeojson(layer as any);
       break;
     case "tiff":
       newLayer = {
@@ -71,7 +71,7 @@ export default async function preHandleLayer(
           hue: 0,
           ...layer.renderOptions,
         },
-      } as any;
+      };
   }
   return newLayer;
 }
