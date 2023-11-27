@@ -2,12 +2,14 @@ import { Toast } from "@douyinfe/semi-ui";
 import { useAtom } from "jotai";
 
 import { datasetItemsAtom } from "@/globals/datasetItems";
+import useT from "@/hooks/use-t";
 import preHandleLayer from "@/utils/preHandleLayer";
 
 import { useLayer } from "./use-layer";
 
 export const useDataSet = () => {
   const [datasetItems, setDatasetItems] = useAtom(datasetItemsAtom);
+  const t = useT("dataSetManage");
 
   const { addLayer, removeLayer } = useLayer();
 
@@ -35,7 +37,7 @@ export const useDataSet = () => {
         Toast.destroyAll();
         Toast.create({
           type: "warning",
-          content: `数据集已存在`,
+          content: t("dataset_exists"),
         });
       }
       return false;
@@ -58,7 +60,7 @@ export const useDataSet = () => {
         Toast.destroyAll();
         Toast.create({
           type: "success",
-          content: `数据集添加成功`,
+          content: t("dataset_add_success"),
         });
       }
     } else {
@@ -66,7 +68,7 @@ export const useDataSet = () => {
         Toast.destroyAll();
         Toast.create({
           type: "warning",
-          content: `数据集为空`,
+          content: t("dataset_is_empty"),
         });
       }
       return false;
@@ -93,19 +95,23 @@ export const useDataSet = () => {
       Toast.destroyAll();
       Toast.create({
         type: "success",
-        content: `移除${dataSetItem.name}成功`,
+        content: `${t("removal") + dataSetItem.name + t("successfully")}`,
       });
       if (num) {
         Toast.create({
           type: "success",
-          content: `成功移除了${num}个关联图层`,
+          content:
+            t("successfully") +
+            t("removed") +
+            `  ${num}  ` +
+            t("associate_layers"),
         });
       }
       return true;
     }
     Toast.create({
       type: "warning",
-      content: `数据集不存在`,
+      content: t(`dataset_not_exist`),
     });
     return false;
   };
@@ -118,7 +124,7 @@ export const useDataSet = () => {
     if (datasetItems.length === 0) {
       Toast.create({
         type: "warning",
-        content: `没有图层可以移除`,
+        content: t(`no_layers`),
       });
       return;
     }
@@ -135,12 +141,13 @@ export const useDataSet = () => {
     setDatasetItems(temp);
     Toast.create({
       type: "success",
-      content: `成功移除了${i}个关联图层`,
+      content:
+        t("successfully") + t("removed") + `  ${i}  ` + t("associate_layers"),
     });
     if (temp.length > 0) {
       Toast.create({
         type: "warning",
-        content: `有${temp.length}个关联图层移除失败`,
+        content: `Failed to remove ${temp.length} associated layers`,
       });
     }
   };

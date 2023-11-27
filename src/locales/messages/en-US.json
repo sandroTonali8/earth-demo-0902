@@ -301,6 +301,15 @@
     "clear_layers": "Clear loaded layers",
     "expand_panel": "Expand Panel",
     "fold_panel": "Fold up the panel",
-    "not_added": "Not added yet"
+    "not_added": "Not added yet",
+    "dataset_exists": "Dataset already exists",
+    "dataset_add_success": "Dataset added successfully",
+    "dataset_is_empty": "Dataset is empty",
+    "removed": "Removed",
+    "removal": "Removal",
+    "successfully": "Successfully",
+    "dataset_not_exist": "The dataset does not exist",
+    "associate_layers": "Associate layers",
+    "no_layers": "No layers can be removed"
   }
 }
