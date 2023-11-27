@@ -68,7 +68,7 @@ export default function TopIcons() {
 
   return (
     <div className="flex absolute top-2.5 right-5 z-10 gap-2.5">
-      {IconList.map((item) => {
+      {IconList.map((item, i) => {
         const Div = (
           <div
             key={item.key}

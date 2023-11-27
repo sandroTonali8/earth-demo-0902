@@ -298,6 +298,15 @@
     "clear_layers": "清除已加载图层",
     "expand_panel": "展开面板",
     "fold_panel": "收起面板",
-    "not_added": "尚未添加"
+    "not_added": "尚未添加",
+    "dataset_exists": "数据集已存在",
+    "dataset_add_success": "数据集添加成功",
+    "dataset_is_empty": "数据集为空",
+    "removed": "移除",
+    "removal": "移除",
+    "successfully": "成功",
+    "dataset_not_exist": "数据集不存在",
+    "associate_layers": "个关联图层",
+    "no_layers": "没有图层可以移除"
   }
 }
