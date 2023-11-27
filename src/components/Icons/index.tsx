@@ -7,6 +7,7 @@ import DistanceMeasure from "./DistanceMeasure.svg?react";
 import DoubleEarth from "./DoubleEarth.svg?react";
 import Download from "./Download.svg?react";
 import Drag from "./Drag.svg?react";
+import Draw from "./Draw.svg?react";
 import DrawLine from "./DrawLine.svg?react";
 import Earth from "./Earth.svg?react";
 import EarthRotate from "./EarthRotate.svg?react";
@@ -60,7 +61,6 @@ import Tool from "./Tool.svg?react";
 import User from "./User.svg?react";
 import AddBtn from "./addbtn.svg?react";
 import BallIcon from "./ballIcon.svg?react";
-import DrawBtn from "./drawbtn.svg?react";
 import Expand from "./expand.svg?react";
 import IconMode from "./iconMode.svg?react";
 import ListModeIcon from "./listMode.svg?react";
@@ -99,7 +99,7 @@ export default {
   Logo,
   IconMode,
   BallIcon,
-  DrawBtn,
+  Draw,
   AddBtn,
   Expand,
   ListModeIcon,

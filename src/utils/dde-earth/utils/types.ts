@@ -24,8 +24,8 @@ export type NestedValueOf<
     ? NestedValueOf<ObjectType[Key], Rest>
     : never
   : Property extends keyof ObjectType
-  ? ObjectType[Property]
-  : never;
+    ? ObjectType[Property]
+    : never;
 
 export type NamespaceKeys<ObjectType, Keys extends string> = {
   [Property in Keys]: NestedValueOf<ObjectType, Property> extends string

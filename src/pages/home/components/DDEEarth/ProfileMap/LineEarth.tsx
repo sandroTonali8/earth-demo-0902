@@ -1,48 +1,31 @@
-import useUrlState from "@ahooksjs/use-url-state";
 import { lineString } from "@turf/turf";
-import {
-  GeographicTilingScheme,
-  ImageryLayer,
-  UrlTemplateImageryProvider,
-} from "cesium";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { addEarth, getEarth } from "@/globals/earth";
+import { TMSPaleogeographyLayers } from "@/services/mock/layers";
 import { createEarth } from "@/utils/createEarth";
 import preHandleLayer from "@/utils/preHandleLayer";
 
 import type { Earth } from "@/utils/dde-earth";
+import type { PropsWithChildren } from "react";
 
-export default function LineEarth() {
-  const [queryParams] = useUrlState<Record<string, any>>();
+export interface LineEarthProps {
+  positions?: number[][];
+}
+
+export default function LineEarth({
+  positions,
+}: PropsWithChildren<LineEarthProps>) {
   const [earth, setEarth] = useState<Earth>();
-
-  const positions = useMemo(() => {
-    const arr = queryParams.line?.split(",").map(Number);
-    if (!arr) return undefined;
-    const result = [];
-    let i = 0;
-    while (i < arr.length) {
-      result.push([arr[i], arr[i + 1]]);
-      i += 2;
-    }
-    return result;
-  }, [queryParams.line]);
 
   useEffect(() => {
     let obj = getEarth("lineEarth");
     if (!obj) {
       obj = createEarth("lineEarth", {
         backgroundColor: "transparent",
-        baseLayer: new ImageryLayer(
-          new UrlTemplateImageryProvider({
-            url: "https://deep-time.org/tms/Scotese2018/04326/{z}/{x}/{reverseY}.png",
-            tilingScheme: new GeographicTilingScheme(),
-            maximumLevel: 3,
-          }),
-          {},
-        ),
+        defaultViewPort: [116.3, 39.9, 5000000],
       });
+      obj.layerManager.changeBaseLayer(TMSPaleogeographyLayers[0]);
       addEarth({
         name: "lineEarth",
         type: "other",

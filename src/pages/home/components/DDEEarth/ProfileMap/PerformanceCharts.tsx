@@ -1,10 +1,9 @@
-import * as echarts from "echarts";
 import ReactECharts from "echarts-for-react";
 import { useMemo } from "react";
 
-import { generataData, initData } from "./chore";
+import { generataData } from "./chore";
 
-const PerformanceCharts = () => {
+const PerformanceCharts = ({ data }: { data: API.ProfileMapResult }) => {
   const ChartOptions = useMemo(() => {
     return {
       tooltip: {
@@ -20,15 +19,15 @@ const PerformanceCharts = () => {
         triggerOn: "mousemove", // 仅在鼠标移动时触发 Tooltip
         formatter: function () {
           if ((window as any).currentBoxInfo)
-            return `name: ${(window as any).currentBoxInfo.name} </br> drop: ${
-              (window as any).currentBoxInfo.dropName
-            } </br> value: ${(window as any).currentBoxInfo.value} `;
+            return `name: ${(window as any).currentBoxInfo.name} </br> value: ${
+              (window as any).currentBoxInfo.value
+            } `;
         },
       },
       grid: {
         top: 0,
         left: 0,
-        right: "4%",
+        right: 0,
         bottom: 0,
         containLabel: true,
       },
@@ -38,14 +37,7 @@ const PerformanceCharts = () => {
       },
       yAxis: {
         type: "category",
-        data: [
-          "Hydrogeololgy",
-          "Gravity",
-          "Crustal Thickness",
-          "Magmatic Rock",
-          "Sediment",
-          "Lithology",
-        ],
+        data: ["magnetism", "gravity", "crustal", "lithology", "landform"],
         axisLabel: {
           color: "white",
           formatter: function (value: string, index: number) {
@@ -53,9 +45,9 @@ const PerformanceCharts = () => {
           },
         },
       },
-      series: generataData(initData()),
+      series: generataData(data),
     };
-  }, []);
+  }, [data]);
 
   const chartEvents = useMemo(() => {
     return {

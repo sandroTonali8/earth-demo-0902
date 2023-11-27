@@ -19,7 +19,7 @@ export default function DrawLineBtn({
 }: PropsWithChildren<DrawLineBtnProps>) {
   const t = useT("map.menu");
 
-  const [working, setWorking] = useState(false);
+  const [working, setWorking] = useState(true);
   const DrawTool = useRef<Drawer>();
   const [viewer] = useAtom(viewerAtom);
 

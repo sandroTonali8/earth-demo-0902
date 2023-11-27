@@ -23,9 +23,14 @@
       .configBtns {
         position: absolute;
         top: 10px;
-        left: 100px;
+        left: 60px;
         display: flex;
-        align-items: flex-end;
+        align-items: center;
+
+        > div {
+          display: flex;
+          align-items: center;
+        }
       }
       button:nth-child(n + 2) {
         margin-left: 6px;
@@ -63,6 +68,32 @@
         word-break: break-word;
         white-space: initial;
       }
+      .semi-steps-item-finish {
+        .semi-steps-item-icon  {
+          color: #FC4C02 !important;
+        }
+      }
+      .semi-steps-item-active {
+        .semi-steps-item-number-icon  {
+          background: #FC4C02 !important;
+          color: #fff !important;
+        }
+      }
+      .semi-steps-item-hover:hover {
+        .semi-steps-item-description {
+          color: #FC4C02 !important;
+        }
+      }
+      .semi-button-primary.semi-button-light {
+        color: #FC4C02 !important;
+      }
+      .semi-steps-basic.semi-steps-horizontal .semi-steps-item-done .semi-steps-item-container .semi-steps-item-title::after {
+        background: #FC4C02 !important;
+      }
+      .semi-switch-checked {
+        background: #FC4C02 !important;
+      }
+
     }
   }
 }

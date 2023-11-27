@@ -21,6 +21,12 @@
     "export": "输出",
     "day": "天"
   },
+  "rectDrawer": {
+    "addRect": "选择范围",
+    "changeRect": "更改范围",
+    "drawRect": "绘制矩形",
+    "zoomToRect": "缩放至范围"
+  },
   "map": {
     "tiff": {
       "default": "默认样式",
@@ -54,7 +60,9 @@
       "add2left": "添加到左球",
       "add2right": "添加到右球",
       "removeFromLeft": "从左球移除",
-      "removeFromRight": "从右球移除"
+      "removeFromRight": "从右球移除",
+      "search_no_results": "搜索无结果",
+      "refresh": "刷新"
     },
     "measure": {
       "measure": "量算",
@@ -78,12 +86,32 @@
       "ProfileMap": "剖面图谱",
       "DrawLine": "绘制切线",
       "rotation": "旋转地球",
-      "stopRotation": "停止旋转"
+      "stopRotation": "停止旋转",
+      "digitalOutcrop": "数字露头"
     },
     "deepTimeGeo": {
       "dataTypes": "数据类型"
     },
     "geojson": {
+      "fonts": {
+        "Ariel": "Ariel",
+        "Calibri": "Calibri",
+        "FangSong": "仿宋",
+        "Georgia": "Georgia",
+        "Helvetica": "Helvetica",
+        "KaiTi": "楷体",
+        "LiSu": "隶书",
+        "Lucida Grande": "Lucida Grande",
+        "Microsoft YaHei": "微软雅黑",
+        "NSimSun": "新宋体",
+        "sans-serif": "sans-serif",
+        "SimHei": "黑体",
+        "SimSun": "宋体",
+        "Tahoma": "Tahoma",
+        "Times New Roman": "Times New Roman",
+        "Verdana": "Verdana",
+        "YouYuan": "幼圆"
+      },
       "point-bubble": "尺度分段",
       "point-bubbleRender": "气泡图",
       "point-color": "符号颜色",
@@ -225,7 +253,61 @@
       "All": "全部",
       "retract": "收起",
       "geologicmMap": "地质图",
-      "DownloadGraph": "下载图谱"
+      "DownloadGraph": "下载图谱",
+      "analysis": "分析中..."
+    },
+    "baseMap": {
+      "title": "底图管理",
+      "leftBaseMap": "左球设置",
+      "rightBaseMap": "右球设置",
+      "amap": "高德街道底图"
+    },
+    "reconstruct": {
+      "tip": "古地理重建中..."
     }
+  },
+  "loopBar": {
+    "DelayedDeletion": "延迟删除",
+    "ReversePlayback": "倒序播放",
+    "Minimum_speed_reached": "已达到最小速度",
+    "Maximum_speed_reached": "已达到最大速度",
+    "current_speed": "当前速度是",
+    "moderate": "减速",
+    "suspend": "暂停",
+    "play": "播放",
+    "accelerate": "加速",
+    "exit": "退出",
+    "second": "秒"
+  },
+  "timeSeries": {
+    "Please_select_tiff": "请选择有效的tiff数据集",
+    "Time_series_diagram": "时间序列图",
+    "Select_Dataset": "选择数据集",
+    "Select_points_map": "从地图上选点",
+    "longitude": "经度",
+    "latitude": "纬度",
+    "LonAndLat": "经纬度"
+  },
+  "dataSetManage": {
+    "dataset": "数据集",
+    "play_dataset": "播放数据集",
+    "remove_dataset": "移除数据集",
+    "no_layer": "无图层",
+    "layer": "图层",
+    "altogether": "共",
+    "loaded": "已加载",
+    "clear_layers": "清除已加载图层",
+    "expand_panel": "展开面板",
+    "fold_panel": "收起面板",
+    "not_added": "尚未添加",
+    "dataset_exists": "数据集已存在",
+    "dataset_add_success": "数据集添加成功",
+    "dataset_is_empty": "数据集为空",
+    "removed": "移除",
+    "removal": "移除",
+    "successfully": "成功",
+    "dataset_not_exist": "数据集不存在",
+    "associate_layers": "个关联图层",
+    "no_layers": "没有图层可以移除"
   }
 }

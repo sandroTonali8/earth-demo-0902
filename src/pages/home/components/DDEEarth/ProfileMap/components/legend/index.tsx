@@ -1,87 +1,105 @@
 import Icon, { IconChevronDown } from "@douyinfe/semi-icons";
 import { Button } from "@douyinfe/semi-ui";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
-export default function Legend() {
+import type { PropsWithChildren } from "react";
+
+export interface LegendProps {
+  LandformList: {
+    type: string;
+    color: string;
+  }[];
+}
+
+export default function Legend({
+  LandformList,
+}: PropsWithChildren<LegendProps>) {
   const t = useT("map.ProfileMap");
 
-  const arr1 = [
+  const [landList1, setLandList1] = useState([
     {
-      name: "Plain",
+      type: "Plain",
       color: "#009F00",
     },
     {
-      name: "Hills",
+      type: "Hills",
       color: "#F1F274",
     },
     {
-      name: "Small undulating mountains",
+      type: "Small undulating mountains",
       color: "#9F3421",
     },
     {
-      name: "Great undulating mountains",
+      type: "Great undulating mountains",
       color: "#670011",
     },
     {
-      name: "Karst",
+      type: "Karst",
       color: "#FFF",
     },
-  ];
-  const arr2 = [
+  ]);
+  const [landList2, setLandList2] = useState([
     {
-      name: "River Erosion",
+      type: "River Erosion",
       color: "#5F940A",
     },
     {
-      name: "Proluvial",
+      type: "Proluvial",
       color: "#03616C",
     },
     {
-      name: "Glacier",
+      type: "Glacier",
       color: "#F8EB17",
     },
-  ];
+  ]);
+
   const arr3 = [
     {
-      name: "Archean",
+      type: "Archean",
       color: "#D4347E",
     },
     {
-      name: "Lower Devonian",
+      type: "Lower Devonian",
       color: "#D7AE5C",
     },
     {
-      name: "Phanerozoic",
+      type: "Phanerozoic",
       color: "#ADD7DC",
     },
     {
-      name: "Middle Devonian",
+      type: "Middle Devonian",
       color: "#E6C975",
     },
     {
-      name: "Silurian",
+      type: "Silurian",
       color: "#BFDFB9",
     },
   ];
   const arr4 = [
     {
-      name: "Eonothem",
+      type: "Eonothem",
       color: "#206CCF",
     },
     {
-      name: "Erathem",
+      type: "Erathem",
       color: "#F1F274",
     },
     {
-      name: "Series",
+      type: "Series",
       color: "#D91AD9",
     },
   ];
+
+  useEffect(() => {
+    setLandList1(LandformList.slice(0, 7));
+    setLandList2(LandformList.slice(7));
+  }, [LandformList]);
+
   const [isOpen, setOpen] = useState(false);
   const changeOpen = () => {
     setOpen(!isOpen);
@@ -90,7 +108,7 @@ export default function Legend() {
   return (
     <div
       className={
-        "min-h-[52px] w-[720px] bg-[#2A383C] rounded-sm px-2.5 py-1.5 pb-0 absolute z-10 top-2.5 left-2.5 transition-all " +
+        "min-h-[52px] w-[720px] bg-[#2A383C] rounded-sm px-2.5 py-1.5 pb-0 absolute top-2.5 left-2.5 transition-all z-10 " +
         style.legendBox
       }
     >
@@ -106,7 +124,7 @@ export default function Legend() {
           />
         }
       >
-        {t(isOpen ? "retract" : "All") + t("legend")}
+        {t(isOpen ? "retract" : "All") + "  " + t("legend")}
       </Button>
       <div className="w-[600px] flex">
         {isOpen ? (
@@ -120,13 +138,15 @@ export default function Legend() {
           </div>
         )}
         <div className="flex flex-wrap">
-          {arr1.concat(isOpen ? arr2 : []).map((item, i) => (
-            <div className="flex items-center mr-2.5 mb-2.5">
+          {landList1.concat(isOpen ? landList2 : []).map((item, i) => (
+            <div key={i} className="flex items-center mr-2.5 mb-2.5">
               <span
                 className={cn("block w-2.5 h-0.5  mr-1")}
                 style={{ backgroundColor: item.color }}
               ></span>
-              <label className="text-[#BFC3C4] text-xs">{item.name}</label>
+              <label className="text-[#BFC3C4] text-xs whitespace-nowrap">
+                {item.type}
+              </label>
             </div>
           ))}
         </div>
@@ -134,23 +154,25 @@ export default function Legend() {
       <div className="w-[600px] flex">
         {isOpen ? (
           <div className="text-xs min-w-[80px] flex flex-col">
-            <label className="text-[#D4D7D8] mb-1">{t("years")}</label>
+            <label className="text-[#D4D7D8] mb-1">{t("lithology")}</label>
             <span className="text-[#90979A]">1:5M{t("geologicmMap")}</span>
           </div>
         ) : (
-          <div className="text-[#D4D7D8] text-xs mr-2">
-            {t("years")}(1:5M{t("geologicmMap")})
+          <div className="text-[#D4D7D8] text-xs mr-2 whitespace-nowrap">
+            {t("lithology")}(1:5M{t("geologicmMap")})
           </div>
         )}
 
         <div className="flex flex-wrap">
           {arr3.concat(isOpen ? arr4 : []).map((item, i) => (
-            <div className="flex items-center mr-2.5 mb-2.5">
+            <div key={i} className="flex items-center mr-2.5 mb-2.5">
               <span
                 className={`block w-2 h-2 mr-1`}
                 style={{ backgroundColor: item.color }}
               ></span>
-              <label className="text-[#BFC3C4] text-xs">{item.name}</label>
+              <label className="text-[#BFC3C4] text-xs whitespace-nowrap">
+                {item.type}
+              </label>
             </div>
           ))}
         </div>

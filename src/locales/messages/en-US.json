@@ -21,6 +21,12 @@
     "export": "Export",
     "day": "Day"
   },
+  "rectDrawer": {
+    "addRect": "Bound",
+    "changeRect": "Redraw",
+    "drawRect": "Drawing",
+    "zoomToRect": "Zoom to"
+  },
   "map": {
     "tiff": {
       "default": "Default",
@@ -63,7 +69,9 @@
       "add2left": "Add to left earth",
       "add2right": "Add to right earth",
       "removeFromLeft": "Remove from left earth",
-      "removeFromRight": "Remove from right earth"
+      "removeFromRight": "Remove from right earth",
+      "search_no_results": "Search with no results",
+      "refresh": "Refresh"
     },
     "menu": {
       "tool": "Tools",
@@ -79,7 +87,8 @@
       "ProfileMap": "Profile Map",
       "DrawLine": "Draw Tangents",
       "rotation": "Spin the Earth",
-      "stopRotation": "Stop Rotation"
+      "stopRotation": "Stop Rotation",
+      "digitalOutcrop": "Digital Outcrop"
     },
     "deepTimeGeo": {
       "dataTypes": "Data Types"
@@ -91,6 +100,25 @@
       "refresh": "Refresh"
     },
     "geojson": {
+      "fonts": {
+        "Ariel": "Ariel",
+        "Calibri": "Calibri",
+        "FangSong": "FangSong",
+        "Georgia": "Georgia",
+        "Helvetica": "Helvetica",
+        "KaiTi": "KaiTi",
+        "LiSu": "LiSu",
+        "Lucida Grande": "Lucida Grande",
+        "Microsoft YaHei": "Microsoft YaHei",
+        "NSimSun": "NSimSun",
+        "sans-serif": "sans-serif",
+        "SimHei": "SimHei",
+        "SimSun": "SimSun",
+        "Tahoma": "Tahoma",
+        "Times New Roman": "Times New Roman",
+        "Verdana": "Verdana",
+        "YouYuan": "YouYuan"
+      },
       "point-bubble": "Scale segmentation",
       "point-bubbleRender": "Bubble",
       "point-color": "Label color",
@@ -214,7 +242,7 @@
       "terrain": "Terrain",
       "landforms": "Landforms",
       "lithology": "Lithology",
-      "years": "years",
+      "years": "Years",
       "sediment": "Sediment",
       "magmaticRock": "Magmatic Rock",
       "crustalThickness": "Crustal Thickness",
@@ -227,7 +255,61 @@
       "All": "All",
       "retract": "Retract",
       "geologicmMap": "Geologicm Map",
-      "DownloadGraph": "Download Graph"
+      "DownloadGraph": "Download Graph",
+      "analysis": "Analyzing..."
+    },
+    "baseMap": {
+      "title": "Base map settings",
+      "leftBaseMap": "Left earth settings",
+      "rightBaseMap": "Right earth settings",
+      "amap": "Gaode street map"
+    },
+    "reconstruct": {
+      "tip": "Reconstruction in progress..."
     }
+  },
+  "loopBar": {
+    "DelayedDeletion": "Delayed Deletion",
+    "ReversePlayback": "Reverse",
+    "Minimum_speed_reached": "Minimum speed reached",
+    "Maximum_speed_reached": "Maximum speed reached",
+    "current_speed": "The current speed is",
+    "moderate": "Moderate",
+    "suspend": "Suspend",
+    "play": "Play",
+    "accelerate": "Accelerate",
+    "exit": "Exit",
+    "second": "S"
+  },
+  "timeSeries": {
+    "Please_select_tiff": "Please select a valid tiff dataset",
+    "Time_series_diagram": "Time series diagram",
+    "Select_Dataset": "Select Dataset",
+    "Select_points_map": "Select points from the map",
+    "longitude": "Longitude",
+    "latitude": "Latitude",
+    "LonAndLat": "Lon&Lat"
+  },
+  "dataSetManage": {
+    "dataset": "Dataset",
+    "play_dataset": "Play Dataset",
+    "remove_dataset": "Remove Dataset",
+    "no_layer": "No layer",
+    "layer": "Layer",
+    "altogether": "Altogether",
+    "loaded": "Loaded",
+    "clear_layers": "Clear loaded layers",
+    "expand_panel": "Expand Panel",
+    "fold_panel": "Fold up the panel",
+    "not_added": "Not added yet",
+    "dataset_exists": "Dataset already exists",
+    "dataset_add_success": "Dataset added successfully",
+    "dataset_is_empty": "Dataset is empty",
+    "removed": "Removed",
+    "removal": "Removal",
+    "successfully": "Successfully",
+    "dataset_not_exist": "The dataset does not exist",
+    "associate_layers": "Associate layers",
+    "no_layers": "No layers can be removed"
   }
 }

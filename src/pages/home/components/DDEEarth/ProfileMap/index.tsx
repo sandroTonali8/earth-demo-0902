@@ -1,14 +1,13 @@
-import { Button } from "@douyinfe/semi-ui";
-import { fail } from "assert";
-import * as echarts from "echarts";
+import useUrlState from "@ahooksjs/use-url-state";
+import { Button, Spin } from "@douyinfe/semi-ui";
+import domtoimage from "dom-to-image";
 import ReactECharts from "echarts-for-react";
-import EChartsReact from "echarts-for-react";
-import { useAtom } from "jotai";
-import { LegacyRef, useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
+import useSWR from "swr";
 
 import IconsAll from "@/components/Icons";
-import { hoverIngItem } from "@/globals/profile";
 import useT from "@/hooks/use-t";
+import { getProfileMap } from "@/services/profileMap";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
@@ -17,85 +16,128 @@ import LineEarth from "./LineEarth";
 import PerformanceCharts from "./PerformanceCharts";
 import Cards from "./components/cards";
 import Legend from "./components/legend";
-import lineData from "./config/lineData";
+// import lineData from "./config/lineData";
 import Icons from "./config/tooltipIcons";
 
 const ProfileMap = () => {
   const t = useT("map.ProfileMap");
   const t2 = useT("map.menu");
 
-  // const disCountRef = useRef<any>(null);
+  const [queryParams] = useUrlState<Record<string, any>>();
+
+  const positions = useMemo(() => {
+    const arr = queryParams.line?.split(",").map(Number);
+    if (!arr) return undefined;
+    const result: number[][] = [];
+    let i = 0;
+    while (i < arr.length) {
+      result.push([arr[i], arr[i + 1]]);
+      i += 2;
+    }
+    return result;
+  }, [queryParams.line]);
+
+  const { data, isValidating } = useSWR(
+    ["/api/profile", positions],
+    () => (positions ? getProfileMap(positions) : undefined),
+    {
+      revalidateOnFocus: false,
+    },
+  );
+
+  type DataItem = {
+    value: number;
+    data: {
+      lithology: {
+        name: any;
+        val: string;
+        color: string;
+      };
+      landform: {
+        name: any;
+        val: string;
+        color: string;
+      };
+      magnetism: {
+        name: any;
+        val: string;
+      };
+      crustal: {
+        name: any;
+        val: string;
+      };
+      gravity: {
+        name: any;
+        val: string;
+      };
+    };
+  };
+
+  const mapData = useMemo(() => {
+    if (!data) return undefined;
+
+    const newData = data.list.map((item) => {
+      return {
+        value: item.altitude,
+        data: {
+          lithology: {
+            name: t("lithology"),
+            val: item.lithology,
+            color: data.legend.lithology[item.lithology],
+          },
+          landform: {
+            name: t("landforms"),
+            val: item.landform,
+            color: data.legend.landform[item.landform],
+          },
+          magnetism: {
+            name: t("magmaticRock"),
+            val: `${item.magnetism?.toFixed(2)}%`,
+          },
+          crustal: {
+            name: t("crustalThickness"),
+            val: item.crustal?.toFixed(2) + "km",
+          },
+          gravity: {
+            name: t("gravity"),
+            val: item.gravity?.toFixed(2) + "N/kg",
+          },
+        },
+      };
+    });
+
+    return newData;
+  }, [data]);
 
   const ChartOptions = useMemo(() => {
-    const timeSpan = [
-      `A`,
-      `B`,
-      `C`,
-      `D`,
-      `E`,
-      "F",
-      "G",
-      "H",
-      "I",
-      "J",
-      "K",
-      "L",
-      "M",
-      "N",
-      "O",
-      "P",
-      "Q",
-      "R",
-      "S",
-      "T",
-      "U",
-      "V",
-      "w",
-      "X",
-      "Y",
-      "1",
-      "2",
-      "3",
-      "4",
-      "5",
-      "6",
-      "7",
-      "8",
-      "9",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-    ];
-    const xData = timeSpan;
-    const markColor = [
-      `#D7AE5C`,
-      `#ADD7DC`,
-      `#BFDFB9`,
-      `#D4347E`,
-      `#D7AE5C`,
-      `#ADD7DC`,
-      `#BFDFC4`,
-      `#D7AE5C`,
-      `#F1F274`,
-      `#BFDFB9`,
-    ];
+    if (!mapData) return undefined;
 
-    const markAreaCfg: { range: string[]; color: string }[] = [];
-    let end = "";
-    markColor.forEach((color, idx) => {
-      const startTime = idx === 0 ? xData[idx] : end;
-      const endTime = xData[(idx + 1) * 4];
-      end = endTime;
-      // 色块在x轴的范围，色块颜色
-      markAreaCfg.push({
-        range: [startTime, endTime],
-        color: color,
-      });
-    });
+    const areaData = [];
+
+    let idx = 0,
+      lastIdx = 0;
+
+    while (idx < mapData.length) {
+      const item = mapData[idx].data.landform;
+      const lastItem = mapData[lastIdx].data.landform;
+      if (idx === mapData.length - 1 || item.val !== lastItem.val) {
+        areaData.push([
+          {
+            xAxis: lastIdx,
+            itemStyle: {
+              color: lastItem.color,
+              opacity: 1,
+            },
+          },
+          {
+            xAxis: idx,
+          },
+        ]);
+        lastIdx = idx;
+      }
+      idx++;
+    }
+
     const iconColor = [
       "#00B42A",
       "#14C9C9",
@@ -110,24 +152,20 @@ const ProfileMap = () => {
         trigger: "axis",
         // 设置浮层的 css 样式
         extraCssText:
-          "width:180px;height:auto;border: none;background-color:rgba(0,0,0,0.8);color:#fff;padding: 10px;display: flex; flex-direction: column;",
+          "height:auto;border: none;background-color:rgba(0,0,0,0.8);color:#fff;padding: 10px;display: flex; flex-direction: column; z-index: 10;",
         formatter: function (params: any) {
           let str = "";
+          const dataItem = params[0].data as DataItem;
           const msgList = [
             {
               name: t("altitude"),
-              val: params[0].data.value + t("Meters"),
+              val: dataItem.value + t("Meters"),
               icon: Icons.Altitude,
             },
             {
               name: t("landforms"),
-              val: params[0].data.landforms,
+              val: dataItem.data.landform.val,
               icon: Icons.Mountain,
-            },
-            {
-              name: t("years"),
-              val: params[0].data.years,
-              icon: Icons.Time,
             },
           ];
           for (const item of msgList) {
@@ -136,8 +174,8 @@ const ProfileMap = () => {
 
           str += `<div  style='width: 100%;height: 1px;background: #42494B;margin: 10px 0;'></div>`;
           let _i = 0;
-          for (const item of params[0].data.data) {
-            str += `<div style='display: flex;justify-content: space-between;align-items: center;margin-bottom: 4px;'><label style='color: #C0C2C3;'><span style='display:inline-block;width:8px;height:8px;background:${iconColor[_i]};margin: 0 6px 4px 0;'></span>${item.name}</label><span>${item.val}</span></div>`;
+          for (const item of Object.values(dataItem.data)) {
+            str += `<div style='display: flex; gap: 1rem; justify-content: space-between;align-items: center;margin-bottom: 4px;'><label style='color: #C0C2C3;'><span style='display:inline-block;width:8px;height:8px;background:${iconColor[_i]};margin: 0 6px 4px 0;'></span>${item.name}</label><span>${item.val}</span></div>`;
             _i += 1;
           }
           return str;
@@ -145,56 +183,32 @@ const ProfileMap = () => {
       },
       grid: {
         left: 0,
-        right: 0,
+        right: 4,
         top: 32,
         bottom: 20,
         containLabel: true, // 将标签算作图表的一部分
       },
       xAxis: [
-        // {
-        //   name: "山脉", // x轴名称
-        //   type: "category",
-        //   data: [
-        //     "",
-        //     "中起伏山地",
-        //     "",
-        //     "大起伏山地",
-        //     "中起伏山地",
-        //     "小起伏山地",
-        //     "丘陵",
-        //     "平原",
-        //   ],
-        //   boundaryGap: true,
-        //   axisLine: {
-        //     lineStyle: {
-        //       color: "#fff",
-        //     },
-        //   },
-        //   z: 1,
-        //   axisLabel: {
-        //     show: true,
-        //     inside: true,
-        //     margin: 12,
-        //     shadowColor: "rgba(255, 255, 255, 0.20)",
-        //   },
-        //   axisTick: {
-        //     show: false,
-        //   },
-        // },
         {
-          name: "时间段", // x轴名称
           type: "category",
-          data: xData,
-          boundaryGap: false,
+          data: mapData.map((item) => item.data.landform.val),
+          boundaryGap: true,
           axisLine: {
             lineStyle: {
               color: "#fff",
             },
           },
-
+          z: 4,
           axisLabel: {
+            inside: true,
+            margin: 12,
+            shadowColor: "rgba(255, 255, 255, 0.20)",
+          },
+          splitLine: {
             show: false,
           },
+          silent: false,
+          triggerEvent: true,
           axisTick: {
             show: false,
           },
@@ -203,19 +217,13 @@ const ProfileMap = () => {
       yAxis: {
         name: t("altitude") + `(${t("Meters")})`,
         type: "value",
-
         minorTick: {
-          show: true,
-        },
-        minorLine: {
           show: true,
         },
         axisLabel: {
           show: true,
-          textStyle: {
-            color: "rgba(255, 255, 255, 0.60)",
-            fontSize: "12px",
-          },
+          color: "rgba(255, 255, 255, 0.60)",
+          fontSize: "12px",
         },
         axisLine: {
           show: true,
@@ -233,45 +241,21 @@ const ProfileMap = () => {
           show: false,
           dimension: 0,
           seriesIndex: 0, //第一部分数据
-          pieces: [
-            {
-              lte: 6,
-              color: "#009F00",
-            },
-            {
-              gt: 6,
-              lte: 8,
-              color: "#338BB4",
-            },
-            {
-              gt: 8,
-              lte: 14,
-              color: "#2557C2",
-            },
-            {
-              gt: 14,
-              lte: 17,
-              color: "#2557C2",
-            },
-            {
-              gt: 17,
-              color: "#8143B2",
-            },
-          ],
+          pieces: mapData.map((item, index) => ({
+            gt: index,
+            lte: index + 1,
+            color: item.data.lithology.color,
+          })),
         },
       ],
       series: [
         {
-          name: "海拔",
           type: "line",
           symbolSize: 0,
-          width: 6,
-          data: lineData,
-          xAxisIndex: 0,
+          data: mapData,
           lineStyle: {
-            width: 4,
+            width: 2.5,
           },
-
           areaStyle: {
             color: "#414B4E",
             origin: "end",
@@ -282,42 +266,27 @@ const ProfileMap = () => {
             emphasis: {
               disabled: true,
             },
-            data: markAreaCfg.map((cfg) => [
-              {
-                xAxis: cfg.range[0],
-                itemStyle: {
-                  color: cfg.color,
-                  opacity: 1,
-                },
-              },
-              {
-                xAxis: cfg.range[1],
-              },
-            ]),
+            data: areaData,
           },
         },
       ],
     };
 
     return options;
-  }, []);
-  // const [hoverItem] = useAtom(hoverIngItem);
+  }, [mapData]);
 
-  // useEffect(() => {
-  //   const { dataIndex, seriesIndex } = hoverItem;
-  //   const echarts = disCountRef.current.getEchartsInstance();
-  //   if (dataIndex && seriesIndex) {
-  //     echarts.dispatchAction({
-  //       type: "showTip",
-  //       seriesIndex: 0,
-  //       dataIndex: 9,
-  //     });
-  //   } else {
-  //     echarts.dispatchAction({
-  //       type: "hideTip",
-  //     });
-  //   }
-  // }, [hoverItem]);
+  async function downloadImg() {
+    const dom_policy = document.getElementById("ProfileMapBox");
+    if (dom_policy) {
+      await domtoimage.toPng(dom_policy).then((dataUrl: any) => {
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = "ProfileMap.png";
+        console.log("Checking", a);
+        a.click();
+      });
+    }
+  }
 
   return (
     <div
@@ -326,7 +295,7 @@ const ProfileMap = () => {
       <Button
         theme="solid"
         className="downloadbtn !w-auto"
-        onClick={() => ""}
+        onClick={() => downloadImg()}
         type="tertiary"
         icon={<IconsAll.Download />}
       >
@@ -336,31 +305,40 @@ const ProfileMap = () => {
         {t("Geoinfomation") + t2("ProfileMap")}
       </label>
       <div className="w-full flex flex-row">
-        <div className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5 relative pt-[52px]">
-          <Legend />
-          <div className="w-[670px] rounded ml-5">
-            <ReactECharts
-              option={ChartOptions}
-              // ref={disCountRef}
-              className=" mt-5 relative z-20"
-              style={{
-                width: "100%",
-                height: 338,
-              }}
-              // onEvents={{
-              //   click: (info) => {
-              //     console.log("info", info);
-              //   },
-              // }}
-            />
+        <Spin spinning={isValidating} tip={t("analysis")}>
+          <div
+            className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5 relative pt-[52px]"
+            id="ProfileMapBox"
+          >
+            {data && (
+              <>
+                <Legend
+                  LandformList={Object.entries(data?.legend.landform).map(
+                    (item) => ({ type: item[0], color: item[1] }),
+                  )}
+                />
+                <div className="w-full rounded pl-[30px]">
+                  <ReactECharts
+                    option={ChartOptions}
+                    // ref={disCountRef}
+                    className="mt-5 relative z-9"
+                    style={{
+                      width: "100%",
+                      height: 338,
+                    }}
+                  />
+                </div>
+                <div className="">
+                  <PerformanceCharts data={data} />
+                </div>
+              </>
+            )}
           </div>
-          <div className="">
-            <PerformanceCharts />
-          </div>
-        </div>
+        </Spin>
+
         <div className="w-[330px] h-full flex flex-col">
           <div className="w-full h-[300px] mb-2.5 rounded">
-            <LineEarth />
+            <LineEarth positions={positions} />
           </div>
           <div className="w-full h-[310px] rounded">
             <Cards />

@@ -11,12 +11,15 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
+import BaseMap from "../BaseMap";
 import DataManager, { DoubleEarthDataManager } from "../DataManager";
 import DeepTimeGeo from "../DeepTimeGeo";
+import GeoReconstructor from "../GeoReconstructor";
 import ProfileMap from "../ProfileMap";
 import RotateTimeLine from "../RotateTimeLine";
 import TimeSeries from "../TimeSeries";
 import DeeptimeGeoBtn from "./DeeptimeGeoBtn";
+import DigitalOutcropBtn from "./DigitalOutcropBtn";
 import Panel from "./Panel";
 import ProfileMapBtn from "./ProfileMapBtn";
 
@@ -59,9 +62,10 @@ export default function RightToolsAndPanels() {
           }
         : undefined,
       {
-        name: t("tool"),
-        key: "tool",
-        icon: <Icons.Tool className="text-lg" />,
+        name: t("baseMap"),
+        key: "baseMap",
+        icon: <Icons.BaseMap className="text-lg" />,
+        component: <BaseMap />,
       },
     ].filter((item) => !!item) as PanelItem[];
   }, [showDoubleEarth]);
@@ -74,26 +78,11 @@ export default function RightToolsAndPanels() {
       component: <TimeSeries />,
       relates: ["dataset"],
     },
-    {
-      name: t("app"),
-      key: "app",
-      icon: <Icons.App className="text-lg" />,
-    },
-  ];
-
-  const bigTools: PanelItem[] = [
-    {
-      name: t("deepTimeGeo"),
-      key: "deepTimeGeo",
-      noTitle: true,
-      icon: <Icons.Geology className="text-lg" />,
-      component: <DeepTimeGeo />,
-      onClick: () => {
-        setQueryParams({
-          deepTimeGeo: queryParams.deepTimeGeo === "true" ? undefined : "true",
-        });
-      },
-    },
+    // {
+    //   name: t("app"),
+    //   key: "app",
+    //   icon: <Icons.App className="text-lg" />,
+    // },
   ];
 
   const onSwitchTool = (tool: string, open = true) => {
@@ -163,6 +152,7 @@ export default function RightToolsAndPanels() {
         <div className="mt-8 flex flex-col gap-3">
           <DeeptimeGeoBtn />
           <ProfileMapBtn />
+          <DigitalOutcropBtn />
         </div>
       </div>
 
@@ -203,23 +193,22 @@ export default function RightToolsAndPanels() {
 
       {queryParams.deepTimeGeo === "true" && (
         <>
-          <div className="absolute left-10 top-1/2 -translate-y-1/2 bg-component-background p-4 pt-8 z-20 rounded-lg">
+          {/* <div className="absolute left-10 top-1/2 -translate-y-1/2 bg-component-background p-4 pt-8 z-20 rounded-lg">
             <CloseBtn
               onClick={() => {
                 setQueryParams({
                   deepTimeGeo: undefined,
+                  age: undefined,
+                  reconstructType: undefined,
                 });
               }}
             />
             <DeepTimeGeo />
+          </div> */}
+          <div className="fixed bottom-0 w-[calc(100%-230px)] h-[80px] z-20">
+            <RotateTimeLine />
           </div>
-          <div className="fixed bottom-0 w-[calc(100%-230px)] h-[80px] z-50">
-            <RotateTimeLine
-              onChange={(cvalue) => {
-                console.log(cvalue);
-              }}
-            />
-          </div>
+          <GeoReconstructor />
         </>
       )}
       <div

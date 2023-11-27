@@ -34,11 +34,29 @@ export default async function preHandleLayer(
   layer: Layer.Layer,
 ): Promise<Layer.Layer> {
   const { method } = layer;
-  let newLayer = { ...layer };
+  let newLayer: any = { ...layer };
   switch (method) {
     case "geojson":
     case "primitiveGeojson":
-      newLayer = await handleGeojson(layer);
+      newLayer = await handleGeojson(layer as any);
+      break;
+    case "tiff":
+      newLayer = {
+        ...layer,
+        enablePickFeatures: true,
+        renderOptions: {
+          single: {
+            colorScale: "jet",
+          },
+          brightness: 1,
+          alpha: 0.8,
+          gamma: 1,
+          saturation: 1,
+          contrast: 1,
+          hue: 0,
+          ...layer.renderOptions,
+        },
+      };
       break;
     default:
       newLayer = {
@@ -53,7 +71,61 @@ export default async function preHandleLayer(
           hue: 0,
           ...layer.renderOptions,
         },
-      } as any;
+      };
   }
   return newLayer;
+}
+
+/**
+ * 为不同类型的atom数据处理成layer类型
+ */
+export function preHandleAtom(detailData: API.DataAtomDetailType) {
+  const url = detailData.eeData;
+  const { register, baseInfo } = detailData.payload;
+  const layerData = {
+    id: "" + detailData.id,
+    layerName: detailData.title,
+    desc: detailData.desc,
+    url,
+    method: register.mapProtocol.toLowerCase(),
+    srs: baseInfo.coordinateReferenceSystem,
+    geologicAge: Number(baseInfo.geologicTime),
+    subjects: JSON.parse(detailData.subjects),
+  };
+
+  const ruleWmtsParams = () => {
+    const otherParameters = JSON.parse(register.mapOtherParameters);
+    const arr = Object.keys(otherParameters.requestList[1]).map(
+      (item) => otherParameters.requestList[1][item].request,
+    );
+    const result: any = {};
+    for (const item of arr) {
+      if (item) {
+        const [key, value] = item.split("=");
+        const realKey = key.charAt(0).toLowerCase() + key.slice(1);
+        result[realKey] =
+          (key === "TileMatrixLabels" ? JSON.parse(value) : value) ?? "";
+      }
+    }
+    return result;
+  };
+
+  let newLayerData = null;
+  switch (register.mapProtocol) {
+    case "WMTS":
+      newLayerData = { ...layerData, ...ruleWmtsParams() };
+      break;
+    default:
+      newLayerData = layerData;
+      break;
+  }
+  return newLayerData;
+}
+
+/**
+ * 为dataset原数据处理成可以添加的layers
+
+ */
+export function preHandleDataSet(atoms: API.DataAtomDetailType[]) {
+  return atoms.map((atom) => preHandleAtom(atom));
 }

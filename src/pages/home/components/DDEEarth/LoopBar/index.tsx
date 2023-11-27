@@ -13,6 +13,7 @@ import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
 import { albumAtom } from "@/globals/album";
 import { useLayer } from "@/hooks/use-layer";
+import useT from "@/hooks/use-t";
 
 import styles from "./index.module.scss";
 
@@ -32,6 +33,10 @@ const LoopBar = () => {
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(4000);
   const [retain, setRetain] = useState(true);
+  const [reverse, setReverse] = useState(false);
+  const [timer, setTimer] = useState<NodeJS.Timer>();
+
+  const t = useT("loopBar");
 
   const { addLayer, removeLayer } = useLayer();
 
@@ -100,19 +105,21 @@ const LoopBar = () => {
     }
     if (playing) {
       const { length } = albumLayers;
-      const newid = (current + 1) % length;
-      timer = setInterval(() => {
-        if (playing) {
-          setCurrent(newid);
-        }
-      }, speed);
+      const newid = (length + (reverse ? current - 1 : current + 1)) % length;
+      setTimer(
+        setInterval(() => {
+          if (playing) {
+            setCurrent(newid);
+          }
+        }, speed),
+      );
     }
     return () => {
       if (timer) {
         clearInterval(timer);
       }
     };
-  }, [albumLayers, current, playing, speed]);
+  }, [albumLayers, current, playing, speed, reverse]);
 
   const slowDown = () => {
     if (speed < 9000) {
@@ -157,33 +164,40 @@ const LoopBar = () => {
 
         <div className={styles.controlBar}>
           <div className={styles.configBtns}>
-            <Text style={{ marginRight: 10 }}>延迟删除 </Text>
-            <Switch checked={retain} onChange={setRetain} size="small" />
+            <div>
+              <Text style={{ marginRight: 10 }}>{t("DelayedDeletion")} </Text>
+              <Switch checked={retain} onChange={setRetain} size="small" />
+            </div>
+            <div className="ml-3">
+              <Text style={{ marginRight: 10 }}>{t("ReversePlayback")} </Text>
+              <Switch checked={reverse} onChange={setReverse} size="small" />
+            </div>
           </div>
+
           <Button
             size="large"
-            title={"减速"}
+            title={t("moderate")}
             type="primary"
             icon={<IconBackward />}
             onClick={() => slowDown()}
           />
           <Button
             size="large"
-            title={playing ? "暂停" : "播放"}
+            title={playing ? t("suspend") : t("play")}
             type="primary"
             onClick={() => setPlaying((origin) => !origin)}
             icon={playing ? <IconPause /> : <IconPlay />}
           />
           <Button
             size="large"
-            title={"加速"}
+            title={t("accelerate")}
             type="primary"
             icon={<IconFastForward />}
             onClick={() => speedUp()}
           />
           <Text
             className={styles.timetip}
-            title={"当前速度是" + ` ${speed / 1000} ` + "秒"}
+            title={t("current_speed") + ` ${speed / 1000} ` + t("second")}
           >
             {speed / 1000}&apos;&apos;
           </Text>
@@ -191,7 +205,7 @@ const LoopBar = () => {
 
         <Text
           className={styles.showCloseButton}
-          title={"退出"}
+          title={t("exit")}
           onClick={() =>
             setAlbum({
               id: "",

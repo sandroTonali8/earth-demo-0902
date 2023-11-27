@@ -202,7 +202,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
           initialValue={value?.single?.colors as any}
           noLabel
         />
-        <FormItem col={colStyle} label={"domain"}>
+        {/* <FormItem col={colStyle} label={"domain"}>
           <Slider
             min={currentBand?.min ?? 0}
             max={currentBand?.max ?? 255}
@@ -210,7 +210,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
             onChange={(val: any) => setDomain(val)}
             range
           ></Slider>
-        </FormItem>
+        </FormItem> */}
         <FormItem col={colStyle} label={"display Range"}>
           <Slider
             min={currentBand?.min ?? 0}
@@ -220,7 +220,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
             range
           ></Slider>
         </FormItem>
-        <FormItem col={colStyle} label={"expression"}>
+        {/* <FormItem col={colStyle} label={"expression"}>
           <TextArea
             placeholder={t("expressionPlaceholder")}
             rows={4}
@@ -229,7 +229,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
             }
             style={{ height: 100, width: 200 }}
           />
-        </FormItem>
+        </FormItem> */}
         <FormItem col={colStyle} label={"NoData"}>
           <InputNumber
             defaultValue={single.noData}

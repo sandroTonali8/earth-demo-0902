@@ -1,3 +1,4 @@
+import type { AmapLayerItem } from "@/utils/EarthPlugins/plugin-amap-loader";
 import type { GeoJsonLayerItem } from "@/utils/EarthPlugins/plugin-geojson-loader";
 import type { TIFFLayerItem } from "@/utils/EarthPlugins/plugin-tiff-loader";
 import type {
@@ -26,9 +27,10 @@ export namespace Layer {
       | WMSLayerItem.Data
       | WMTSLayerItem.Data
       | TMSLayerItem.Data
+      | AmapLayerItem.Data
     );
 
-  export type GeoJsonLayer = BasicLayer &
+  export type GeoJsonLayer = Omit<BasicLayer, "url"> &
     Omit<GeoJsonLayerItem.Data, "method"> & {
       method: "geojson" | "primitiveGeojson";
     };
