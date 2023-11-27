@@ -52,8 +52,11 @@ export default function Cards() {
       <div className="h-[500px] w-[500px] absolute rounded-[50%] bg-[#3F4B4F] z-1 left-[-132%]"></div>
       <div className="h-[500px] w-[500px] absolute rounded-[50%] bg-[#3F4B4F] z-1 right-[-132%]"></div>
       {cardList.map((item, i) => (
-        <>
-          <div className={style.cardModel + " " + `${item.className}`}></div>
+        <div key={i} className="flex justify-center">
+          <div
+            className={style.cardModel + " " + `${item.className}`}
+            key={i}
+          ></div>
           <span
             className={`text-sm text-white z-10 text-center mt-[6px] cursor-pointer ${
               !i ? "!mt-[45px]" : ""
@@ -61,7 +64,7 @@ export default function Cards() {
           >
             {item.name}
           </span>
-        </>
+        </div>
       ))}
     </div>
   );

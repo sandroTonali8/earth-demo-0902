@@ -68,13 +68,14 @@ export default function TopIcons() {
 
   return (
     <div className="flex absolute top-2.5 right-5 z-10 gap-2.5">
-      {IconList.map((item) => {
+      {IconList.map((item, i) => {
         const Div = (
           <div
             className={clsx(
               "rounded-[20px] border-white/20 border-[0.5px] bg-component-background text-white flex justify-center items-center cursor-pointer hover:bg-primary/80",
               item.active && "!bg-primary",
             )}
+            key={i}
             onClick={item.onClick}
           >
             {item.icon}

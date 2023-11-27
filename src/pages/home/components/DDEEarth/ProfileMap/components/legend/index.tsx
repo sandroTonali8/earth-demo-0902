@@ -136,7 +136,7 @@ export default function Legend({
         )}
         <div className="flex flex-wrap">
           {landList1.concat(isOpen ? landList2 : []).map((item, i) => (
-            <div className="flex items-center mr-2.5 mb-2.5">
+            <div className="flex items-center mr-2.5 mb-2.5" key={i}>
               <span
                 className={cn("block w-2.5 h-0.5  mr-1")}
                 style={{ backgroundColor: item.color }}
@@ -162,7 +162,7 @@ export default function Legend({
 
         <div className="flex flex-wrap">
           {arr3.concat(isOpen ? arr4 : []).map((item, i) => (
-            <div className="flex items-center mr-2.5 mb-2.5">
+            <div className="flex items-center mr-2.5 mb-2.5" key={i}>
               <span
                 className={`block w-2 h-2 mr-1`}
                 style={{ backgroundColor: item.color }}
