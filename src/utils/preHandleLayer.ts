@@ -90,6 +90,9 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
     method: register.mapProtocol.toLowerCase(),
     srs: baseInfo.coordinateReferenceSystem,
     geologicAge: Number(baseInfo.geologicAge),
+    geologicTime: baseInfo.geologicTime,
+    geologicalBase: baseInfo.geologicalBase,
+    geologicalTop: baseInfo.geologicalTop,
     subjects: JSON.parse(detailData.subjects),
   };
 
