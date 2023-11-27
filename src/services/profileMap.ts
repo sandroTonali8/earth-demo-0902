@@ -5,7 +5,7 @@ import { getTifValueByPos } from "./tiff";
 
 export async function getProfileMap(points: number[][]) {
   const res = await request<API.ProfileMap>(
-    "/platform-open/dataAtom/section/stat",
+    "http://8.218.63.141:8087/dataAtom/section/stat",
     {
       method: "POST",
       data: {
@@ -83,14 +83,15 @@ export async function getProfileMap(points: number[][]) {
   list.map((item) => {
     if (!landformLenged[item.landform]) {
       landformLenged[item.landform] =
-        colors[Math.floor(Math.random() * colors.length)];
+        colors[(Object.keys(landformLenged).length + 1) % colors.length];
     }
   });
 
   const lithologys = list.map(() => {
     const type = rockTypes[random(rockTypes.length - 1, false)];
     if (!lithologyLegend[type]) {
-      lithologyLegend[type] = colors[Math.floor(Math.random() * colors.length)];
+      lithologyLegend[type] =
+        colors[(Object.keys(lithologyLegend).length + 1) % colors.length];
     }
     return type;
   });
