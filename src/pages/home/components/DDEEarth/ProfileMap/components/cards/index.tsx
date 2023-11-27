@@ -9,11 +9,11 @@ export default function Cards() {
 
   const cardList = [
     {
-      name: t("terrain"),
+      name: t("landforms"),
       className: style.card_1,
     },
     {
-      name: t("landforms"),
+      name: t("terrain"),
       className: style.card_2,
     },
     {
