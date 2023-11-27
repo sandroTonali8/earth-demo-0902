@@ -2,9 +2,10 @@ import * as d3 from "d3";
 
 export function generataData(data: API.ProfileMapResult) {
   const colorBars: Record<string, string[]> = {
-    magnetism: ["FireBrick", "#FDCDC5"],
+    altitude: ["#cfaf0f", "#E8FFEA"],
+    crustal: ["FireBrick", "#FDCDC5"],
     gravity: ["BlueViolet", "#F5E8FF"],
-    crustal: ["DodgerBlue", "#E8F7FF"],
+    magnetism: ["DodgerBlue", "#E8F7FF"],
   };
   const minMax: Record<string, { min: number; max: number }> = {};
   Object.keys(colorBars).map((type) => {
@@ -20,31 +21,30 @@ export function generataData(data: API.ProfileMapResult) {
 
   const res = data.list.map((item: any) => {
     const list: any[] = [];
-    Object.keys(colorBars).map((type) => {
-      const val = item[type];
-      const { min, max } = minMax[type];
-      const color =
-        val === null
-          ? "black"
-          : d3.interpolate(
-              colorBars[type][1],
-              colorBars[type][0],
-            )((val - min) / (max - min));
-
-      list.push({
-        value: 1,
-        colorValue: color,
-        itemStyle: {
-          color,
-        },
-        effectValue: val,
-      });
-    });
 
     list.push(
-      ...["lithology", "landform"].map((type) => {
+      ...[
+        "crustal",
+        "gravity",
+        "magnetism",
+        "lithology",
+        "altitude",
+        "landform",
+      ].map((type) => {
         const val = item[type];
-        const color = (data.legend as any)[type][val];
+        let color: string;
+        if (typeof val === "number") {
+          const { min, max } = minMax[type];
+          color =
+            val === null
+              ? "black"
+              : d3.interpolate(
+                  colorBars[type][1],
+                  colorBars[type][0],
+                )((val - min) / (max - min));
+        } else {
+          color = (data.legend as any)[type][val];
+        }
         return {
           value: 1,
           colorValue: color,

@@ -80,27 +80,27 @@ const ProfileMap = () => {
       return {
         value: item.altitude,
         data: {
-          lithology: {
-            name: t("lithology"),
-            val: item.lithology,
-            color: data.legend.lithology[item.lithology],
-          },
           landform: {
             name: t("landforms"),
             val: item.landform,
             color: data.legend.landform[item.landform],
           },
-          magnetism: {
-            name: t("magmaticRock"),
-            val: `${item.magnetism?.toFixed(2)}%`,
+          lithology: {
+            name: t("lithology"),
+            val: item.lithology,
+            color: data.legend.lithology[item.lithology],
           },
-          crustal: {
-            name: t("crustalThickness"),
-            val: item.crustal?.toFixed(2) + "km",
+          magnetism: {
+            name: t("magnetism"),
+            val: `${item.magnetism?.toFixed(2)}%`,
           },
           gravity: {
             name: t("gravity"),
             val: item.gravity?.toFixed(2) + "N/kg",
+          },
+          crustal: {
+            name: t("mohoDepth"),
+            val: item.crustal?.toFixed(2) + "km",
           },
         },
       };
@@ -138,14 +138,7 @@ const ProfileMap = () => {
       idx++;
     }
 
-    const iconColor = [
-      "#00B42A",
-      "#14C9C9",
-      "#57A9FB",
-      "#A871E3",
-      "#D91AD9",
-      "#CB272D",
-    ];
+    const iconColor = ["#f7ba1e", "#7eb712", "#206ccf", "#551db0", "#A1151E"];
     const options = {
       backgroundColor: "#414B4E",
       tooltip: {

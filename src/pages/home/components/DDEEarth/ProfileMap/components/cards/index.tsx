@@ -9,11 +9,11 @@ export default function Cards() {
 
   const cardList = [
     {
-      name: t("terrain"),
+      name: t("landforms"),
       className: style.card_1,
     },
     {
-      name: t("landforms"),
+      name: t("terrain"),
       className: style.card_2,
     },
     {
@@ -29,7 +29,7 @@ export default function Cards() {
       className: style.card_8,
     },
     {
-      name: t("crustalThickness"),
+      name: t("mohoDepth"),
       className: style.card_9,
     },
   ];
