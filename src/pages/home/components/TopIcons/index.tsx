@@ -76,7 +76,6 @@ export default function TopIcons() {
               "rounded-[20px] border-white/20 border-[0.5px] bg-component-background text-white flex justify-center items-center cursor-pointer hover:bg-primary/80",
               item.active && "!bg-primary",
             )}
-            key={i}
             onClick={item.onClick}
           >
             {item.icon}
