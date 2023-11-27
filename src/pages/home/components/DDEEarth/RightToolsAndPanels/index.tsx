@@ -193,7 +193,7 @@ export default function RightToolsAndPanels() {
 
       {queryParams.deepTimeGeo === "true" && (
         <>
-          <div className="absolute left-10 top-1/2 -translate-y-1/2 bg-component-background p-4 pt-8 z-20 rounded-lg">
+          {/* <div className="absolute left-10 top-1/2 -translate-y-1/2 bg-component-background p-4 pt-8 z-20 rounded-lg">
             <CloseBtn
               onClick={() => {
                 setQueryParams({
@@ -204,7 +204,7 @@ export default function RightToolsAndPanels() {
               }}
             />
             <DeepTimeGeo />
-          </div>
+          </div> */}
           <div className="fixed bottom-0 w-[calc(100%-230px)] h-[80px] z-20">
             <RotateTimeLine />
           </div>

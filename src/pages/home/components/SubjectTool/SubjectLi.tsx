@@ -41,14 +41,14 @@ const SubjectLi = ({ data, liClick, currentSubject }: LiProps) => {
         </div>
       </div>
 
-      <div
+      {/* <div
         className={cn(
           "text-xs",
           data.number === 0 ? "text-white/[.4]" : " text-white/[.6]",
         )}
       >
         {data.number}
-      </div>
+      </div> */}
     </div>
   );
 };
