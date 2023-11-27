@@ -74,6 +74,17 @@ const AtomLi = ({
     return "/default.jpg";
   }, [data]);
 
+  const getAtomLayer = async (id: number, ball: "first" | "double") => {
+    const atomDetail = await getAtomDetail(id).catch((cat) => {
+      setIconLoading((old) => ({
+        ...old,
+        [ball]: false,
+      }));
+    });
+    const { code, data: detailData } = atomDetail.data;
+    return preHandleAtom(detailData);
+  };
+
   const iconClick = async (ballIndex: "first" | "double") => {
     setIconLoading((old) => ({
       ...old,
@@ -82,9 +93,7 @@ const AtomLi = ({
     if (type === "dataAtom") {
       if (ballIndex === "first") {
         if (!isAdded) {
-          const atomDetail = await getAtomDetail(data.id);
-          const { code, data: detailData } = atomDetail.data;
-          const layerData = preHandleAtom(detailData);
+          const layerData = await getAtomLayer(data.id, ballIndex);
           addLayer(layerData).then(() => {
             setIconLoading((old) => ({
               ...old,
@@ -102,9 +111,7 @@ const AtomLi = ({
       }
       if (ballIndex === "double") {
         if (!isDoubleAdded) {
-          const atomDetail = await getAtomDetail(data.id);
-          const { code, data: detailData } = atomDetail.data;
-          const layerData = preHandleAtom(detailData);
+          const layerData = await getAtomLayer(data.id, ballIndex);
           addDoubleLayer(layerData, {
             zoom: false,
           }).then(() => {
@@ -125,29 +132,37 @@ const AtomLi = ({
     }
     if (type === "dataSet") {
       if (!isAdded) {
-        const setDetail = await getDataSetDetail(data.id);
+        const setDetail = await getDataSetDetail(data.id).catch((cat) => {
+          setIconLoading((old) => ({
+            ...old,
+            [ballIndex]: false,
+          }));
+        });
         const { code, data: detailData } = setDetail.data;
         if (!detailData.childrenTotal) {
           return;
         }
         const ids = detailData.children.map((item) => item.id);
-        const idsData = await batchAtomDetail(ids).then((res) => {
-          const layers = preHandleDataSet(res.data.data);
-          const setData = {
-            id: "" + detailData.id,
-            name: detailData.title,
-            desc: detailData.desc,
-            tags: detailData.tags,
-            geologicAge: [],
-            layers,
-            method: layers[0].method,
-          };
-          addDataSet(setData);
-        });
-        setIconLoading((old) => ({
-          ...old,
-          [ballIndex]: false,
-        }));
+        const idsData = await batchAtomDetail(ids)
+          .then((res) => {
+            const layers = preHandleDataSet(res.data.data);
+            const setData = {
+              id: "" + detailData.id,
+              name: detailData.title,
+              desc: detailData.desc,
+              tags: detailData.tags,
+              geologicAge: [],
+              layers,
+              method: layers[0].method,
+            };
+            addDataSet(setData);
+          })
+          .finally(() => {
+            setIconLoading((old) => ({
+              ...old,
+              [ballIndex]: false,
+            }));
+          });
       } else {
         removeDataSetById("" + data.id);
         setIconLoading((old) => ({
