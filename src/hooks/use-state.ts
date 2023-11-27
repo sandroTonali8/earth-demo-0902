@@ -1,6 +1,6 @@
 import * as React from "react";
 
-export type Updater<T> = T | ((prevValue: T | undefined) => T);
+export type Updater<T> = T | ((prevValue: T) => T);
 
 export type SetState<T> = (
   nextValue: Updater<T>,
