@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
+import useMergedState from "@/hooks/useMergedState";
+
 //时间轴整体
 type TimeSliderProps = {
   defaultValue?: number;
@@ -39,14 +41,17 @@ const TimeScale = (props: TimeScaleProps) => {
 const TimeSlider = (props: TimeSliderProps) => {
   const {
     defaultValue = 0,
+    value,
     play = false,
     rewind = false,
     speed = 1,
     onChange,
   } = props;
-  const [cvalue, setCvalue] = useState(0);
+  const [cvalue, setCvalue] = useMergedState(defaultValue, {
+    value,
+    onChange,
+  });
   const [btnOffsetX, setBtnOffsetX] = useState(-8);
-  const opValue = Math.round(cvalue * 541);
   //计时器
   const cinterval = useRef<any>(null);
 
@@ -119,16 +124,6 @@ const TimeSlider = (props: TimeSliderProps) => {
     }
   };
 
-  //当cvalue发生变化时，执行传入的onChange函数。
-  useEffect(() => {
-    onChange(opValue);
-  }, [opValue]);
-
-  //当输入值发生变化时重新渲染
-  useEffect(() => {
-    moveToYear(defaultValue * 541);
-  }, [defaultValue]);
-
   //播放器功能
   useEffect(() => {
     if (cinterval.current) {
@@ -161,7 +156,6 @@ const TimeSlider = (props: TimeSliderProps) => {
       }
     }
     return () => {
-      console.log("over");
       clearInterval(cinterval.current);
       cinterval.current = null;
     };
