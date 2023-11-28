@@ -151,7 +151,7 @@ export const getSubjectNumbers = (params: Record<string, any> = {}) => {
   request.defaults.timeout = 20000;
   return request({
     method: "POST",
-    url: "/platform-open/config/subject/dataAtomStat",
+    url: "http://8.218.63.141:8087/config/subject/dataAtomStat",
     data: params,
   });
 };
@@ -162,7 +162,7 @@ export const getDataAtoms = (
 ) => {
   return request({
     method: "POST",
-    url: "/platform-open/dataAtom/list/public",
+    url: "http://8.218.63.141:8087/dataAtom/list/public",
     params,
     data,
   });
@@ -174,7 +174,7 @@ export const getDataSets = (
 ) => {
   return request({
     method: "POST",
-    url: "/platform-open/dataAtom/dataset/list/public",
+    url: "http://8.218.63.141:8087/dataAtom/dataset/list/public",
     params,
     data,
   });
@@ -189,7 +189,7 @@ export const getDataSetDetail = (
 ) => {
   return request({
     method: "GET",
-    url: `/platform-open/dataAtom/dataset/detail/${resId}`,
+    url: `http://8.218.63.141:8087/dataAtom/dataset/detail/${resId}`,
     params,
   });
 };
@@ -197,14 +197,14 @@ export const getDataSetDetail = (
 export const getAtomDetail = (resId: number) => {
   return request({
     method: "GET",
-    url: `/platform-open/resource/detail/${resId}`,
+    url: `http://8.218.63.141:8087/resource/detail/${resId}`,
   });
 };
 
 export const batchAtomDetail = (idList: number[]) => {
   return request({
     method: "POST",
-    url: `/platform-open/dataAtom/batch/detail`,
+    url: `http://8.218.63.141:8087/dataAtom/batch/detail`,
     data: {
       idList,
     },

@@ -42,6 +42,7 @@ const ProfileMap = () => {
     () => (positions ? getProfileMap(positions) : undefined),
     {
       revalidateOnFocus: false,
+      revalidateIfStale: false,
     },
   );
 
