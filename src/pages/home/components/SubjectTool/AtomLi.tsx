@@ -12,6 +12,7 @@ import useT from "@/hooks/use-t";
 import {
   batchAtomDetail,
   getAtomDetail,
+  getCaseDetail,
   getDataSetDetail,
 } from "@/services/search";
 import { preHandleAtom, preHandleDataSet } from "@/utils/preHandleLayer";
@@ -24,14 +25,17 @@ import type { Layer } from "@/typings/layer";
 const AtomLi = ({
   data,
   type,
+  showPanel = "discipline",
 }:
   | {
       data: API.DataListLiType;
       type: "dataAtom";
+      showPanel: "discipline" | "cases";
     }
   | {
       data: API.DataListLiType;
       type: "dataSet";
+      showPanel: "discipline" | "cases";
     }) => {
   const t = useT("map.SubjectTool");
   const [queryParams] = useUrlState();
@@ -75,14 +79,19 @@ const AtomLi = ({
   }, [data]);
 
   const getAtomLayer = async (id: number, ball: "first" | "double") => {
-    const atomDetail = await getAtomDetail(id).catch((cat) => {
-      setIconLoading((old) => ({
-        ...old,
-        [ball]: false,
-      }));
-    });
-    const { code, data: detailData } = atomDetail.data;
-    return preHandleAtom(detailData);
+    if (showPanel === "discipline") {
+      const atomDetail = await getAtomDetail(id).catch((cat) => {
+        setIconLoading((old) => ({
+          ...old,
+          [ball]: false,
+        }));
+      });
+      const { data: detailData } = atomDetail.data;
+      return preHandleAtom(detailData);
+    } else {
+      const atomDetail = await getCaseDetail(String(id));
+      return atomDetail;
+    }
   };
 
   const iconClick = async (ballIndex: "first" | "double") => {
@@ -205,6 +214,22 @@ const AtomLi = ({
                   </div>
                 ))}
           </div>
+          {showPanel === "cases" && (
+            <div className="w-7">
+              <Tooltip content={t("goMydde")}>
+                <div
+                  className={cn(
+                    "w-6 h-5 flex cursor-pointer rounded-md items-center justify-center bg-[var(--semi-color-primary)]",
+                  )}
+                  onClick={() => {
+                    window.open(data?.myddeUrl);
+                  }}
+                >
+                  <Icons.LinkMyDDE className="w-5 h-4" />
+                </div>
+              </Tooltip>
+            </div>
+          )}
         </div>
       </div>
       <div className="h-full flex flex-col justify-end pb-3.5">

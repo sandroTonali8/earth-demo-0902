@@ -1,5 +1,6 @@
 import request from "@/utils/request";
 
+import { caseDetailList, caseList } from "./mock/cases";
 import { dataSets } from "./mock/dataSets";
 import { layers } from "./mock/layers";
 
@@ -180,15 +181,27 @@ export const getDataSets = (
   });
 };
 
-export const getCaseData = () => {
+export const getCaseData = (
+  params: API.GetAtomOrSetParams,
+  paramData: API.GetAtomOrSetData,
+) => {
+  const rows = caseList.filter((item) =>
+    item.title.includes(paramData?.keywords ?? ""),
+  );
   return new Promise((resolve, reject) => {
     resolve({
       data: {
-        row: [],
-        total: 3,
+        rows,
+        total: rows.length,
+        code: 200,
       },
-      code: 200,
     });
+  });
+};
+
+export const getCaseDetail = (id: string) => {
+  return new Promise((resolve, reject) => {
+    resolve(caseDetailList.find((item) => item.id === id));
   });
 };
 

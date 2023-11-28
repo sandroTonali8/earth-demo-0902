@@ -19,6 +19,7 @@ import LayerCompare from "./LayerCompare.svg?react";
 import LayerManager2 from "./LayerManager2.svg?react";
 import Line from "./Line.svg?react";
 import LineChart from "./LineChart.svg?react";
+import LinkMyDDE from "./LinkMyDDE.svg?react";
 import Measure from "./Measure.svg?react";
 import ProfileBtn from "./ProfileBtn.svg?react";
 import RightBtn from "./RightBtn.svg?react";
@@ -67,6 +68,7 @@ import ListModeIcon from "./listMode.svg?react";
 import Logo from "./logo.svg?react";
 
 export default {
+  LinkMyDDE,
   SubjectPlanetaryGeology,
   SubjectPhotogrammetry,
   SubjectApplied,

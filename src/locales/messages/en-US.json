@@ -51,6 +51,7 @@
       "tools": "Measure tools"
     },
     "SubjectTool": {
+      "goMydde": "Go Mydde",
       "searchSubject": "Search Subject",
       "searchData": "search Data",
       "timeFilter": "Geological time screening",

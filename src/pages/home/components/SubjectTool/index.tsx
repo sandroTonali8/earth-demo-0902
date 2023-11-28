@@ -15,10 +15,9 @@ import style from "./index.module.scss";
 
 import ActiveCase from "./ActiveCase";
 import ActiveSubject from "./ActiveSubject";
-import CasesList from "./CasesList";
 import Empty from "./Empty";
 import SubjectLi from "./SubjectLi";
-import subjectList from "./chore";
+import { mockCaseList, subjectList } from "./chore";
 
 export interface SubjectLiType {
   name: string;
@@ -40,21 +39,11 @@ const SubjectTool = () => {
   const [list, setList] = useState<SubjectLiType[]>(
     subjectList as SubjectLiType[],
   );
+  const [caseList, setCaseList] = useState(mockCaseList);
   // const [list, setList] = useState<any[]>([]);
 
   const [initList, setInitList] = useState<any[]>([]);
   const [isEmpty, setEmpty] = useState(false);
-  const caseList = useMemo(
-    () => [
-      {
-        name: "testName",
-        number: 3,
-        icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
-        id: 999,
-      },
-    ],
-    [],
-  );
 
   useEffect(() => {
     reserch();
@@ -102,11 +91,19 @@ const SubjectTool = () => {
   };
 
   const searchSubject = debounce((e: any) => {
-    setList(
-      e.target.value
-        ? initList.filter((item) => item.name.includes(e.target.value))
-        : initList,
-    );
+    if (cardTab === "discipline") {
+      setList(
+        e.target.value
+          ? initList.filter((item) => item.name.includes(e.target.value))
+          : initList,
+      );
+    } else {
+      setCaseList(
+        e.target.value
+          ? mockCaseList.filter((item) => item.name.includes(e.target.value))
+          : mockCaseList,
+      );
+    }
   }, 300);
 
   return (
@@ -147,7 +144,7 @@ const SubjectTool = () => {
               />
               <div
                 className={cn(
-                  "h-full flex flex-col	overflow-y-auto",
+                  "h-full flex flex-col	overflow-y-auto  pr-2",
                   currentMode === "list" ? "flex" : "hidden",
                   style.emptyBox,
                 )}
@@ -206,10 +203,11 @@ const SubjectTool = () => {
           <TabPane tab="Cases" itemKey="cases">
             <Input
               type="search"
+              onChange={searchSubject}
               placeholder={"Search Cases"}
               className="my-2 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
             />
-            <div className={cn("mt-4 w-full flex-1	overflow-y-auto")}>
+            <div className={cn("w-full flex-1 overflow-y-auto")}>
               {caseList.map((item) => {
                 return (
                   <SubjectLi

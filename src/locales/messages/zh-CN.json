@@ -43,6 +43,7 @@
       "expressionPlaceholder": "设置要在绘图上评估的数学表达式。表达式可以包含具有整数/浮点值、波段标识符或带有单个参数的GLSL支持函数的数学运算。按下回车后生效。"
     },
     "SubjectTool": {
+      "goMydde": "跳转至Mydde",
       "searchSubject": "搜索学科",
       "searchData": "搜索数据",
       "timeFilter": "地质时间筛选",

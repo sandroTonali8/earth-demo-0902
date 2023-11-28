@@ -38,7 +38,7 @@ const ActiveCase = ({
     data: caseData,
     loading: caseLoading,
     run: runCase,
-  } = useRequest(() => getCaseData(), {
+  } = useRequest((param, paramData) => getCaseData(param, paramData), {
     manual: true,
     loadingDelay: 300,
   });
@@ -52,9 +52,19 @@ const ActiveCase = ({
   });
   const [currentTab, setCurrentTab] = useState("dataAtom");
   useEffect(() => {
-    if (currentSubject && showPanel === "cases") {
-      console.log("caseData", currentSubject, showPanel, caseData);
-      runCase();
+    if (currentSubject && showPanel === "cases" && currentTab === "dataAtom") {
+      const paramData = {
+        keywords: params.keyword,
+        subjectId: currentSubject.id,
+        spatial: params.spatialWkt,
+        top: params.top ? params.top : "",
+        base: params.base ? params.base : "",
+      };
+      const param = {
+        pageSize: 10,
+        pageNum: params.page,
+      };
+      runCase(param, paramData);
     }
   }, [currentSubject, showPanel, currentTab, params]);
 
@@ -151,6 +161,7 @@ const ActiveCase = ({
                   caseData?.data?.rows?.map((item: any, index: number) => (
                     <AtomLi
                       type="dataAtom"
+                      showPanel={showPanel}
                       data={item}
                       key={`${item.layerName}-${index}`}
                     />

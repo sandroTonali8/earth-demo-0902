@@ -43,6 +43,7 @@ declare namespace API {
   type DataListLiType = {
     id: number;
     outid: string;
+    myddeUrl?: string;
     author: number;
     authorName: string;
     authorAvatar: string;
