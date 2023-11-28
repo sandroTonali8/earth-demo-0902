@@ -1,5 +1,7 @@
 import request from "@/utils/request";
 
+import { caseDetailList, caseList } from "./mock/cases";
+
 export const getSubjectNumbers = (params: Record<string, any> = {}) => {
   request.defaults.timeout = 20000;
   return request({

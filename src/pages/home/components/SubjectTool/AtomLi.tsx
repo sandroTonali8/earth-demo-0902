@@ -235,23 +235,23 @@ const AtomLi = ({
                     </div>
                   ))}
             </div>
+            {showPanel === "cases" && (
+              <div className="w-7">
+                <Tooltip content={t("goMydde")}>
+                  <div
+                    className={cn(
+                      "w-6 h-5 flex cursor-pointer rounded-md items-center justify-center bg-[var(--semi-color-primary)]",
+                    )}
+                    onClick={() => {
+                      window.open(data?.myddeUrl);
+                    }}
+                  >
+                    <Icons.LinkMyDDE className="w-5 h-4" />
+                  </div>
+                </Tooltip>
+              </div>
+            )}
           </div>
-          {showPanel === "cases" && (
-            <div className="w-7">
-              <Tooltip content={t("goMydde")}>
-                <div
-                  className={cn(
-                    "w-6 h-5 flex cursor-pointer rounded-md items-center justify-center bg-[var(--semi-color-primary)]",
-                  )}
-                  onClick={() => {
-                    window.open(data?.myddeUrl);
-                  }}
-                >
-                  <Icons.LinkMyDDE className="w-5 h-4" />
-                </div>
-              </Tooltip>
-            </div>
-          )}
         </div>
         <div className="h-full flex flex-col justify-end pb-3.5">
           <Tooltip
@@ -261,8 +261,8 @@ const AtomLi = ({
                   ? t("removeFromLeft")
                   : t("add2left")
                 : isAdded
-                ? t("remove")
-                : t("add")
+                  ? t("remove")
+                  : t("add")
             }
           >
             <div
