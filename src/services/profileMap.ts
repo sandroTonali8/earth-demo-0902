@@ -5,7 +5,7 @@ import { getTifValueByPos } from "./tiff";
 
 export async function getProfileMap(points: number[][]) {
   const res = await request<API.ProfileMap>(
-    "http://8.218.63.141:8087/dataAtom/section/stat",
+    "/platform-open/dataAtom/section/stat",
     {
       method: "POST",
       data: {
