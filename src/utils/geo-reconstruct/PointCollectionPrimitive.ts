@@ -26,14 +26,6 @@ export class PointCollectionPrimitve {
   type = "Point" as const;
   constructor(data: PointOptions[]) {
     this.data = data;
-    this.updateData(data);
-    this._primitive = new PrimitiveCollection();
-    this._primitive.add(this._pointCollections);
-  }
-
-  updateData(data: PointOptions[]) {
-    this.data = data;
-    this._pointCollections.removeAll();
     data.map((options) => {
       const { positions, color, id, show } = options;
       positions?.map((position, index) => {
@@ -45,13 +37,23 @@ export class PointCollectionPrimitve {
         });
       });
     });
+    this._primitive = new PrimitiveCollection();
+    this._primitive.add(this._pointCollections);
   }
 
-  private getPrimitive(): PrimitiveCollection {
-    const collections = Object.values(this._pointCollections);
-    const primitive = new PrimitiveCollection();
-    collections.map((item) => item && primitive.add(item));
-    return primitive;
+  updateData(data: PointOptions[]) {
+    this.data = data;
+    let index = 0;
+    data.map((options) => {
+      options.positions?.map((position) => {
+        const point = this._pointCollections?.get(index);
+        if (point) {
+          point.position = position;
+          point.show = options.show ?? true;
+        }
+        index++;
+      });
+    });
   }
 
   public update(context: FrameState): void {

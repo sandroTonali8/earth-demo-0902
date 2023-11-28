@@ -192,8 +192,8 @@ const TimeSlider = (props: TimeSliderProps) => {
               xmlns="http://www.w3.org/2000/svg"
             >
               <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
+                fillRule="evenodd"
+                clipRule="evenodd"
                 d="M3 0C1.34315 0 0 1.34315 0 3V25C0 26.6569 1.34314 28 3 28H23.6863L28 32.3137L32.3137 28H53C54.6569 28 56 26.6569 56 25V3C56 1.34315 54.6569 0 53 0H3Z"
                 fill="#F05A28"
               />

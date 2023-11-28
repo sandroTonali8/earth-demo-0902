@@ -263,6 +263,7 @@
       "title": "Base map settings",
       "leftBaseMap": "Left earth settings",
       "rightBaseMap": "Right earth settings",
+      "noMap": "None",
       "amap": "Gaode street map"
     },
     "reconstruct": {
