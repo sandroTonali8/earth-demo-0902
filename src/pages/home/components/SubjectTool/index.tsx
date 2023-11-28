@@ -144,7 +144,7 @@ const SubjectTool = () => {
               />
               <div
                 className={cn(
-                  "h-full flex flex-col	overflow-y-auto  pr-2",
+                  "h-full flex flex-col	overflow-y-auto pr-2 overflow-x-hidden",
                   currentMode === "list" ? "flex" : "hidden",
                   style.emptyBox,
                 )}
