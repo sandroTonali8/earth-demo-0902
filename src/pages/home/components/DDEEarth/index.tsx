@@ -18,8 +18,10 @@ import { useLayer } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
 import { getGeoTimeLayer } from "@/services/geoTime";
 import { Navigator } from "@/utils/EarthPlugins/plugin-navigator";
+import { getUrlShowData } from "@/utils/chore";
 import { createEarth } from "@/utils/createEarth";
 import { setViewPort } from "@/utils/map";
+import { preHandleUrlAtom } from "@/utils/preHandleLayer";
 
 import CesiumGraticule from "./CesiumGraticule";
 import DoubleEarth from "./DoubleEarth";
@@ -33,11 +35,13 @@ import RightToolsAndPanels from "./RightToolsAndPanels";
 import SelectionIndicator from "./SelectionIndicator";
 import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
 
+import type { Layer } from "@/typings/layer";
+
 export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const [viewer, setViewer] = useAtom(viewerAtom);
   const [doubleViewer] = useAtom(doubleViewerAtom);
   const [geotime] = useAtom(geotimeAtom);
-  const { allLayers, resetLayerState } = useLayer();
+  const { addLayer, allLayers, resetLayerState } = useLayer();
   const { allLayers: allDoubleLayers } = useDoubleLayer();
   const [queryParams] = useUrlState();
   const [splitLayers] = useAtom(splitLayersAtom);
@@ -60,6 +64,13 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     earth.layerManager.changeBaseLayer(earthConfig.baseMap as any);
 
     setViewer(earth.viewer);
+
+    const urlShowData = getUrlShowData();
+    if (urlShowData) {
+      preHandleUrlAtom(urlShowData).then((res: Layer.Layer) => {
+        addLayer(res);
+      });
+    }
 
     return () => {
       resetLayerState();
