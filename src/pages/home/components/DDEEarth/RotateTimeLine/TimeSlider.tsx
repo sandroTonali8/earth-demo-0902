@@ -234,7 +234,7 @@ const TimeSlider = (props: TimeSliderProps) => {
           className="flex justify-around absolute top-[6px] w-[100%]"
         >
           {new Array(7).fill(0).map((item, index) => {
-            const age = ~~((maxAge / 8) * (index + 1));
+            const age = ~~((maxAge / 14) * (2 * index + 1));
             console.log(age);
             return (
               <TimeScale
