@@ -196,6 +196,16 @@ declare namespace API {
     views: number;
   };
 
+  type DataSetDetailType = DataAtomDetailType & { children: any[] };
+
+  type CaseAtomReturnType = {
+    data: {
+      rows: any[];
+      total: number;
+      code: number;
+    };
+  };
+
   type ProfileMapItem = {
     /** 采样的下标 */
     index: number;

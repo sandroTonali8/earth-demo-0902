@@ -38,7 +38,7 @@ export const getDataSets = (
 export const getCaseData = (
   params: API.GetAtomOrSetParams,
   paramData: API.GetAtomOrSetData,
-) => {
+): Promise<API.CaseAtomReturnType> => {
   const rows = caseList.filter((item) =>
     item.title.includes(paramData?.keywords ?? ""),
   );
@@ -65,7 +65,7 @@ export const getDataSetDetail = (
     pageSize: 1000,
     pageNum: 1,
   },
-) => {
+): Promise<{ data: { data: API.DataSetDetailType } }> => {
   return request({
     method: "GET",
     url: `/platform-open/dataAtom/dataset/detail/${resId}`,
@@ -73,7 +73,9 @@ export const getDataSetDetail = (
   });
 };
 
-export const getAtomDetail = (resId: number) => {
+export const getAtomDetail = (
+  resId: number,
+): Promise<{ data: { data: API.DataAtomDetailType } }> => {
   return request({
     method: "GET",
     url: `/platform-open/resource/detail/${resId}`,

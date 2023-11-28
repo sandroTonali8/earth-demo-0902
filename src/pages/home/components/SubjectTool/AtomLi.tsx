@@ -33,12 +33,12 @@ const AtomLi = ({
   | {
       data: API.DataListLiType;
       type: "dataAtom";
-      showPanel: "discipline" | "cases";
+      showPanel?: "discipline" | "cases";
     }
   | {
       data: API.DataListLiType;
       type: "dataSet";
-      showPanel: "discipline" | "cases";
+      showPanel?: "discipline" | "cases";
     }) => {
   const t = useT("map.SubjectTool");
   const [queryParams] = useUrlState();
@@ -91,8 +91,10 @@ const AtomLi = ({
           [ball]: false,
         }));
       });
-      const { data: detailData } = atomDetail.data;
-      return preHandleAtom(detailData);
+      if (atomDetail) {
+        const { data: detailData } = atomDetail.data;
+        return preHandleAtom(detailData);
+      }
     } else {
       const atomDetail = await getCaseDetail(String(id));
       return atomDetail;
@@ -152,31 +154,37 @@ const AtomLi = ({
             [ballIndex]: false,
           }));
         });
-        const { code, data: detailData } = setDetail.data;
-        if (!detailData.childrenTotal) {
-          return;
-        }
-        const ids = detailData.children.map((item) => item.id);
-        const idsData = await batchAtomDetail(ids)
-          .then((res) => {
-            const layers = preHandleDataSet(res.data.data);
-            const setData = {
-              id: "" + detailData.id,
-              name: detailData.title,
-              desc: detailData.desc,
-              tags: detailData.tags,
-              geologicAge: [],
-              layers,
-              method: layers[0].method,
-            };
-            addDataSet(setData);
-          })
-          .finally(() => {
+        if (setDetail) {
+          const { data: detailData } = setDetail.data;
+          if (!detailData.childrenTotal) {
             setIconLoading((old) => ({
               ...old,
               [ballIndex]: false,
             }));
-          });
+            return;
+          }
+          const ids = detailData.children.map((item) => item.id);
+          const idsData = await batchAtomDetail(ids)
+            .then((res) => {
+              const layers = preHandleDataSet(res.data.data);
+              const setData = {
+                id: "" + detailData.id,
+                name: detailData.title,
+                desc: detailData.desc,
+                tags: detailData.tags,
+                geologicAge: [],
+                layers,
+                method: layers[0].method,
+              };
+              addDataSet(setData);
+            })
+            .finally(() => {
+              setIconLoading((old) => ({
+                ...old,
+                [ballIndex]: false,
+              }));
+            });
+        }
       } else {
         removeDataSetById("" + data.id);
         setIconLoading((old) => ({
