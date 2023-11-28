@@ -53,7 +53,6 @@ export function convertFileContentToJson(content: string) {
     res[plateId].push(data);
   });
 
-  console.log(res);
   return res;
 }
 
