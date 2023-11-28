@@ -9,11 +9,11 @@ export default function Cards() {
 
   const cardList = [
     {
-      name: t("terrain"),
+      name: t("landforms"),
       className: style.card_1,
     },
     {
-      name: t("landforms"),
+      name: t("terrain"),
       className: style.card_2,
     },
     {
@@ -21,27 +21,15 @@ export default function Cards() {
       className: style.card_3,
     },
     {
-      name: t("years"),
-      className: style.card_4,
-    },
-    {
-      name: t("sediment"),
-      className: style.card_5,
-    },
-    {
-      name: t("magmaticRock"),
+      name: t("magnetism"),
       className: style.card_6,
-    },
-    {
-      name: t("crustalThickness"),
-      className: style.card_7,
     },
     {
       name: t("gravity"),
       className: style.card_8,
     },
     {
-      name: t("hydrogeololgy"),
+      name: t("mohoDepth"),
       className: style.card_9,
     },
   ];
@@ -55,7 +43,7 @@ export default function Cards() {
         >
           <div className={style.cardModel + " " + `${item.className}`}></div>
           <span
-            className={`text-sm text-white z-10 text-center cursor-pointer`}
+            className={`text-sm text-white z-10 text-center cursor-pointer select-none`}
           >
             {item.name}
           </span>

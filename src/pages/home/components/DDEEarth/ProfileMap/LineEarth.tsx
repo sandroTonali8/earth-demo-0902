@@ -1,11 +1,5 @@
-import useUrlState from "@ahooksjs/use-url-state";
 import { lineString } from "@turf/turf";
-import {
-  GeographicTilingScheme,
-  ImageryLayer,
-  UrlTemplateImageryProvider,
-} from "cesium";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { addEarth, getEarth } from "@/globals/earth";
 import { TMSPaleogeographyLayers } from "@/services/mock/layers";
@@ -16,27 +10,13 @@ import type { Earth } from "@/utils/dde-earth";
 import type { PropsWithChildren } from "react";
 
 export interface LineEarthProps {
-  getPositions?: (positions: number[][]) => void;
+  positions?: number[][];
 }
 
 export default function LineEarth({
-  getPositions,
+  positions,
 }: PropsWithChildren<LineEarthProps>) {
-  const [queryParams] = useUrlState<Record<string, any>>();
   const [earth, setEarth] = useState<Earth>();
-
-  const positions = useMemo(() => {
-    const arr = queryParams.line?.split(",").map(Number);
-    if (!arr) return undefined;
-    const result = [];
-    let i = 0;
-    while (i < arr.length) {
-      result.push([arr[i], arr[i + 1]]);
-      i += 2;
-    }
-    getPositions?.(result);
-    return result;
-  }, [queryParams.line]);
 
   useEffect(() => {
     let obj = getEarth("lineEarth");

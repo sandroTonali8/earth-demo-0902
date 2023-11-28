@@ -10,7 +10,10 @@ import style from "./index.module.scss";
 import type { PropsWithChildren } from "react";
 
 export interface LegendProps {
-  LandformList: any[];
+  LandformList: {
+    type: string;
+    color: string;
+  }[];
 }
 
 export default function Legend({
@@ -72,12 +75,12 @@ export default function Legend({
       type: "Middle Devonian",
       color: "#E6C975",
     },
+  ];
+  const arr4 = [
     {
       type: "Silurian",
       color: "#BFDFB9",
     },
-  ];
-  const arr4 = [
     {
       type: "Eonothem",
       color: "#206CCF",
@@ -93,8 +96,8 @@ export default function Legend({
   ];
 
   useEffect(() => {
-    setLandList1(LandformList.slice(0, 7));
-    setLandList2(LandformList.slice(7));
+    setLandList1(LandformList.slice(0, 3));
+    setLandList2(LandformList.slice(3));
   }, [LandformList]);
 
   const [isOpen, setOpen] = useState(false);
@@ -121,7 +124,7 @@ export default function Legend({
           />
         }
       >
-        {t(isOpen ? "retract" : "All") + t("legend")}
+        {t(isOpen ? "retract" : "All") + "  " + t("legend")}
       </Button>
       <div className="w-[600px] flex">
         {isOpen ? (
@@ -151,12 +154,12 @@ export default function Legend({
       <div className="w-[600px] flex">
         {isOpen ? (
           <div className="text-xs min-w-[80px] flex flex-col">
-            <label className="text-[#D4D7D8] mb-1">{t("years")}</label>
+            <label className="text-[#D4D7D8] mb-1">{t("lithology")}</label>
             <span className="text-[#90979A]">1:5M{t("geologicmMap")}</span>
           </div>
         ) : (
           <div className="text-[#D4D7D8] text-xs mr-2 whitespace-nowrap">
-            {t("years")}(1:5M{t("geologicmMap")})
+            {t("lithology")}(1:5M{t("geologicmMap")})
           </div>
         )}
 

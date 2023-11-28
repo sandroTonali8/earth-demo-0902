@@ -1,0 +1,170 @@
+// 暂时调样式用
+.detail_content {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  overflow: hidden;
+  color: #ffffff;
+  border-radius: 10px 0 0 0;
+  font-family: Source Han Sans SC, Arial, PingFang SC, PingFangSC-Semibold, Helvetica Neue,
+    Helvetica, Nimbus Sans L, Liberation Sans, Hiragino Sans GB, Source Han Sans CN, Microsoft YaHei,
+    SimHei, sans-serif;
+  p {
+    margin: 0;
+  }
+  :globel {
+    .semi-image img {
+      width: auto;
+      height: auto;
+    }
+  }
+  .left_content {
+    position: relative;
+    .message {
+      display: flex;
+      flex-direction: column;
+      max-height: 370px;
+      padding: 0 20px;
+      overflow: auto;
+      .title {
+        padding: 30px 0 27px;
+        font-weight: 600;
+        font-size: 24px;
+        line-height: 32px;
+        word-wrap: break-word;
+      }
+      .meta-item {
+        display: grid;
+        grid-template-columns: 100px auto;
+        align-items: center;
+        min-height: 20px;
+        margin-bottom: 14px;
+        label {
+          margin-right: 20px;
+          color: #848484;
+          font-size: 14px;
+          text-align: right;
+        }
+        p {
+          font-size: 14px;
+          word-wrap: break-word;
+        }
+        .primary-color {
+          color: rgba(252,76,2,0.25);
+        }
+      }
+      .meta-tags {
+        .ant-tag {
+          margin-bottom: 5px;
+          padding: 0 5px;
+          color: rgba(252,76,2,0.25);
+          font-size: 12px;
+          background-color: transparent;
+          border-color: fade(rgba(252,76,2,0.25), 30%);
+          border-radius: 10px;
+        }
+      }
+    }
+  }
+  .scoll-content {
+    height: 100%;
+    padding: 5px;
+    padding-left: 0;
+    overflow: hidden;
+    background: #f8f9fa;
+    border-radius: 0 10px 10px 0;
+  }
+  .right-content {
+    display: flex;
+    flex-direction: column;
+    height: 750px;
+    padding: 30px 6px 0 13.5px;
+    overflow: hidden;
+    .head {
+      width: 50%;
+      margin: 0 auto 40px;
+      font-weight: bold;
+      text-align: center;
+      border-radius: 5px;
+      .ant-radio-group {
+        width: 100%;
+        .ant-radio-button-wrapper {
+          width: 50%;
+          height: 100%;
+          font-size: 16px;
+          line-height: 40px;
+          border: none;
+          border-radius: 5px;
+        }
+        .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled)::before {
+          background: transparent;
+        }
+      }
+    }
+    .items-container {
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+      .item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        &::before {
+          position: absolute;
+          display: block;
+          width: 4px;
+          height: 16px;
+          background-color: rgba(252,76,2,0.25);
+          content: '';
+        }
+        .title {
+          display: flex;
+          align-items: center;
+          height: 16px;
+          margin-bottom: 20px;
+          padding-left: 9px;
+          font-weight: 600;
+          font-size: 16px;
+        }
+        .content {
+          width: 630px;
+          margin-left: 16px;
+          border-bottom: 1px solid #f8f9fa;
+          .desc {
+            width: 100%;
+            color: #464749;
+            line-height: 24px;
+            word-wrap: break-word;
+          }
+        }
+        .card-content {
+          position: relative;
+          height: 100%;
+          margin: 0 30px 30px 16px;
+          padding: 20px;
+          background: #eef0f4;
+          border-radius: 6px;
+          p {
+            margin: 0.8rem;
+            color: #464749;
+            font-size: 16px;
+            line-height: 20px;
+          }
+          .left-key {
+            margin-right: 6px;
+            color: #848484;
+            white-space: nowrap;
+          }
+          .group {
+            margin: 0 0.8rem;
+            .group-item {
+              display: inline-block;
+              width: 43%;
+              margin: 8px 16px;
+              margin-left: 0;
+            }
+          }
+        }
+      }
+    }
+  }
+}

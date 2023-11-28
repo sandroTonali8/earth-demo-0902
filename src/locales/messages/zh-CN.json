@@ -244,7 +244,8 @@
       "years": "年代",
       "sediment": "沉积物",
       "magmaticRock": "岩浆岩",
-      "crustalThickness": "地壳厚度",
+      "magnetism": "磁力",
+      "mohoDepth": "地壳厚度",
       "gravity": "重力",
       "hydrogeololgy": "水文地质",
       "altitude": "海拔",
@@ -254,12 +255,14 @@
       "All": "全部",
       "retract": "收起",
       "geologicmMap": "地质图",
-      "DownloadGraph": "下载图谱"
+      "DownloadGraph": "下载图谱",
+      "analysis": "分析中..."
     },
     "baseMap": {
       "title": "底图管理",
       "leftBaseMap": "左球设置",
       "rightBaseMap": "右球设置",
+      "noMap": "纯色底图",
       "amap": "高德街道底图"
     },
     "reconstruct": {
@@ -294,8 +297,8 @@
     "remove_dataset": "移除数据集",
     "no_layer": "无图层",
     "layer": "图层",
-    "altogether": "共",
-    "loaded": "已加载",
+    "total": "共 {num}",
+    "loaded": "已加载 {num}",
     "clear_layers": "清除已加载图层",
     "expand_panel": "展开面板",
     "fold_panel": "收起面板",

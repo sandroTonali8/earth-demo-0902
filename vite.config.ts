@@ -3,6 +3,7 @@ import jotaiReactRefresh from "jotai/babel/plugin-react-refresh";
 import path from "path";
 import { defineConfig } from "vite";
 import cesium from "vite-plugin-cesium";
+// @ts-ignore
 import SemiPlugin from "vite-plugin-semi-theme";
 import svgr from "vite-plugin-svgr";
 
@@ -27,9 +28,16 @@ export default defineConfig(() => {
     },
     server: {
       proxy: {
-        "/user/globallayer_ddeworld": {
-          target: "http://carto.deep-time.org",
+        "/platform-open": {
+          target: "http://8.217.44.137/platform-open",
           changeOrigin: true,
+          secure: true,
+          bypass(req, res, options: any) {
+            const proxyURL = options.target + options.rewrite(req.url);
+            req.headers["x-real"] = proxyURL; //设置未生效
+            res.setHeader("x-real", proxyURL); //设置响应头可以看到
+          },
+          rewrite: (path) => path.replace(/^\/platform-open/, ""),
         },
       },
     },

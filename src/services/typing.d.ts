@@ -1,4 +1,10 @@
 declare namespace API {
+  type Template<T> = {
+    code: number;
+    data: T;
+    msg: string;
+  };
+
   export interface DataSet {
     id: string;
     name: string;
@@ -190,49 +196,56 @@ declare namespace API {
     views: number;
   };
 
+  type ProfileMapItem = {
+    /** 采样的下标 */
+    index: number;
+    /** 经度 */
+    lon: number;
+    /** 纬度 */
+    lat: number;
+    /** 海拔 */
+    altitude: number | null;
+    /** 地貌 */
+    landform: string;
+    /** 岩性, 1:500万地质图 */
+    lithology: string;
+    /** 磁力 */
+    magnetism: number | null;
+    /** 地壳厚度 */
+    crustal: number | null;
+    /** 重力 */
+    gravity: number | null;
+  };
+
   type ProfileMapResult = {
     total: number;
-    source: {
-      /** gebco 的cogtiff链接 */
-      altitude: string;
-      /** 沉积物的cogtif链接 */
-      sediment: string;
-      /** 地壳的cogtif链接 */
-      crustal: string;
-      /** 重力的cogtif链接 */
-      gravity: string;
-    };
-    list: {
-      /** 采样的下标 */
-      index: number;
-      /** 经度 */
-      lon: number;
-      /** 纬度 */
-      lat: number;
-      /** 海拔 */
-      altitude?: number | null;
-      /** 地貌 */
-      landform?: string | null;
-      /** 岩性, 1:500万地质图 */
-      lithology?: string | null;
-      /** 沉积物 */
-      sediment?: number | null;
-      /** 地壳 */
-      crustal?: number | null;
-      /** 重力 */
-      gravity?: number | null;
-    }[];
+    list: ProfileMapItem[];
     legend: {
       /** 地貌图例 */
-      landform: {
-        type: string;
-        color: string;
-      }[];
+      landform: Record<string, string>;
       /** 岩性, 1:500万地质图图例 */
-      lithology: {
-        type: string;
-        color: string;
-      }[];
+      lithology: Record<string, string>;
     };
   };
+
+  interface ProfileMap {
+    points: number[][];
+    source: {
+      bouguer_gravity: string;
+      /** 重力的cogtif链接 */
+      isostatic_gravity: string;
+      /** 磁力 */
+      magnetism: string;
+      /** 地壳的cogtif链接 */
+      crustal: string;
+      /** gebco 的cogtiff链接 */
+      altitude: string;
+    };
+    list: {
+      index: number;
+      lon: number;
+      lat: number;
+      landform: string;
+    }[];
+  }
 }

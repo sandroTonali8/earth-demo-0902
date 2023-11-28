@@ -80,7 +80,7 @@ export class LayerManager {
   async changeBaseLayer<Method extends LayerManager.LoaderMethods>(
     data: LayerManager.LoaderTypes[Method]["data"] | null | undefined,
   ) {
-    if (!data) {
+    if (!data || !(data as any).url) {
       this.baseLayer = undefined;
       this.earth.viewer.scene.requestRender();
       return;

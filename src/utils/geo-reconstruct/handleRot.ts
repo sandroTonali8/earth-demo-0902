@@ -23,6 +23,8 @@ export function convertFileContentToJson(content: string) {
   lines.forEach((line) => {
     const [plateId, age, rotationLat, rotationLon, rotationAngle, relatedId] =
       line.trim().split(/\s+/);
+    if (!plateId || typeof +age !== "number") return;
+
     if (!res[plateId]) {
       res[plateId] = [];
     }
@@ -37,6 +39,14 @@ export function convertFileContentToJson(content: string) {
       relatedId: relatedId,
     };
     const lastItem = res[plateId][res[plateId].length - 1];
+
+    if (
+      lastItem &&
+      data.age === lastItem.age &&
+      data.relatedId === lastItem.relatedId
+    )
+      return;
+
     if (lastItem?.age === data.age) {
       lastItem.age -= 0.01;
     }
@@ -46,17 +56,16 @@ export function convertFileContentToJson(content: string) {
   return res;
 }
 
-export function readFileAndConvertToJson() {
-  return new Promise<Record<string, RotItem[]>>((resolve, reject) => {
-    try {
-      fetch("./geo/PALEOMAP_PlateModel.rot").then(async (res) => {
-        const content = await res.text();
-        resolve(convertFileContentToJson(content));
-      });
-    } catch (e) {
-      reject(e);
-    }
-  });
+export async function readFileAndConvertToJson() {
+  const contents = await Promise.all(
+    [
+      "./geo/Global_EB_250-0Ma_GK07_Matthews++.rot",
+      "./geo/Global_EB_410-250Ma_GK07_Matthews++.rot",
+    ].map(async (rotUrl) => {
+      return (await fetch(rotUrl)).text();
+    }),
+  );
+  return convertFileContentToJson(contents.join("\n"));
 }
 
 export type RotSplineItem = {

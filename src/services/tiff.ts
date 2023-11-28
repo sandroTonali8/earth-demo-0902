@@ -58,27 +58,36 @@ function getXYInRectangle(
 }
 
 export interface GetTifValueParams {
+  positions: number[][];
   urls: string[];
-  pos: number[];
 }
 
 /** 根据图层id和点位查询tif影像的值 */
-export async function getTifValueByPos(data: GetTifValueParams) {
+export async function getTifValueByPos(
+  data: GetTifValueParams,
+): Promise<(number | null)[][]> {
   const pool = getWorkerPool();
   const res = await Promise.all(
     data.urls.map(async (url) => {
       const res = await tiffFromUrl(url);
       const image = await res.getImage();
+      const noData = image.getGDALNoData();
       const rectangle = getImageBBox(image);
-      const [posX, posY] = getXYInRectangle(image, rectangle, [data.pos])[0];
 
-      const result = (await image.readRasters({
-        window: [posX, posY, posX + 1, posY + 1],
-        height: 1,
-        width: 1,
-        pool,
-      })) as any;
-      return result[0][0];
+      return await Promise.all(
+        data.positions.map(async (pos) => {
+          const [posX, posY] = getXYInRectangle(image, rectangle, [pos])[0];
+
+          const result = (await image.readRasters({
+            window: [posX, posY, posX + 1, posY + 1],
+            height: 1,
+            width: 1,
+            pool,
+          })) as any;
+          const value = result[0][0];
+          return noData === value ? null : value;
+        }),
+      );
     }),
   );
   return res;

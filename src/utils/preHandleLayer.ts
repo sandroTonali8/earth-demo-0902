@@ -1,5 +1,7 @@
 import { Resource } from "cesium";
 
+import { getAtomDetail } from "@/services/search";
+
 import { DefaultGeoJsonRenderOptions } from "./EarthPlugins/plugin-geojson-loader";
 import { summaryGeoJSON } from "./EarthPlugins/plugin-geojson-loader/func";
 
@@ -128,4 +130,32 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
  */
 export function preHandleDataSet(atoms: API.DataAtomDetailType[]) {
   return atoms.map((atom) => preHandleAtom(atom));
+}
+
+/**
+ * 将url上type和dataUrl转成可以添加的layer
+ */
+
+export async function preHandleUrlAtom({
+  type = "geojson",
+  dataUrl,
+  atomId,
+}: {
+  type: string;
+  dataUrl: string;
+  atomId?: string;
+}) {
+  if (type === "dataAtom" && atomId) {
+    const atomDetail = await getAtomDetail(Number(atomId));
+    const { data: detailData } = atomDetail.data;
+    return preHandleAtom(detailData);
+  } else {
+    const baseInfo = {
+      id: new Date().getTime().toString(),
+      layerName: dataUrl,
+      url: dataUrl,
+      method: type,
+    };
+    return baseInfo;
+  }
 }

@@ -1,54 +1,28 @@
-import * as turf from "@turf/turf";
-import { Color } from "cesium";
 import { random } from "lodash";
 
-function sampleMiddlePoints(positions: number[][], num = 100): number[][] {
-  const line = turf.lineString(positions);
-  const lineLength = turf.length(line);
-  const stepSize = lineLength / num;
-  const sampledPoints: number[][] = [];
+import { request } from "./http-client";
+import { getTifValueByPos } from "./tiff";
 
-  for (let i = 0; i < num; i++) {
-    const distance = stepSize * (i + 1);
-    const pointOnLine = turf.along(line, distance);
-    const { geometry } = pointOnLine;
-    if (geometry && geometry.type === "Point" && geometry.coordinates) {
-      sampledPoints.push(geometry.coordinates);
-    }
-  }
+export async function getProfileMap(points: number[][]) {
+  const res = await request<API.ProfileMap>(
+    "/platform-open/dataAtom/section/stat",
+    {
+      method: "POST",
+      data: {
+        points,
+        divideNum: 99,
+      },
+    },
+  );
 
-  return sampledPoints;
-}
+  if (!res.data) return undefined;
 
-/**
- * 根据positions获取剖面图谱信息
- * @param positions
- * @returns
- */
-export async function getProfileMapData(positions: number[][]) {
-  const sampledPoints = sampleMiddlePoints(positions);
-  const landforms = [
-    "Mountain",
-    "Hill",
-    "Valley",
-    "Plateau",
-    "Canyon",
-    "Plain",
-    "Desert",
-    "Coastline",
-    "Island",
-    "Peninsula",
-    "Delta",
-    "Volcano",
-    "Glacier",
-    "Cave",
-    "Waterfall",
-    "Cliff",
-    "Gorge",
-    "Marsh",
-    "Swamp",
-    "Coral reef",
-  ];
+  const { altitude, isostatic_gravity, crustal, magnetism } = res.data.source;
+  const urls = [altitude, isostatic_gravity, crustal, magnetism];
+  const positions = res.data.points;
+
+  const result = await getTifValueByPos({ urls, positions });
+  const list = res.data.list;
 
   const rockTypes = [
     "Granite",
@@ -103,46 +77,40 @@ export async function getProfileMapData(positions: number[][]) {
     "#2452b2",
   ];
 
-  const data: API.ProfileMapResult = {
+  const landformLenged: Record<string, string> = {},
+    lithologyLegend: Record<string, string> = {};
+
+  list.map((item) => {
+    if (!landformLenged[item.landform]) {
+      landformLenged[item.landform] =
+        colors[(Object.keys(landformLenged).length + 1) % colors.length];
+    }
+  });
+
+  const lithologys = list.map(() => {
+    const type = rockTypes[random(rockTypes.length - 1, false)];
+    if (!lithologyLegend[type]) {
+      lithologyLegend[type] =
+        colors[(Object.keys(lithologyLegend).length + 1) % colors.length];
+    }
+    return type;
+  });
+
+  const newResult: API.ProfileMapResult = {
     total: 100,
-    source: {
-      /** gebco 的cogtiff链接 */
-      altitude: "",
-      /** 沉积物的cogtif链接 */
-      sediment: "",
-      /** 地壳的cogtif链接 */
-      crustal: "",
-      /** 重力的cogtif链接 */
-      gravity: "",
-    },
-    list: sampledPoints.map((point, index) => ({
-      index,
-      lon: point[0],
-      lat: point[1],
-      /** 海拔 */
-      altitude: +random(-1000, 3000).toFixed(2),
-      /** 地貌 */
-      landform: landforms[random(landforms.length - 1, false)],
-      /** 岩性, 1:500万地质图 */
-      lithology: rockTypes[random(landforms.length - 1, false)],
-      /** 沉积物 */
-      sediment: +random(0, 100).toFixed(2),
-      /** 地壳 */
-      crustal: +random(0, 100).toFixed(2),
-      /** 重力 */
-      gravity: +random(0, 100).toFixed(2),
+    list: list.map((item, index) => ({
+      altitude: result[0][index],
+      gravity: result[1][index],
+      crustal: result[2][index],
+      magnetism: result[3][index],
+      lithology: lithologys[index],
+      ...item,
     })),
     legend: {
-      landform: landforms.map((item) => ({
-        type: item,
-        color: colors[Math.floor(Math.random() * colors.length)],
-      })),
-      lithology: rockTypes.map((item) => ({
-        type: item,
-        color: colors[Math.floor(Math.random() * colors.length)],
-      })),
+      landform: landformLenged,
+      lithology: lithologyLegend,
     },
   };
 
-  return data;
+  return newResult;
 }
