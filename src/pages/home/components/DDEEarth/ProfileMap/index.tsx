@@ -42,6 +42,7 @@ const ProfileMap = () => {
     () => (positions ? getProfileMap(positions) : undefined),
     {
       revalidateOnFocus: false,
+      revalidateIfStale: false,
     },
   );
 
@@ -107,7 +108,7 @@ const ProfileMap = () => {
     });
 
     return newData;
-  }, [data]);
+  }, [data, t]);
 
   const ChartOptions = useMemo(() => {
     if (!mapData) return undefined;

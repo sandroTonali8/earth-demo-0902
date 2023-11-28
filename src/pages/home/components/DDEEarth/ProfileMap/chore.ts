@@ -35,13 +35,12 @@ export function generataData(data: API.ProfileMapResult) {
         let color: string;
         if (typeof val === "number") {
           const { min, max } = minMax[type];
-          color =
-            val === null
-              ? "black"
-              : d3.interpolate(
-                  colorBars[type][1],
-                  colorBars[type][0],
-                )((val - min) / (max - min));
+          color = d3.interpolate(
+            colorBars[type][1],
+            colorBars[type][0],
+          )((val - min) / (max - min));
+        } else if (val === null) {
+          color = "black";
         } else {
           color = (data.legend as any)[type][val];
         }

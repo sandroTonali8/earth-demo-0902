@@ -40,7 +40,7 @@ export async function getPaleoData() {
   const res: Record<string, PaleoData[]> = {};
   const colors: Record<string, Color> = {};
   const polygons: PaleoItem[] = await (
-    await fetch("./geo/PALEO_PLATE_POLYGON.json")
+    await fetch("./geo/PresentDay_StaticPlatePolygons_Matthews++.json")
   ).json();
   polygons.map((item) => {
     if (!res[item.PlateID]) {

@@ -10,6 +10,7 @@ type TimeSliderProps = {
   rewind?: boolean;
   speed?: number;
   onChange: (cvalue: number) => void;
+  maxAge?: number;
 };
 
 //时间轴整体
@@ -46,14 +47,13 @@ const TimeSlider = (props: TimeSliderProps) => {
     rewind = false,
     speed = 1,
     onChange,
+    maxAge = 410,
   } = props;
   const [cvalue, setCvalue] = useMergedState(defaultValue, {
     value,
     onChange,
   });
   const [btnOffsetX, setBtnOffsetX] = useState(-8);
-  //const opValue = Math.round(cvalue * 541);
-  const opValue = cvalue * 541;
   //计时器
   const cinterval = useRef<any>(null);
 
@@ -101,7 +101,7 @@ const TimeSlider = (props: TimeSliderProps) => {
 
   //计算title的函数，目前仅为输出cvalue的值
   const generateTitle = (cvalue: number) => {
-    return Math.round(cvalue * 541) + "Ma";
+    return Math.round(cvalue * maxAge) + "Ma";
   };
 
   //控制title显影
@@ -118,7 +118,7 @@ const TimeSlider = (props: TimeSliderProps) => {
   //移动到指定年份的函数
   const moveToYear = (year: number) => {
     if (scale.current) {
-      const value = year / 541;
+      const value = year / maxAge;
       const min = scale.current?.offsetLeft;
       const max = scale.current?.offsetWidth;
       setCvalue(Math.min(1, Math.max(0, value)));
@@ -192,8 +192,8 @@ const TimeSlider = (props: TimeSliderProps) => {
               xmlns="http://www.w3.org/2000/svg"
             >
               <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
+                fillRule="evenodd"
+                clipRule="evenodd"
                 d="M3 0C1.34315 0 0 1.34315 0 3V25C0 26.6569 1.34314 28 3 28H23.6863L28 32.3137L32.3137 28H53C54.6569 28 56 26.6569 56 25V3C56 1.34315 54.6569 0 53 0H3Z"
                 fill="#F05A28"
               />
@@ -233,69 +233,20 @@ const TimeSlider = (props: TimeSliderProps) => {
           id="timeScale"
           className="flex justify-around absolute top-[6px] w-[100%]"
         >
-          {
-            <TimeScale
-              content={"039 Modeling precipitation"}
-              bright={cvalue >= 39 / 541 ? true : false}
-              onClick={() => {
-                moveToYear(39);
-              }}
-            />
-          }
-          {
-            <TimeScale
-              content={"116 Modeling precipitation"}
-              bright={cvalue >= 116 / 541 ? true : false}
-              onClick={() => {
-                moveToYear(116);
-              }}
-            />
-          }
-          {
-            <TimeScale
-              content={"194 Modeling precipitation"}
-              bright={cvalue >= 194 / 541 ? true : false}
-              onClick={() => {
-                moveToYear(194);
-              }}
-            />
-          }
-          {
-            <TimeScale
-              content={"271 Modeling precipitation"}
-              bright={cvalue >= 271 / 541 ? true : false}
-              onClick={() => {
-                moveToYear(271);
-              }}
-            />
-          }
-          {
-            <TimeScale
-              content={"348 Modeling precipitation"}
-              bright={cvalue >= 348 / 541 ? true : false}
-              onClick={() => {
-                moveToYear(348);
-              }}
-            />
-          }
-          {
-            <TimeScale
-              content={"425 Modeling precipitation"}
-              bright={cvalue >= 425 / 541 ? true : false}
-              onClick={() => {
-                moveToYear(425);
-              }}
-            />
-          }
-          {
-            <TimeScale
-              content={"503 Modeling precipitation"}
-              bright={cvalue >= 503 / 541 ? true : false}
-              onClick={() => {
-                moveToYear(503);
-              }}
-            />
-          }
+          {new Array(7).fill(0).map((item, index) => {
+            const age = ~~((maxAge / 8) * (index + 1));
+            console.log(age);
+            return (
+              <TimeScale
+                key={age}
+                content={`${age} Modeling precipitation`}
+                bright={cvalue >= age / maxAge ? true : false}
+                onClick={() => {
+                  moveToYear(age);
+                }}
+              />
+            );
+          })}
         </div>
       </div>
     </>

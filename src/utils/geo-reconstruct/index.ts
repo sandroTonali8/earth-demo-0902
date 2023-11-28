@@ -40,6 +40,7 @@ export async function changePrimitiveAge(
 ) {
   const paleoDatas = await getPaleoDataFlatten();
   const rotData = await handleRot();
+
   const newData = await Promise.all(
     paleoDatas.map(async (item) => {
       const positions = await rotatePoints(
@@ -56,5 +57,6 @@ export async function changePrimitiveAge(
       };
     }),
   );
+
   primitive.updateData(newData);
 }
