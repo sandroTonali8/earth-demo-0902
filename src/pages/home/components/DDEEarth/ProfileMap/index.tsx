@@ -108,7 +108,7 @@ const ProfileMap = () => {
     });
 
     return newData;
-  }, [data]);
+  }, [data, t]);
 
   const ChartOptions = useMemo(() => {
     if (!mapData) return undefined;

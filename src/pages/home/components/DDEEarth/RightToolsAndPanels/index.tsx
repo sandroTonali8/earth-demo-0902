@@ -68,7 +68,7 @@ export default function RightToolsAndPanels() {
         component: <BaseMap />,
       },
     ].filter((item) => !!item) as PanelItem[];
-  }, [showDoubleEarth]);
+  }, [showDoubleEarth, t]);
 
   const Tools: PanelItem[] = [
     {
