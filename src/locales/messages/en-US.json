@@ -27,6 +27,14 @@
     "drawRect": "Drawing",
     "zoomToRect": "Zoom to"
   },
+  "control": {
+    "zoomTo": "Zoom To",
+    "collapsePanel": "Collapse the rendering panel",
+    "expandPanel": "Expand rendering panel",
+    "removeLayer": "Remove layer",
+    "show": "Show",
+    "hide": "Hide"
+  },
   "map": {
     "tiff": {
       "default": "Default",

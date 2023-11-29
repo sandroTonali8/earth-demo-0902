@@ -27,6 +27,14 @@
     "drawRect": "绘制矩形",
     "zoomToRect": "缩放至范围"
   },
+  "control": {
+    "zoomTo": "缩放至",
+    "collapsePanel": "收起渲染面板",
+    "expandPanel": "展开渲染面板",
+    "removeLayer": "移除图层",
+    "show": "显示",
+    "hide": "隐藏"
+  },
   "map": {
     "tiff": {
       "default": "默认样式",
