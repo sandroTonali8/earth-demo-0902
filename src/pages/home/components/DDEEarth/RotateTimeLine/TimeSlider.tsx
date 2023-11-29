@@ -235,7 +235,6 @@ const TimeSlider = (props: TimeSliderProps) => {
         >
           {new Array(7).fill(0).map((item, index) => {
             const age = ~~((maxAge / 14) * (2 * index + 1));
-            console.log(age);
             return (
               <TimeScale
                 key={age}

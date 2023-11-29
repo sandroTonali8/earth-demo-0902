@@ -6,21 +6,17 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { geoAgeAtom } from "@/globals/geotime";
 import { viewerAtom } from "@/globals/viewer";
 import useT from "@/hooks/use-t";
-import {
-  type GeoReconstructPrimitive,
-  changePrimitiveAge,
-  generatePrimitive,
-} from "@/utils/geo-reconstruct";
+import { GplatesPrimitive } from "@/utils/geo-reconstruct/GplatesPrimitive";
 import { cn } from "@/utils/shadcn";
 
-import type { ReconstrucType } from "@/utils/geo-reconstruct";
+import type { ReconstrucType } from "@/utils/geo-reconstruct/GplatesPrimitive";
 
 export default function GeoReconstructor() {
   const t = useT("map.reconstruct");
   const [viewer] = useAtom(viewerAtom);
   const [age] = useAtom(geoAgeAtom);
   const [params] = useUrlState();
-  const primitive = useRef<GeoReconstructPrimitive>();
+  const primitive = useRef<GplatesPrimitive>();
   const [loading, setLoading] = useState(false);
 
   const type: ReconstrucType = useMemo(
@@ -40,8 +36,7 @@ export default function GeoReconstructor() {
     if (!viewer || viewer.isDestroyed()) return;
 
     if (primitive.current) {
-      changePrimitiveAge(primitive.current, age);
-      viewer.scene.requestRender();
+      primitive.current.updateAge(age);
     }
   }, [viewer, age, primitive.current]);
 
@@ -49,21 +44,46 @@ export default function GeoReconstructor() {
     if (!viewer || viewer.isDestroyed()) return;
 
     setLoading(true);
-    generatePrimitive(type, age)
-      .then((res) => {
-        setLoading(false);
-        primitive.current = res;
-        viewer.scene.primitives.add(res);
-        viewer.scene.requestRender();
-      })
-      .catch(() => {
-        setLoading(false);
+
+    if (!primitive.current) {
+      primitive.current = new GplatesPrimitive(viewer, {
+        files: {
+          polygon: "./geo/PresentDay_StaticPlatePolygons_Matthews++.json",
+          rots: [
+            "./geo/Global_EB_250-0Ma_GK07_Matthews++.rot",
+            "./geo/Global_EB_410-250Ma_GK07_Matthews++.rot",
+          ],
+        },
+        age: age,
+        type: type,
       });
+    }
+
+    if (!primitive.current.ready) {
+      primitive.current
+        .init()
+        .then((res) => {
+          setLoading(false);
+          viewer.scene.primitives.add(res);
+          viewer.scene.requestRender();
+        })
+        .catch(() => {
+          setLoading(false);
+        });
+    }
 
     return () => {
       removePrimitive();
     };
-  }, [viewer, type]);
+  }, [viewer]);
+
+  useEffect(() => {
+    if (primitive.current) {
+      setLoading(true);
+      primitive.current.updateType(type);
+      setLoading(false);
+    }
+  }, [type]);
 
   return (
     <div
