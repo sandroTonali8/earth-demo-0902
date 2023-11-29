@@ -6,7 +6,7 @@ export function getUrlShowData() {
   return dataUrl || atomId
     ? {
         type,
-        dataUrl,
+        dataUrl: dataUrl ?? undefined,
         atomId: atomId ?? undefined,
       }
     : null;

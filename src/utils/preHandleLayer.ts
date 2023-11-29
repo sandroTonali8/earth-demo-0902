@@ -142,7 +142,7 @@ export async function preHandleUrlAtom({
   atomId,
 }: {
   type: string;
-  dataUrl: string;
+  dataUrl?: string;
   atomId?: string;
 }) {
   if (type === "dataAtom" && atomId) {
