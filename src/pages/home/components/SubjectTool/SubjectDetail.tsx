@@ -132,12 +132,12 @@ const DetailContent = ({
   };
 
   const setTemporalSpatial = () => {
-    // const _temporal = data.payload.temporal.replace(`/\\/g`, "");
-    // const temporalObj = JSON.parse(_temporal);
-    // setTemporal(temporalObj);
-    // const _space = data.payload.space.replace(`/\\/g`, "");
-    // const spaceObj = JSON.parse(_space);
-    // setSpatial(spaceObj);
+    const _temporal = data.payload.temporal.replace(`/\\/g`, "");
+    const temporalObj = JSON.parse(_temporal);
+    setTemporal(temporalObj);
+    const _space = data.payload.space.replace(`/\\/g`, "");
+    const spaceObj = JSON.parse(_space);
+    setSpatial(spaceObj);
   };
 
   const setAtomTemporal = () => {
@@ -160,7 +160,7 @@ const DetailContent = ({
   useEffect(() => {
     if (type === "dataSet") {
       setAtomList(data.children);
-      // setTemporalSpatial();
+      setTemporalSpatial();
     } else {
       setAtomTemporal();
     }
