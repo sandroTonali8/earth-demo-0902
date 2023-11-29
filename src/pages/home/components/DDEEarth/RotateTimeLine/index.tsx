@@ -71,7 +71,6 @@ const RoatateTimeLine = () => {
             }}
             optionList={speedOpts}
             onChange={(val) => {
-              console.log(val);
               setSpeed(val as number);
             }}
           ></Select>
@@ -151,9 +150,9 @@ const RoatateTimeLine = () => {
             direction="horizontal"
             className="flex-nowrap"
           >
+            <Radio value={"Point"}>Point</Radio>
             <Radio value={"Polyline"}>Polyline</Radio>
             <Radio value={"Polygon"}>Polygon</Radio>
-            <Radio value={"Point"}>Point</Radio>
           </RadioGroup>
         </div>
       </div>

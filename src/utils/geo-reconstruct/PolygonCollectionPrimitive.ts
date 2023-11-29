@@ -1,94 +1,46 @@
 import {
-  ColorGeometryInstanceAttribute,
   EllipsoidSurfaceAppearance,
   GeometryInstance,
-  PerInstanceColorAppearance,
+  Material,
   PolygonGeometry,
   PolygonHierarchy,
-  Primitive,
-  destroyObject,
 } from "cesium";
+import { Primitive } from "cesium";
 
-import type { Cartesian3, Color } from "cesium";
-import type { FrameState } from "./PointCollectionPrimitive";
+import { GplatePrimitiveCollection } from "./GplatePrimitiveCollection";
 
-interface PolygonOptions {
-  positions?: Cartesian3[] | null;
-  color: Color;
-  id: string;
-  show?: boolean;
-}
+import type { DataOptions } from "./GplatePrimitiveCollection";
 
-export class PolygonCollectionPrimitive {
-  private _polygons: Record<string, GeometryInstance | undefined> = {};
-
-  private _primitive: Primitive | undefined;
-  data: PolygonOptions[];
+export class PolygonCollectionPrimitive extends GplatePrimitiveCollection {
   type = "Polygon" as const;
-  constructor(data: PolygonOptions[]) {
-    this.data = data;
-    this.updateData(data);
-  }
 
-  private getGeometryInstance(
-    options: PolygonOptions,
-  ): GeometryInstance | undefined {
+  generatePrimitive(options: DataOptions): Primitive | undefined {
     const { positions, color, id, show } = options;
-    if (!show || !positions) return undefined;
+    if (!positions) return undefined;
 
     const geometry = new PolygonGeometry({
       polygonHierarchy: new PolygonHierarchy(positions),
       vertexFormat: EllipsoidSurfaceAppearance.VERTEX_FORMAT,
     });
-    const instances = new GeometryInstance({
+    const instance = new GeometryInstance({
       id: id,
       geometry: geometry,
-      attributes: {
-        color: ColorGeometryInstanceAttribute.fromColor(color),
-      },
     });
-    return instances;
-  }
-
-  updateData(data: PolygonOptions[]) {
-    this.data = data;
-    data.map((options) => {
-      const { show, id } = options;
-      if (!show) {
-        this._polygons[id] = undefined;
-      } else {
-        this._polygons[id] = this.getGeometryInstance(options);
-      }
-    });
-    this._primitive = (this._primitive && this._primitive.destroy()) as any;
-    this._primitive = this.getPrimitive();
-  }
-
-  private getPrimitive(): Primitive {
-    const polygonInstances = Object.values(this._polygons).filter(
-      (item) => item !== undefined,
-    ) as GeometryInstance[];
-    return new Primitive({
-      geometryInstances: polygonInstances,
-      appearance: new PerInstanceColorAppearance({
-        flat: true,
+    const primitive = new Primitive({
+      geometryInstances: instance,
+      appearance: new EllipsoidSurfaceAppearance({
+        material: Material.fromType("Color", {
+          color: color,
+        }),
+        renderState: {
+          depthTest: {
+            enabled: false,
+          },
+        },
       }),
       asynchronous: false,
+      show: show,
     });
-  }
-
-  public update(context: FrameState): void {
-    if (this._primitive) {
-      (this._primitive as any).update(context);
-    }
-  }
-
-  public isDestroyed(): boolean {
-    return false;
-  }
-
-  public destroy() {
-    this._primitive = (this._primitive && this._primitive.destroy()) as any;
-    return destroyObject(this);
+    return primitive;
   }
 }

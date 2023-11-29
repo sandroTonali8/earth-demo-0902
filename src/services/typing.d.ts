@@ -49,6 +49,7 @@ declare namespace API {
   type DataListLiType = {
     id: number;
     outid: string;
+    myddeUrl?: string;
     author: number;
     authorName: string;
     authorAvatar: string;
@@ -193,6 +194,16 @@ declare namespace API {
     userId: number;
     userName: string;
     views: number;
+  };
+
+  type DataSetDetailType = DataAtomDetailType & { children: any[] };
+
+  type CaseAtomReturnType = {
+    data: {
+      rows: any[];
+      total: number;
+      code: number;
+    };
   };
 
   type ProfileMapItem = {

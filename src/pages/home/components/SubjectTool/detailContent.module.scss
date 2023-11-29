@@ -1,0 +1,46 @@
+.detail_content {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  overflow: hidden;
+  color: #ffffff;
+  border-radius: 10px 0 0 0;
+  font-family: Source Han Sans SC, Arial, PingFang SC, PingFangSC-Semibold, Helvetica Neue,
+    Helvetica, Nimbus Sans L, Liberation Sans, Hiragino Sans GB, Source Han Sans CN, Microsoft YaHei,
+    SimHei, sans-serif;
+  p {
+    margin: 0;
+  }
+  :globel {
+    .semi-image img {
+      width: auto;
+      height: auto;
+    }
+  }
+  .meta_item {
+    display: grid;
+    grid-template-columns: 100px auto;
+    align-items: center;
+    min-height: 20px;
+    margin-bottom: 14px;
+    label {
+      margin-right: 20px;
+      color: #848484;
+      font-size: 14px;
+      text-align: right;
+    }
+    p {
+      font-size: 14px;
+      word-wrap: break-word;
+    }
+    .primary-color {
+      color: rgba(252,76,2,0.25);
+    }
+  }
+
+}
+
+.atomTable {
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+}

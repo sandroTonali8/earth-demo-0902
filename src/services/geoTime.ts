@@ -1,5 +1,5 @@
 import GTS2020 from "./geoTimescale/GTS_2020_simple.json";
-import { TMSPaleogeographyDataSet } from "./mock/dataSets";
+import { TMSPaleogeographyLayers } from "./mock/layers";
 
 import type { IntervalItem } from "@zjugis/geo-timeline";
 
@@ -9,7 +9,7 @@ export function getGeoTimeScale() {
 
 export function getGeoTimeLayer(geotime: IntervalItem | undefined) {
   const { end } = geotime ?? { end: 0 };
-  const layers = TMSPaleogeographyDataSet.layers.sort(
+  const layers = TMSPaleogeographyLayers.sort(
     (a, b) => (a.geologicAge ?? 0) - (b.geologicAge ?? 0),
   );
   let layer = layers[0];

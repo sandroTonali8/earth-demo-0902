@@ -1,7 +1,6 @@
 import Icons from "@/components/Icons";
-import { getSubjectMessages } from "@/services/search";
 
-const subjectList = [
+export const subjectList = [
   {
     name: "Paleogeography",
     number: 218,
@@ -177,12 +176,13 @@ const subjectList = [
     icon: (props: any) => <Icons.SubjectPlanetaryGeology {...props} />,
     id: 155,
   },
-]
-  .map((item) => {
-    const mesg = getSubjectMessages();
-    item.number = mesg[item.name] ?? 0;
-    return item;
-  })
-  .sort((a, b) => b.number - a.number);
+];
 
-export default subjectList;
+export const mockCaseList = [
+  {
+    name: "Paleogeographic coastline correction",
+    number: 2,
+    icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
+    id: 999,
+  },
+];

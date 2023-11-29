@@ -27,6 +27,14 @@
     "drawRect": "绘制矩形",
     "zoomToRect": "缩放至范围"
   },
+  "control": {
+    "zoomTo": "缩放至",
+    "collapsePanel": "收起渲染面板",
+    "expandPanel": "展开渲染面板",
+    "removeLayer": "移除图层",
+    "show": "显示",
+    "hide": "隐藏"
+  },
   "map": {
     "tiff": {
       "default": "默认样式",
@@ -43,6 +51,7 @@
       "expressionPlaceholder": "设置要在绘图上评估的数学表达式。表达式可以包含具有整数/浮点值、波段标识符或带有单个参数的GLSL支持函数的数学运算。按下回车后生效。"
     },
     "SubjectTool": {
+      "goMydde": "跳转至Mydde",
       "searchSubject": "搜索学科",
       "searchData": "搜索数据",
       "timeFilter": "地质时间筛选",
@@ -261,6 +270,7 @@
       "title": "底图管理",
       "leftBaseMap": "左球设置",
       "rightBaseMap": "右球设置",
+      "noMap": "纯色底图",
       "amap": "高德街道底图"
     },
     "reconstruct": {
@@ -295,8 +305,8 @@
     "remove_dataset": "移除数据集",
     "no_layer": "无图层",
     "layer": "图层",
-    "altogether": "共",
-    "loaded": "已加载",
+    "total": "共 {num}",
+    "loaded": "已加载 {num}",
     "clear_layers": "清除已加载图层",
     "expand_panel": "展开面板",
     "fold_panel": "收起面板",
@@ -310,5 +320,17 @@
     "dataset_not_exist": "数据集不存在",
     "associate_layers": "个关联图层",
     "no_layers": "没有图层可以移除"
+  },
+  "SubjectDetail": {
+    "dataDetail": "数据详情",
+    "linkAtoms": "关联Atom",
+    "version": "版本",
+    "source": "来源",
+    "discipline": "学科",
+    "keywords": "关键词",
+    "createTime": "创建时间",
+    "desc": "数据介绍",
+    "spatial": "空间信息",
+    "temporal": "年代信息"
   }
 }

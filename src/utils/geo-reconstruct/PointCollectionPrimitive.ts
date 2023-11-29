@@ -3,12 +3,9 @@ import {
   PrimitiveCollection,
   destroyObject,
 } from "cesium";
+import { Cartesian3, Matrix3 } from "cesium";
 
-import type { Cartesian3, Color, JulianDate } from "cesium";
-
-export interface FrameState {
-  time: JulianDate;
-}
+import type { Color, JulianDate } from "cesium";
 
 interface PointOptions {
   positions?: Cartesian3[] | null;
@@ -21,19 +18,10 @@ export class PointCollectionPrimitve {
   private _pointCollections: PointPrimitiveCollection =
     new PointPrimitiveCollection();
 
-  private _primitive: PrimitiveCollection | undefined;
   data: PointOptions[];
   type = "Point" as const;
   constructor(data: PointOptions[]) {
     this.data = data;
-    this.updateData(data);
-    this._primitive = new PrimitiveCollection();
-    this._primitive.add(this._pointCollections);
-  }
-
-  updateData(data: PointOptions[]) {
-    this.data = data;
-    this._pointCollections.removeAll();
     data.map((options) => {
       const { positions, color, id, show } = options;
       positions?.map((position, index) => {
@@ -47,25 +35,36 @@ export class PointCollectionPrimitve {
     });
   }
 
-  private getPrimitive(): PrimitiveCollection {
-    const collections = Object.values(this._pointCollections);
-    const primitive = new PrimitiveCollection();
-    collections.map((item) => item && primitive.add(item));
-    return primitive;
+  get instance() {
+    return this._pointCollections;
   }
 
-  public update(context: FrameState): void {
-    if (this._primitive) {
-      (this._primitive as any).update(context);
-    }
-  }
-
-  public isDestroyed(): boolean {
-    return false;
-  }
-
-  public destroy() {
-    this._primitive = (this._primitive && this._primitive.destroy()) as any;
-    return destroyObject(this);
+  updateData(
+    data: {
+      id: string;
+      show?: boolean;
+      modelMatrix?: Matrix3;
+    }[],
+  ) {
+    let index = 0;
+    data.map((options) => {
+      const { id, show, modelMatrix } = options;
+      const dataItem = this.data.find((item) => item.id === id);
+      dataItem?.positions?.map((position) => {
+        const point = this._pointCollections?.get(index);
+        if (point) {
+          if (modelMatrix) {
+            const newPosition = Matrix3.multiplyByVector(
+              modelMatrix,
+              position,
+              new Cartesian3(),
+            );
+            point.position = newPosition;
+          }
+          point.show = show ?? true;
+        }
+        index++;
+      });
+    });
   }
 }

@@ -27,6 +27,14 @@
     "drawRect": "Drawing",
     "zoomToRect": "Zoom to"
   },
+  "control": {
+    "zoomTo": "Zoom To",
+    "collapsePanel": "Collapse the rendering panel",
+    "expandPanel": "Expand rendering panel",
+    "removeLayer": "Remove layer",
+    "show": "Show",
+    "hide": "Hide"
+  },
   "map": {
     "tiff": {
       "default": "Default",
@@ -51,6 +59,7 @@
       "tools": "Measure tools"
     },
     "SubjectTool": {
+      "goMydde": "Go Mydde",
       "searchSubject": "Search Subject",
       "searchData": "search Data",
       "timeFilter": "Geological time screening",
@@ -263,6 +272,7 @@
       "title": "Base map settings",
       "leftBaseMap": "Left earth settings",
       "rightBaseMap": "Right earth settings",
+      "noMap": "None",
       "amap": "Gaode street map"
     },
     "reconstruct": {
@@ -297,8 +307,8 @@
     "remove_dataset": "Remove Dataset",
     "no_layer": "No layer",
     "layer": "Layer",
-    "altogether": "Altogether",
-    "loaded": "Loaded",
+    "total": "Total {num}",
+    "loaded": "Loaded {num}",
     "clear_layers": "Clear loaded layers",
     "expand_panel": "Expand Panel",
     "fold_panel": "Fold up the panel",
@@ -312,5 +322,17 @@
     "dataset_not_exist": "The dataset does not exist",
     "associate_layers": "Associate layers",
     "no_layers": "No layers can be removed"
+  },
+  "SubjectDetail": {
+    "dataDetail": "Data Details",
+    "linkAtoms": "Link Atoms",
+    "version": "Version",
+    "source": "Source ",
+    "discipline": "Discipline",
+    "keywords": "Keywords",
+    "createTime": "CreateTime",
+    "desc": "Description",
+    "spatial": "Spatial",
+    "temporal": "Temporal"
   }
 }

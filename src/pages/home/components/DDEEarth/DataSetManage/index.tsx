@@ -205,8 +205,8 @@ const DataSetManage = (props: DataSetManageProps) => {
     }
     return (
       <div className={styles.rightMsg}>
-        {t("layer")} ({t("altogether") + dataSetLayers.length} , t{"loaded"}{" "}
-        {loadedKeys.length} )
+        {t("layer")} ({t("total", { num: dataSetLayers.length })},&nbsp;
+        {t("loaded", { num: loadedKeys.length })})
         <div className={styles.tools}>
           <Tooltip content={t("clear_layers")}>
             <span
@@ -245,7 +245,10 @@ const DataSetManage = (props: DataSetManageProps) => {
           </Tooltip>
           <div className="cursor-pointer">
             {t("dataset")}(
-            {dataSet.length ? t("loaded") + dataSet.length : t("not_added")})
+            {dataSet.length
+              ? t("loaded", { num: dataSet.length })
+              : t("not_added")}
+            )
           </div>
         </div>
         <RightMsg />
