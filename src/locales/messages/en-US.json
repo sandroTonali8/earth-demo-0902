@@ -322,5 +322,17 @@
     "dataset_not_exist": "The dataset does not exist",
     "associate_layers": "Associate layers",
     "no_layers": "No layers can be removed"
+  },
+  "SubjectDetail": {
+    "dataDetail": "Data Details",
+    "linkAtoms": "Link Atoms",
+    "version": "Version",
+    "source": "Source ",
+    "discipline": "Discipline",
+    "keywords": "Keywords",
+    "createTime": "CreateTime",
+    "desc": "Description",
+    "spatial": "Spatial",
+    "temporal": "Temporal"
   }
 }

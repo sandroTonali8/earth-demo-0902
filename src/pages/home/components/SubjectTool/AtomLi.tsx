@@ -196,8 +196,6 @@ const AtomLi = ({
   };
 
   const showDetail = async () => {
-    return;
-    // 暂时隐藏
     if (type === "dataSet") {
       const setDetail = await getDataSetDetail(data.id).catch((cat) => {});
       setDataDetail(setDetail.data.data);
@@ -269,8 +267,8 @@ const AtomLi = ({
                   ? t("removeFromLeft")
                   : t("add2left")
                 : isAdded
-                  ? t("remove")
-                  : t("add")
+                ? t("remove")
+                : t("add")
             }
           >
             <div
@@ -323,7 +321,7 @@ const AtomLi = ({
       {DataDetail ? (
         <div
           className={cn(
-            "fixed left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 bg-component-background p-4 pt-8 z-20 rounded-lg animate-faster animate-fadeIn",
+            "fixed left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 bg-component-background p-4 z-20 rounded-lg animate-faster animate-fadeIn",
             !DataDetail && "hidden",
           )}
         >
