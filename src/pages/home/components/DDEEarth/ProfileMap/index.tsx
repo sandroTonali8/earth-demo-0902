@@ -76,7 +76,7 @@ const ProfileMap = () => {
 
   const mapData = useMemo(() => {
     if (!data) return undefined;
-
+    console.log(123456, data);
     const newData = data.list.map((item) => {
       return {
         value: item.altitude,
@@ -84,7 +84,7 @@ const ProfileMap = () => {
           landform: {
             name: t("landforms"),
             val: item.landform,
-            color: data.legend.landform[item.landform],
+            color: data.legend.landform[item.landform] || "#f7ba1e",
           },
           lithology: {
             name: t("lithology"),
@@ -94,14 +94,17 @@ const ProfileMap = () => {
           magnetism: {
             name: t("magnetism"),
             val: `${item.magnetism?.toFixed(2)}%`,
+            color: "#206ccf",
           },
           gravity: {
             name: t("gravity"),
             val: item.gravity?.toFixed(2) + "N/kg",
+            color: "#551db0",
           },
           crustal: {
             name: t("mohoDepth"),
             val: item.crustal?.toFixed(2) + "km",
+            color: "#A1151E",
           },
         },
       };
@@ -139,7 +142,6 @@ const ProfileMap = () => {
       idx++;
     }
 
-    const iconColor = ["#f7ba1e", "#7eb712", "#206ccf", "#551db0", "#A1151E"];
     const options = {
       backgroundColor: "#414B4E",
       tooltip: {
@@ -156,11 +158,11 @@ const ProfileMap = () => {
               val: dataItem.value + t("Meters"),
               icon: Icons.Altitude,
             },
-            {
-              name: t("landforms"),
-              val: dataItem.data.landform.val,
-              icon: Icons.Mountain,
-            },
+            // {
+            //   name: t("landforms"),
+            //   val: dataItem.data.landform.val,
+            //   icon: Icons.Mountain,
+            // },
           ];
           for (const item of msgList) {
             str += `<div style='display: flex;justify-content: space-between;align-items: center;margin-bottom: 4px;'><label style='color: #C0C2C3;'><span style='display:inline-block;width:10px;height:10px;margin: 0 6px 1px 0;'>${item.icon}</span>${item.name}</label><span>${item.val}</span></div>`;
@@ -169,7 +171,7 @@ const ProfileMap = () => {
           str += `<div  style='width: 100%;height: 1px;background: #42494B;margin: 10px 0;'></div>`;
           let _i = 0;
           for (const item of Object.values(dataItem.data)) {
-            str += `<div style='display: flex; gap: 1rem; justify-content: space-between;align-items: center;margin-bottom: 4px;'><label style='color: #C0C2C3;'><span style='display:inline-block;width:8px;height:8px;background:${iconColor[_i]};margin: 0 6px 4px 0;'></span>${item.name}</label><span>${item.val}</span></div>`;
+            str += `<div style='display: flex; gap: 1rem; justify-content: space-between;align-items: center;margin-bottom: 4px;'><label style='color: #C0C2C3;'><span style='display:inline-block;width:8px;height:8px;background:${item.color};margin: 0 6px 1px 0;'></span>${item.name}</label><span>${item.val}</span></div>`;
             _i += 1;
           }
           return str;

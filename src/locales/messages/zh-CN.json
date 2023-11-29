@@ -320,5 +320,17 @@
     "dataset_not_exist": "数据集不存在",
     "associate_layers": "个关联图层",
     "no_layers": "没有图层可以移除"
+  },
+  "SubjectDetail": {
+    "dataDetail": "数据详情",
+    "linkAtoms": "关联Atom",
+    "version": "版本",
+    "source": "来源",
+    "discipline": "学科",
+    "keywords": "关键词",
+    "createTime": "创建时间",
+    "desc": "数据介绍",
+    "spatial": "空间信息",
+    "temporal": "年代信息"
   }
 }
