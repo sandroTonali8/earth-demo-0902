@@ -20,12 +20,12 @@ export const caseList = [
     id: "corrected_coastlines",
     title: "Corrected coastlines",
     myddeUrl:
-      "https://mydde.deep-time.org/org-portal/MyDDE/project/65519461afe0567cf0d50519",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/6566aad150bf1dfda01b729e",
   },
   {
     id: "coastlines_before_corrected",
     title: "Coastlines before corrected",
     myddeUrl:
-      "https://mydde.deep-time.org/org-portal/MyDDE/project/65519461afe0567cf0d50519",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/6566aad150bf1dfda01b729e",
   },
 ];
