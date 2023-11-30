@@ -1,4 +1,11 @@
-import { Pagination, Popover, Spin, TabPane, Tabs } from "@douyinfe/semi-ui";
+import {
+  Modal,
+  Pagination,
+  Popover,
+  Spin,
+  TabPane,
+  Tabs,
+} from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
 import { debounce } from "lodash";
 import { useEffect, useState } from "react";
@@ -9,12 +16,15 @@ import TemplateSkeleton from "@/components/TemplateSkeleton";
 import { Input } from "@/components/ui/input";
 import useT from "@/hooks/use-t";
 import { getDataAtoms, getDataSets } from "@/services/search";
+import { getAtomDetail, getDataSetDetail } from "@/services/search";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
 import AtomLi from "./AtomLi";
 import GeoTime from "./GeoTime";
+// import CloseBtn from "@/components/CloseBtn";
+import SubjectDetail from "./SubjectDetail";
 
 import type { SubjectLiType } from ".";
 
@@ -59,6 +69,8 @@ const ActiveSubject = ({
     top: 0,
     base: 0,
   });
+  const [dataDetail, setDataDetail] = useState<any>();
+  const [isShowDetail, setShowDetail] = useState(false);
   const [currentTab, setCurrentTab] = useState("dataAtom");
   useEffect(() => {
     if (currentSubject && showPanel === "discipline") {
@@ -99,6 +111,17 @@ const ActiveSubject = ({
   if (!currentSubject) {
     return <></>;
   }
+  const toShowDetail = async (id: any, type: any) => {
+    if (type === "dataSet") {
+      const setDetail = await getDataSetDetail(id).catch((cat) => {});
+      setDataDetail(setDetail.data.data);
+      setShowDetail(true);
+    } else {
+      const atomDetail = await getAtomDetail(id).catch((cat) => {});
+      setDataDetail(atomDetail.data.data);
+      setShowDetail(true);
+    }
+  };
 
   return (
     <>
@@ -170,6 +193,7 @@ const ActiveSubject = ({
                   dataSetData?.data.rows?.map((item: any, index: number) => (
                     <AtomLi
                       type="dataSet"
+                      showDetail={toShowDetail}
                       data={item}
                       key={`${item.title}-${index}`}
                     />
@@ -188,6 +212,7 @@ const ActiveSubject = ({
                     <AtomLi
                       type="dataAtom"
                       data={item}
+                      showDetail={toShowDetail}
                       key={`${item.layerName}-${index}`}
                     />
                   ))
@@ -212,6 +237,35 @@ const ActiveSubject = ({
           ></Pagination>
         </div>
       </div>
+
+      <Modal
+        visible={isShowDetail}
+        closeOnEsc={true}
+        onCancel={() => setShowDetail(false)}
+        hasCancel={false}
+        width={"660px"}
+        className={style.detailModel}
+      >
+        <SubjectDetail data={dataDetail} type={currentTab} />
+      </Modal>
+
+      {/* {isShowDetail ? (
+        <div
+          className={cn(
+            "fixed left-[60%] -translate-x-1/2 top-1/2 -translate-y-1/2 bg-component-background p-4 z-22 rounded-lg animate-faster animate-fadeIn",
+            !isShowDetail && "hidden",
+          )}
+        >
+          <CloseBtn
+            onClick={() => {
+              setShowDetail(false);
+            }}
+          />
+          <SubjectDetail data={dataDetail} type={currentTab} />
+        </div>
+      ) : (
+        ""
+      )} */}
     </>
   );
 };

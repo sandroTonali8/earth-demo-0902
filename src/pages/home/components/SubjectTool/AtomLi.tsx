@@ -3,7 +3,6 @@ import { IconLoading, IconSpin, IconTickCircle } from "@douyinfe/semi-icons";
 import { Image } from "@douyinfe/semi-ui";
 import { useMemo, useState } from "react";
 
-import CloseBtn from "@/components/CloseBtn";
 import Icons from "@/components/Icons";
 import Tooltip from "@/components/Tooltip";
 import { useDataSet } from "@/hooks/use-dataset";
@@ -21,23 +20,24 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
-import SubjectDetail from "./SubjectDetail";
-
 import type { Layer } from "@/typings/layer";
 
 const AtomLi = ({
   data,
   type,
   showPanel = "discipline",
+  showDetail,
 }:
   | {
       data: API.DataListLiType;
       type: "dataAtom";
       showPanel?: "discipline" | "cases";
+      showDetail?: (id: number, type: string) => void;
     }
   | {
       data: API.DataListLiType;
       type: "dataSet";
+      showDetail?: (id: number, type: string) => void;
       showPanel?: "discipline" | "cases";
     }) => {
   const t = useT("map.SubjectTool");
@@ -55,7 +55,6 @@ const AtomLi = ({
     first: false,
     double: false,
   });
-  const [DataDetail, setDataDetail] = useState(null);
 
   const showDoubleEarth = useMemo(() => {
     return !(queryParams.double === "false");
@@ -194,15 +193,8 @@ const AtomLi = ({
       }
     }
   };
-
-  const showDetail = async () => {
-    if (type === "dataSet") {
-      const setDetail = await getDataSetDetail(data.id).catch((cat) => {});
-      setDataDetail(setDetail.data.data);
-    } else {
-      const atomDetail = await getAtomDetail(data.id).catch((cat) => {});
-      setDataDetail(atomDetail.data.data);
-    }
+  const toShowDetail = (id: number) => {
+    showDetail?.(id, type);
   };
 
   return (
@@ -220,7 +212,7 @@ const AtomLi = ({
               title={type === "dataAtom" ? data.title : data.title}
               className="text-sm line-clamp-3 cursor-pointer"
               onClick={() => {
-                showDetail();
+                toShowDetail(data.id);
               }}
             >
               {type === "dataAtom" ? data.title : data.title}
@@ -317,24 +309,6 @@ const AtomLi = ({
           )}
         </div>
       </div>
-
-      {DataDetail ? (
-        <div
-          className={cn(
-            "fixed left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 bg-component-background p-4 z-20 rounded-lg animate-faster animate-fadeIn",
-            !DataDetail && "hidden",
-          )}
-        >
-          <CloseBtn
-            onClick={() => {
-              setDataDetail(null);
-            }}
-          />
-          <SubjectDetail data={DataDetail} type={type} />
-        </div>
-      ) : (
-        ""
-      )}
     </>
   );
 };

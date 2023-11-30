@@ -333,6 +333,7 @@
     "createTime": "CreateTime",
     "desc": "Description",
     "spatial": "Spatial",
-    "temporal": "Temporal"
+    "temporal": "Temporal",
+    "authorName": "Author"
   }
 }

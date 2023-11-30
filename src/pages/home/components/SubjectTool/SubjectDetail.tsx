@@ -1,6 +1,4 @@
-import { IconLoading, IconSpin, IconTickCircle } from "@douyinfe/semi-icons";
 import {
-  Button,
   Divider,
   Image,
   Radio,
@@ -37,11 +35,11 @@ const DetailContent = ({
 }:
   | {
       data: API.DataListLiType;
-      type: "dataAtom";
+      type: string;
     }
   | {
       data: API.DataListLiType;
-      type: "dataSet";
+      type: string;
     }) => {
   const t = useT("SubjectDetail");
 
@@ -63,18 +61,23 @@ const DetailContent = ({
   const [atomList, setAtomList] = useState();
 
   const MessageItems = [
+    // {
+    //   key: t("version"),
+    //   value: data.outid,
+    // },
+    // {
+    //   key: t("source"),
+    //   value: data.authorName,
+    // },
+    // {
+    //   key: t("discipline"),
+    //   value: data.userName,
+    // },
     {
-      key: t("version"),
-      value: data.outid,
-    },
-    {
-      key: t("source"),
+      key: t("authorName"),
       value: data.authorName,
     },
-    {
-      key: t("discipline"),
-      value: data.userName,
-    },
+
     {
       key: t("keywords"),
       value: data.subjectNameList,
@@ -83,7 +86,6 @@ const DetailContent = ({
     {
       key: t("createTime"),
       value: data.createDate,
-      type: "time",
     },
   ];
   const getNodeFromField = (
@@ -116,12 +118,6 @@ const DetailContent = ({
       return (
         <div className={style.meta_item} key={label}>
           <label>{label}</label> <a>{value}</a>
-        </div>
-      );
-    if (type === "time")
-      return (
-        <div className={style.meta_item} key={label}>
-          <label>{label}</label> {new Date(+value).toLocaleDateString()}
         </div>
       );
     return (
@@ -176,12 +172,12 @@ const DetailContent = ({
       dataIndex: "title",
     },
     {
-      title: "DataType",
-      dataIndex: "type",
+      title: "UserName",
+      dataIndex: "userName",
     },
     {
-      title: "AtomType",
-      dataIndex: "userName",
+      title: "CreateDate",
+      dataIndex: "createDate",
     },
   ];
 
@@ -190,7 +186,7 @@ const DetailContent = ({
       <div className="relative">
         <div className="flex items-center">
           <Image
-            className="w-full shadow-sm rounded-tl-2.5"
+            className="w-full !rounded-2xl !overflow-hidden"
             src={thumbnail || data.cover}
             fallback={thumbnail}
           />
@@ -208,12 +204,12 @@ const DetailContent = ({
       </div>
       <div className="h-full p-1 pl-0 overflow-hidden">
         <div className="flex flex-col h-full pt-t pr-1.5 pl-3.5 overflow-hidden">
-          <div className="w-[52%] font-bold mt-0 mb-5 mx-auto text-center rounded">
+          <div className="font-bold mt-0 mb-5 mx-auto text-center rounded">
             <RadioGroup
               value={tab}
               onChange={(e) => setTab(e.target.value)}
               type="button"
-              buttonSize="middle"
+              buttonSize="large"
             >
               <Radio value="detail">{t("dataDetail")}</Radio>
               {type === "dataSet" && (
@@ -222,13 +218,15 @@ const DetailContent = ({
             </RadioGroup>
           </div>
           {tab === "detail" ? (
-            <div className="flex flex-col overflow-auto min-h-[31rem]">
+            <div className="flex flex-col overflow-auto min-h-[32rem]">
               <div className="relative flex pl-1 flex-col before:content-[''] before:absolute before:block before:w-1 before:h-4 before:bg-[rgba(252,76,2,0.8)]">
-                <div className="flex align-center h-4 mb-1 pl-2.5 font-bold font-4">
+                <div className="flex align-center h-4 mb-3 pl-2.5 font-bold font-4">
                   {t("desc")}
                 </div>
                 <div className="ml-4">
-                  <p className="break-word">{data.desc}</p>
+                  <p className="block w-full break-word max-h-[4rem] overflow-ellipsis overflow-hidden">
+                    {data.desc}
+                  </p>
                   <Divider style={{ marginTop: 12, marginBottom: 12 }} />
                 </div>
               </div>
@@ -278,7 +276,7 @@ const DetailContent = ({
               })}
             </div>
           ) : (
-            <div className={"min-h-[31rem]  " + style.atomTable}>
+            <div className={"min-h-[32rem]  " + style.atomTable}>
               <Table
                 columns={columns}
                 dataSource={atomList}
