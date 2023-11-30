@@ -28,6 +28,7 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
   const [geoTime] = useAtom(geotimeAtom);
   const [play, setPlay] = useState(false);
   const [rewind, setRewind] = useState(false);
+  const [loop, setLoop] = useState(false);
   const [toValue, setToValue] = useAtom(geoAgeAtom);
   const [speed, setSpeed] = useState(1);
   const maInput = useRef<HTMLInputElement>(null);
@@ -38,10 +39,12 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
     }
   }, [geoTime]);
 
-  //如果播放完毕，则让播放器暂停。
+  //如果播放完毕，根据是否循环，让播放器重新播放或暂停。
   useEffect(() => {
     if ((!rewind && toValue === maxAge) || (rewind && toValue === 0)) {
-      setPlay(false);
+      if (loop) {
+        setToValue((old) => (old = old === 0 ? maxAge : 0));
+      } else setPlay(false);
     }
   }, [toValue]);
 
@@ -154,6 +157,21 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
           </div>
         </div>
 
+        <div className="bg-[#142428]/80 w-[86px] h-8 rounded-[2rem] flex justify-center items-center">
+          <div className="w-[33px] flex justify-around items-center">
+            {
+              <Switch
+                size="small"
+                checked={loop}
+                onChange={(v, e) => setLoop(v)}
+              ></Switch>
+            }
+          </div>
+          <div className="text-white/80 font-[400] text-[13px] text-center w-[43px]">
+            Loop
+          </div>
+        </div>
+
         <div className="semi-always-dark bg-component-background h-8 rounded-[2rem] px-2 flex items-center">
           <RadioGroup
             onChange={(e) => {
@@ -172,9 +190,9 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
       <div
         className="bg-[#F05A28] cursor-pointer text-white absolute left-[20px] h-[40px] w-[40px] rounded-[20px] flex justify-center items-center"
         onClick={() => {
-          //若处于播放完毕状态再点击播放，则自动翻转并播放；否则直接变更播放状态
+          //若处于播放完毕状态再点击播放，则回到开头重新播放；否则直接变更播放状态
           if ((!rewind && toValue === maxAge) || (rewind && toValue === 0)) {
-            setRewind((old) => (old = !old));
+            setToValue((old) => (old = old === 0 ? maxAge : 0));
             setPlay((old) => !old);
           } else setPlay((old) => !old);
         }}
