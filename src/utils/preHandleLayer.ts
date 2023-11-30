@@ -88,8 +88,10 @@ export default async function preHandleLayer(
  * 为不同类型的atom数据处理成layer类型
  */
 export function preHandleAtom(detailData: API.DataAtomDetailType) {
-  const url = detailData.eeData;
+  const { ext } = detailData;
   const { register, baseInfo } = detailData.payload;
+  const url = ext.eeData;
+
   const layerData = {
     id: "" + detailData.id,
     layerName: detailData.title,

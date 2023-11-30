@@ -172,11 +172,15 @@ declare namespace API {
     cover: string;
     createDate: string;
     desc: string;
-    eeData: string;
+    ext: {
+      eeData: string;
+      boundary: string | null;
+      legend: string | null;
+      linkResourceId: string | null;
+    };
     forkNum: number;
     forked: number;
     id: number;
-    linkResourceId: string;
     official: number;
     outid: string;
     payload: DataAtomPayload;
