@@ -1,5 +1,6 @@
 import type { AmapLayerItem } from "@/utils/EarthPlugins/plugin-amap-loader";
 import type { GeoJsonLayerItem } from "@/utils/EarthPlugins/plugin-geojson-loader";
+import type { Summary } from "@/utils/EarthPlugins/plugin-geojson-loader/func";
 import type { TIFFLayerItem } from "@/utils/EarthPlugins/plugin-tiff-loader";
 import type {
   TMSLayerItem,
@@ -33,6 +34,14 @@ export namespace Layer {
   export type GeoJsonLayer = Omit<BasicLayer, "url"> &
     Omit<GeoJsonLayerItem.Data, "method"> & {
       method: "geojson" | "primitiveGeojson";
+    } & {
+      /** 列字段信息 */
+      columns?: {
+        column_name: string;
+        data_type: "string" | "number" | "boolean";
+      }[];
+      /** geojson信息 */
+      summary?: Summary | null;
     };
 
   export type Layer = RasterLayer | GeoJsonLayer;

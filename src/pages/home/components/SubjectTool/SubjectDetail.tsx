@@ -132,7 +132,7 @@ const DetailContent = ({
   };
 
   const thumbnail = useMemo(() => {
-    return "/default.jpg";
+    return "./default.jpg";
   }, [data]);
 
   const setTemporalSpatial = () => {
@@ -186,7 +186,7 @@ const DetailContent = ({
   ];
 
   return (
-    <div className={style.detail_content}>
+    <div className={cn(style.detail_content, "z-50")}>
       <div className="relative">
         <div className="flex items-center">
           <Image

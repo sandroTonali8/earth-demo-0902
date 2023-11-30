@@ -55,7 +55,9 @@ const AtomLi = ({
     first: false,
     double: false,
   });
-  const [DataDetail, setDataDetail] = useState(null);
+  const [DataDetail, setDataDetail] = useState<
+    API.DataSetDetailType | API.DataAtomDetailType | null
+  >(null);
 
   const showDoubleEarth = useMemo(() => {
     return !(queryParams.double === "false");
@@ -197,10 +199,10 @@ const AtomLi = ({
 
   const showDetail = async () => {
     if (type === "dataSet") {
-      const setDetail = await getDataSetDetail(data.id).catch((cat) => {});
+      const setDetail = await getDataSetDetail(data.id);
       setDataDetail(setDetail.data.data);
     } else {
-      const atomDetail = await getAtomDetail(data.id).catch((cat) => {});
+      const atomDetail = await getAtomDetail(data.id);
       setDataDetail(atomDetail.data.data);
     }
   };
@@ -267,8 +269,8 @@ const AtomLi = ({
                   ? t("removeFromLeft")
                   : t("add2left")
                 : isAdded
-                ? t("remove")
-                : t("add")
+                  ? t("remove")
+                  : t("add")
             }
           >
             <div
