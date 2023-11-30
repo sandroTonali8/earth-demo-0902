@@ -10,9 +10,9 @@
   p {
     margin: 0;
   }
-  :globel {
+  :global {
     .semi-image img {
-      width: auto;
+      width: 100%;
       height: auto;
     }
   }
@@ -27,6 +27,13 @@
       color: #848484;
       font-size: 14px;
       text-align: right;
+    }
+    :global {
+      .semi-tag-red-light{
+        color: var(--semi-color-primary) !important;
+        background-color: #fff !important;
+        line-height: 15px !important;
+      }
     }
     p {
       font-size: 14px;
