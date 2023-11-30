@@ -159,7 +159,7 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
             onChange={(e) => {
               setParams({ reconstructType: e.target.value });
             }}
-            defaultValue={params.reconstructType ?? "Polyline"}
+            defaultValue={params.reconstructType ?? "Polygon"}
             direction="horizontal"
             className="flex-nowrap"
           >

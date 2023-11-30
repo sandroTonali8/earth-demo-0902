@@ -89,11 +89,7 @@ export class GplatesPrimitive {
     if (this.object) {
       const newData = await Promise.all(
         this.paleoData.map(async (item) => {
-          const modelMatrix = await getRotateMatirxAtAge(
-            item.plateId,
-            this.rotData,
-            val,
-          );
+          const modelMatrix = await this.getRotateMatrix(item.plateId, val);
           return {
             modelMatrix,
             color: item.color,
@@ -106,6 +102,10 @@ export class GplatesPrimitive {
       this.object.updateData(newData);
       this.viewer.scene.requestRender();
     }
+  }
+
+  async getRotateMatrix(plateId: string, age: number) {
+    return getRotateMatirxAtAge(plateId, this.rotData, age);
   }
 
   async init() {

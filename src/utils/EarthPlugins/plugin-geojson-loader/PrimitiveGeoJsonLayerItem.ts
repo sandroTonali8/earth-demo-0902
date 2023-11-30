@@ -49,19 +49,19 @@ export class PrimitiveGeojsonLayerItem extends LayerItem<
     this._viewPort = viewport ?? this.earth.options.defaultViewPort;
     this._type = type;
     const primitiveObj = new GeoJsonPrimitiveLayer();
-    const primitive = await primitiveObj.load(geojson);
+    const primitiveLayer = await primitiveObj.load(geojson);
     const renderOptions =
       data.renderOptions ?? this.options.defaultRenderOptions[this.type];
     this.defaultRenderOptions = renderOptions;
     this._renderOptions = renderOptions;
 
     if (renderOptions)
-      await renderPrimitiveGeoJson(primitive, {
+      await renderPrimitiveGeoJson(primitiveLayer, {
         type,
         style: renderOptions,
       } as any);
-    this.earth.viewer.scene.primitives.add(primitive);
-    return primitive;
+    this.earth.viewer.scene.primitives.add(primitiveLayer.primitiveCollection);
+    return primitiveLayer;
   }
 
   async render(

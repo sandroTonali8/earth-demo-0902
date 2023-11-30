@@ -1,13 +1,4 @@
-import {
-  ColorGeometryInstanceAttribute,
-  EllipsoidSurfaceAppearance,
-  GeometryInstance,
-  Material,
-  Matrix4,
-  PolygonGeometry,
-  PolygonHierarchy,
-  PrimitiveCollection,
-} from "cesium";
+import { Matrix4, PrimitiveCollection } from "cesium";
 
 import type {
   Cartesian3,
