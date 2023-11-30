@@ -49,6 +49,19 @@ export async function rotatePoints(
   return rotatePositionsWithQuaternion(points, quat);
 }
 
+export async function getRotateMatirxAtAge(
+  plateId: string,
+  rotData: Record<string, RotSplineItem>,
+  age: number,
+) {
+  const quat = getQuaternionAtAge(plateId, rotData, age);
+  if (!quat) {
+    return undefined;
+  }
+  const rotationMatrix = Matrix3.fromQuaternion(quat);
+  return rotationMatrix;
+}
+
 export function getPositionsAtAge(
   positions: Cartesian3[],
   intervals: RotItem[],
