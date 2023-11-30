@@ -192,7 +192,9 @@ const DetailContent = ({
           />
         </div>
         <div className="flex flex-col max-h-92 px-5 overflow-auto">
-          <p className="pt-5 pb-5 font-bold font-6 break-words">{data.title}</p>
+          <p className="pt-5 pb-5 font-bold font-6 break-words text-[#626367]">
+            {data.title}
+          </p>
           <div className="items">
             <div className="item">
               {MessageItems.map((item) =>
@@ -202,7 +204,7 @@ const DetailContent = ({
           </div>
         </div>
       </div>
-      <div className="h-full p-1 pl-0 overflow-hidden">
+      <div className="h-full pb-2 pl-0 pt-3 overflow-hidden bg-[#F8F9FB]">
         <div className="flex flex-col h-full pt-t pr-1.5 pl-3.5 overflow-hidden">
           <div className="font-bold mt-0 mb-5 mx-auto text-center rounded">
             <RadioGroup
@@ -220,7 +222,7 @@ const DetailContent = ({
           {tab === "detail" ? (
             <div className="flex flex-col overflow-auto min-h-[32rem]">
               <div className="relative flex pl-1 flex-col before:content-[''] before:absolute before:block before:w-1 before:h-4 before:bg-[rgba(252,76,2,0.8)]">
-                <div className="flex align-center h-4 mb-3 pl-2.5 font-bold font-4">
+                <div className="flex align-center h-4 mb-3 pl-2.5 font-bold font-4 text-[#6A6B6E]">
                   {t("desc")}
                 </div>
                 <div className="ml-4">
@@ -238,16 +240,16 @@ const DetailContent = ({
                     className="relative flex pl-1 flex-col before:content-[''] before:absolute before:block before:w-1 before:h-4 before:bg-[rgba(252,76,2,0.8)]"
                     key={field}
                   >
-                    <span className="flex align-center h-4 mb-1 pl-2.5 font-bold font-4">
+                    <span className="flex align-center h-4 mb-3 pl-2.5 font-bold font-4 text-[#6A6B6E]">
                       {t(field)}
                     </span>
-                    <div className="relative h-full mr-2 mb-2 ml-1 p-5">
+                    <div className="relative h-full mr-2 mb-2 ml-1 p-5 bg-[#EFF0F4] rounded-lg">
                       {Object.entries(value ?? {}).map(([key, val]: any) =>
                         val !== undefined && val !== null && val !== "" ? (
                           typeof val !== "object" ? (
                             <p key={key} className="m-3 text-base">
                               {" "}
-                              <label className="ml-1.5 whitespace-wrap">
+                              <label className="ml-1.5 whitespace-wrap text-[#848484] mr-1">
                                 {key}:
                               </label>{" "}
                               {val}
