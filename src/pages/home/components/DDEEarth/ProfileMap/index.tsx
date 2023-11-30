@@ -76,7 +76,6 @@ const ProfileMap = () => {
 
   const mapData = useMemo(() => {
     if (!data) return undefined;
-    console.log(123456, data);
     const newData = data.list.map((item) => {
       return {
         value: item.altitude,
@@ -286,7 +285,7 @@ const ProfileMap = () => {
 
   return (
     <div
-      className={cn("w-[1080px] rounded-md flex flex-col", style.profileMap)}
+      className={cn("w-[67.5rem] rounded-md flex flex-col", style.profileMap)}
     >
       <Button
         theme="solid"
@@ -297,13 +296,13 @@ const ProfileMap = () => {
       >
         {t("DownloadGraph")}
       </Button>
-      <label className="text-4 text-white font-medium mb-2.5 mt-[-15px] pt-2 w-[200px]">
+      <label className="text-4 text-white font-medium mb-2.5 mt-[-1rem] pt-2 w-[12.5rem]">
         {t("Geoinfomation") + t2("ProfileMap")}
       </label>
       <div className="w-full flex flex-row">
         <Spin spinning={isValidating} tip={t("analysis")}>
           <div
-            className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5 relative pt-[52px]"
+            className="w-[46.25rem] h-full mr-2.5 bg-[#3F4B4E] p-2.5 relative pt-[3.25rem]"
             id="ProfileMapBox"
           >
             {data && (
@@ -313,7 +312,7 @@ const ProfileMap = () => {
                     (item) => ({ type: item[0], color: item[1] }),
                   )}
                 />
-                <div className="w-full rounded pl-[30px]">
+                <div className="w-full rounded pl-8.5">
                   <ReactECharts
                     option={ChartOptions}
                     // ref={disCountRef}
@@ -332,11 +331,11 @@ const ProfileMap = () => {
           </div>
         </Spin>
 
-        <div className="w-[330px] h-full flex flex-col">
-          <div className="w-full h-[300px] mb-2.5 rounded">
+        <div className="w-[20.625rem] h-full flex flex-col">
+          <div className="w-full h-[18.75rem] mb-2.5 rounded">
             <LineEarth positions={positions} />
           </div>
-          <div className="w-full h-[310px] rounded">
+          <div className="w-full h-[19.375rem] rounded">
             <Cards />
           </div>
         </div>

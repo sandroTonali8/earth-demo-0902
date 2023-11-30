@@ -180,7 +180,7 @@ export const subjectList = [
 
 export const mockCaseList = [
   {
-    name: "Paleogeographic coastline correction",
+    name: "Paleo Coastlines Correction",
     number: 2,
     icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
     id: 999,
