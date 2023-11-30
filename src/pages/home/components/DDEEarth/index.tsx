@@ -13,6 +13,7 @@ import { addEarth, doubleEarth, earth, removeEarth } from "@/globals/earth";
 import { geotimeAtom } from "@/globals/geotime";
 import { splitLayersAtom } from "@/globals/splitLayers";
 import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
+import { useDataSet } from "@/hooks/use-dataset";
 import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
@@ -42,6 +43,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const [doubleViewer] = useAtom(doubleViewerAtom);
   const [geotime] = useAtom(geotimeAtom);
   const { addLayer, allLayers, resetLayerState } = useLayer();
+  const { addDataSet } = useDataSet();
   const { allLayers: allDoubleLayers } = useDoubleLayer();
   const [queryParams] = useUrlState();
   const [splitLayers] = useAtom(splitLayersAtom);
@@ -61,14 +63,23 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
       obj: earth,
     });
 
+    earth.addLayer({
+      method: "primitiveGeojson",
+      url: "/geojson/output.geojson",
+    });
+
     earth.layerManager.changeBaseLayer(earthConfig.baseMap as any);
 
     setViewer(earth.viewer);
 
     const urlShowData = getUrlShowData();
     if (urlShowData) {
-      preHandleUrlAtom(urlShowData).then((res: Layer.Layer) => {
-        addLayer(res);
+      preHandleUrlAtom(urlShowData).then((res: Layer.Layer | API.DataSet) => {
+        if (urlShowData.type === "dataSet") {
+          addDataSet(res as API.DataSet);
+        } else {
+          addLayer(res as Layer.Layer);
+        }
       });
     }
 

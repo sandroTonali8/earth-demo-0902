@@ -131,6 +131,10 @@ const DetailContent = ({
     );
   };
 
+  const thumbnail = useMemo(() => {
+    return "/default.jpg";
+  }, [data]);
+
   const setTemporalSpatial = () => {
     const _temporal = data.payload.temporal.replace(`/\\/g`, "");
     const temporalObj = JSON.parse(_temporal);
@@ -187,10 +191,8 @@ const DetailContent = ({
         <div className="flex items-center">
           <Image
             className="w-full shadow-sm rounded-tl-2.5"
-            src={data.authorAvatar}
-            fallback={
-              "https://resource.deep-time.org/resource/mapViewPic/Thumbnail.png"
-            }
+            src={thumbnail || data.cover}
+            fallback={thumbnail}
           />
         </div>
         <div className="flex flex-col max-h-92 px-5 overflow-auto">
