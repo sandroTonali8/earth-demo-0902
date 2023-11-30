@@ -1,5 +1,5 @@
 import { GeoJsonDataSource, Resource } from "cesium";
-import { renderGeoJson } from "cesium-extends";
+import { renderGeoJson, updateDataSourcePosition } from "cesium-extends";
 
 import { LayerItem } from "@/utils/dde-earth";
 
@@ -60,6 +60,7 @@ export class GeoJsonLayerItem extends LayerItem<
 
     this._type = type;
     const dataSource: DataSource = await GeoJsonDataSource.load(geojson);
+    updateDataSourcePosition(dataSource);
     const renderOptions =
       data.renderOptions ?? this.options.defaultRenderOptions[this.type];
     this.defaultRenderOptions = renderOptions;
@@ -82,7 +83,7 @@ export class GeoJsonLayerItem extends LayerItem<
         ...this._renderOptions,
         ...options,
       } as GeoJsonLayerItem.RenderOptions;
-      console.log(this._renderOptions);
+
       renderGeoJson(instance, {
         type: this.type,
         style: this._renderOptions,

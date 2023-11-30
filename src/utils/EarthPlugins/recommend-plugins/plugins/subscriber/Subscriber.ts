@@ -96,7 +96,7 @@ export class Subscriber extends WithEventPlugin<
 
       if (callbacks) {
         if (movement.position) {
-          movement.lonLat = this._cartesiantoLonlat(movement.position);
+          movement.lonLat = this.cartesiantoLonlat(movement.position);
         }
         callbacks.forEach((callback) =>
           callback.apply(this, [movement, this._lastResult]),
@@ -142,7 +142,7 @@ export class Subscriber extends WithEventPlugin<
     return ScreenSpaceEventType[subscriberEventType];
   }
 
-  private _cartesiantoLonlat(
+  cartesiantoLonlat(
     cartesian: Cartesian2 | Cartesian3 | undefined,
     height?: number,
   ) {

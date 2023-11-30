@@ -259,8 +259,8 @@ const AtomLi = ({
                   ? t("removeFromLeft")
                   : t("add2left")
                 : isAdded
-                ? t("remove")
-                : t("add")
+                  ? t("remove")
+                  : t("add")
             }
           >
             <div

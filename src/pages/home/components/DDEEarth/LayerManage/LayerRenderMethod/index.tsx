@@ -57,7 +57,7 @@ const LayerRenderMethod = ({ layerItem, renderLayer }: RenderMethodProps) => {
               }}
             />
           )}
-          {method === "geojson" && (
+          {["geojson", "primitiveGeojson"].indexOf(method) > -1 && (
             <GeoJsonRenderFormItem
               geoType={(layerItem.layerObj as GeoJsonLayerItem)?.type}
               initValue={renderOptions}
