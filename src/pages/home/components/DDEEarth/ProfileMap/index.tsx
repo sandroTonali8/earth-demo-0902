@@ -249,7 +249,7 @@ const ProfileMap = () => {
           symbolSize: 0,
           data: mapData,
           lineStyle: {
-            width: 2.5,
+            width: 5,
           },
           areaStyle: {
             color: "#414B4E",
