@@ -8,7 +8,6 @@ import {
 } from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
 import { debounce } from "lodash";
-import { nanoid } from "nanoid";
 import { useEffect, useState } from "react";
 
 import Icons from "@/components/Icons";
@@ -45,7 +44,6 @@ const ActiveSubject = ({
   showPanel: "discipline" | "cases";
 }) => {
   const t = useT("map.SubjectTool");
-
   const {
     data: atomData,
     loading: atomLoading,
@@ -196,7 +194,7 @@ const ActiveSubject = ({
                       showDetail={toShowDetail}
                       type="dataSet"
                       data={item}
-                      key={nanoid()}
+                      key={`${item.title}-${index}`}
                     />
                   ))
                 )}
@@ -214,7 +212,7 @@ const ActiveSubject = ({
                       type="dataAtom"
                       data={item}
                       showDetail={toShowDetail}
-                      key={`${item.layerName}-${index}`}
+                      key={`${item.title}-${index}`}
                     />
                   ))
                 )}
