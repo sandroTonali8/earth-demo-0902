@@ -1,0 +1,46 @@
+.legend-preview {
+  .legends {
+    .legend-item-control {
+      display: flex;
+      align-items: center;
+      min-height: 20px;
+      margin: 4px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all ease 0.3s;
+      &:hover {
+        background-color: rgba(170, 182, 206, 0.1);
+        transition: background 0.3s ease;
+      }
+      &.selected {
+        background-color: rgba(170, 182, 206, 0.36);
+      }
+      .drag-handle {
+        flex-shrink: 0;
+        margin-right: 10px;
+        padding: 0 4px;
+        color: #444;
+        cursor: grab;
+      }
+      .drag-handle:hover {
+        color: #222;
+        background: rgba(170, 182, 206, 0.1);
+        border-radius: 3px;
+      }
+
+      .legend-preview-item {
+        flex-grow: 1;
+      }
+
+      .delete-btn {
+        flex-shrink: 0;
+        justify-self: flex-end;
+      }
+    }
+  }
+
+  .add-btn {
+    margin-top: 20px;
+    text-align: center;
+  }
+}
