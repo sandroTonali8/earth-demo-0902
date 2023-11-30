@@ -226,20 +226,15 @@ const AtomLi = ({
               {type === "dataAtom" ? data.title : data.title}
             </div>
             <div className="flex flex-wrap">
-              {data.tags?.split(",").length &&
-                data.tags?.split(",").every((item) => !!item) &&
-                data.tags
-                  ?.split(",")
-                  .splice(0, 4)
-                  .map((item: string) => (
-                    <div
-                      title={item}
-                      key={item}
-                      className="text-xs truncate mr-1 mb-1 p-1 text-white/[0.5] rounded-md border border-white border-opacity-10"
-                    >
-                      {item}
-                    </div>
-                  ))}
+              {data.tagNameList.map((item: string) => (
+                <div
+                  title={item}
+                  key={item}
+                  className="text-xs truncate mr-1 mb-1 p-1 text-white/[0.5] rounded-md border border-white border-opacity-10"
+                >
+                  {item}
+                </div>
+              ))}
             </div>
             {showPanel === "cases" && (
               <div className="w-7">
@@ -267,8 +262,8 @@ const AtomLi = ({
                   ? t("removeFromLeft")
                   : t("add2left")
                 : isAdded
-                ? t("remove")
-                : t("add")
+                  ? t("remove")
+                  : t("add")
             }
           >
             <div
