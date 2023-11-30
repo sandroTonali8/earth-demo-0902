@@ -1,13 +1,13 @@
 export function getUrlShowData() {
   const type = new URLSearchParams(location.search).get("type") ?? "geojson";
   const dataUrl = new URLSearchParams(location.search).get("dataUrl");
-  const atomId = new URLSearchParams(location.search).get("atomId");
+  const id = new URLSearchParams(location.search).get("id");
 
-  return dataUrl || atomId
+  return (dataUrl && type) || (id && type)
     ? {
         type,
         dataUrl: dataUrl ?? undefined,
-        atomId: atomId ?? undefined,
+        id: id ?? undefined,
       }
     : null;
 }
