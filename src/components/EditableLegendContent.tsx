@@ -1,6 +1,7 @@
 import { useLayer } from "@/hooks/use-layer";
 
-import CustomLegend from "../CustomLegend";
+import CustomLegend from "./CustomLegend";
+import { mockLegends } from "./chore";
 
 import type { Layer } from "@/typings/layer";
 
@@ -10,20 +11,13 @@ type EditableLegendContentProps = {
 const EditableLegendContent = (props: EditableLegendContentProps) => {
   const { layerItem } = props;
   const { updateLayer, renderLayer } = useLayer();
+
   return (
     <div className="editable-legend-content">
       <CustomLegend
         layerItem={layerItem}
-        legend={layerItem.layer.customLegend}
-        onChange={(val) => {
-          updateLayer({
-            ...layerItem,
-            layer: {
-              ...layerItem.layer,
-              customLegend: val,
-            },
-          });
-        }}
+        // legend={{ legends: mockLegends }}
+        legend={layerItem?.LayerLegend}
       />
     </div>
   );

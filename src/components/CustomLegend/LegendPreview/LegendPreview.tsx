@@ -6,7 +6,15 @@ import { FormItem } from "@/components/FormComponents";
 import { PointLegendOptions } from "../LegendEdit/EditConfig";
 import LegendItemPreview from "./LegendItemPreview";
 
-import "./LegendPreview.less";
+import "./LegendPreview.module.scss";
+
+import { Button, Input, Tooltip } from "@douyinfe/semi-ui";
+
+import SortableList from "@/components/SortableList";
+import useT from "@/hooks/use-t";
+import useMergedState from "@/hooks/useMergedState";
+
+import type { Layer } from "@/typings/layer";
 
 interface LegendPreviewProps {
   value?: Layer.LayerLegend;
@@ -165,7 +173,7 @@ const LegendPreview: React.FC<LegendPreviewProps> = (props) => {
                     <div className="delete-btn">
                       <Tooltip
                         mouseLeaveDelay={0}
-                        title={t("map.pbf.custom.deleteOne")}
+                        title={"map.pbf.custom.deleteOne"}
                       >
                         <Button
                           icon={<DeleteOutlined />}
@@ -185,7 +193,7 @@ const LegendPreview: React.FC<LegendPreviewProps> = (props) => {
 
       <div className="add-btn">
         <Button size="small" onClick={() => addOneLegendItem()}>
-          {t("map.pbf.custom.addOne")}
+          {"map.pbf.custom.addOne"}
           <PlusOutlined />
         </Button>
       </div>

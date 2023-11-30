@@ -274,7 +274,7 @@ const GeneratedLegend = (props: {
 };
 
 export interface GeoJsonLegendProps {
-  layerItem: Layer.GeoJsonLayerItem;
+  layerItem: any;
   className?: string;
   style?: CSSProperties;
 }

@@ -1,0 +1,23 @@
+.cogCustomStyleContainer {
+  h2 {
+    margin: 10px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+}
+.colorContent {
+  max-height: 300px;
+  margin-bottom: 10px;
+  overflow: auto;
+}
+.previewStyle {
+  width: 100%;
+  height: 100%;
+}
+.previewDiscreteStyle {
+  display: flex;
+  box-shadow: 0 0 4px #0000001f;
+  .colorItem {
+    height: 100%;
+  }
+}

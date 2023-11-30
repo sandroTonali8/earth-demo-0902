@@ -6,7 +6,6 @@ import type {
   WMSLayerItem,
   WMTSLayerItem,
 } from "@/utils/EarthPlugins/recommend-plugins/index";
-import type { LayerItem } from "@/utils/dde-earth";
 import type { GeoJsonDataSource } from "cesium";
 import type {
   EntityStyle,
@@ -27,6 +26,7 @@ export namespace Layer {
     url: string;
     tags?: string;
     geologicAge?: number;
+    LayerLegend?: LayerLegend;
     subjects?: string[];
     /** 真实图层名，wms、wmts、cog、pbf等加载方式需要此字段，不填则取layerName，两者可能不一致 */
     sourceLayer?: string;
@@ -197,126 +197,12 @@ export namespace Layer {
     renderOptions?: MapVOptions;
   } & Omit<BasicLayer, "url">;
 
-  /**
-   * 以pbf方式加载的矢量图层元数据格式
-   */
-  export type PbfLayerItem = {
-    url: string | Record<string, any>;
-    method: "pbf";
-    originMethod?: "pbf" | "geojson";
-    layerType?: "vector";
-    geoJsonType?: "point" | "line" | "polygon";
-    renderOptions?: PbfOptions;
-    cacheRenderOptions?: { [K in PbfOptions["type"]]: PbfOptions.config };
-    /** 列字段信息 */
-    columns?: {
-      column_name: string;
-      data_type: "string" | "number" | "boolean";
-    }[];
-    /** 是否为每张瓦片添加鉴权 */
-    addTgt?: boolean;
-    /** pbf style */
-    pbfStyle?: any;
-    /** mapbox accessToken */
-    accessToken?: string;
-  } & Omit<BasicLayer, "url">;
-
-  /**
-   * 以cog方式加载的栅格图层元数据格式
-   */
-  export type COGLayerItem = {
-    method: "cog";
-    layerType?: "raster";
-    /** 数据的拥有者id */
-    owner?: string;
-    renderOptions?: COGOptions;
-    /** 用于存放cog影像的数值范围 */
-    metaData?: API.TiffMeta;
-    minMax?: number[];
-    addTgt?: boolean;
-  } & BasicLayer;
-
-  /**
-   * nc图层元数据格式
-   */
-  export type NCLayerItem = {
-    method: "nc";
-    layerType?: "nc";
-    /** fields默认为 { lon: 'lon', lat: 'lat', U: 'U', V: 'V'} */
-    fields?: {
-      lon?: string;
-      lat?: string;
-      U?: string;
-      V?: string;
-    };
-    /** valueRange默认为{ min: -100, max: 100},即UV纬度值的范围 */
-    valueRange?: {
-      min?: number;
-      max?: number;
-    };
-    /** 经纬度偏移值,默认为{ lon: 0, lat: 0, lev: 0 } */
-    offset?: {
-      lon?: number;
-      lat?: number;
-      lev?: number;
-    };
-    /** fields 和 valueRange、offset属性可能存放在这里 */
-    otherProperties?: string;
-    renderOptions?: NCOptions;
-  } & BasicLayer;
-
-  /**
-   * 地质体模型元数据格式
-   */
-  export type GeoBodyLayerItem = {
-    method: "geobody";
-    layerType?: "cmpt";
-    mid: number;
-    spaceID: number;
-    renderOptions?: GeoBodyOptions;
-  } & BasicLayer;
-
-  /**
-   * 3dtiles图层元数据格式
-   */
-  export type TDTileLayerItem = {
-    method: "tdtiles";
-    layerType?: "b3dm" | "i3dm" | "pnts" | "cmpt";
-    renderOptions?: TilesetRenderOptions;
-  } & BasicLayer;
-
-  /**
-   * kml图层元数据格式
-   */
-  export type KMLLayerItem = {
-    method: "kml";
-    layerType?: "kml";
-    renderOptions?: KMLOptions;
-  } & BasicLayer;
-
-  /**
-   * czml图层元数据格式
-   */
-  export type CZMLLayerItem = {
-    method: "czml";
-    layerType?: "czml";
-    renderOptions?: KMLOptions;
-    url: string | any[];
-  } & Omit<BasicLayer, "url">;
-
   export type LayerItem =
     | RasterLayerItem
     | HeatLayerItem
     | MapVLayerItem
     | TMSVectorLayerItem
-    | GeoJsonLayerItem
-    | PbfLayerItem
-    | COGLayerItem
-    | NCLayerItem
-    | TDTileLayerItem
-    | KMLLayerItem
-    | CZMLLayerItem
-    | GeoBodyLayerItem;
+    | GeoJsonLayerItem;
 
   export type LayerMethod = LayerItem["method"];
 
@@ -353,6 +239,7 @@ export namespace Layer {
     layer: Layer.Layer;
     layerObj: LayerObj;
     show?: boolean;
+    LayerLegend?: LayerLegend;
     /** 是否开启点击查询，默认为否 */
     enableQuery?: boolean;
     split?: boolean;

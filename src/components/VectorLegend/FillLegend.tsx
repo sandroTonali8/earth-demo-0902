@@ -13,6 +13,7 @@ type FillLegendProps = {
     "fill-outline-color"?: MapColor;
     "fill-outline-width"?: number;
     "fill-pattern"?: string;
+    "icon-color"?: string;
   };
   sprite?: string;
 };
@@ -23,10 +24,13 @@ const FillLegend = (props: FillLegendProps) => {
   const png = sprite.replace("sprite?", "sprite.png?");
   const image = paint?.["fill-pattern"] ?? "";
 
-  const { run, data: json = {} } = useRequest(() => getSpriteJson(url), {
-    refreshDeps: [url],
-    cacheKey: url,
-  });
+  const { run, data: json = {} }: { run: Function; data?: any } = useRequest(
+    () => getSpriteJson(url),
+    {
+      refreshDeps: [url],
+      cacheKey: url,
+    },
+  );
 
   useEffect(() => {
     if (sprite) {

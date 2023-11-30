@@ -24,10 +24,14 @@ const ImageLegend = (props: ImageLegendProps) => {
       }}
     >
       <img
-        /* style={color ? {
-          filter: `drop-shadow(40px 0 ${MapColorChange(color)})`,
-          transform: 'translate(-40px, 0)'
-        } : undefined} */
+        style={
+          color
+            ? {
+                filter: `drop-shadow(40px 0 ${MapColorChange(color)})`,
+                transform: "translate(-40px, 0)",
+              }
+            : undefined
+        }
         src={image instanceof HTMLCanvasElement ? image.toDataURL() : image}
       />
     </div>

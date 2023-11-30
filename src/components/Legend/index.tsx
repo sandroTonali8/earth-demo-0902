@@ -6,7 +6,6 @@ import useT from "@/hooks/use-t";
 
 import style from "./index.module.scss";
 
-import { DragablePanel } from "../DragablePanel";
 import EditableLegendContent from "../EditableLegendContent";
 import { GeoJsonLegend } from "../VectorLegend";
 import { MapColorChange } from "../VectorLegend/ColorChange";
@@ -120,7 +119,7 @@ export const LegendContent = (props: {
         <h2
           className={style.title}
           title={layerName}
-          style={{ color: close ? "#bbb" : "#000" }}
+          style={{ color: close ? "#bbb" : "#FFF" }}
           onClick={() => setClose((val) => !val)}
         >
           {layerName}
@@ -133,14 +132,11 @@ export const LegendContent = (props: {
 };
 
 const Legend = (props: { layers?: Layer.layerManageItem[] }) => {
-  const t = useT();
-
-  const { allLayers, moveLayer, removeLayer, updateLayer, renderLayer } =
-    useLayer();
+  const { allLayers } = useLayer();
   const layers = props.layers ?? allLayers;
 
   return (
-    <div className="w-50 w-min-30 overflow-auto cursor-pointer">
+    <div className="w-[200px] min-w-[150px] min-h-[200px] max-h-[400px] overflow-auto cursor-pointer">
       {layers.map((layer) => (
         <LegendContent key={layer.id} layer={layer} />
       ))}
