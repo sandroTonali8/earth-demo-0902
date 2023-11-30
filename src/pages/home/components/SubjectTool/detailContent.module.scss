@@ -2,11 +2,7 @@
   display: grid;
   grid-template-columns: 5fr 7fr;
   overflow: hidden;
-  color: #ffffff;
   border-radius: 10px 0 0 0;
-  font-family: Source Han Sans SC, Arial, PingFang SC, PingFangSC-Semibold, Helvetica Neue,
-    Helvetica, Nimbus Sans L, Liberation Sans, Hiragino Sans GB, Source Han Sans CN, Microsoft YaHei,
-    SimHei, sans-serif;
   p {
     margin: 0;
   }
@@ -14,6 +10,9 @@
     .semi-image img {
       width: 100%;
       height: auto;
+    }
+    .semi-radio-addon-buttonRadio-large {
+      background: rgb(237 237 237) !important;
     }
   }
   .meta_item {
@@ -31,7 +30,6 @@
     :global {
       .semi-tag-red-light{
         color: var(--semi-color-primary) !important;
-        background-color: #fff !important;
         line-height: 15px !important;
       }
     }

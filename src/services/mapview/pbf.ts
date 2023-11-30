@@ -16,7 +16,7 @@ export const getSpriteJson = (
   url: string,
   params: Record<string, string> = {},
 ) => {
-  return request({
+  return request<SpriteJson>({
     method: "GET",
     url,
     params,

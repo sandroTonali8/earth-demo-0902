@@ -331,6 +331,7 @@
     "createTime": "创建时间",
     "desc": "数据介绍",
     "spatial": "空间信息",
-    "temporal": "年代信息"
+    "temporal": "年代信息",
+    "authorName": "作者"
   }
 }
