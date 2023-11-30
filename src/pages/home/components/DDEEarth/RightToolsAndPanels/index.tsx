@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import CloseBtn from "@/components/CloseBtn";
 import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
+import Legend from "@/components/Legend";
 import Tooltip from "@/components/Tooltip";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
@@ -77,6 +78,12 @@ export default function RightToolsAndPanels() {
       icon: <Icons.LineChart className="text-lg" />,
       component: <TimeSeries />,
       relates: ["dataset"],
+    },
+    {
+      name: "legend",
+      key: "legend",
+      icon: <Icons.LegendIcon className="text-lg" />,
+      component: <Legend />,
     },
     // {
     //   name: t("app"),

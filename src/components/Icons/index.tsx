@@ -17,6 +17,7 @@ import Language from "./Language.svg?react";
 import Layer from "./Layer.svg?react";
 import LayerCompare from "./LayerCompare.svg?react";
 import LayerManager2 from "./LayerManager2.svg?react";
+import LegendIcon from "./LegendIcon.svg?react";
 import Line from "./Line.svg?react";
 import LineChart from "./LineChart.svg?react";
 import LinkMyDDE from "./LinkMyDDE.svg?react";
@@ -68,6 +69,7 @@ import ListModeIcon from "./listMode.svg?react";
 import Logo from "./logo.svg?react";
 
 export default {
+  LegendIcon,
   LinkMyDDE,
   SubjectPlanetaryGeology,
   SubjectPhotogrammetry,
