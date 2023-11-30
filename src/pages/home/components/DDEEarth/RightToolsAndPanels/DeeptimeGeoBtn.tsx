@@ -1,9 +1,7 @@
 import useUrlState from "@ahooksjs/use-url-state";
-import { useAtom } from "jotai";
 
 import Icons from "@/components/Icons";
 import Tooltip from "@/components/Tooltip";
-import { geotimeAtom } from "@/globals/geotime";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
@@ -11,7 +9,6 @@ export default function DeeptimeGeoBtn() {
   const t = useT("map.menu");
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const active = queryParams.deepTimeGeo === "true";
-  const [geoTime] = useAtom(geotimeAtom);
 
   return (
     <Tooltip content={t("deepTimeGeo")}>

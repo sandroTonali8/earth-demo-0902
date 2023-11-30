@@ -63,6 +63,11 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
       obj: earth,
     });
 
+    earth.addLayer({
+      method: "primitiveGeojson",
+      url: "/geojson/output.geojson",
+    });
+
     earth.layerManager.changeBaseLayer(earthConfig.baseMap as any);
 
     setViewer(earth.viewer);
