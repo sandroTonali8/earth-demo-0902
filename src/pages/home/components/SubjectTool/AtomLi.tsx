@@ -218,7 +218,7 @@ const AtomLi = ({
               {type === "dataAtom" ? data.title : data.title}
             </div>
             <div className="flex flex-wrap">
-              {data.tagNameList.map((item: string) => (
+              {data?.tagNameList?.map((item: string) => (
                 <div
                   title={item}
                   key={item}

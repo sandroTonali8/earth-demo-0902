@@ -39,7 +39,6 @@ const SubjectTool = () => {
   const [list, setList] = useState<SubjectLiType[]>(
     subjectList as SubjectLiType[],
   );
-  const [caseList, setCaseList] = useState(mockCaseList);
   // const [list, setList] = useState<any[]>([]);
 
   const [initList, setInitList] = useState<any[]>([]);
@@ -90,22 +89,6 @@ const SubjectTool = () => {
     setShowPanel(cardTab);
   };
 
-  const searchSubject = debounce((e: any) => {
-    if (cardTab === "discipline") {
-      setList(
-        e.target.value
-          ? initList.filter((item) => item.name.includes(e.target.value))
-          : initList,
-      );
-    } else {
-      setCaseList(
-        e.target.value
-          ? mockCaseList.filter((item) => item.name.includes(e.target.value))
-          : mockCaseList,
-      );
-    }
-  }, 300);
-
   return (
     <div
       className={cn(
@@ -136,12 +119,6 @@ const SubjectTool = () => {
         >
           <TabPane tab="Discipline" itemKey="discipline">
             <div className="h-full overflow-y-auto flex flex-col">
-              <Input
-                type="search"
-                placeholder={t("searchSubject")}
-                className="my-2 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
-                onChange={searchSubject}
-              />
               <div
                 className={cn(
                   "h-full flex flex-col	overflow-y-auto pr-2 overflow-x-hidden",
@@ -201,14 +178,8 @@ const SubjectTool = () => {
             </div>
           </TabPane>
           <TabPane tab="Cases" itemKey="cases">
-            <Input
-              type="search"
-              onChange={searchSubject}
-              placeholder={"Search Cases"}
-              className="my-2 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
-            />
             <div className={cn("w-full flex-1 overflow-y-auto")}>
-              {caseList.map((item) => {
+              {mockCaseList.map((item) => {
                 return (
                   <SubjectLi
                     data={item}

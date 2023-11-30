@@ -8,6 +8,7 @@ import {
 } from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
 import { debounce } from "lodash";
+import { nanoid } from "nanoid";
 import { useEffect, useState } from "react";
 
 import Icons from "@/components/Icons";
@@ -192,10 +193,10 @@ const ActiveSubject = ({
                 ) : (
                   dataSetData?.data.rows?.map((item: any, index: number) => (
                     <AtomLi
-                      type="dataSet"
                       showDetail={toShowDetail}
+                      type="dataSet"
                       data={item}
-                      key={`${item.title}-${index}`}
+                      key={nanoid()}
                     />
                   ))
                 )}

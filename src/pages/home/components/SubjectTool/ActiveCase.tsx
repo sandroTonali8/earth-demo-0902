@@ -50,6 +50,7 @@ const ActiveCase = ({
     top: 0,
     base: 0,
   });
+
   const [currentTab, setCurrentTab] = useState("dataAtom");
   useEffect(() => {
     if (currentSubject && showPanel === "cases" && currentTab === "dataAtom") {
@@ -158,7 +159,7 @@ const ActiveCase = ({
                 {caseLoading ? (
                   <TemplateSkeleton />
                 ) : (
-                  caseData?.data?.rows?.map((item: any, index: number) => (
+                  caseData?.data?.rows.map((item: any, index: number) => (
                     <AtomLi
                       type="dataAtom"
                       showPanel={showPanel}
