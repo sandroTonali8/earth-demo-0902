@@ -17,7 +17,13 @@ import style from "./index.module.scss";
 
 import TimeSlider from "./TimeSlider";
 
-const RoatateTimeLine = () => {
+type RoatateTimeLineProps = {
+  maxAge?: number;
+};
+
+const RoatateTimeLine = (props: RoatateTimeLineProps) => {
+  const { maxAge = 410 } = props;
+
   const [params, setParams] = useUrlState();
   const [geoTime] = useAtom(geotimeAtom);
   const [play, setPlay] = useState(false);
@@ -31,6 +37,13 @@ const RoatateTimeLine = () => {
       setToValue(geoTime.end);
     }
   }, [geoTime]);
+
+  //如果播放完毕，则让播放器暂停。
+  useEffect(() => {
+    if ((!rewind && toValue === maxAge) || (rewind && toValue === 0)) {
+      setPlay(false);
+    }
+  }, [toValue]);
 
   const speedOpts = [
     {
@@ -84,7 +97,7 @@ const RoatateTimeLine = () => {
             innerButtons={true}
             size="small"
             min={0}
-            max={541}
+            max={maxAge}
             style={{
               width: 52,
               height: 20,
@@ -96,8 +109,8 @@ const RoatateTimeLine = () => {
               if (maInput.current) {
                 if (Number(maInput.current.value) < 0)
                   maInput.current.value = "0";
-                else if (Number(maInput.current.value) > 541)
-                  maInput.current.value = "541";
+                else if (Number(maInput.current.value) > maxAge)
+                  maInput.current.value = "maxAge";
                 //setToValue((old) => (old = Number(maInput.current.value)));
               }
             }}
@@ -158,18 +171,25 @@ const RoatateTimeLine = () => {
       </div>
       <div
         className="bg-[#F05A28] cursor-pointer text-white absolute left-[20px] h-[40px] w-[40px] rounded-[20px] flex justify-center items-center"
-        onClick={() => setPlay((old) => !old)}
+        onClick={() => {
+          //若处于播放完毕状态再点击播放，则自动翻转并播放；否则直接变更播放状态
+          if ((!rewind && toValue === maxAge) || (rewind && toValue === 0)) {
+            setRewind((old) => (old = !old));
+            setPlay((old) => !old);
+          } else setPlay((old) => !old);
+        }}
       >
         {play ? <IconPause /> : <IconPlay />}
       </div>
       <TimeSlider
-        value={toValue / 541}
+        value={toValue / maxAge}
         onChange={(val) => {
-          setToValue(val * 541);
+          setToValue(val * maxAge);
         }}
         play={play}
         rewind={rewind}
         speed={speed}
+        maxAge={maxAge}
       />
     </div>
   );

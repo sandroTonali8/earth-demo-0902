@@ -1,6 +1,10 @@
 import { Resource } from "cesium";
 
-import { getAtomDetail } from "@/services/search";
+import {
+  batchAtomDetail,
+  getAtomDetail,
+  getDataSetDetail,
+} from "@/services/search";
 
 import { DefaultGeoJsonRenderOptions } from "./EarthPlugins/plugin-geojson-loader";
 import { summaryGeoJSON } from "./EarthPlugins/plugin-geojson-loader/func";
@@ -139,16 +143,37 @@ export function preHandleDataSet(atoms: API.DataAtomDetailType[]) {
 export async function preHandleUrlAtom({
   type = "geojson",
   dataUrl,
-  atomId,
+  id,
 }: {
   type: string;
   dataUrl?: string;
-  atomId?: string;
+  id?: string;
 }) {
-  if (type === "dataAtom" && atomId) {
-    const atomDetail = await getAtomDetail(Number(atomId));
+  if (type === "dataAtom" && id) {
+    const atomDetail = await getAtomDetail(Number(id));
     const { data: detailData } = atomDetail.data;
     return preHandleAtom(detailData);
+  } else if (type === "dataSet" && id) {
+    const setDetail = await getDataSetDetail(Number(id));
+    if (setDetail) {
+      const { data: detailData } = setDetail.data;
+      if (!detailData.childrenTotal) {
+        return;
+      }
+      const ids = detailData.children.map((item) => item.id);
+      const idsData = await batchAtomDetail(ids);
+      const layers = preHandleDataSet(idsData.data.data);
+      const setData = {
+        id: "" + detailData.id,
+        name: detailData.title,
+        desc: detailData.desc,
+        tags: detailData.tags,
+        geologicAge: [],
+        layers,
+        method: layers[0].method,
+      };
+      return setData;
+    }
   } else {
     const baseInfo = {
       id: new Date().getTime().toString(),

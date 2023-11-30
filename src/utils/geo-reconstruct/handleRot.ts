@@ -1,9 +1,6 @@
-import {
-  Math as CMath,
-  Cartesian3,
-  Quaternion,
-  QuaternionSpline,
-} from "cesium";
+import { Math as CMath, Cartesian3, Quaternion } from "cesium";
+
+import type { QuaternionSpline } from "cesium";
 
 export type RotItem = {
   plateId: string;
@@ -56,56 +53,12 @@ export function convertFileContentToJson(content: string) {
   return res;
 }
 
-export async function readFileAndConvertToJson() {
-  const contents = await Promise.all(
-    [
-      "./geo/Global_EB_250-0Ma_GK07_Matthews++.rot",
-      "./geo/Global_EB_410-250Ma_GK07_Matthews++.rot",
-    ].map(async (rotUrl) => {
-      return (await fetch(rotUrl)).text();
-    }),
-  );
-  return convertFileContentToJson(contents.join("\n"));
-}
-
 export type RotSplineItem = {
   spline?: QuaternionSpline;
   items: RotItem[];
 };
 
-let rotData: Record<string, RotSplineItem>;
-export async function handleRot() {
-  if (rotData) return rotData;
-
-  const rot = await readFileAndConvertToJson();
-  const res: Record<string, RotSplineItem> = {};
-  Object.entries(rot).map(([key, value]) => {
-    const items = [...value];
-    if (items.length === 0) return;
-
-    const times = items.map((item) => item.age);
-    const points = items.map(createQuaternionFromRotation);
-
-    const spline =
-      times.length > 1
-        ? new QuaternionSpline({
-            times,
-            points,
-          })
-        : undefined;
-
-    res[key] = {
-      spline,
-      items,
-    };
-  });
-
-  rotData = res;
-
-  return res;
-}
-
-function createQuaternionFromRotation(item: RotItem): Quaternion {
+export function createQuaternionFromRotation(item: RotItem): Quaternion {
   return Quaternion.fromAxisAngle(
     Cartesian3.fromDegrees(item.rotation.longitude, item.rotation.latitude),
     CMath.toRadians(item.rotation.angle),
