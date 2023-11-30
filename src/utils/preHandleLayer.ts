@@ -21,14 +21,16 @@ export async function handleGeojson(layer: Layer.GeoJsonLayer) {
       headers,
     });
   }
-  if (!layer.type) {
-    const summary = summaryGeoJSON(geojson);
-    layer.type = summary?.type ?? "mix";
-  }
+  const summary = summaryGeoJSON(geojson);
+  layer.type = layer.type ?? summary?.type ?? "mix";
+  layer.columns = summary?.columns;
+  layer.summary = summary;
+
   if (!layer.renderOptions) {
     const renderOptions = DefaultGeoJsonRenderOptions[layer.type];
     layer.renderOptions = renderOptions;
   }
+  layer.method = "primitiveGeojson";
   return layer;
 }
 

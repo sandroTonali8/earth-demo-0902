@@ -79,6 +79,28 @@
     }
   }
 }
+
+.detailModel {
+  :global{
+    .semi-modal-footer {
+      display: none !important;
+    }
+    .semi-button.semi-button-with-icon-only.semi-button-size-small {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+    }
+    .semi-modal-content {
+      border: 0;
+      padding: 0;
+      border-radius: 1rem;
+    }
+    .semi-modal-body-wrapper {
+      margin: 0;
+    }
+  }
+}
+
 // 滚动条样式
 ::-webkit-scrollbar {
   width: 6px;
