@@ -113,14 +113,13 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
     for (const item of arr) {
       if (item) {
         const [key, value] = item.split("=");
-        const realKey = key.charAt(0).toLowerCase() + key.slice(1);
+        const realKey = key.toLowerCase();
         result[realKey] =
           (key === "TileMatrixLabels"
             ? JSON.parse(value)
             : value?.replace("%3A", ":")) ?? "";
       }
     }
-    result.layers = result.LAYERS;
     return result;
   };
 
