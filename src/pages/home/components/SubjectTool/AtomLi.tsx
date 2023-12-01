@@ -12,6 +12,7 @@ import useT from "@/hooks/use-t";
 import {
   batchAtomDetail,
   getAtomDetail,
+  getCaseDatasetDetail,
   getCaseDetail,
   getDataSetDetail,
 } from "@/services/search";
@@ -100,6 +101,66 @@ const AtomLi = ({
     }
   };
 
+  const getDataSetLayer = async (id: number, ball: "first" | "double") => {
+    if (showPanel === "discipline") {
+      const setDetail = await getDataSetDetail(id).catch((cat) => {
+        setIconLoading((old) => ({
+          ...old,
+          [ball]: false,
+        }));
+      });
+      if (setDetail) {
+        const { data: detailData } = setDetail.data;
+        if (!detailData.ext.childrenTotal) {
+          setIconLoading((old) => ({
+            ...old,
+            [ball]: false,
+          }));
+          return;
+        }
+        const { children } = detailData.ext;
+        const ids = children.map((item) => item.id);
+        const idsData = await batchAtomDetail(ids)
+          .then((res) => {
+            const layers = preHandleDataSet(res.data.data);
+            const setData = {
+              id: "" + detailData.id,
+              name: detailData.title,
+              desc: detailData.desc,
+              tags: detailData.tags,
+              geologicAge: [],
+              layers,
+              method: layers[0].method,
+            };
+            addDataSet(setData);
+          })
+          .finally(() => {
+            setIconLoading((old) => ({
+              ...old,
+              [ball]: false,
+            }));
+          });
+      }
+    } else {
+      const setDetail: any = await getCaseDatasetDetail(String(id));
+      const setData = {
+        id: "" + setDetail.id,
+        name: setDetail.title,
+        desc: setDetail.desc,
+        tags: setDetail?.tags,
+        geologicAge: [],
+        layers: setDetail.children,
+        method: setDetail.method,
+      };
+      addDataSet(setData).finally(() => {
+        setIconLoading((old) => ({
+          ...old,
+          [ball]: false,
+        }));
+      });
+    }
+  };
+
   const iconClick = async (ballIndex: "first" | "double") => {
     setIconLoading((old) => ({
       ...old,
@@ -147,43 +208,7 @@ const AtomLi = ({
     }
     if (type === "dataSet") {
       if (!isAdded) {
-        const setDetail = await getDataSetDetail(data.id).catch((cat) => {
-          setIconLoading((old) => ({
-            ...old,
-            [ballIndex]: false,
-          }));
-        });
-        if (setDetail) {
-          const { data: detailData } = setDetail.data;
-          if (!detailData.childrenTotal) {
-            setIconLoading((old) => ({
-              ...old,
-              [ballIndex]: false,
-            }));
-            return;
-          }
-          const ids = detailData.children.map((item) => item.id);
-          const idsData = await batchAtomDetail(ids)
-            .then((res) => {
-              const layers = preHandleDataSet(res.data.data);
-              const setData = {
-                id: "" + detailData.id,
-                name: detailData.title,
-                desc: detailData.desc,
-                tags: detailData.tags,
-                geologicAge: [],
-                layers,
-                method: layers[0].method,
-              };
-              addDataSet(setData);
-            })
-            .finally(() => {
-              setIconLoading((old) => ({
-                ...old,
-                [ballIndex]: false,
-              }));
-            });
-        }
+        getDataSetLayer(data.id, ballIndex);
       } else {
         removeDataSetById("" + data.id);
         setIconLoading((old) => ({
@@ -193,6 +218,7 @@ const AtomLi = ({
       }
     }
   };
+
   const toShowDetail = (id: number) => {
     showDetail?.(id, type);
   };

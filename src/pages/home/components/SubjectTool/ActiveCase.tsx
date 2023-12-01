@@ -8,7 +8,12 @@ import RectDrawer from "@/components/RectDrawer/RectDrawer";
 import TemplateSkeleton from "@/components/TemplateSkeleton";
 import { Input } from "@/components/ui/input";
 import useT from "@/hooks/use-t";
-import { getCaseData, getDataAtoms, getDataSets } from "@/services/search";
+import {
+  getCasSetData,
+  getCaseData,
+  getDataAtoms,
+  getDataSets,
+} from "@/services/search";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
@@ -42,6 +47,16 @@ const ActiveCase = ({
     manual: true,
     loadingDelay: 300,
   });
+
+  const {
+    data: caseDatasetData,
+    loading: caseDatasetLoading,
+    run: runDataset,
+  } = useRequest((param, paramData) => getCasSetData(param, paramData), {
+    manual: true,
+    loadingDelay: 300,
+  });
+
   const [geoTimeVisible, setGeoTimeVisible] = useState(false);
   const [params, setParams] = useState<SearchParamsType>({
     keyword: "",
@@ -53,7 +68,7 @@ const ActiveCase = ({
 
   const [currentTab, setCurrentTab] = useState("dataAtom");
   useEffect(() => {
-    if (currentSubject && showPanel === "cases" && currentTab === "dataAtom") {
+    if (currentSubject && showPanel === "cases") {
       const paramData = {
         keywords: params.keyword,
         subjectId: currentSubject.id,
@@ -65,7 +80,12 @@ const ActiveCase = ({
         pageSize: 10,
         pageNum: params.page,
       };
-      runCase(param, paramData);
+      if (currentTab === "dataAtom") {
+        runCase(param, paramData);
+      }
+      if (currentTab === "dataSet") {
+        runDataset(param, paramData);
+      }
     }
   }, [currentSubject, showPanel, currentTab, params]);
 
@@ -131,7 +151,9 @@ const ActiveCase = ({
           />
         </div>
         <div className="text-white/[0.5] text-xs">
-          {currentTab === "dataAtom" ? caseData?.data?.total : 0}
+          {currentTab === "dataAtom"
+            ? caseData?.data?.total
+            : caseDatasetData?.data?.total}
           &nbsp;{t("numbers")}
         </div>
       </div>
@@ -149,7 +171,26 @@ const ActiveCase = ({
               <div
                 className={cn("h-full overflow-y-auto flex flex-col gap-2 p-2")}
               >
-                //none
+                <div
+                  className={cn(
+                    "h-full overflow-y-auto flex flex-col gap-2 p-2",
+                  )}
+                >
+                  {caseDatasetLoading ? (
+                    <TemplateSkeleton />
+                  ) : (
+                    caseDatasetData?.data?.rows.map(
+                      (item: any, index: number) => (
+                        <AtomLi
+                          type="dataSet"
+                          showPanel={showPanel}
+                          data={item}
+                          key={`${item.layerName}-${index}`}
+                        />
+                      ),
+                    )
+                  )}
+                </div>
               </div>
             </TabPane>
             <TabPane tab="DataAtom" itemKey="dataAtom">

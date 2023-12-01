@@ -185,4 +185,16 @@ export const mockCaseList = [
     icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
     id: 999,
   },
+  {
+    name: "Science Reproduction of papers",
+    number: 3,
+    icon: (props: any) => <Icons.SubjectPhotogrammetry {...props} />,
+    id: 888,
+  },
+  {
+    name: "Reconstruction of the underlying paleot",
+    number: 8,
+    icon: (props: any) => <Icons.SubjectDrilling {...props} />,
+    id: 777,
+  },
 ];
