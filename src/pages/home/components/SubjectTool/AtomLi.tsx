@@ -286,9 +286,7 @@ const AtomLi = ({
           >
             <div
               className={cn(
-                "p-1 rounded-md hover:bg-white/[0.3] cursor-pointer",
-                isAdded &&
-                  "h-[26px] w-[26px] flex justify-center items-center ",
+                "h-[28px] w-[28px] flex justify-center items-center rounded-md hover:bg-white/[0.3] cursor-pointer",
               )}
               onClick={() => iconClick("first")}
             >
@@ -309,9 +307,7 @@ const AtomLi = ({
             >
               <div
                 className={cn(
-                  "p-1 rounded-md hover:bg-white/[0.3] cursor-pointer",
-                  isDoubleAdded &&
-                    "h-[26px] w-[26px] flex justify-center items-center ",
+                  "h-[28px] w-[28px] flex justify-center items-center rounded-md hover:bg-white/[0.3] cursor-pointer",
                 )}
                 onClick={() => {
                   iconClick("double");
