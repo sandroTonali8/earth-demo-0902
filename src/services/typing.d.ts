@@ -255,6 +255,12 @@ declare namespace API {
       /** gebco 的cogtiff链接 */
       altitude: string;
     };
+    legend: {
+      /** 地貌图例 */
+      landform: [];
+      /** 岩性, 1:500万地质图图例 */
+      lithology?: [];
+    };
     list: {
       index: number;
       lon: number;

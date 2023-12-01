@@ -116,8 +116,6 @@ const ProfileMap = () => {
     if (!mapData) return undefined;
 
     const areaData = [];
-    console.log(66666, data);
-
     let idx = 0,
       lastIdx = 0;
 
@@ -310,6 +308,9 @@ const ProfileMap = () => {
               <>
                 <Legend
                   LandformList={Object.entries(data?.legend.landform).map(
+                    (item) => ({ type: item[0], color: item[1] }),
+                  )}
+                  LithologyList={Object.entries(data?.legend.lithology).map(
                     (item) => ({ type: item[0], color: item[1] }),
                   )}
                 />
