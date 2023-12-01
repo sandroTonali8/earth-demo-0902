@@ -46,8 +46,7 @@ export class PrimitiveGeojsonLayerItem extends LayerItem<
       });
     }
     const type = summaryGeoJSON(geojson)?.type ?? "mix";
-    const viewport = getGeoJsonViewPort(geojson);
-    this._viewPort = viewport;
+    this._viewPort = getGeoJsonViewPort(geojson);
     this._type = type;
     const primitiveObj = new GeoJsonPrimitiveLayer();
     const primitiveLayer = await primitiveObj.load(geojson);
