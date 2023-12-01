@@ -20,7 +20,7 @@ export default function GeoReconstructor() {
   const [loading, setLoading] = useState(false);
 
   const type: ReconstrucType = useMemo(
-    () => params.reconstructType ?? "Polyline",
+    () => params.reconstructType ?? "Polygon",
     [params.reconstructType],
   );
 

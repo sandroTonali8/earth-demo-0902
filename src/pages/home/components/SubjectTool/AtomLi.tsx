@@ -3,7 +3,6 @@ import { IconLoading, IconSpin, IconTickCircle } from "@douyinfe/semi-icons";
 import { Image } from "@douyinfe/semi-ui";
 import { useMemo, useState } from "react";
 
-import CloseBtn from "@/components/CloseBtn";
 import Icons from "@/components/Icons";
 import Tooltip from "@/components/Tooltip";
 import { useDataSet } from "@/hooks/use-dataset";
@@ -13,6 +12,7 @@ import useT from "@/hooks/use-t";
 import {
   batchAtomDetail,
   getAtomDetail,
+  getCaseDatasetDetail,
   getCaseDetail,
   getDataSetDetail,
 } from "@/services/search";
@@ -21,23 +21,24 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
-import SubjectDetail from "./SubjectDetail";
-
 import type { Layer } from "@/typings/layer";
 
 const AtomLi = ({
   data,
   type,
   showPanel = "discipline",
+  showDetail,
 }:
   | {
       data: API.DataListLiType;
       type: "dataAtom";
       showPanel?: "discipline" | "cases";
+      showDetail?: (id: number, type: string) => void;
     }
   | {
       data: API.DataListLiType;
       type: "dataSet";
+      showDetail?: (id: number, type: string) => void;
       showPanel?: "discipline" | "cases";
     }) => {
   const t = useT("map.SubjectTool");
@@ -55,7 +56,6 @@ const AtomLi = ({
     first: false,
     double: false,
   });
-  const [DataDetail, setDataDetail] = useState(null);
 
   const showDoubleEarth = useMemo(() => {
     return !(queryParams.double === "false");
@@ -98,6 +98,66 @@ const AtomLi = ({
     } else {
       const atomDetail = await getCaseDetail(String(id));
       return atomDetail;
+    }
+  };
+
+  const getDataSetLayer = async (id: number, ball: "first" | "double") => {
+    if (showPanel === "discipline") {
+      const setDetail = await getDataSetDetail(id).catch((cat) => {
+        setIconLoading((old) => ({
+          ...old,
+          [ball]: false,
+        }));
+      });
+      if (setDetail) {
+        const { data: detailData } = setDetail.data;
+        if (!detailData.ext.childrenTotal) {
+          setIconLoading((old) => ({
+            ...old,
+            [ball]: false,
+          }));
+          return;
+        }
+        const { children } = detailData.ext;
+        const ids = children.map((item) => item.id);
+        const idsData = await batchAtomDetail(ids)
+          .then((res) => {
+            const layers = preHandleDataSet(res.data.data);
+            const setData = {
+              id: "" + detailData.id,
+              name: detailData.title,
+              desc: detailData.desc,
+              tags: detailData.tags,
+              geologicAge: [],
+              layers,
+              method: layers[0].method,
+            };
+            addDataSet(setData);
+          })
+          .finally(() => {
+            setIconLoading((old) => ({
+              ...old,
+              [ball]: false,
+            }));
+          });
+      }
+    } else {
+      const setDetail: any = await getCaseDatasetDetail(String(id));
+      const setData = {
+        id: "" + setDetail.id,
+        name: setDetail.title,
+        desc: setDetail.desc,
+        tags: setDetail?.tags,
+        geologicAge: [],
+        layers: setDetail.children,
+        method: setDetail.method,
+      };
+      addDataSet(setData).finally(() => {
+        setIconLoading((old) => ({
+          ...old,
+          [ball]: false,
+        }));
+      });
     }
   };
 
@@ -148,43 +208,7 @@ const AtomLi = ({
     }
     if (type === "dataSet") {
       if (!isAdded) {
-        const setDetail = await getDataSetDetail(data.id).catch((cat) => {
-          setIconLoading((old) => ({
-            ...old,
-            [ballIndex]: false,
-          }));
-        });
-        if (setDetail) {
-          const { data: detailData } = setDetail.data;
-          if (!detailData.childrenTotal) {
-            setIconLoading((old) => ({
-              ...old,
-              [ballIndex]: false,
-            }));
-            return;
-          }
-          const ids = detailData.children.map((item) => item.id);
-          const idsData = await batchAtomDetail(ids)
-            .then((res) => {
-              const layers = preHandleDataSet(res.data.data);
-              const setData = {
-                id: "" + detailData.id,
-                name: detailData.title,
-                desc: detailData.desc,
-                tags: detailData.tags,
-                geologicAge: [],
-                layers,
-                method: layers[0].method,
-              };
-              addDataSet(setData);
-            })
-            .finally(() => {
-              setIconLoading((old) => ({
-                ...old,
-                [ballIndex]: false,
-              }));
-            });
-        }
+        getDataSetLayer(data.id, ballIndex);
       } else {
         removeDataSetById("" + data.id);
         setIconLoading((old) => ({
@@ -195,14 +219,8 @@ const AtomLi = ({
     }
   };
 
-  const showDetail = async () => {
-    if (type === "dataSet") {
-      const setDetail = await getDataSetDetail(data.id).catch((cat) => {});
-      setDataDetail(setDetail.data.data);
-    } else {
-      const atomDetail = await getAtomDetail(data.id).catch((cat) => {});
-      setDataDetail(atomDetail.data.data);
-    }
+  const toShowDetail = (id: number) => {
+    showDetail?.(id, type);
   };
 
   return (
@@ -220,26 +238,21 @@ const AtomLi = ({
               title={type === "dataAtom" ? data.title : data.title}
               className="text-sm line-clamp-3 cursor-pointer"
               onClick={() => {
-                showDetail();
+                toShowDetail(data.id);
               }}
             >
               {type === "dataAtom" ? data.title : data.title}
             </div>
             <div className="flex flex-wrap">
-              {data.tags?.split(",").length &&
-                data.tags?.split(",").every((item) => !!item) &&
-                data.tags
-                  ?.split(",")
-                  .splice(0, 4)
-                  .map((item: string) => (
-                    <div
-                      title={item}
-                      key={item}
-                      className="text-xs truncate mr-1 mb-1 p-1 text-white/[0.5] rounded-md border border-white border-opacity-10"
-                    >
-                      {item}
-                    </div>
-                  ))}
+              {data?.tagNameList?.map((item: string) => (
+                <div
+                  title={item}
+                  key={item}
+                  className="text-xs truncate mr-1 mb-1 p-1 text-white/[0.5] rounded-md border border-white border-opacity-10"
+                >
+                  {item}
+                </div>
+              ))}
             </div>
             {showPanel === "cases" && (
               <div className="w-7">
@@ -267,8 +280,8 @@ const AtomLi = ({
                   ? t("removeFromLeft")
                   : t("add2left")
                 : isAdded
-                ? t("remove")
-                : t("add")
+                  ? t("remove")
+                  : t("add")
             }
           >
             <div
@@ -317,24 +330,6 @@ const AtomLi = ({
           )}
         </div>
       </div>
-
-      {DataDetail ? (
-        <div
-          className={cn(
-            "fixed left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 bg-component-background p-4 z-20 rounded-lg animate-faster animate-fadeIn",
-            !DataDetail && "hidden",
-          )}
-        >
-          <CloseBtn
-            onClick={() => {
-              setDataDetail(null);
-            }}
-          />
-          <SubjectDetail data={DataDetail} type={type} />
-        </div>
-      ) : (
-        ""
-      )}
     </>
   );
 };

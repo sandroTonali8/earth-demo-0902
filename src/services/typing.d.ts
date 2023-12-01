@@ -172,11 +172,17 @@ declare namespace API {
     cover: string;
     createDate: string;
     desc: string;
-    eeData: string;
+    ext: {
+      childrenTotal: any;
+      children: [];
+      eeData: string;
+      boundary: string | null;
+      legend: string | null;
+      linkResourceId: string | null;
+    };
     forkNum: number;
     forked: number;
     id: number;
-    linkResourceId: string;
     official: number;
     outid: string;
     payload: DataAtomPayload;
@@ -250,6 +256,12 @@ declare namespace API {
       crustal: string;
       /** gebco 的cogtiff链接 */
       altitude: string;
+    };
+    legend: {
+      /** 地貌图例 */
+      landform: [];
+      /** 岩性, 1:500万地质图图例 */
+      lithology?: [];
     };
     list: {
       index: number;

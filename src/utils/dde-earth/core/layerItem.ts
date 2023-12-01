@@ -12,7 +12,6 @@ export abstract class LayerItem<
   readonly method: Lyr["method"];
   protected _instance?: Instance;
   readonly id: any;
-  readonly readyPromise: Promise<this>;
   protected _ready: boolean = false;
   protected _isDestroyed: boolean = false;
   protected abstract readonly defaultRenderOptions: Lyr["renderOptions"];
@@ -49,15 +48,12 @@ export abstract class LayerItem<
       ...data.renderOptions,
     };
     this.method = data.method;
-    this.readyPromise = new Promise<this>((resolve, reject) => {
-      this.init(data)
-        .then((instance) => {
-          this._instance = instance;
-          this._ready = true;
-          resolve(this);
-        })
-        .catch(reject);
-    });
+  }
+
+  async initial() {
+    this._instance = await this.init(this.data);
+    this._ready = true;
+    return this;
   }
 
   abstract init(data: Lyr): Promise<Instance>;

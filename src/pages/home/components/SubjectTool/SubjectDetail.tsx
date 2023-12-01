@@ -1,7 +1,4 @@
-import { IconLoading, IconSpin, IconTickCircle } from "@douyinfe/semi-icons";
 import {
-  Button,
-  Divider,
   Image,
   Radio,
   RadioGroup,
@@ -37,11 +34,11 @@ const DetailContent = ({
 }:
   | {
       data: API.DataListLiType;
-      type: "dataAtom";
+      type: string;
     }
   | {
       data: API.DataListLiType;
-      type: "dataSet";
+      type: string;
     }) => {
   const t = useT("SubjectDetail");
 
@@ -63,18 +60,23 @@ const DetailContent = ({
   const [atomList, setAtomList] = useState();
 
   const MessageItems = [
+    // {
+    //   key: t("version"),
+    //   value: data.outid,
+    // },
+    // {
+    //   key: t("source"),
+    //   value: data.authorName,
+    // },
+    // {
+    //   key: t("discipline"),
+    //   value: data.userName,
+    // },
     {
-      key: t("version"),
-      value: data.outid,
-    },
-    {
-      key: t("source"),
+      key: t("authorName"),
       value: data.authorName,
     },
-    {
-      key: t("discipline"),
-      value: data.userName,
-    },
+
     {
       key: t("keywords"),
       value: data.subjectNameList,
@@ -83,7 +85,6 @@ const DetailContent = ({
     {
       key: t("createTime"),
       value: data.createDate,
-      type: "time",
     },
   ];
   const getNodeFromField = (
@@ -118,18 +119,16 @@ const DetailContent = ({
           <label>{label}</label> <a>{value}</a>
         </div>
       );
-    if (type === "time")
-      return (
-        <div className={style.meta_item} key={label}>
-          <label>{label}</label> {new Date(+value).toLocaleDateString()}
-        </div>
-      );
     return (
       <div className={style.meta_item} key={label}>
         <label>{label}</label> <p>{value}</p>
       </div>
     );
   };
+
+  const thumbnail = useMemo(() => {
+    return "./default.jpg";
+  }, [data]);
 
   const setTemporalSpatial = () => {
     const _temporal = data.payload.temporal.replace(`/\\/g`, "");
@@ -159,7 +158,7 @@ const DetailContent = ({
 
   useEffect(() => {
     if (type === "dataSet") {
-      setAtomList(data.children);
+      setAtomList(data.ext.children);
       setTemporalSpatial();
     } else {
       setAtomTemporal();
@@ -172,29 +171,29 @@ const DetailContent = ({
       dataIndex: "title",
     },
     {
-      title: "DataType",
-      dataIndex: "type",
+      title: "UserName",
+      dataIndex: "userName",
     },
     {
-      title: "AtomType",
-      dataIndex: "userName",
+      title: "CreateDate",
+      dataIndex: "createDate",
     },
   ];
 
   return (
-    <div className={style.detail_content}>
-      <div className="relative">
+    <div className={cn(style.detail_content, "z-50")}>
+      <div className="relative border-r border-[#505B5F] w-[19.375rem]">
         <div className="flex items-center">
           <Image
-            className="w-full shadow-sm rounded-tl-2.5"
-            src={data.authorAvatar}
-            fallback={
-              "https://resource.deep-time.org/resource/mapViewPic/Thumbnail.png"
-            }
+            className="w-full !rounded-2xl !overflow-hidden"
+            src={thumbnail || data.cover}
+            fallback={thumbnail}
           />
         </div>
         <div className="flex flex-col max-h-92 px-5 overflow-auto">
-          <p className="pt-5 pb-5 font-bold font-6 break-words">{data.title}</p>
+          <p className="pt-5 pb-5 font-bold font-6 break-words text-white">
+            {data.title}
+          </p>
           <div className="items">
             <div className="item">
               {MessageItems.map((item) =>
@@ -204,14 +203,14 @@ const DetailContent = ({
           </div>
         </div>
       </div>
-      <div className="h-full p-1 pl-0 overflow-hidden">
+      <div className="h-full pb-2 pl-0 pt-4 overflow-hidden flex-grow">
         <div className="flex flex-col h-full pt-t pr-1.5 pl-3.5 overflow-hidden">
-          <div className="w-[52%] font-bold mt-0 mb-5 mx-auto text-center rounded">
+          <div className="font-bold mt-0 mb-5 mx-auto text-center rounded">
             <RadioGroup
               value={tab}
               onChange={(e) => setTab(e.target.value)}
               type="button"
-              buttonSize="middle"
+              buttonSize="large"
             >
               <Radio value="detail">{t("dataDetail")}</Radio>
               {type === "dataSet" && (
@@ -221,13 +220,14 @@ const DetailContent = ({
           </div>
           {tab === "detail" ? (
             <div className="flex flex-col overflow-auto min-h-[31rem]">
-              <div className="relative flex pl-1 flex-col before:content-[''] before:absolute before:block before:w-1 before:h-4 before:bg-[rgba(252,76,2,0.8)]">
-                <div className="flex align-center h-4 mb-1 pl-2.5 font-bold font-4">
+              <div className="relative flex pl-1 flex-col before:content-[''] before:absolute before:block before:top-0.5 before:w-1 before:h-4 before:bg-[rgba(252,76,2,0.8)]">
+                <div className="flex align-center h-4 mb-3 pl-2.5 font-bold font-4 text-white">
                   {t("desc")}
                 </div>
                 <div className="ml-4">
-                  <p className="break-word">{data.desc}</p>
-                  <Divider style={{ marginTop: 12, marginBottom: 12 }} />
+                  <p className="block w-full break-word h-[4rem] overflow-ellipsis overflow-hidden text-white">
+                    {data.desc}
+                  </p>
                 </div>
               </div>
 
@@ -235,19 +235,22 @@ const DetailContent = ({
                 const value = field === "temporal" ? temporal : spatial;
                 return (
                   <div
-                    className="relative flex pl-1 flex-col before:content-[''] before:absolute before:block before:w-1 before:h-4 before:bg-[rgba(252,76,2,0.8)]"
+                    className="relative flex pl-1 flex-col before:content-[''] before:absolute before:block  before:top-0.5 before:w-1 before:h-4 before:bg-[rgba(252,76,2,0.8)] mt-3"
                     key={field}
                   >
-                    <span className="flex align-center h-4 mb-1 pl-2.5 font-bold font-4">
+                    <span className="flex align-center h-4 mb-3 pl-2.5 font-bold font-4 text-white">
                       {t(field)}
                     </span>
-                    <div className="relative h-full mr-2 mb-2 ml-1 p-5">
+                    <div className="relative h-full mr-2 mb-2 ml-1 p-5 bg-[#3F4B4F] rounded-lg flex flex-wrap">
                       {Object.entries(value ?? {}).map(([key, val]: any) =>
                         val !== undefined && val !== null && val !== "" ? (
                           typeof val !== "object" ? (
-                            <p key={key} className="m-3 text-base">
+                            <p
+                              key={key}
+                              className="m-3 text-base text-white w-[50%] !mb-1"
+                            >
                               {" "}
-                              <label className="ml-1.5 whitespace-wrap">
+                              <label className="ml-1.5 whitespace-wrap text-[#BCC0C1] mr-1">
                                 {key}:
                               </label>{" "}
                               {val}

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import CloseBtn from "@/components/CloseBtn";
 import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
+import Legend from "@/components/Legend";
 import Tooltip from "@/components/Tooltip";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
@@ -34,6 +35,7 @@ export type PanelItem<T = string> = {
   show?: boolean;
   extend?: React.ReactNode | null;
   onClick?: () => void;
+  positionStyle?: string;
 };
 
 export default function RightToolsAndPanels() {
@@ -77,6 +79,13 @@ export default function RightToolsAndPanels() {
       icon: <Icons.LineChart className="text-lg" />,
       component: <TimeSeries />,
       relates: ["dataset"],
+    },
+    {
+      name: "legend",
+      key: "legend",
+      icon: <Icons.LegendIcon className="text-lg" />,
+      component: <Legend />,
+      positionStyle: "right-60",
     },
     // {
     //   name: t("app"),
@@ -178,7 +187,11 @@ export default function RightToolsAndPanels() {
         else
           return (
             <DragablePanel
-              className={clsx("absolute", "right-20 bottom-40")}
+              className={clsx(
+                "absolute",
+                "right-20 bottom-40",
+                item?.positionStyle,
+              )}
               key={"panel" + item.key}
               visible={active}
               onClose={() => {

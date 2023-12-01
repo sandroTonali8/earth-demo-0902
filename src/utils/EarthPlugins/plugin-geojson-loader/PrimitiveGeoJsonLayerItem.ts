@@ -6,6 +6,7 @@ import { LayerItem } from "@/utils/dde-earth";
 import { getGeoJsonViewPort, summaryGeoJSON } from "./func";
 
 import type { LayerManager } from "@/utils/dde-earth";
+import type { Rectangle } from "cesium";
 import type { GeoJsonRenderConfig, GeoJsonStyle } from "cesium-extends";
 import type { GeoJsonType } from "./constant";
 
@@ -15,7 +16,7 @@ export class PrimitiveGeojsonLayerItem extends LayerItem<
 > {
   defaultRenderOptions: undefined;
   private _type: GeoJsonType = "mix";
-  private _viewPort: number[] = [];
+  private _viewPort!: Rectangle;
 
   get show() {
     return this.instance?.show ?? false;
@@ -45,23 +46,22 @@ export class PrimitiveGeojsonLayerItem extends LayerItem<
       });
     }
     const type = summaryGeoJSON(geojson)?.type ?? "mix";
-    const viewport = getGeoJsonViewPort(geojson);
-    this._viewPort = viewport ?? this.earth.options.defaultViewPort;
+    this._viewPort = getGeoJsonViewPort(geojson);
     this._type = type;
     const primitiveObj = new GeoJsonPrimitiveLayer();
-    const primitive = await primitiveObj.load(geojson);
+    const primitiveLayer = await primitiveObj.load(geojson);
     const renderOptions =
       data.renderOptions ?? this.options.defaultRenderOptions[this.type];
     this.defaultRenderOptions = renderOptions;
     this._renderOptions = renderOptions;
 
     if (renderOptions)
-      await renderPrimitiveGeoJson(primitive, {
+      await renderPrimitiveGeoJson(primitiveLayer, {
         type,
         style: renderOptions,
       } as any);
-    this.earth.viewer.scene.primitives.add(primitive);
-    return primitive;
+    this.earth.viewer.scene.primitives.add(primitiveLayer.primitiveCollection);
+    return primitiveLayer;
   }
 
   async render(
@@ -83,19 +83,18 @@ export class PrimitiveGeojsonLayerItem extends LayerItem<
   }
 
   remove(): boolean | Promise<boolean> {
-    if (this.instance)
-      return this.earth.viewer.scene.primitives.remove(this.instance);
+    if (this.instance) {
+      this.instance?.destroy();
+      this.earth.viewer.scene.requestRender();
+      return this.instance?.isDestroyed;
+    }
     return true;
   }
 
   zoomTo(options: LayerItem.ZoomToOptions = {}) {
     if (this.instance) {
       this.earth.viewer.camera.flyTo({
-        destination: Cartesian3.fromDegrees(
-          this._viewPort[0],
-          this._viewPort[1],
-          this._viewPort[2],
-        ),
+        destination: this._viewPort,
         orientation: {
           heading: CMath.toRadians(0),
           pitch: CMath.toRadians(-90),

@@ -54,9 +54,10 @@ const TimeSlider = (props: TimeSliderProps) => {
     onChange,
   });
   const [btnOffsetX, setBtnOffsetX] = useState(-8);
+  //鼠标摁下判断
+  const [mDown, setMDown] = useState(false);
   //计时器
   const cinterval = useRef<any>(null);
-
   //定义拉动条以及其相关变量的引用
   const scale = useRef<HTMLDivElement>(null);
   const scaleBtn = useRef<HTMLSpanElement>(null);
@@ -72,12 +73,14 @@ const TimeSlider = (props: TimeSliderProps) => {
       const min = scale.current?.offsetLeft;
       const max = scale.current?.offsetWidth;
       setCvalue(Math.min(1, Math.max(0, (toX - min) / (max - min))));
-      setBtnOffsetX(Math.min(max - 8, Math.max(-8, toX - min - 8)));
+      //setBtnOffsetX(Math.min(max - 8, Math.max(-8, toX - min - 8)));
     }
   };
   const onMouseDown = (e: any) => {
     //首先触发点击的效果，让目标条移到当前位置。
     onMouseClick(e);
+    //当前正在拖动
+    setMDown(true);
     document.addEventListener("mousemove", onMouseMove);
     document.addEventListener("mouseup", onMouseUp);
   };
@@ -90,12 +93,14 @@ const TimeSlider = (props: TimeSliderProps) => {
       const max = scale.current?.offsetWidth;
       const toX = e.clientX - scale.current.getBoundingClientRect().left;
       setCvalue(Math.min(1, Math.max(0, (toX - min) / (max - min))));
-      setBtnOffsetX(Math.min(max - 8, Math.max(-8, toX - min - 8)));
+      //setBtnOffsetX(Math.min(max - 8, Math.max(-8, toX - min - 8)));
     }
   };
   const onMouseUp = (e: any) => {
     //隐藏title
     showTitle(false);
+    //拖动结束
+    setMDown(false);
     document.removeEventListener("mousemove", onMouseMove);
   };
 
@@ -122,9 +127,17 @@ const TimeSlider = (props: TimeSliderProps) => {
       const min = scale.current?.offsetLeft;
       const max = scale.current?.offsetWidth;
       setCvalue(Math.min(1, Math.max(0, value)));
-      setBtnOffsetX(Math.min(max - 8, Math.max(-8, (max - min) * value - 8)));
+      //setBtnOffsetX(Math.min(max - 8, Math.max(-8, (max - min) * value - 8)));
     }
   };
+
+  useEffect(() => {
+    if (scale.current) {
+      const min = scale.current?.offsetLeft;
+      const max = scale.current?.offsetWidth;
+      setBtnOffsetX(Math.min(max - 8, Math.max(-8, (max - min) * cvalue - 8)));
+    }
+  }, [cvalue]);
 
   //播放器功能
   useEffect(() => {
@@ -132,16 +145,16 @@ const TimeSlider = (props: TimeSliderProps) => {
       clearInterval(cinterval.current);
       cinterval.current = null;
     }
-    if (play) {
+    if (play && !mDown) {
       if (scale.current) {
         const min = scale.current.offsetLeft;
         const max = scale.current.offsetWidth;
         cinterval.current = setInterval(() => {
           setCvalue((old) => {
             if (!rewind && old >= 1) {
-              return 0;
-            } else if (rewind && old <= 0) {
               return 1;
+            } else if (rewind && old <= 0) {
+              return 0;
             } else return rewind ? old - 0.001 * speed : old + 0.001 * speed;
           });
           setBtnOffsetX((old) => {
@@ -162,7 +175,7 @@ const TimeSlider = (props: TimeSliderProps) => {
       clearInterval(cinterval.current);
       cinterval.current = null;
     };
-  }, [play, speed]);
+  }, [play, speed, mDown]);
 
   return (
     <>
