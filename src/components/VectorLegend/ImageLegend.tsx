@@ -1,3 +1,7 @@
+import { cn } from "@/utils/shadcn";
+
+import style from "./index.module.scss";
+
 import { MapColorChange } from "./ColorChange";
 
 import type { MapColor } from "./ColorChange";
@@ -17,10 +21,11 @@ const ImageLegend = (props: ImageLegendProps) => {
 
   return (
     <div
-      className="legend-image legend-icon"
+      className={cn(style["legend-image"], style["legend-icon"])}
       style={{
         width: size,
         height: size,
+        background: "#fff",
       }}
     >
       <img

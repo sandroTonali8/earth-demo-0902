@@ -79,6 +79,26 @@
     }
   }
 }
+.caseDetailModel{
+  h1{
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  :global{
+    .semi-modal-header {
+      margin: 0;
+    }
+    .semi-button-tertiary.semi-button-borderless{
+      color: #fff;
+    }
+    .semi-modal-content{
+      background: rgba(20, 36, 40, 0.9);
+      border: none;
+      color: #fff;
+    }
+  }
+}
 
 .detailModel {
   :global{
@@ -87,13 +107,15 @@
     }
     .semi-button.semi-button-with-icon-only.semi-button-size-small {
       position: absolute;
-      right: 20px;
-      top: 20px;
+      right: 10px;
+      top: 14px;
+      color: #fff;
     }
     .semi-modal-content {
       border: 0;
       padding: 0;
       border-radius: 1rem;
+      background: transparent;
     }
     .semi-modal-body-wrapper {
       margin: 0;

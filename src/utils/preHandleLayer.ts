@@ -101,6 +101,7 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
     srs: baseInfo.coordinateReferenceSystem,
     geologicAge: Number(baseInfo.geologicTime),
     subjects: JSON.parse(detailData.subjects),
+    LayerLegend: ext.legend,
   };
 
   const ruleWmtsParams = () => {
@@ -112,9 +113,11 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
     for (const item of arr) {
       if (item) {
         const [key, value] = item.split("=");
-        const realKey = key.charAt(0).toLowerCase() + key.slice(1);
+        const realKey = key.toLowerCase();
         result[realKey] =
-          (key === "TileMatrixLabels" ? JSON.parse(value) : value) ?? "";
+          (key === "TileMatrixLabels"
+            ? JSON.parse(value)
+            : value?.replace("%3A", ":")) ?? "";
       }
     }
     return result;
@@ -122,6 +125,7 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
 
   let newLayerData = null;
   switch (register.mapProtocol) {
+    case "WMS":
     case "WMTS":
       newLayerData = { ...layerData, ...ruleWmtsParams() };
       break;

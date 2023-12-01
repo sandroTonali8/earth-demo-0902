@@ -14,10 +14,15 @@ export interface LegendProps {
     type: string;
     color: string;
   }[];
+  LithologyList: {
+    type: string;
+    color: string;
+  }[];
 }
 
 export default function Legend({
   LandformList,
+  LithologyList,
 }: PropsWithChildren<LegendProps>) {
   const t = useT("map.ProfileMap");
 
@@ -58,7 +63,7 @@ export default function Legend({
     },
   ]);
 
-  const arr3 = [
+  const [lithList1, setLithList1] = useState([
     {
       type: "Archean",
       color: "#D4347E",
@@ -75,8 +80,8 @@ export default function Legend({
       type: "Middle Devonian",
       color: "#E6C975",
     },
-  ];
-  const arr4 = [
+  ]);
+  const [lithList2, setLithList2] = useState([
     {
       type: "Silurian",
       color: "#BFDFB9",
@@ -93,12 +98,14 @@ export default function Legend({
       type: "Series",
       color: "#D91AD9",
     },
-  ];
+  ]);
 
   useEffect(() => {
     setLandList1(LandformList.slice(0, 3));
     setLandList2(LandformList.slice(3));
-  }, [LandformList]);
+    setLithList1(LithologyList.slice(0, 5));
+    setLithList2(LithologyList.slice(5));
+  }, [LandformList, LithologyList]);
 
   const [isOpen, setOpen] = useState(false);
   const changeOpen = () => {
@@ -108,7 +115,7 @@ export default function Legend({
   return (
     <div
       className={
-        "min-h-[52px] w-[720px] bg-[#2A383C] rounded-sm px-2.5 py-1.5 pb-0 absolute top-2.5 left-2.5 transition-all z-10 " +
+        "min-h-[3.25rem] w-[45rem] bg-[#2A383C] rounded-sm px-2.5 py-1.5 pb-0 absolute top-2.5 left-2.5 transition-all z-10 " +
         style.legendBox
       }
     >
@@ -116,7 +123,7 @@ export default function Legend({
         theme="solid"
         iconPosition="right"
         onClick={() => changeOpen()}
-        className="absolute !w-auto h-[26px] px-2 py-1 text-[#C6CACA] text-xs top-3 right-2.5 bg-[#414D50] flex items-center cursor-pointer"
+        className="absolute !w-auto h-[1.625rem] px-2 py-1 text-[#C6CACA] text-xs top-3 right-2.5 bg-[#414D50] flex items-center cursor-pointer"
         type="tertiary"
         icon={
           <IconChevronDown
@@ -126,9 +133,9 @@ export default function Legend({
       >
         {t(isOpen ? "retract" : "All") + "  " + t("legend")}
       </Button>
-      <div className="w-[600px] flex">
+      <div className="w-[37.5rem] flex">
         {isOpen ? (
-          <div className="text-xs min-w-[80px] flex flex-col">
+          <div className="text-xs min-w-[5.75rem] flex flex-col">
             <label className="text-[#D4D7D8] mb-1">{t("landforms")}</label>
             <span className="text-[#90979A]">GBLU</span>
           </div>
@@ -138,22 +145,26 @@ export default function Legend({
           </div>
         )}
         <div className="flex flex-wrap">
-          {landList1.concat(isOpen ? landList2 : []).map((item, i) => (
-            <div key={i} className="flex items-center mr-2.5 mb-2.5">
-              <span
-                className={cn("block w-2.5 h-0.5  mr-1")}
-                style={{ backgroundColor: item.color }}
-              ></span>
-              <label className="text-[#BFC3C4] text-xs whitespace-nowrap">
-                {item.type}
-              </label>
-            </div>
-          ))}
+          {landList1.concat(isOpen ? landList2 : []).map((item, i) =>
+            item.type ? (
+              <div key={i} className="flex items-center mr-2.5 mb-2.5">
+                <span
+                  className={cn("block w-2 h-2 mr-1")}
+                  style={{ backgroundColor: item.color }}
+                ></span>
+                <label className="text-[#BFC3C4] text-xs whitespace-nowrap">
+                  {item.type}
+                </label>
+              </div>
+            ) : (
+              ""
+            ),
+          )}
         </div>
       </div>
-      <div className="w-[600px] flex">
+      <div className="w-[37.5rem] flex">
         {isOpen ? (
-          <div className="text-xs min-w-[80px] flex flex-col">
+          <div className="text-xs min-w-[5.75rem] flex flex-col">
             <label className="text-[#D4D7D8] mb-1">{t("lithology")}</label>
             <span className="text-[#90979A]">1:5M{t("geologicmMap")}</span>
           </div>
@@ -164,7 +175,7 @@ export default function Legend({
         )}
 
         <div className="flex flex-wrap">
-          {arr3.concat(isOpen ? arr4 : []).map((item, i) => (
+          {lithList1.concat(isOpen ? lithList2 : []).map((item, i) => (
             <div key={i} className="flex items-center mr-2.5 mb-2.5">
               <span
                 className={`block w-2 h-2 mr-1`}

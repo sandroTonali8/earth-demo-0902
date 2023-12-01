@@ -83,7 +83,7 @@ const ProfileMap = () => {
           landform: {
             name: t("landforms"),
             val: item.landform,
-            color: data.legend.landform[item.landform] || "#f7ba1e",
+            color: data.legend.landform[item.landform] || "#000",
           },
           lithology: {
             name: t("lithology"),
@@ -116,13 +116,12 @@ const ProfileMap = () => {
     if (!mapData) return undefined;
 
     const areaData = [];
-
     let idx = 0,
       lastIdx = 0;
 
     while (idx < mapData.length) {
-      const item = mapData[idx].data.landform;
-      const lastItem = mapData[lastIdx].data.landform;
+      const item = mapData[idx].data.lithology;
+      const lastItem = mapData[lastIdx].data.lithology;
       if (idx === mapData.length - 1 || item.val !== lastItem.val) {
         areaData.push([
           {
@@ -177,8 +176,8 @@ const ProfileMap = () => {
         },
       },
       grid: {
-        left: 0,
-        right: 4,
+        left: 16,
+        right: 0,
         top: 32,
         bottom: 20,
         containLabel: true, // 将标签算作图表的一部分
@@ -186,7 +185,7 @@ const ProfileMap = () => {
       xAxis: [
         {
           type: "category",
-          data: mapData.map((item) => item.data.landform.val),
+          data: mapData.map((item) => item.data.lithology.val),
           boundaryGap: true,
           axisLine: {
             lineStyle: {
@@ -239,7 +238,7 @@ const ProfileMap = () => {
           pieces: mapData.map((item, index) => ({
             gt: index,
             lte: index + 1,
-            color: item.data.lithology.color,
+            color: item.data.landform.color,
           })),
         },
       ],
@@ -311,14 +310,17 @@ const ProfileMap = () => {
                   LandformList={Object.entries(data?.legend.landform).map(
                     (item) => ({ type: item[0], color: item[1] }),
                   )}
+                  LithologyList={Object.entries(data?.legend.lithology).map(
+                    (item) => ({ type: item[0], color: item[1] }),
+                  )}
                 />
-                <div className="w-full rounded pl-8.5">
+                <div className="w-full rounded pl-8.5 flex justify-end">
                   <ReactECharts
                     option={ChartOptions}
                     // ref={disCountRef}
                     className="mt-5 relative z-9"
                     style={{
-                      width: "100%",
+                      width: "43.25rem",
                       height: 338,
                     }}
                   />

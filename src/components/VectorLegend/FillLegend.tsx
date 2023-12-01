@@ -2,6 +2,9 @@ import { useRequest } from "ahooks";
 import { useEffect } from "react";
 
 import { getSpriteJson } from "@/services/mapview/pbf";
+import { cn } from "@/utils/shadcn";
+
+import style from "./index.module.scss";
 
 import { MapColorChange } from "./ColorChange";
 
@@ -40,7 +43,7 @@ const FillLegend = (props: FillLegendProps) => {
 
   return (
     <div
-      className="legend-image legend-icon"
+      className={cn(style["legend-icon"], style["legend-image"])}
       style={{
         backgroundColor: MapColorChange(color),
         border: `${paint?.["fill-outline-width"] ?? 1}px solid ${MapColorChange(

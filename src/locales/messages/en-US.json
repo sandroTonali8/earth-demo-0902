@@ -301,6 +301,14 @@
     "latitude": "Latitude",
     "LonAndLat": "Lon&Lat"
   },
+  "rasterRenderMethods": {
+    "alpha": "Alpha",
+    "brightness": "Brightness",
+    "hue": "Hue",
+    "contrast": "Contrast",
+    "gamma": "Gamma",
+    "saturation": "Saturation"
+  },
   "dataSetManage": {
     "dataset": "Dataset",
     "play_dataset": "Play Dataset",
