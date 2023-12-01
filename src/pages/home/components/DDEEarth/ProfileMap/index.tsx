@@ -169,7 +169,11 @@ const ProfileMap = () => {
           str += `<div  style='width: 100%;height: 1px;background: #42494B;margin: 10px 0;'></div>`;
           let _i = 0;
           for (const item of Object.values(dataItem.data)) {
-            str += `<div style='display: flex; gap: 1rem; justify-content: space-between;align-items: center;margin-bottom: 4px;'><label style='color: #C0C2C3;'><span style='display:inline-block;width:8px;height:8px;background:${item.color};margin: 0 6px 1px 0;'></span>${item.name}</label><span>${item.val}</span></div>`;
+            str += `<div style='display: flex; gap: 1rem; justify-content: space-between;align-items: center;margin-bottom: 4px;'><label style='color: #C0C2C3;'><span style='display:inline-block;width:8px;height:8px;background:${
+              (item as any).color
+            };margin: 0 6px 1px 0;'></span>${item.name}</label><span>${
+              item.val
+            }</span></div>`;
             _i += 1;
           }
           return str;
