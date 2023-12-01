@@ -242,7 +242,8 @@ const ActiveSubject = ({
         closeOnEsc={true}
         onCancel={() => setShowDetail(false)}
         hasCancel={false}
-        width={"660px"}
+        mask={false}
+        width={"800px"}
         className={style.detailModel}
       >
         <SubjectDetail data={dataDetail} type={currentTab} />
