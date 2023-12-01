@@ -103,8 +103,8 @@ export default function Legend({
   useEffect(() => {
     setLandList1(LandformList.slice(0, 3));
     setLandList2(LandformList.slice(3));
-    setLithList1(LithologyList.slice(0, 4));
-    setLithList2(LithologyList.slice(4));
+    setLithList1(LithologyList.slice(0, 5));
+    setLithList2(LithologyList.slice(5));
   }, [LandformList, LithologyList]);
 
   const [isOpen, setOpen] = useState(false);
