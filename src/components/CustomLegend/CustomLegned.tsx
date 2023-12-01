@@ -1,11 +1,11 @@
-import { useMemo, useState } from "react";
-
-import "./CustomLegend.module.scss";
-
 import { IconEdit } from "@douyinfe/semi-icons";
 import { Button, Tooltip } from "@douyinfe/semi-ui";
+import { useMemo, useState } from "react";
 
 import useT from "@/hooks/use-t";
+import { cn } from "@/utils/shadcn";
+
+import styles from "./CustomLegend.module.scss";
 
 import { RenderLegendContent } from "../Legend";
 import LegendItemPreview from "./LegendItemPreview";
@@ -23,10 +23,10 @@ export const LegendView: React.FC<LegendViewProps> = (props) => {
   const { name, tip, legends } = legend;
 
   return (
-    <div className={`legend-view ${className}`} style={style}>
-      {!!name && <div className="name">{name}</div>}
-      {!!tip && <div className="tip">{tip}</div>}
-      <div className="legend-container">
+    <div className={cn(`${className}`, styles["legend-view"])} style={style}>
+      {!!name && <div className={cn(styles["name"])}>{name}</div>}
+      {!!tip && <div className={cn(styles["tip"])}>{tip}</div>}
+      <div className={cn(styles["legend-container"])}>
         {legends?.map((item, index) => (
           <LegendItemPreview key={item.desc + index.toString()} legend={item} />
         ))}
