@@ -8,7 +8,7 @@ import { Button, Tooltip } from "@douyinfe/semi-ui";
 import useT from "@/hooks/use-t";
 
 import { RenderLegendContent } from "../Legend";
-import LegendItemPreview from "./LegendPreview/LegendItemPreview";
+import LegendItemPreview from "./LegendItemPreview";
 
 import type { Layer } from "@/typings/layer";
 
