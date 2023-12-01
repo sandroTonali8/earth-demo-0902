@@ -176,8 +176,8 @@ const ProfileMap = () => {
         },
       },
       grid: {
-        left: 0,
-        right: 4,
+        left: 16,
+        right: 0,
         top: 32,
         bottom: 20,
         containLabel: true, // 将标签算作图表的一部分
@@ -314,13 +314,13 @@ const ProfileMap = () => {
                     (item) => ({ type: item[0], color: item[1] }),
                   )}
                 />
-                <div className="w-full rounded pl-8.5">
+                <div className="w-full rounded pl-8.5 flex justify-end">
                   <ReactECharts
                     option={ChartOptions}
                     // ref={disCountRef}
                     className="mt-5 relative z-9"
                     style={{
-                      width: "100%",
+                      width: "43.25rem",
                       height: 338,
                     }}
                   />
