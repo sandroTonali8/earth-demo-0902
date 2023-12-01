@@ -243,29 +243,11 @@ const ActiveSubject = ({
         onCancel={() => setShowDetail(false)}
         hasCancel={false}
         mask={false}
-        width={"800px"}
+        width={"50rem"}
         className={style.detailModel}
       >
         <SubjectDetail data={dataDetail} type={currentTab} />
       </Modal>
-
-      {/* {isShowDetail ? (
-        <div
-          className={cn(
-            "fixed left-[60%] -translate-x-1/2 top-1/2 -translate-y-1/2 bg-component-background p-4 z-22 rounded-lg animate-faster animate-fadeIn",
-            !isShowDetail && "hidden",
-          )}
-        >
-          <CloseBtn
-            onClick={() => {
-              setShowDetail(false);
-            }}
-          />
-          <SubjectDetail data={dataDetail} type={currentTab} />
-        </div>
-      ) : (
-        ""
-      )} */}
     </>
   );
 };
