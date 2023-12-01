@@ -1,5 +1,4 @@
 import {
-  Divider,
   Image,
   Radio,
   RadioGroup,
@@ -159,7 +158,7 @@ const DetailContent = ({
 
   useEffect(() => {
     if (type === "dataSet") {
-      setAtomList(data.children);
+      setAtomList(data.ext.children);
       setTemporalSpatial();
     } else {
       setAtomTemporal();
@@ -183,7 +182,7 @@ const DetailContent = ({
 
   return (
     <div className={cn(style.detail_content, "z-50")}>
-      <div className="relative">
+      <div className="relative border-r border-[#505B5F] w-[19.375rem]">
         <div className="flex items-center">
           <Image
             className="w-full !rounded-2xl !overflow-hidden"
@@ -192,7 +191,7 @@ const DetailContent = ({
           />
         </div>
         <div className="flex flex-col max-h-92 px-5 overflow-auto">
-          <p className="pt-5 pb-5 font-bold font-6 break-words text-[#626367]">
+          <p className="pt-5 pb-5 font-bold font-6 break-words text-white">
             {data.title}
           </p>
           <div className="items">
@@ -204,7 +203,7 @@ const DetailContent = ({
           </div>
         </div>
       </div>
-      <div className="h-full pb-2 pl-0 pt-3 overflow-hidden bg-[#F8F9FB]">
+      <div className="h-full pb-2 pl-0 pt-4 overflow-hidden flex-grow">
         <div className="flex flex-col h-full pt-t pr-1.5 pl-3.5 overflow-hidden">
           <div className="font-bold mt-0 mb-5 mx-auto text-center rounded">
             <RadioGroup
@@ -220,16 +219,15 @@ const DetailContent = ({
             </RadioGroup>
           </div>
           {tab === "detail" ? (
-            <div className="flex flex-col overflow-auto min-h-[32rem]">
-              <div className="relative flex pl-1 flex-col before:content-[''] before:absolute before:block before:w-1 before:h-4 before:bg-[rgba(252,76,2,0.8)]">
-                <div className="flex align-center h-4 mb-3 pl-2.5 font-bold font-4 text-[#6A6B6E]">
+            <div className="flex flex-col overflow-auto min-h-[31rem]">
+              <div className="relative flex pl-1 flex-col before:content-[''] before:absolute before:block before:top-0.5 before:w-1 before:h-4 before:bg-[rgba(252,76,2,0.8)]">
+                <div className="flex align-center h-4 mb-3 pl-2.5 font-bold font-4 text-white">
                   {t("desc")}
                 </div>
                 <div className="ml-4">
-                  <p className="block w-full break-word max-h-[4rem] overflow-ellipsis overflow-hidden">
+                  <p className="block w-full break-word h-[4rem] overflow-ellipsis overflow-hidden text-white">
                     {data.desc}
                   </p>
-                  <Divider style={{ marginTop: 12, marginBottom: 12 }} />
                 </div>
               </div>
 
@@ -237,19 +235,22 @@ const DetailContent = ({
                 const value = field === "temporal" ? temporal : spatial;
                 return (
                   <div
-                    className="relative flex pl-1 flex-col before:content-[''] before:absolute before:block before:w-1 before:h-4 before:bg-[rgba(252,76,2,0.8)]"
+                    className="relative flex pl-1 flex-col before:content-[''] before:absolute before:block  before:top-0.5 before:w-1 before:h-4 before:bg-[rgba(252,76,2,0.8)] mt-3"
                     key={field}
                   >
-                    <span className="flex align-center h-4 mb-3 pl-2.5 font-bold font-4 text-[#6A6B6E]">
+                    <span className="flex align-center h-4 mb-3 pl-2.5 font-bold font-4 text-white">
                       {t(field)}
                     </span>
-                    <div className="relative h-full mr-2 mb-2 ml-1 p-5 bg-[#EFF0F4] rounded-lg">
+                    <div className="relative h-full mr-2 mb-2 ml-1 p-5 bg-[#3F4B4F] rounded-lg flex flex-wrap">
                       {Object.entries(value ?? {}).map(([key, val]: any) =>
                         val !== undefined && val !== null && val !== "" ? (
                           typeof val !== "object" ? (
-                            <p key={key} className="m-3 text-base">
+                            <p
+                              key={key}
+                              className="m-3 text-base text-white w-[50%] !mb-1"
+                            >
                               {" "}
-                              <label className="ml-1.5 whitespace-wrap text-[#848484] mr-1">
+                              <label className="ml-1.5 whitespace-wrap text-[#BCC0C1] mr-1">
                                 {key}:
                               </label>{" "}
                               {val}
@@ -278,7 +279,7 @@ const DetailContent = ({
               })}
             </div>
           ) : (
-            <div className={"min-h-[32rem]  " + style.atomTable}>
+            <div className={"min-h-[31rem]  " + style.atomTable}>
               <Table
                 columns={columns}
                 dataSource={atomList}

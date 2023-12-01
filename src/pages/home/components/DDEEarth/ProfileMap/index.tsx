@@ -116,13 +116,14 @@ const ProfileMap = () => {
     if (!mapData) return undefined;
 
     const areaData = [];
+    console.log(66666, data);
 
     let idx = 0,
       lastIdx = 0;
 
     while (idx < mapData.length) {
-      const item = mapData[idx].data.landform;
-      const lastItem = mapData[lastIdx].data.landform;
+      const item = mapData[idx].data.lithology;
+      const lastItem = mapData[lastIdx].data.lithology;
       if (idx === mapData.length - 1 || item.val !== lastItem.val) {
         areaData.push([
           {
@@ -186,7 +187,7 @@ const ProfileMap = () => {
       xAxis: [
         {
           type: "category",
-          data: mapData.map((item) => item.data.landform.val),
+          data: mapData.map((item) => item.data.lithology.val),
           boundaryGap: true,
           axisLine: {
             lineStyle: {
@@ -239,7 +240,7 @@ const ProfileMap = () => {
           pieces: mapData.map((item, index) => ({
             gt: index,
             lte: index + 1,
-            color: item.data.lithology.color,
+            color: item.data.landform.color,
           })),
         },
       ],
