@@ -138,17 +138,21 @@ export default function Legend({
           </div>
         )}
         <div className="flex flex-wrap">
-          {landList1.concat(isOpen ? landList2 : []).map((item, i) => (
-            <div key={i} className="flex items-center mr-2.5 mb-2.5">
-              <span
-                className={cn("block w-2.5 h-0.5  mr-1")}
-                style={{ backgroundColor: item.color }}
-              ></span>
-              <label className="text-[#BFC3C4] text-xs whitespace-nowrap">
-                {item.type}
-              </label>
-            </div>
-          ))}
+          {landList1.concat(isOpen ? landList2 : []).map((item, i) =>
+            item.type ? (
+              <div key={i} className="flex items-center mr-2.5 mb-2.5">
+                <span
+                  className={cn("block w-2.5 h-1.5 mr-1")}
+                  style={{ backgroundColor: item.color }}
+                ></span>
+                <label className="text-[#BFC3C4] text-xs whitespace-nowrap">
+                  {item.type}
+                </label>
+              </div>
+            ) : (
+              ""
+            ),
+          )}
         </div>
       </div>
       <div className="w-[600px] flex">
