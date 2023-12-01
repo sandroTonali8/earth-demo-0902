@@ -149,7 +149,7 @@ export default function Legend({
             item.type ? (
               <div key={i} className="flex items-center mr-2.5 mb-2.5">
                 <span
-                  className={cn("block w-2.5 h-1.5 mr-1")}
+                  className={cn("block w-2 h-2 mr-1")}
                   style={{ backgroundColor: item.color }}
                 ></span>
                 <label className="text-[#BFC3C4] text-xs whitespace-nowrap">
