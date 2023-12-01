@@ -1,3 +1,7 @@
+import { cn } from "@/utils/shadcn";
+
+import style from "./index.module.scss";
+
 import { MapColorChange } from "./ColorChange";
 
 import type { MapColor } from "./ColorChange";
@@ -24,7 +28,7 @@ const CircleLegend = (props: CircleLegendProps) => {
 
   return (
     <div
-      className="legend-icon"
+      className={cn(style["legend-icon"])}
       style={{
         width: diameter ? size + borderSize : size * 2,
         height: diameter ? size + borderSize : size * 2,

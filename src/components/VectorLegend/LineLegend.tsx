@@ -1,3 +1,7 @@
+import { cn } from "@/utils/shadcn";
+
+import style from "./index.module.scss";
+
 import { MapColorChange } from "./ColorChange";
 
 import type { MapColor } from "./ColorChange";
@@ -27,7 +31,7 @@ const LineLegend = (props: LineLegendProps) => {
 
   return (
     <div
-      className="legend-icon"
+      className={cn(style["legend-icon"])}
       style={{
         width: 40,
         height: lineWidth,

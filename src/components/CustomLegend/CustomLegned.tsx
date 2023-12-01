@@ -21,7 +21,6 @@ export const LegendView: React.FC<LegendViewProps> = (props) => {
   const { legend, style, className = "" } = props;
   if (!legend) return null;
   const { name, tip, legends } = legend;
-  console.log("legends", legends);
 
   return (
     <div className={`legend-view ${className}`} style={style}>
@@ -49,7 +48,6 @@ const CustomLegend: React.FC<CustomLegendProps> = (props) => {
   // const content = useMemo(() => {
   //   return RenderLegendContent({ layerItem: layerItem });
   // }, [layerItem.renderOptions]);
-
   return (
     <div className="custom-legend">
       {legend && <LegendView legend={legend} />}

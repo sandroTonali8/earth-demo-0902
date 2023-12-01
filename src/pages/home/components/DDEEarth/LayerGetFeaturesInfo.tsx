@@ -144,7 +144,7 @@ export default function LayerGetFeaturesInfo({
     >
       <Spin spinning={loading}>
         {featuresInfo?.length === 0 ? (
-          t("noData")
+          <div className="text-white/80">{t("noData")}</div>
         ) : (
           <Collapse accordion activeKey={activeKey} onChange={setActiveKey}>
             {featuresInfo.map((item) => (

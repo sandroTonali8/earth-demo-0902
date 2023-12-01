@@ -208,7 +208,7 @@ const ActiveCase = ({
                           showPanel={showPanel}
                           data={item}
                           showDetail={toShowDetail}
-                          key={`${item.layerName}-${index}`}
+                          key={`${item.title}-${index}`}
                         />
                       ),
                     )
@@ -229,7 +229,7 @@ const ActiveCase = ({
                       showPanel={showPanel}
                       data={item}
                       showDetail={toShowDetail}
-                      key={`${item.layerName}-${index}`}
+                      key={`${item.title}-${index}`}
                     />
                   ))
                 )}

@@ -1,8 +1,8 @@
 import { Layer } from "@/typings/layer";
 
-import { SectionTranslate, ValueTranslate } from "./Expression";
+import styles from "./index.module.scss";
 
-import "./index.module.scss";
+import { SectionTranslate, ValueTranslate } from "./Expression";
 
 import type { CustomStyle } from "cesium-extends";
 import type { CSSProperties, FunctionComponent, ReactNode } from "react";
@@ -15,9 +15,9 @@ export const LegendItem = (props: {
   const { legend, desc, style } = props;
 
   return (
-    <div className="legend-item" style={style}>
-      <div className="legend-symbol">{legend}</div>
-      <div className="legend-desc">
+    <div className={styles["legend-item"]} style={style}>
+      <div className={styles["legend-symbol"]}>{legend}</div>
+      <div className={styles["legend-desc"]}>
         {Array.isArray(desc)
           ? desc
               .map((item) =>
