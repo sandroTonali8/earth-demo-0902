@@ -49,6 +49,7 @@ const CustomLegend: React.FC<CustomLegendProps> = (props) => {
   // const content = useMemo(() => {
   //   return RenderLegendContent({ layerItem: layerItem });
   // }, [layerItem.renderOptions]);
+  console.log("legend", legend);
 
   return (
     <div className="custom-legend">
