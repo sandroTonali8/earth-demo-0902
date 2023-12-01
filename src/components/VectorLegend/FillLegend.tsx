@@ -30,6 +30,7 @@ const FillLegend = (props: FillLegendProps) => {
   const { run, data: json = {} }: { run: Function; data?: any } = useRequest(
     () => getSpriteJson(url),
     {
+      manual: true,
       refreshDeps: [url],
       cacheKey: url,
     },
