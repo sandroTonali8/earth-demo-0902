@@ -290,6 +290,14 @@
     "exit": "退出",
     "second": "秒"
   },
+  "rasterRenderMethods": {
+    "alpha": "透明度",
+    "brightness": "亮度",
+    "hue": "色度",
+    "contrast": "对比度",
+    "gamma": "明暗",
+    "saturation": "饱和度"
+  },
   "timeSeries": {
     "Please_select_tiff": "请选择有效的tiff数据集",
     "Time_series_diagram": "时间序列图",
