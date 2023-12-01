@@ -1,4 +1,11 @@
-import { Pagination, Popover, Spin, TabPane, Tabs } from "@douyinfe/semi-ui";
+import {
+  Modal,
+  Pagination,
+  Popover,
+  Spin,
+  TabPane,
+  Tabs,
+} from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
 import { debounce } from "lodash";
 import { useEffect, useState } from "react";
@@ -8,7 +15,14 @@ import RectDrawer from "@/components/RectDrawer/RectDrawer";
 import TemplateSkeleton from "@/components/TemplateSkeleton";
 import { Input } from "@/components/ui/input";
 import useT from "@/hooks/use-t";
-import { getCaseData, getDataAtoms, getDataSets } from "@/services/search";
+import {
+  getCasSetData,
+  getCaseData,
+  getCaseDatasetDetail,
+  getCaseDetail,
+  getDataAtoms,
+  getDataSets,
+} from "@/services/search";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
@@ -42,7 +56,18 @@ const ActiveCase = ({
     manual: true,
     loadingDelay: 300,
   });
+
+  const {
+    data: caseDatasetData,
+    loading: caseDatasetLoading,
+    run: runDataset,
+  } = useRequest((param, paramData) => getCasSetData(param, paramData), {
+    manual: true,
+    loadingDelay: 300,
+  });
+
   const [geoTimeVisible, setGeoTimeVisible] = useState(false);
+  const [isShowDetail, setShowDetail] = useState(false);
   const [params, setParams] = useState<SearchParamsType>({
     keyword: "",
     spatialWkt: "",
@@ -51,9 +76,10 @@ const ActiveCase = ({
     base: 0,
   });
 
+  const [currentModelDetail, setCurrentModelDetail] = useState<any>({});
   const [currentTab, setCurrentTab] = useState("dataAtom");
   useEffect(() => {
-    if (currentSubject && showPanel === "cases" && currentTab === "dataAtom") {
+    if (currentSubject && showPanel === "cases") {
       const paramData = {
         keywords: params.keyword,
         subjectId: currentSubject.id,
@@ -65,7 +91,12 @@ const ActiveCase = ({
         pageSize: 10,
         pageNum: params.page,
       };
-      runCase(param, paramData);
+      if (currentTab === "dataAtom") {
+        runCase(param, paramData);
+      }
+      if (currentTab === "dataSet") {
+        runDataset(param, paramData);
+      }
     }
   }, [currentSubject, showPanel, currentTab, params]);
 
@@ -86,6 +117,17 @@ const ActiveCase = ({
   if (!currentSubject) {
     return <></>;
   }
+  const toShowDetail = async (id: any, type: any) => {
+    if (type === "dataSet") {
+      const setDetail = await getCaseDatasetDetail(id);
+      setCurrentModelDetail(setDetail);
+      setShowDetail(true);
+    } else {
+      const atomDetail = await getCaseDetail(id);
+      setCurrentModelDetail(atomDetail);
+      setShowDetail(true);
+    }
+  };
 
   return (
     <>
@@ -131,7 +173,9 @@ const ActiveCase = ({
           />
         </div>
         <div className="text-white/[0.5] text-xs">
-          {currentTab === "dataAtom" ? caseData?.data?.total : 0}
+          {currentTab === "dataAtom"
+            ? caseData?.data?.total
+            : caseDatasetData?.data?.total}
           &nbsp;{t("numbers")}
         </div>
       </div>
@@ -149,7 +193,27 @@ const ActiveCase = ({
               <div
                 className={cn("h-full overflow-y-auto flex flex-col gap-2 p-2")}
               >
-                //none
+                <div
+                  className={cn(
+                    "h-full overflow-y-auto flex flex-col gap-2 p-2",
+                  )}
+                >
+                  {caseDatasetLoading ? (
+                    <TemplateSkeleton />
+                  ) : (
+                    caseDatasetData?.data?.rows.map(
+                      (item: any, index: number) => (
+                        <AtomLi
+                          type="dataSet"
+                          showPanel={showPanel}
+                          data={item}
+                          showDetail={toShowDetail}
+                          key={`${item.layerName}-${index}`}
+                        />
+                      ),
+                    )
+                  )}
+                </div>
               </div>
             </TabPane>
             <TabPane tab="DataAtom" itemKey="dataAtom">
@@ -164,6 +228,7 @@ const ActiveCase = ({
                       type="dataAtom"
                       showPanel={showPanel}
                       data={item}
+                      showDetail={toShowDetail}
                       key={`${item.layerName}-${index}`}
                     />
                   ))
@@ -184,6 +249,20 @@ const ActiveCase = ({
           ></Pagination>
         </div>
       </div>
+      <Modal
+        footer={null}
+        onCancel={() => setShowDetail(false)}
+        hasCancel={false}
+        visible={isShowDetail}
+        className={style.caseDetailModel}
+      >
+        <h1>{currentModelDetail?.layerName ?? currentModelDetail?.title}</h1>
+        <div className="flex items-center text-base font-medium">
+          <div className="inline-block w-1 h-4 bg-[rgba(252,76,2,0.8)]" />
+          &nbsp;&nbsp;Description
+        </div>
+        <p className="">{currentModelDetail?.desc}</p>
+      </Modal>
     </>
   );
 };

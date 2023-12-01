@@ -173,6 +173,8 @@ declare namespace API {
     createDate: string;
     desc: string;
     ext: {
+      childrenTotal: any;
+      children: [];
       eeData: string;
       boundary: string | null;
       legend: string | null;
