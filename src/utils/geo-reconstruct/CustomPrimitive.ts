@@ -24,9 +24,11 @@ export abstract class CustomPrimitive {
   }
 
   updateData(data: DataOptions[]) {
-    this.data = data;
     data.map((options, index) => {
-      const newData = { ...options, ...data[index] };
+      const newData: DataOptions = {
+        ...options,
+        positions: this.data[index].positions,
+      };
       const { show, id } = newData;
       if (!show) {
         this._instances[id] = undefined;
@@ -34,6 +36,7 @@ export abstract class CustomPrimitive {
         this._instances[id] = this.getGeometryInstance(newData);
       }
     });
+
     this._primitive = (this._primitive && this._primitive.destroy()) as any;
     this._primitive = this.getPrimitive();
   }
