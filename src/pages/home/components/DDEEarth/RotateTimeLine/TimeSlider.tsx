@@ -181,7 +181,7 @@ const TimeSlider = (props: TimeSliderProps) => {
     <>
       <div
         id="scale_panel"
-        className="w-[calc(100%-100px)] h-[35px] absolute left-[80px] bottom-[5px]"
+        className="w-[calc(100%-5rem)] h-9 absolute left-[4.5rem] bottom-[5px]"
       >
         <div>
           <div
