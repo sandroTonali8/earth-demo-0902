@@ -1,3 +1,4 @@
+import { random } from "@turf/turf";
 import {
   Math as CMath,
   Cartesian3,
@@ -146,14 +147,38 @@ export class GplatesPrimitive {
     const res: PaleoData[] = [];
 
     const colors: Record<string, Color> = {};
+    //色带范围
+    const colorBand = [
+      [0, 155, 184],
+      [47, 181, 131],
+      [132, 185, 79],
+      [255, 183, 53],
+      [255, 130, 70],
+      [235, 76, 77],
+      [212, 37, 80],
+      [154, 49, 110],
+    ];
     const polygons: PaleoItem[] = await (await fetch(url)).json();
     polygons.map((item) => {
       if (!colors[item.PlateID]) {
+        //通过随机数种子定位色带位置
+        const seed = (colorBand.length - 1) * Math.random();
+        const index = Math.floor(seed);
+        const rate = seed - index;
         colors[item.PlateID] = this.colorBar[item.PlateID]
           ? Color.fromCssColorString(this.colorBar[item.PlateID])
-          : Color.fromRandom({
-              alpha: 1,
-            });
+          : new Color(
+              (colorBand[index][0] +
+                (colorBand[index + 1][0] - colorBand[index][0]) * rate) /
+                255,
+              (colorBand[index][1] +
+                (colorBand[index + 1][1] - colorBand[index][1]) * rate) /
+                255,
+              (colorBand[index][2] +
+                (colorBand[index + 1][2] - colorBand[index][2]) * rate) /
+                255,
+              1,
+            );
       }
       res.push({
         id: nanoid(),

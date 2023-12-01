@@ -39,7 +39,7 @@ export function generataData(data: API.ProfileMapResult) {
             colorBars[type][1],
             colorBars[type][0],
           )((val - min) / (max - min));
-        } else if (val === null) {
+        } else if (val === null || val === "") {
           color = "black";
         } else {
           color = (data.legend as any)[type][val];
