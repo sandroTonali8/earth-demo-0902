@@ -120,15 +120,14 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
             : value?.replace("%3A", ":")) ?? "";
       }
     }
+    result.layers = result.LAYERS;
     return result;
   };
 
   let newLayerData = null;
   switch (register.mapProtocol) {
-    case "WMTS":
-      newLayerData = { ...layerData, ...ruleWmtsParams() };
-      break;
     case "WMS":
+    case "WMTS":
       newLayerData = { ...layerData, ...ruleWmtsParams() };
       break;
     default:
