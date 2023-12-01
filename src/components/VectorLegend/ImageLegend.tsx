@@ -21,6 +21,7 @@ const ImageLegend = (props: ImageLegendProps) => {
       style={{
         width: size,
         height: size,
+        background: "#fff",
       }}
     >
       <img
