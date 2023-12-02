@@ -24,12 +24,15 @@ export default function GeoReconstructor() {
     [params.reconstructType],
   );
 
-  const Model: "Matthews++" | "Scotese" = useMemo(
-    () => params.reconstructModel ?? "Matthews++",
-    [params.reconstructModel],
-  );
+  const Model = params.reconstructModel;
 
-  const Settings = {
+  const Settings: Record<
+    string,
+    {
+      polygon: string;
+      rots: string[];
+    }
+  > = {
     "Matthews++": {
       polygon:
         "./geo/Matthews++/PresentDay_StaticPlatePolygons_Matthews++.json",
@@ -66,7 +69,7 @@ export default function GeoReconstructor() {
     setLoading(true);
 
     primitive.current = new GplatesPrimitive(viewer, {
-      files: Settings[Model],
+      files: Settings[Model] ?? Settings["Matthews++"],
       type: type,
       age,
     });
