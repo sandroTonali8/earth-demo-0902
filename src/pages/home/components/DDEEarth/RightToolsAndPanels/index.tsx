@@ -18,6 +18,7 @@ import DeepTimeGeo from "../DeepTimeGeo";
 import GeoReconstructor from "../GeoReconstructor";
 import ProfileMap from "../ProfileMap";
 import RotateTimeLine from "../RotateTimeLine";
+import ShowCase from "../ShowCase";
 import TimeSeries from "../TimeSeries";
 import DeeptimeGeoBtn from "./DeeptimeGeoBtn";
 import DigitalOutcropBtn from "./DigitalOutcropBtn";
@@ -162,6 +163,7 @@ export default function RightToolsAndPanels() {
           <DeeptimeGeoBtn />
           <ProfileMapBtn />
           <DigitalOutcropBtn />
+          <ShowCase />
         </div>
       </div>
 

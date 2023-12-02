@@ -97,7 +97,10 @@
       "DrawLine": "Draw Tangents",
       "rotation": "Spin the Earth",
       "stopRotation": "Stop Rotation",
-      "digitalOutcrop": "Digital Outcrop"
+      "digitalOutcrop": "Digital Outcrop",
+      "showCase": "Cases",
+      "loadCase": "Load case",
+      "loading": "Loading..."
     },
     "deepTimeGeo": {
       "dataTypes": "Data Types"
