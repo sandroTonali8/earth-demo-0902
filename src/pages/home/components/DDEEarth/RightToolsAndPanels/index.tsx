@@ -43,7 +43,7 @@ export default function RightToolsAndPanels() {
   const t = useT("map.menu");
   const [activeMenu, setActiveMenu] = useState<string>();
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
-
+  const [showBlck, setShowBlck] = useState(false);
   const showDoubleEarth = useMemo(() => {
     return !(queryParams.double === "false");
   }, [queryParams.double]);
@@ -159,11 +159,30 @@ export default function RightToolsAndPanels() {
             );
           })}
         </div>
-        <div className="mt-8 flex flex-col gap-3">
-          <DeeptimeGeoBtn />
-          <ProfileMapBtn />
-          <DigitalOutcropBtn />
-          <ShowCase />
+        <div
+          className="mt-8 relative flex flex-col items-center"
+          onMouseLeave={() => setShowBlck(false)}
+        >
+          <div
+            className={cn(
+              "cursor-pointer absolute bg-primary rounded-full z-20 p-3 overflow-hidden",
+              showBlck ? "hidden" : "block",
+            )}
+            onMouseEnter={() => setShowBlck(true)}
+          >
+            <Icons.Geology className="text-lg" />
+          </div>
+          <div
+            className={cn(
+              "bg-component-background mt-11 flex flex-col transition-all  duration-300 overflow-hidden rounded-[22px] border-white/20",
+              showBlck ? "max-h-96 border-[0.5px] " : "max-h-0",
+            )}
+          >
+            <DeeptimeGeoBtn />
+            <ProfileMapBtn />
+            <DigitalOutcropBtn />
+            <ShowCase />
+          </div>
         </div>
       </div>
 

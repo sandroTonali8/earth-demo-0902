@@ -126,7 +126,7 @@ export default function ShowCase() {
         className="!rounded"
         keepDOM
         content={
-          <div className="flex flex-col gap-2 bg-component-background p-2 rounded">
+          <div className="flex flex-col gap-2  p-2 rounded">
             {cases.map((item, index) => {
               return <Case key={index} {...item} />;
             })}
@@ -135,12 +135,12 @@ export default function ShowCase() {
       >
         <div
           className={cn(
-            "bg-component-background border-[0.5px] border-white/20 !rounded-full cursor-pointer flex items-center h-10 px-[0.125rem] parent:hover",
+            " !rounded-full cursor-pointer flex items-center h-10 px-[0.125rem] parent:hover",
           )}
         >
           <div
             className={cn(
-              "inline-flex cursor-pointer items-center justify-center text-sm font-medium focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent relative rounded-full w-9 h-9 bg-white/[0.15] group-hover:bg-primary/80",
+              "inline-flex cursor-pointer items-center justify-center text-sm font-medium focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent relative rounded-full w-9 h-9  group-hover:bg-primary/80",
             )}
           >
             <Icons.Case className="text-lg" />
