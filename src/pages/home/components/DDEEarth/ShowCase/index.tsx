@@ -123,10 +123,10 @@ export default function ShowCase() {
     <div>
       <Popover
         position="left"
-        className="!rounded"
+        className="!rounded !bg-transparent !shadow-none"
         keepDOM
         content={
-          <div className="flex flex-col gap-2 bg-component-background p-2 rounded">
+          <div className="flex flex-col gap-2 bg-[#444F52]/90 shadow p-2 rounded mr-4">
             {cases.map((item, index) => {
               return <Case key={index} {...item} />;
             })}

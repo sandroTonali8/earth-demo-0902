@@ -1,4 +1,5 @@
 import useUrlState from "@ahooksjs/use-url-state";
+import { Popover } from "@douyinfe/semi-ui";
 import clsx from "clsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -43,7 +44,7 @@ export default function RightToolsAndPanels() {
   const t = useT("map.menu");
   const [activeMenu, setActiveMenu] = useState<string>();
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
-
+  const [showBlck, setShowBlck] = useState(false);
   const showDoubleEarth = useMemo(() => {
     return !(queryParams.double === "false");
   }, [queryParams.double]);
@@ -158,12 +159,27 @@ export default function RightToolsAndPanels() {
               </Tooltip>
             );
           })}
-        </div>
-        <div className="mt-8 flex flex-col gap-3">
-          <DeeptimeGeoBtn />
-          <ProfileMapBtn />
-          <DigitalOutcropBtn />
-          <ShowCase />
+          <Popover
+            position="bottomLeft"
+            className="!bg-transparent !rounded-lg"
+            keepDOM
+            content={
+              <div className=" bg-component-background rounded-lg flex flex-col gap-3 p-2">
+                <DeeptimeGeoBtn />
+                <ProfileMapBtn />
+                <DigitalOutcropBtn />
+                <ShowCase />
+              </div>
+            }
+          >
+            <div
+              className={cn(
+                "cursor-pointer bg-component-background rounded-full border-white/20 border z-20 p-3 overflow-hidden",
+              )}
+            >
+              <Icons.Geology className="text-lg" />
+            </div>
+          </Popover>
         </div>
       </div>
 

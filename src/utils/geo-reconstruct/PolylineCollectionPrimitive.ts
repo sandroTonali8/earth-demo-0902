@@ -20,7 +20,7 @@ export class PolylineCollectionPrimitve extends GplatePrimitiveCollection {
     const geometry = new PolylineGeometry({
       positions: positions,
       vertexFormat: PolylineColorAppearance.VERTEX_FORMAT,
-      width: 5,
+      width: 2,
     });
     const instance = new GeometryInstance({
       id: id,

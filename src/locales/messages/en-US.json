@@ -98,8 +98,8 @@
       "rotation": "Spin the Earth",
       "stopRotation": "Stop Rotation",
       "digitalOutcrop": "Digital Outcrop",
-      "showCase": "Cases",
-      "loadCase": "Load case",
+      "showCase": "Scenario",
+      "loadCase": "Load scenario",
       "loading": "Loading..."
     },
     "deepTimeGeo": {
