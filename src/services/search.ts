@@ -1,3 +1,4 @@
+import { preHandleDataSet } from "@/utils/preHandleLayer";
 import request from "@/utils/request";
 
 import {
@@ -117,7 +118,7 @@ export const getDataSetDetail = (
 };
 
 export const getAtomDetail = (
-  resId: number,
+  resId: number | string,
 ): Promise<{ data: { data: API.DataAtomDetailType } }> => {
   return request({
     method: "GET",
@@ -134,3 +135,19 @@ export const batchAtomDetail = (idList: number[]) => {
     },
   });
 };
+
+export async function getDatasetById(id: number) {
+  const detail = (await getDataSetDetail(id).then((res) => res.data)).data;
+  const ids = detail.ext.children.map((item) => item.id);
+  const idsData = await batchAtomDetail(ids);
+  const layers = preHandleDataSet(idsData.data.data);
+  const setData: API.DataSet = {
+    id: "" + detail.id,
+    name: detail.title,
+    desc: detail.desc,
+    tags: detail.tags,
+    layers,
+  };
+
+  return setData;
+}

@@ -96,7 +96,10 @@
       "DrawLine": "绘制切线",
       "rotation": "旋转地球",
       "stopRotation": "停止旋转",
-      "digitalOutcrop": "数字露头"
+      "digitalOutcrop": "数字露头",
+      "showCase": "场景案例",
+      "loadCase": "加载场景",
+      "loading": "加载中..."
     },
     "deepTimeGeo": {
       "dataTypes": "数据类型"

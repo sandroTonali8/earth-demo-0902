@@ -10,11 +10,9 @@ declare namespace API {
     name: string;
     desc: string;
     tags: string;
-    geologicAge: number[];
     subjects?: string[];
     image?: string | null;
     layers: Layer[];
-    method: LayerMethod;
     thumbnailUrl?: string;
   }
 
@@ -164,7 +162,7 @@ declare namespace API {
     authorAvatar: string;
     authorName: string;
     changeDate: string;
-    children: [];
+    children: any[];
     childrenTotal: number;
     collectNum: number;
     collected: number;
@@ -174,7 +172,7 @@ declare namespace API {
     desc: string;
     ext: {
       childrenTotal: any;
-      children: [];
+      children: any[];
       eeData: string;
       boundary: string | null;
       legend: string | null;

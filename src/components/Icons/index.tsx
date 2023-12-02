@@ -2,6 +2,7 @@ import Analysis from "./Analysis.svg?react";
 import App from "./App.svg?react";
 import AreaMeasure from "./AreaMeasure.svg?react";
 import BaseMap from "./BaseMap.svg?react";
+import Case from "./Case.svg?react";
 import Close from "./Close.svg?react";
 import DistanceMeasure from "./DistanceMeasure.svg?react";
 import DoubleEarth from "./DoubleEarth.svg?react";
@@ -138,4 +139,5 @@ export default {
   Download,
   EarthRotate,
   Language,
+  Case,
 };
