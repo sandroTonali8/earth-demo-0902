@@ -1,5 +1,6 @@
+import { Tooltip } from "@douyinfe/semi-ui";
+
 import DigitalOIcon from "@/components/Icons/DigitalOutcrop.png";
-import Tooltip from "@/components/Tooltip";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 

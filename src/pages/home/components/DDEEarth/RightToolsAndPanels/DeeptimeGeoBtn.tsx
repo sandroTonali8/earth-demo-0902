@@ -1,7 +1,7 @@
 import useUrlState from "@ahooksjs/use-url-state";
+import { Tooltip } from "@douyinfe/semi-ui";
 
 import Icons from "@/components/Icons";
-import Tooltip from "@/components/Tooltip";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
