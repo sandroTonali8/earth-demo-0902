@@ -113,7 +113,10 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
     for (const item of arr) {
       if (item) {
         const [key, value] = item.split("=");
-        const realKey = key.toLowerCase();
+        const realKey =
+          register.mapProtocol === "WMTS"
+            ? key.charAt(0).toLowerCase() + key.slice(1)
+            : key.toLowerCase();
         result[realKey] =
           (key === "TileMatrixLabels"
             ? JSON.parse(value)

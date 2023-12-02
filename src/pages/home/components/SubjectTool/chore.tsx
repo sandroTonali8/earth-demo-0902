@@ -192,7 +192,7 @@ export const mockCaseList = [
     id: 888,
   },
   {
-    name: "Reconstruction of the underlying paleot",
+    name: "Reconstructing paleotopography in the Loess Plateau",
     number: 8,
     icon: (props: any) => <Icons.SubjectDrilling {...props} />,
     id: 777,
