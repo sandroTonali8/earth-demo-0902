@@ -1,5 +1,4 @@
 import useUrlState from "@ahooksjs/use-url-state";
-import { Tooltip } from "@douyinfe/semi-ui";
 
 import Icons from "@/components/Icons";
 import useT from "@/hooks/use-t";
@@ -11,42 +10,34 @@ export default function DeeptimeGeoBtn() {
   const active = queryParams.deepTimeGeo === "true";
 
   return (
-    <Tooltip content={t("deepTimeGeo")}>
+    <div
+      className={cn(
+        "bg-component-background border-[0.5px] border-white/20 !rounded-full cursor-pointer flex items-center h-10 px-[0.125rem] parent:hover",
+      )}
+      onClick={() => {
+        if (active) {
+          setQueryParams({
+            deepTimeGeo: undefined,
+            reconstructType: undefined,
+          });
+        } else {
+          setQueryParams({
+            deepTimeGeo: "true",
+          });
+        }
+      }}
+    >
       <div
         className={cn(
-          "!rounded-full cursor-pointer flex items-center h-10 px-[0.125rem] parent:hover",
+          "inline-flex cursor-pointer items-center justify-center text-sm font-medium focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent relative rounded-full w-9 h-9 bg-white/[0.15] group-hover:bg-primary/80",
           active && "!bg-primary",
         )}
-        onClick={() => {
-          if (active) {
-            setQueryParams({
-              deepTimeGeo: undefined,
-              reconstructType: undefined,
-              reconstructModel: undefined,
-            });
-          } else {
-            setQueryParams({
-              deepTimeGeo: "true",
-            });
-          }
-        }}
       >
-        <div
-          className={cn(
-            "inline-flex cursor-pointer items-center justify-center text-sm font-medium focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent relative rounded-full w-9 h-9 group-hover:bg-primary/80",
-          )}
-        >
-          <Icons.Geology className="text-lg" />
-        </div>
-        <div
-          className={cn(
-            "text-white flex-1 p-[11px] text-center",
-            !active && "hover:!text-primary",
-          )}
-        >
-          {t("deepTimeGeo")}
-        </div>
+        <Icons.Geology className="text-lg" />
       </div>
-    </Tooltip>
+      <div className="text-white flex-1 p-[11px] text-center">
+        {t("deepTimeGeo")}
+      </div>
+    </div>
   );
 }
