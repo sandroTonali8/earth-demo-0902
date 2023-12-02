@@ -186,6 +186,20 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
             <Radio value={"Polygon"}>Polygon</Radio>
           </RadioGroup>
         </div>
+
+        <div className="semi-always-dark bg-component-background h-8 rounded-[2rem] px-2 flex items-center">
+          <RadioGroup
+            onChange={(e) => {
+              setParams({ reconstructModel: e.target.value });
+            }}
+            defaultValue={params.reconstructModel ?? "Matthews++"}
+            direction="horizontal"
+            className="flex-nowrap"
+          >
+            <Radio value={"Matthews++"}>Matthews++</Radio>
+            <Radio value={"Scotese"}>Scotese</Radio>
+          </RadioGroup>
+        </div>
       </div>
       <div
         className="bg-[#F05A28] cursor-pointer text-white absolute left-[20px] h-[40px] w-[40px] rounded-[20px] flex justify-center items-center"

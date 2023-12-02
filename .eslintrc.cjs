@@ -35,6 +35,6 @@ module.exports = {
       plugins: ["prettier"],
     },
   ],
-  ignorePatterns: ["dist", "next-env.d.ts"],
+  ignorePatterns: ["dist", "next-env.d.ts", "public"],
   root: true,
 };

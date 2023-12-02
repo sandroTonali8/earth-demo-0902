@@ -1,5 +1,5 @@
 import useUrlState from "@ahooksjs/use-url-state";
-import { Spin } from "@douyinfe/semi-ui";
+import { Spin, Toast } from "@douyinfe/semi-ui";
 import { useAtom } from "jotai";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -24,6 +24,26 @@ export default function GeoReconstructor() {
     [params.reconstructType],
   );
 
+  const Model: "Matthews++" | "Scotese" = useMemo(
+    () => params.reconstructModel ?? "Matthews++",
+    [params.reconstructModel],
+  );
+
+  const Settings = {
+    "Matthews++": {
+      polygon:
+        "./geo/Matthews++/PresentDay_StaticPlatePolygons_Matthews++.json",
+      rots: [
+        "./geo/Matthews++/Global_EB_250-0Ma_GK07_Matthews++.rot",
+        "./geo/Matthews++/Global_EB_410-250Ma_GK07_Matthews++.rot",
+      ],
+    },
+    Scotese: {
+      polygon: "./geo/Scotese/PALEO_PLATE_POLYGON.json",
+      rots: ["./geo/Scotese/PALEOMAP_PlateModel.rot"],
+    },
+  };
+
   const removePrimitive = () => {
     if (primitive.current) {
       viewer?.scene.primitives.remove(primitive.current);
@@ -45,37 +65,29 @@ export default function GeoReconstructor() {
 
     setLoading(true);
 
-    if (!primitive.current) {
-      primitive.current = new GplatesPrimitive(viewer, {
-        files: {
-          polygon: "./geo/PresentDay_StaticPlatePolygons_Matthews++.json",
-          rots: [
-            "./geo/Global_EB_250-0Ma_GK07_Matthews++.rot",
-            "./geo/Global_EB_410-250Ma_GK07_Matthews++.rot",
-          ],
-        },
-        age: age,
-        type: type,
-      });
-    }
+    primitive.current = new GplatesPrimitive(viewer, {
+      files: Settings[Model],
+      type: type,
+      age,
+    });
 
-    if (!primitive.current.ready) {
-      primitive.current
-        .init()
-        .then((res) => {
-          setLoading(false);
-          viewer.scene.primitives.add(res);
-          viewer.scene.requestRender();
-        })
-        .catch(() => {
-          setLoading(false);
-        });
-    }
+    primitive.current
+      .init()
+      .then((res) => {
+        setLoading(false);
+        viewer.scene.primitives.add(res);
+        viewer.scene.requestRender();
+      })
+      .catch((e) => {
+        Toast.error(e.message);
+        console.error(e);
+        setLoading(false);
+      });
 
     return () => {
       removePrimitive();
     };
-  }, [viewer]);
+  }, [viewer, Model]);
 
   useEffect(() => {
     if (primitive.current) {
