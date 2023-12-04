@@ -89,16 +89,13 @@ export class GplatesPrimitive {
     if (this.object) {
       const newData = await Promise.all(
         this.paleoData.map(async (item) => {
-          const modelMatrix = await getRotateMatirxAtAge(
-            item.plateId,
-            this.rotData,
-            val,
-          );
+          const modelMatrix = await this.getRotateMatrix(item.plateId, val);
           return {
             modelMatrix,
             color: item.color,
+            time: item.time,
             id: item.id,
-            show: !(val >= item.time.begine || val < item.time.end),
+            show: val >= item.time.end && val <= item.time.begine,
           };
         }),
       );
@@ -108,6 +105,10 @@ export class GplatesPrimitive {
     }
   }
 
+  async getRotateMatrix(plateId: string, age: number) {
+    return getRotateMatirxAtAge(plateId, this.rotData, age);
+  }
+
   async init() {
     this.paleoData = await this.getPaleoDataFlatten(this.files.polygon);
     this.rotData = await this.handleRot(this.files.rots);
@@ -115,7 +116,7 @@ export class GplatesPrimitive {
       positions: item.positions,
       color: item.color,
       id: item.id,
-      show: !(0 > item.time.begine || 0 < item.time.end),
+      show: 0 >= item.time.end && 0 <= item.time.begine,
     }));
     this.ready = true;
     return this;
@@ -127,7 +128,7 @@ export class GplatesPrimitive {
       const object = new Constructor(this.data);
       this.object = object;
       this._primitive = object.instance;
-      await this.updateAge(this._age, true);
+      await this.updateAge(this._age, this.ready);
     }
   }
 
@@ -146,14 +147,38 @@ export class GplatesPrimitive {
     const res: PaleoData[] = [];
 
     const colors: Record<string, Color> = {};
+    //色带范围
+    const colorBand = [
+      [0, 155, 184],
+      [47, 181, 131],
+      [132, 185, 79],
+      [255, 183, 53],
+      [255, 130, 70],
+      [235, 76, 77],
+      [212, 37, 80],
+      [154, 49, 110],
+    ];
     const polygons: PaleoItem[] = await (await fetch(url)).json();
     polygons.map((item) => {
       if (!colors[item.PlateID]) {
+        //通过随机数种子定位色带位置
+        const seed = (colorBand.length - 1) * Math.random();
+        const index = Math.floor(seed);
+        const rate = seed - index;
         colors[item.PlateID] = this.colorBar[item.PlateID]
           ? Color.fromCssColorString(this.colorBar[item.PlateID])
-          : Color.fromRandom({
-              alpha: 1,
-            });
+          : new Color(
+              (colorBand[index][0] +
+                (colorBand[index + 1][0] - colorBand[index][0]) * rate) /
+                255,
+              (colorBand[index][1] +
+                (colorBand[index + 1][1] - colorBand[index][1]) * rate) /
+                255,
+              (colorBand[index][2] +
+                (colorBand[index + 1][2] - colorBand[index][2]) * rate) /
+                255,
+              1,
+            );
       }
       res.push({
         id: nanoid(),
@@ -227,7 +252,10 @@ export class GplatesPrimitive {
 
   public update(context: FrameState): void {
     const { mode } = context;
-    if (this._primitive && (mode === this._mode || this._type === "Point")) {
+    if (
+      !this.ready ||
+      (this._primitive && (mode === this._mode || this._type === "Point"))
+    ) {
       this._primitive?.update(context);
       return;
     }

@@ -180,9 +180,21 @@ export const subjectList = [
 
 export const mockCaseList = [
   {
-    name: "Paleogeographic coastline correction",
+    name: "Paleo Coastlines Correction",
     number: 2,
     icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
     id: 999,
+  },
+  {
+    name: "Science Reproduction of papers",
+    number: 3,
+    icon: (props: any) => <Icons.SubjectPhotogrammetry {...props} />,
+    id: 888,
+  },
+  {
+    name: "Reconstructing paleotopography in the Loess Plateau",
+    number: 8,
+    icon: (props: any) => <Icons.SubjectDrilling {...props} />,
+    id: 777,
   },
 ];

@@ -1,4 +1,5 @@
 import * as turf from "@turf/turf";
+import { Rectangle } from "cesium";
 
 import type { GeoJsonType } from "./constant";
 
@@ -187,10 +188,7 @@ export function summaryGeoJSON(geo: GeoJSON.GeoJSON): Summary {
 
 export function getGeoJsonViewPort(geojson: any) {
   const [minLon, minLat, maxLon, maxLat] = turf.bbox(geojson);
-  const height = Math.max(
-    Math.max(maxLon - minLon, maxLat - minLat) * 150000,
-    1000,
-  ); // min height 1000m
-  const viewPort = [(minLon + maxLon) / 2, (minLat + maxLat) / 2, height];
-  return viewPort;
+
+  const rectAngle = Rectangle.fromDegrees(minLon, minLat, maxLon, maxLat);
+  return rectAngle;
 }

@@ -1,46 +1,32 @@
-import { Tooltip as SemiTooltip } from "@douyinfe/semi-ui";
-import React from "react";
+import {
+  Tooltip as RadixTooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "./ui/tooltip";
 
-import { useToggle } from "@/hooks/use-toggle";
+import type { PropsWithChildren, ReactNode } from "react";
 
-import type { Position } from "@douyinfe/semi-ui/lib/es/tooltip";
-import type { PropsWithChildren } from "react";
-
-interface IProps {
-  content: React.ReactNode;
-  hideOnClick?: boolean;
-  position?: Position;
+export interface TooltipProps {
+  content: ReactNode;
 }
 
 export default function Tooltip({
   content,
-  hideOnClick = false,
-  position = "top",
   children,
-}: PropsWithChildren<IProps>) {
-  const [visible, toggleVisible] = useToggle(false);
-
+}: PropsWithChildren<TooltipProps>) {
   return (
-    <SemiTooltip
-      visible={visible}
-      content={content}
-      zIndex={10000}
-      trigger={"custom"}
-      position={position}
+    <TooltipProvider
+      delayDuration={50}
+      skipDelayDuration={0}
+      disableHoverableContent
     >
-      <span
-        onMouseEnter={() => {
-          toggleVisible(true);
-        }}
-        onMouseLeave={() => {
-          toggleVisible(false);
-        }}
-        onMouseDown={() => {
-          hideOnClick && toggleVisible(false);
-        }}
-      >
-        {children}
-      </span>
-    </SemiTooltip>
+      <RadixTooltip>
+        <TooltipTrigger>{children}</TooltipTrigger>
+        <TooltipContent className="bg-[#142428] text-white border-none z-[9999]">
+          {content}
+        </TooltipContent>
+      </RadixTooltip>
+    </TooltipProvider>
   );
 }

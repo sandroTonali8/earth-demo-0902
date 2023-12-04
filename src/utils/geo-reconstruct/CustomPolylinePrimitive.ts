@@ -21,7 +21,7 @@ export class CustomPolylinePrimitive extends CustomPrimitive {
     const geometry = new PolylineGeometry({
       positions: positions,
       vertexFormat: PolylineColorAppearance.VERTEX_FORMAT,
-      width: 5,
+      width: 2,
     });
     const instances = new GeometryInstance({
       id: id,

@@ -1,4 +1,5 @@
 import { AmapLayerLoader } from "./EarthPlugins/plugin-amap-loader";
+import { FeatureClick } from "./EarthPlugins/plugin-feature-click";
 import { GeoJsonLayerLoader } from "./EarthPlugins/plugin-geojson-loader";
 import { Graticule } from "./EarthPlugins/plugin-graticule";
 import { TIFFLayerLoader } from "./EarthPlugins/plugin-tiff-loader";
@@ -28,6 +29,7 @@ export function createEarth(
       enable: true,
     },
   });
+  earth.usePlugin(new FeatureClick());
 
   // @ts-ignore
   earth.viewer._cesiumWidget._creditContainer.style.display = "none";

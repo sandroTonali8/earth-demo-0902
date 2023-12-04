@@ -96,7 +96,10 @@
       "DrawLine": "绘制切线",
       "rotation": "旋转地球",
       "stopRotation": "停止旋转",
-      "digitalOutcrop": "数字露头"
+      "digitalOutcrop": "数字露头",
+      "showCase": "场景案例",
+      "loadCase": "加载场景",
+      "loading": "加载中..."
     },
     "deepTimeGeo": {
       "dataTypes": "数据类型"
@@ -290,6 +293,14 @@
     "exit": "退出",
     "second": "秒"
   },
+  "rasterRenderMethods": {
+    "alpha": "透明度",
+    "brightness": "亮度",
+    "hue": "色度",
+    "contrast": "对比度",
+    "gamma": "明暗",
+    "saturation": "饱和度"
+  },
   "timeSeries": {
     "Please_select_tiff": "请选择有效的tiff数据集",
     "Time_series_diagram": "时间序列图",
@@ -331,6 +342,7 @@
     "createTime": "创建时间",
     "desc": "数据介绍",
     "spatial": "空间信息",
-    "temporal": "年代信息"
+    "temporal": "年代信息",
+    "authorName": "作者"
   }
 }

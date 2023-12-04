@@ -99,7 +99,7 @@ export default function VectorRender({
             }
           />
         </div>
-        {geoType === "point" &&
+        {/* {geoType === "point" &&
           clusterRenderOption &&
           mode.key !== "height" && (
             <div className={style["option-item"]}>
@@ -120,7 +120,7 @@ export default function VectorRender({
                 layer={layer}
               />
             </div>
-          )}
+          )} */}
         {!!layer.summary?.columns?.length && (
           <div className={style["option-item"]}>
             <TitleBefore>{t(symbolRenderOption.label)}</TitleBefore>

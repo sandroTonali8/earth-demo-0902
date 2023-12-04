@@ -1,32 +1,21 @@
-import {
-  PointPrimitiveCollection,
-  PrimitiveCollection,
-  destroyObject,
-} from "cesium";
+import { PointPrimitiveCollection } from "cesium";
 import { Cartesian3, Matrix3 } from "cesium";
 
-import type { Color, JulianDate } from "cesium";
-
-interface PointOptions {
-  positions?: Cartesian3[] | null;
-  color: Color;
-  id: string;
-  show?: boolean;
-}
+import type { DataOptions } from "./GplatePrimitiveCollection";
 
 export class PointCollectionPrimitve {
   private _pointCollections: PointPrimitiveCollection =
     new PointPrimitiveCollection();
 
-  data: PointOptions[];
+  data: DataOptions[];
   type = "Point" as const;
-  constructor(data: PointOptions[]) {
+  constructor(data: DataOptions[]) {
     this.data = data;
     data.map((options) => {
       const { positions, color, id, show } = options;
       positions?.map((position, index) => {
         this._pointCollections.add({
-          id: id + index,
+          id: id,
           position,
           color,
           show,

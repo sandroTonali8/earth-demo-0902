@@ -1,6 +1,12 @@
+import { preHandleDataSet } from "@/utils/preHandleLayer";
 import request from "@/utils/request";
 
-import { caseDetailList, caseList } from "./mock/cases";
+import {
+  caseDataSetList,
+  caseDatasetDetail,
+  caseDetailList,
+  caseList,
+} from "./mock/cases";
 
 export const getSubjectNumbers = (params: Record<string, any> = {}) => {
   request.defaults.timeout = 20000;
@@ -39,9 +45,41 @@ export const getCaseData = (
   params: API.GetAtomOrSetParams,
   paramData: API.GetAtomOrSetData,
 ): Promise<API.CaseAtomReturnType> => {
-  const rows = caseList.filter((item) =>
-    item.title.includes(paramData?.keywords ?? ""),
-  );
+  let rows: any[] = [];
+  if (paramData?.keywords) {
+    rows = caseList.filter((item) =>
+      item.title.includes(paramData?.keywords ?? ""),
+    );
+  } else {
+    rows = caseList.filter((item) => item.subjectId === paramData?.subjectId);
+  }
+
+  return new Promise((resolve, reject) => {
+    resolve({
+      data: {
+        rows,
+        total: rows.length,
+        code: 200,
+      },
+    });
+  });
+};
+
+export const getCasSetData = (
+  params: API.GetAtomOrSetParams,
+  paramData: API.GetAtomOrSetData,
+): Promise<API.CaseAtomReturnType> => {
+  let rows: any[] = [];
+  if (paramData?.keywords) {
+    rows = caseDataSetList.filter((item) =>
+      item.title.includes(paramData?.keywords ?? ""),
+    );
+  } else {
+    rows = caseDataSetList.filter(
+      (item) => item.subjectId === paramData?.subjectId,
+    );
+  }
+
   return new Promise((resolve, reject) => {
     resolve({
       data: {
@@ -56,6 +94,12 @@ export const getCaseData = (
 export const getCaseDetail = (id: string) => {
   return new Promise((resolve, reject) => {
     resolve(caseDetailList.find((item) => item.id === id));
+  });
+};
+
+export const getCaseDatasetDetail = (id: string) => {
+  return new Promise((resolve, reject) => {
+    resolve(caseDatasetDetail.find((item) => item.id === id));
   });
 };
 
@@ -74,7 +118,7 @@ export const getDataSetDetail = (
 };
 
 export const getAtomDetail = (
-  resId: number,
+  resId: number | string,
 ): Promise<{ data: { data: API.DataAtomDetailType } }> => {
   return request({
     method: "GET",
@@ -91,3 +135,19 @@ export const batchAtomDetail = (idList: number[]) => {
     },
   });
 };
+
+export async function getDatasetById(id: number) {
+  const detail = (await getDataSetDetail(id).then((res) => res.data)).data;
+  const ids = detail.ext.children.map((item) => item.id);
+  const idsData = await batchAtomDetail(ids);
+  const layers = preHandleDataSet(idsData.data.data);
+  const setData: API.DataSet = {
+    id: "" + detail.id,
+    name: detail.title,
+    desc: detail.desc,
+    tags: detail.tags,
+    layers,
+  };
+
+  return setData;
+}

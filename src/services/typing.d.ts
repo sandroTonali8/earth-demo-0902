@@ -10,11 +10,9 @@ declare namespace API {
     name: string;
     desc: string;
     tags: string;
-    geologicAge: number[];
     subjects?: string[];
     image?: string | null;
     layers: Layer[];
-    method: LayerMethod;
     thumbnailUrl?: string;
   }
 
@@ -164,7 +162,7 @@ declare namespace API {
     authorAvatar: string;
     authorName: string;
     changeDate: string;
-    children: [];
+    children: any[];
     childrenTotal: number;
     collectNum: number;
     collected: number;
@@ -172,11 +170,17 @@ declare namespace API {
     cover: string;
     createDate: string;
     desc: string;
-    eeData: string;
+    ext: {
+      childrenTotal: any;
+      children: any[];
+      eeData: string;
+      boundary: string | null;
+      legend: string | null;
+      linkResourceId: string | null;
+    };
     forkNum: number;
     forked: number;
     id: number;
-    linkResourceId: string;
     official: number;
     outid: string;
     payload: DataAtomPayload;
@@ -250,6 +254,12 @@ declare namespace API {
       crustal: string;
       /** gebco 的cogtiff链接 */
       altitude: string;
+    };
+    legend: {
+      /** 地貌图例 */
+      landform: [];
+      /** 岩性, 1:500万地质图图例 */
+      lithology?: [];
     };
     list: {
       index: number;

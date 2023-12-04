@@ -4,7 +4,8 @@ import _ from "lodash";
 
 import { earth } from "@/globals/earth";
 import { layerItemsAtom } from "@/globals/layerItems";
-import preHandleLayer from "@/utils/preHandleLayer";
+import { getAtomDetail } from "@/services/search";
+import preHandleLayer, { preHandleAtom } from "@/utils/preHandleLayer";
 
 import type { Layer } from "@/typings/layer";
 
@@ -23,8 +24,14 @@ export type PropOptions = {
   preHandle?: boolean;
 };
 
-export const useLayer = () => {
-  const [layerManageItems, setLayerManageItems] = useAtom(layerItemsAtom);
+export const useLayer = (
+  options = {
+    earth,
+    atom: layerItemsAtom,
+  },
+) => {
+  const { earth, atom } = options;
+  const [layerManageItems, setLayerManageItems] = useAtom(atom);
 
   function showMsg(name: string, motivation: string, bool: boolean = true) {
     if (bool) {
@@ -70,6 +77,14 @@ export const useLayer = () => {
     }
     return bool;
   };
+
+  async function addAtom(id: number | string, options?: PropOptions) {
+    const res = await getAtomDetail(id);
+    if (!res.data.data) return null;
+
+    const layer = preHandleAtom(res.data.data);
+    return await addLayer(layer, options);
+  }
 
   /**
    * 添加图层并处理全局变量
@@ -331,6 +346,7 @@ export const useLayer = () => {
   return {
     allLayers: layerManageItems,
     getLayerById,
+    addAtom,
     addLayer,
     removeLayer,
     removeLayerByIds,

@@ -97,7 +97,10 @@
       "DrawLine": "Draw Tangents",
       "rotation": "Spin the Earth",
       "stopRotation": "Stop Rotation",
-      "digitalOutcrop": "Digital Outcrop"
+      "digitalOutcrop": "Digital Outcrop",
+      "showCase": "Scenario",
+      "loadCase": "Load scenario",
+      "loading": "Loading..."
     },
     "deepTimeGeo": {
       "dataTypes": "Data Types"
@@ -301,6 +304,14 @@
     "latitude": "Latitude",
     "LonAndLat": "Lon&Lat"
   },
+  "rasterRenderMethods": {
+    "alpha": "Alpha",
+    "brightness": "Brightness",
+    "hue": "Hue",
+    "contrast": "Contrast",
+    "gamma": "Gamma",
+    "saturation": "Saturation"
+  },
   "dataSetManage": {
     "dataset": "Dataset",
     "play_dataset": "Play Dataset",
@@ -333,6 +344,7 @@
     "createTime": "CreateTime",
     "desc": "Description",
     "spatial": "Spatial",
-    "temporal": "Temporal"
+    "temporal": "Temporal",
+    "authorName": "Author"
   }
 }

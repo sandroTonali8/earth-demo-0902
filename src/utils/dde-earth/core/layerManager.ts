@@ -95,7 +95,7 @@ export class LayerManager {
       );
     }
     const layerItem = await loader(this.earth, data as any);
-    await layerItem.readyPromise;
+    await layerItem.initial();
     if (layerItem.instance instanceof ImageryLayer) {
       this.earth.viewer.imageryLayers.lowerToBottom(layerItem.instance);
       if (this._baseLayer) {
@@ -127,7 +127,7 @@ export class LayerManager {
       );
     }
     const layerItem = await loader(this.earth, data as any);
-    await layerItem.readyPromise;
+    await layerItem.initial();
 
     this._layerList.push(layerItem);
     this.earth.emit("layer:add", layerItem);

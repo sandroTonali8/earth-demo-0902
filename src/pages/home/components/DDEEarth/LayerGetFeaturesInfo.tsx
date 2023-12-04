@@ -1,21 +1,17 @@
 import useUrlState from "@ahooksjs/use-url-state";
 import { Collapse, Spin } from "@douyinfe/semi-ui";
-import { usePrevious } from "ahooks";
 import { Cartographic, ImageryLayer } from "cesium";
-import { useAtom } from "jotai";
 import { isEqual } from "lodash";
 import { useEffect, useMemo, useState } from "react";
 
 import { DragablePanel } from "@/components/DragablePanel";
-import { viewerAtom } from "@/globals/viewer";
-import { useLayer } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
 import { clearHeighLightGeo, getLevel, heighLightGeojson } from "@/utils/map";
 
 import QueryResultCard from "./QueryResultCard";
 
 import type { Layer } from "@/typings/layer";
-import type { ImageryLayerFeatureInfo, ImageryProvider, Viewer } from "cesium";
+import type { ImageryLayerFeatureInfo, Viewer } from "cesium";
 
 const { Panel } = Collapse;
 
@@ -144,7 +140,7 @@ export default function LayerGetFeaturesInfo({
     >
       <Spin spinning={loading}>
         {featuresInfo?.length === 0 ? (
-          t("noData")
+          <div className="text-white/80">{t("noData")}</div>
         ) : (
           <Collapse accordion activeKey={activeKey} onChange={setActiveKey}>
             {featuresInfo.map((item) => (

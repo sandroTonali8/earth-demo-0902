@@ -76,14 +76,18 @@ export async function getProfileMap(points: number[][]) {
     "#e9837f",
     "#2452b2",
   ];
-
   const landformLenged: Record<string, string> = {},
     lithologyLegend: Record<string, string> = {};
 
+  const landforms = {} as any;
+  res.data.legend.landform.forEach(
+    (item: { type: string | number; color: any }) => {
+      landforms[item.type] = item.color;
+    },
+  );
   list.map((item) => {
     if (!landformLenged[item.landform]) {
-      landformLenged[item.landform] =
-        colors[(Object.keys(landformLenged).length + 1) % colors.length];
+      landformLenged[item.landform] = landforms[item.landform];
     }
   });
 
