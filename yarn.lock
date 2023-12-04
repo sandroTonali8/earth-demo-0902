@@ -1006,10 +1006,10 @@
     estree-walker "^2.0.2"
     picomatch "^2.3.1"
 
-"@semi-bot/semi-theme-dde@^1.0.2":
-  version "1.0.2"
-  resolved "https://registry.yarnpkg.com/@semi-bot/semi-theme-dde/-/semi-theme-dde-1.0.2.tgz#242c226d91516ddd99436a691780fb8b500f88eb"
-  integrity sha512-DmEetOLq1xI+5kroN5jIBPoretwxGRcrDavqmcKfZPM6T+kN0oqc8e+5os2x9tgxXsQCmq1pkb0FmlqMTCV5iQ==
+"@semi-bot/semi-theme-dde@1.0.3":
+  version "1.0.3"
+  resolved "https://registry.npmjs.org/@semi-bot/semi-theme-dde/-/semi-theme-dde-1.0.3.tgz#c1eec62509c80d676aa2cbbe2a5ba09ce099bf2f"
+  integrity sha512-rhI3HLGOb+wUsTgJAtUapOEDcl+EQZi5THk9fiyOV+fkWS1Lec5+FamIZ9jVbCvXa6SLNY99XKu3iIz/ciF9Rw==
 
 "@serverless-guru/prettier-plugin-import-order@^0.4.2":
   version "0.4.2"
