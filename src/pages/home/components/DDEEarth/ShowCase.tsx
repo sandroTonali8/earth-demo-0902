@@ -74,12 +74,15 @@ export default function ShowCase() {
   const { addDataSet, removeDataSetById } = useDataSet();
   const [, setSplitLayers] = useAtom(splitLayersAtom);
   const [, setAlbum] = useAtom(albumAtom);
-  const [params, setParams] = useUrlState();
+  const [, setParams] = useUrlState();
 
   const cases: CaseProps[] = [
     {
       image: "./showcase/case1.webp",
       onMounted: async () => {
+        setParams({
+          double: undefined,
+        });
         await addAtom(515);
         const layer = await addAtom(513);
         if (layer) setSplitLayers([layer]);
@@ -91,6 +94,9 @@ export default function ShowCase() {
     {
       image: "./showcase/case2.webp",
       onMounted: async () => {
+        setParams({
+          double: undefined,
+        });
         const dataset = await getDatasetById(346);
         await addDataSet(dataset);
         await addAtom(537);
@@ -111,6 +117,9 @@ export default function ShowCase() {
     {
       image: "./showcase/case3.webp",
       onMounted: async () => {
+        setParams({
+          double: undefined,
+        });
         await Promise.all([530, 531, 522, 524].map((id) => addAtom(id)));
       },
       onUnmounted: async () => {
