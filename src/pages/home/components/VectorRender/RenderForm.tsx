@@ -13,6 +13,9 @@ import {
 import useT from "@/hooks/use-t";
 import useMergedState from "@/hooks/useMergedState";
 import { geojsonStatisticQuery } from "@/services/dataCentral";
+import { cn } from "@/utils/shadcn";
+
+import styles from "./index.module.scss";
 
 import CustomColor from "./CustomColor";
 
@@ -105,7 +108,7 @@ const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
               refresh: t("component-colorBar-refresh"),
             }}
           />
-          {props.custom && spatialQuery ? (
+          {/* {props.custom && spatialQuery ? (
             <CustomColor
               columnName={values[props.custom[0]]}
               sectionType={
@@ -114,11 +117,14 @@ const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
               colors={value}
               value={values.custom}
               onChange={(val) => onChange(undefined, { custom: val })}
-              className={`custom-color ${values.custom ? "active" : ""}`}
+              className={cn(
+                styles["custom-color"],
+                values.custom && styles["active"],
+              )}
               spatialQuery={spatialQuery}
               spriteOption={spriteOption}
             />
-          ) : null}
+          ) : null} */}
         </div>
       );
     case "number":
