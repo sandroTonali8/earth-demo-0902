@@ -16,7 +16,12 @@ export default function TopIcons() {
       {
         key: "double",
         title: t("doubleEarth"),
-        icon: <Icons.DoubleEarth className="text-lg m-2" />,
+        icon:
+          params["double"] == undefined ? (
+            <Icons.DoubleBtn className="text-lg m-2" />
+          ) : (
+            <Icons.DoubleEarth className="text-lg m-2" />
+          ),
         onClick: () => {
           if (params["double"] === "false") {
             setParams({
@@ -73,7 +78,7 @@ export default function TopIcons() {
           <div
             key={item.key}
             className={clsx(
-              "rounded-[20px] border-white/20 border-[0.5px] bg-component-background text-white flex justify-center items-center cursor-pointer hover:bg-primary/80",
+              "w-9 h-9 rounded-full border-white/20 border-[0.5px] bg-component-background text-white flex justify-center items-center cursor-pointer hover:bg-primary/80",
               item.active && "!bg-primary",
             )}
             onClick={item.onClick}

@@ -112,6 +112,9 @@ export default function RightToolsAndPanels() {
   const bgClass =
     "bg-component-background rounded-[20px] flex flex-col gap-2 items-center border-[0.5px] border-white/20";
 
+  const btnBgClass =
+    "cursor-pointer bg-component-background rounded-full border-white/20 border w-11 h-11 items-center justify-center  flex hover:!bg-primary";
+
   return (
     <>
       <div
@@ -120,7 +123,7 @@ export default function RightToolsAndPanels() {
           style.menus,
         )}
       >
-        <div className=" flex flex-col gap-3 w-fit">
+        <div className=" flex flex-col gap-3 items-center w-fit">
           <div className={clsx(bgClass, "px-1 py-3")}>
             {Menus.map((item) => (
               <Tooltip key={item.key} content={item.name}>
@@ -144,17 +147,11 @@ export default function RightToolsAndPanels() {
             const active = queryParams[item.key] === "true";
             return (
               <Tooltip key={item.key} content={item.name}>
-                <div className={clsx(bgClass)}>
-                  <div
-                    className={clsx(
-                      "btn relative",
-                      "!rounded-full !w-10 !h-10 ",
-                      active && "!bg-primary",
-                    )}
-                    onClick={() => onSwitchTool(item.key, !active)}
-                  >
-                    {item.icon}
-                  </div>
+                <div
+                  className={clsx(btnBgClass, active && "!bg-primary")}
+                  onClick={() => onSwitchTool(item.key, !active)}
+                >
+                  {item.icon}
                 </div>
               </Tooltip>
             );
