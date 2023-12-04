@@ -2,6 +2,7 @@ import { Toast } from "@douyinfe/semi-ui";
 import { useAtom } from "jotai";
 import _ from "lodash";
 
+import { closeLegend, openLegend } from "@/event";
 import { earth } from "@/globals/earth";
 import { layerItemsAtom } from "@/globals/layerItems";
 import { getAtomDetail } from "@/services/search";
@@ -150,6 +151,9 @@ export const useLayer = (
           const topLayer = getLayerById(topLayerId);
           if (topLayer?.raw) moveLayerItem(layerItem, topLayer.raw);
         }
+        if (layer.LayerLegend) {
+          openLegend();
+        }
         return layerItem;
       }
       if (showMessage) {
@@ -192,6 +196,9 @@ export const useLayer = (
         showMsg(layerName, "移除");
       }
       setLayerManageItems((old) => old.filter((item) => item.id !== id));
+      if (window.location.search.includes("legend")) {
+        closeLegend();
+      }
       return true;
     }
 
