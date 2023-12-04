@@ -2,7 +2,8 @@ import useUrlState from "@ahooksjs/use-url-state";
 
 import Icons from "@/components/Icons";
 import useT from "@/hooks/use-t";
-import { cn } from "@/utils/shadcn";
+
+import BigToolBtn from "./BigToolBtn";
 
 export default function DeeptimeGeoBtn() {
   const t = useT("map.menu");
@@ -10,10 +11,8 @@ export default function DeeptimeGeoBtn() {
   const active = queryParams.deepTimeGeo === "true";
 
   return (
-    <div
-      className={cn(
-        "bg-component-background border-[0.5px] border-white/20 !rounded-full cursor-pointer flex items-center h-10 px-[0.125rem] parent:hover",
-      )}
+    <BigToolBtn
+      active={active}
       onClick={() => {
         if (active) {
           setQueryParams({
@@ -26,18 +25,8 @@ export default function DeeptimeGeoBtn() {
           });
         }
       }}
-    >
-      <div
-        className={cn(
-          "inline-flex cursor-pointer items-center justify-center text-sm font-medium focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent relative rounded-full w-9 h-9 bg-white/[0.15] group-hover:bg-primary/80",
-          active && "!bg-primary",
-        )}
-      >
-        <Icons.Geology className="text-lg" />
-      </div>
-      <div className="text-white flex-1 p-[11px] text-center">
-        {t("deepTimeGeo")}
-      </div>
-    </div>
+      icon={<Icons.Geology className="text-lg" />}
+      title={t("deepTimeGeo")}
+    />
   );
 }

@@ -93,8 +93,9 @@ export class GplatesPrimitive {
           return {
             modelMatrix,
             color: item.color,
+            time: item.time,
             id: item.id,
-            show: !(val >= item.time.begine || val < item.time.end),
+            show: val >= item.time.end && val <= item.time.begine,
           };
         }),
       );
@@ -115,7 +116,7 @@ export class GplatesPrimitive {
       positions: item.positions,
       color: item.color,
       id: item.id,
-      show: !(0 > item.time.begine || 0 < item.time.end),
+      show: 0 >= item.time.end && 0 <= item.time.begine,
     }));
     this.ready = true;
     return this;
@@ -127,7 +128,7 @@ export class GplatesPrimitive {
       const object = new Constructor(this.data);
       this.object = object;
       this._primitive = object.instance;
-      await this.updateAge(this._age, true);
+      await this.updateAge(this._age, this.ready);
     }
   }
 
@@ -251,7 +252,10 @@ export class GplatesPrimitive {
 
   public update(context: FrameState): void {
     const { mode } = context;
-    if (this._primitive && (mode === this._mode || this._type === "Point")) {
+    if (
+      !this.ready ||
+      (this._primitive && (mode === this._mode || this._type === "Point"))
+    ) {
       this._primitive?.update(context);
       return;
     }

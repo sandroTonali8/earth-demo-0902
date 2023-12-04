@@ -1,5 +1,6 @@
+import { doubleEarth } from "@/globals/earth";
+import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { useDataSet } from "@/hooks/use-dataset";
-import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
 
 import DataSetManage from "./DataSetManage";
@@ -28,7 +29,10 @@ export default function DataManager() {
 
 export function DoubleEarthDataManager() {
   const { allLayers, moveLayer, removeLayer, updateLayer, renderLayer } =
-    useDoubleLayer();
+    useLayer({
+      earth: doubleEarth,
+      atom: doubleLayerItemsAtom,
+    });
 
   return (
     <div className="flex flex-col h-full overflow-auto">

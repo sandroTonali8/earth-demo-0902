@@ -5,14 +5,17 @@ import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
 
 import Icons from "@/components/Icons";
-import Tooltip from "@/components/Tooltip";
 import { albumAtom } from "@/globals/album";
+import { doubleEarth } from "@/globals/earth";
+import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { splitLayersAtom } from "@/globals/splitLayers";
 import { useDataSet } from "@/hooks/use-dataset";
 import { useLayer } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
 import { getDatasetById } from "@/services/search";
 import { cn } from "@/utils/shadcn";
+
+import BigToolBtn from "./RightToolsAndPanels/BigToolBtn";
 
 interface CaseProps {
   image: string;
@@ -63,14 +66,23 @@ export function Case({ image, onMounted, onUnmounted }: CaseProps) {
 export default function ShowCase() {
   const t = useT("map.menu");
   const { addAtom, removeLayerByIds } = useLayer();
+  const { addAtom: addDoubleAtom, removeLayerByIds: removeDoubleLayerByIds } =
+    useLayer({
+      earth: doubleEarth,
+      atom: doubleLayerItemsAtom,
+    });
   const { addDataSet, removeDataSetById } = useDataSet();
   const [, setSplitLayers] = useAtom(splitLayersAtom);
   const [, setAlbum] = useAtom(albumAtom);
+  const [, setParams] = useUrlState();
 
   const cases: CaseProps[] = [
     {
       image: "./showcase/case1.webp",
       onMounted: async () => {
+        setParams({
+          double: undefined,
+        });
         await addAtom(515);
         const layer = await addAtom(513);
         if (layer) setSplitLayers([layer]);
@@ -82,6 +94,9 @@ export default function ShowCase() {
     {
       image: "./showcase/case2.webp",
       onMounted: async () => {
+        setParams({
+          double: undefined,
+        });
         const dataset = await getDatasetById(346);
         await addDataSet(dataset);
         await addAtom(537);
@@ -102,6 +117,9 @@ export default function ShowCase() {
     {
       image: "./showcase/case3.webp",
       onMounted: async () => {
+        setParams({
+          double: undefined,
+        });
         await Promise.all([530, 531, 522, 524].map((id) => addAtom(id)));
       },
       onUnmounted: async () => {
@@ -111,45 +129,41 @@ export default function ShowCase() {
     {
       image: "./showcase/case4.webp",
       onMounted: async () => {
-        await Promise.all([526, 527, 528].map((id) => addAtom(id)));
+        setParams({
+          double: "true",
+        });
+        await Promise.all([527, 528].map((id) => addAtom(id)));
+        await addDoubleAtom(526);
       },
       onUnmounted: async () => {
-        await removeLayerByIds(["526", "527", "528"]);
+        await removeLayerByIds(["527", "528"]);
+        await removeDoubleLayerByIds(["526"]);
+        setParams({
+          double: undefined,
+        });
       },
     },
   ];
 
   return (
-    <div>
-      <Popover
-        position="left"
-        className="!rounded !bg-transparent !shadow-none"
-        keepDOM
-        content={
-          <div className="flex flex-col gap-2 bg-[#444F52]/90 shadow p-2 rounded mr-4">
-            {cases.map((item, index) => {
-              return <Case key={index} {...item} />;
-            })}
-          </div>
-        }
-      >
-        <div
-          className={cn(
-            "bg-component-background border-[0.5px] border-white/20 !rounded-full cursor-pointer flex items-center h-10 px-[0.125rem] parent:hover",
-          )}
-        >
-          <div
-            className={cn(
-              "inline-flex cursor-pointer items-center justify-center text-sm font-medium focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent relative rounded-full w-9 h-9 bg-white/[0.15] group-hover:bg-primary/80",
-            )}
-          >
-            <Icons.Case className="text-lg" />
-          </div>
-          <div className="text-white flex-1 p-[11px] text-center">
-            {t("showCase")}
-          </div>
+    <Popover
+      position="left"
+      className="!rounded !bg-transparent !shadow-none"
+      keepDOM
+      content={
+        <div className="flex flex-col gap-2 bg-[#444F52]/90 shadow p-2 rounded mr-4">
+          {cases.map((item, index) => {
+            return <Case key={index} {...item} />;
+          })}
         </div>
-      </Popover>
-    </div>
+      }
+    >
+      <div>
+        <BigToolBtn
+          icon={<Icons.Case className="text-lg" />}
+          title={t("showCase")}
+        />
+      </div>
+    </Popover>
   );
 }

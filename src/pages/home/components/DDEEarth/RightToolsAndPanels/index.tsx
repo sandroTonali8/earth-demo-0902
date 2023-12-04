@@ -1,13 +1,15 @@
 import useUrlState from "@ahooksjs/use-url-state";
 import { Popover } from "@douyinfe/semi-ui";
 import clsx from "clsx";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import CloseBtn from "@/components/CloseBtn";
 import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
 import Legend from "@/components/Legend";
 import Tooltip from "@/components/Tooltip";
+import { eventEmitter } from "@/event";
+import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
@@ -15,7 +17,6 @@ import style from "./index.module.scss";
 
 import BaseMap from "../BaseMap";
 import DataManager, { DoubleEarthDataManager } from "../DataManager";
-import DeepTimeGeo from "../DeepTimeGeo";
 import GeoReconstructor from "../GeoReconstructor";
 import ProfileMap from "../ProfileMap";
 import RotateTimeLine from "../RotateTimeLine";
@@ -44,10 +45,22 @@ export default function RightToolsAndPanels() {
   const t = useT("map.menu");
   const [activeMenu, setActiveMenu] = useState<string>();
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
-  const [showBlck, setShowBlck] = useState(false);
-  const showDoubleEarth = useMemo(() => {
-    return !(queryParams.double === "false");
-  }, [queryParams.double]);
+  const showDoubleEarth = useShowDoubleEarth();
+  const [showCases, setShowCases] = useState(false);
+  useEffect(() => {
+    eventEmitter.on("open_legend", () => {
+      setQueryParams({ legend: "true" });
+    });
+
+    eventEmitter.on("close_legend", () => {
+      setQueryParams({ legend: undefined });
+    });
+
+    return () => {
+      eventEmitter.off("open_legend");
+      eventEmitter.off("close_legend");
+    };
+  }, []);
 
   const Menus = useMemo(() => {
     return [
@@ -87,7 +100,7 @@ export default function RightToolsAndPanels() {
       key: "legend",
       icon: <Icons.LegendIcon className="text-lg" />,
       component: <Legend />,
-      positionStyle: "right-60",
+      positionStyle: "bottom-96",
     },
     // {
     //   name: t("app"),
@@ -112,6 +125,9 @@ export default function RightToolsAndPanels() {
   const bgClass =
     "bg-component-background rounded-[20px] flex flex-col gap-2 items-center border-[0.5px] border-white/20";
 
+  const btnBgClass =
+    "cursor-pointer bg-component-background rounded-full border-white/20 border w-11 h-11 items-center justify-center  flex hover:!bg-primary";
+
   return (
     <>
       <div
@@ -120,7 +136,7 @@ export default function RightToolsAndPanels() {
           style.menus,
         )}
       >
-        <div className=" flex flex-col gap-3 w-fit">
+        <div className=" flex flex-col gap-3 items-center w-fit">
           <div className={clsx(bgClass, "px-1 py-3")}>
             {Menus.map((item) => (
               <Tooltip key={item.key} content={item.name}>
@@ -144,17 +160,11 @@ export default function RightToolsAndPanels() {
             const active = queryParams[item.key] === "true";
             return (
               <Tooltip key={item.key} content={item.name}>
-                <div className={clsx(bgClass)}>
-                  <div
-                    className={clsx(
-                      "btn relative",
-                      "!rounded-full !w-10 !h-10 ",
-                      active && "!bg-primary",
-                    )}
-                    onClick={() => onSwitchTool(item.key, !active)}
-                  >
-                    {item.icon}
-                  </div>
+                <div
+                  className={clsx(btnBgClass, active && "!bg-primary")}
+                  onClick={() => onSwitchTool(item.key, !active)}
+                >
+                  {item.icon}
                 </div>
               </Tooltip>
             );
@@ -163,8 +173,10 @@ export default function RightToolsAndPanels() {
             position="bottomLeft"
             className="!bg-transparent !rounded-lg"
             keepDOM
+            trigger="custom"
+            visible={showCases}
             content={
-              <div className=" bg-component-background rounded-lg flex flex-col gap-3 p-2">
+              <div className="bg-component-background rounded-lg flex flex-col gap-3 p-2">
                 <DeeptimeGeoBtn />
                 <ProfileMapBtn />
                 <DigitalOutcropBtn />
@@ -175,7 +187,9 @@ export default function RightToolsAndPanels() {
             <div
               className={cn(
                 "cursor-pointer bg-component-background rounded-full border-white/20 border z-20 p-3 overflow-hidden",
+                showCases && "bg-primary",
               )}
+              onClick={() => setShowCases((old) => !old)}
             >
               <Icons.Geology className="text-lg" />
             </div>

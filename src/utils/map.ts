@@ -121,7 +121,7 @@ const generateGeo = async (
     layerName: "heighlightItem",
     id: "heighlightItem_" + new Date(),
     url: geo,
-    method: "geojson",
+    method: "primitiveGeojson",
   })) as GeoJsonLayerItem.Data;
   const config = layerItem.renderOptions?.config as any;
   if (config) config.color = color;

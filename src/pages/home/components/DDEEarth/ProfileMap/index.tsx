@@ -2,7 +2,7 @@ import useUrlState from "@ahooksjs/use-url-state";
 import { Button, Spin } from "@douyinfe/semi-ui";
 import domtoimage from "dom-to-image";
 import ReactECharts from "echarts-for-react";
-import { useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import useSWR from "swr";
 
 import IconsAll from "@/components/Icons";
@@ -24,6 +24,7 @@ const ProfileMap = () => {
   const t2 = useT("map.menu");
 
   const [queryParams] = useUrlState<Record<string, any>>();
+  const [hoveredItem, setHoveredItem] = useState<API.ProfileMapItem>();
 
   const positions = useMemo(() => {
     const arr = queryParams.line?.split(",").map(Number);
@@ -148,6 +149,8 @@ const ProfileMap = () => {
         extraCssText:
           "height:auto;border: none;background-color:rgba(0,0,0,0.8);color:#fff;padding: 10px;display: flex; flex-direction: column; z-index: 10;",
         formatter: function (params: any) {
+          const item = data?.list[params[0].dataIndex];
+          setHoveredItem(item);
           let str = "";
           const dataItem = params[0].data as DataItem;
           const msgList = [
@@ -280,11 +283,18 @@ const ProfileMap = () => {
         const a = document.createElement("a");
         a.href = dataUrl;
         a.download = "ProfileMap.png";
-        console.log("Checking", a);
         a.click();
       });
     }
   }
+
+  const mouseEvents = useMemo(() => {
+    return {
+      globalout: () => {
+        setHoveredItem(undefined);
+      },
+    };
+  }, [data]);
 
   return (
     <div
@@ -321,7 +331,7 @@ const ProfileMap = () => {
                 <div className="w-full rounded pl-8.5 flex justify-end">
                   <ReactECharts
                     option={ChartOptions}
-                    // ref={disCountRef}
+                    onEvents={mouseEvents}
                     className="mt-5 relative z-9"
                     style={{
                       width: "43.25rem",
@@ -339,7 +349,12 @@ const ProfileMap = () => {
 
         <div className="w-[20.625rem] h-full flex flex-col">
           <div className="w-full h-[18.75rem] mb-2.5 rounded">
-            <LineEarth positions={positions} />
+            <LineEarth
+              positions={positions}
+              heightLightPos={
+                hoveredItem ? [hoveredItem.lon, hoveredItem.lat] : undefined
+              }
+            />
           </div>
           <div className="w-full h-[19.375rem] rounded">
             <Cards />

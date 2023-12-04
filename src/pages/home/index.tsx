@@ -1,9 +1,5 @@
-import { useAtom } from "jotai";
-import { useEffect, useState } from "react";
-
 import ScalablePanel from "@/components/ScalablePanel";
 import TopGeotime from "@/components/TopGeotime";
-import { subjectAtom } from "@/globals/subject";
 
 import DDEEarth from "./components/DDEEarth";
 import SubjectTool from "./components/SubjectTool";

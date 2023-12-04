@@ -1,13 +1,14 @@
-import useUrlState from "@ahooksjs/use-url-state";
 import { IconLoading, IconSpin, IconTickCircle } from "@douyinfe/semi-icons";
 import { Image } from "@douyinfe/semi-ui";
 import { useMemo, useState } from "react";
 
 import Icons from "@/components/Icons";
 import Tooltip from "@/components/Tooltip";
+import { doubleEarth } from "@/globals/earth";
+import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { useDataSet } from "@/hooks/use-dataset";
-import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
+import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 import {
   batchAtomDetail,
@@ -20,8 +21,6 @@ import { preHandleAtom, preHandleDataSet } from "@/utils/preHandleLayer";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
-
-import type { Layer } from "@/typings/layer";
 
 const AtomLi = ({
   data,
@@ -42,14 +41,16 @@ const AtomLi = ({
       showPanel?: "discipline" | "cases";
     }) => {
   const t = useT("map.SubjectTool");
-  const [queryParams] = useUrlState();
 
   const { addLayer, allLayers, removeLayer } = useLayer();
   const {
     addLayer: addDoubleLayer,
     allLayers: allDoubleLayers,
     removeLayer: removeDoubleLayer,
-  } = useDoubleLayer();
+  } = useLayer({
+    earth: doubleEarth,
+    atom: doubleLayerItemsAtom,
+  });
 
   const { addDataSet, dataSet, removeDataSetById } = useDataSet();
   const [iconLoading, setIconLoading] = useState({
@@ -57,9 +58,7 @@ const AtomLi = ({
     double: false,
   });
 
-  const showDoubleEarth = useMemo(() => {
-    return !(queryParams.double === "false");
-  }, [queryParams.double]);
+  const showDoubleEarth = useShowDoubleEarth();
 
   const isAdded = useMemo(() => {
     return type === "dataAtom"

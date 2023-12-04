@@ -6,9 +6,15 @@ interface LiProps {
   data: SubjectLiType;
   liClick: (name: SubjectLiType | null) => void;
   currentSubject: SubjectLiType | null;
+  noIcon?: boolean;
 }
 
-const SubjectLi = ({ data, liClick, currentSubject }: LiProps) => {
+const SubjectLi = ({
+  data,
+  liClick,
+  currentSubject,
+  noIcon = false,
+}: LiProps) => {
   const clickLi = () => {
     liClick(data.number ? data : null);
   };
@@ -27,10 +33,11 @@ const SubjectLi = ({ data, liClick, currentSubject }: LiProps) => {
       onClick={clickLi}
     >
       <div className={cn("flex items-center gap-1")}>
-        {data.icon({
-          style: { opacity: `${data.number === 0 ? 0.4 : 1}` },
-          className: "w-5 h-5",
-        })}
+        {!noIcon &&
+          data.icon({
+            style: { opacity: `${data.number === 0 ? 0.4 : 1}` },
+            className: "w-5 h-5",
+          })}
         <div
           className={cn(
             "truncate w-[120px] text-sm",
