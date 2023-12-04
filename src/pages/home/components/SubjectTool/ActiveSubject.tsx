@@ -240,9 +240,10 @@ const ActiveSubject = ({
       <Modal
         visible={isShowDetail}
         closeOnEsc={true}
+        centered={true}
         onCancel={() => setShowDetail(false)}
         hasCancel={false}
-        mask={false}
+        mask={true}
         width={"50rem"}
         className={style.detailModel}
       >
