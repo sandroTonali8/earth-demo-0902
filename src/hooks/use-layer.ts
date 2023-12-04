@@ -24,8 +24,14 @@ export type PropOptions = {
   preHandle?: boolean;
 };
 
-export const useLayer = () => {
-  const [layerManageItems, setLayerManageItems] = useAtom(layerItemsAtom);
+export const useLayer = (
+  options = {
+    earth,
+    atom: layerItemsAtom,
+  },
+) => {
+  const { earth, atom } = options;
+  const [layerManageItems, setLayerManageItems] = useAtom(atom);
 
   function showMsg(name: string, motivation: string, bool: boolean = true) {
     if (bool) {

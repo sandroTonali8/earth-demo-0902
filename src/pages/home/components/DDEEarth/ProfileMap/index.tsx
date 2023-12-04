@@ -180,7 +180,7 @@ const ProfileMap = () => {
         },
       },
       grid: {
-        left: 1,
+        left: 2,
         right: 0,
         top: 32,
         bottom: 20,
