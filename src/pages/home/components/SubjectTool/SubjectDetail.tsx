@@ -103,14 +103,15 @@ const DetailContent = ({
       return (
         <div className={style.meta_item} key={label}>
           <label>{label}</label>{" "}
-          <p>
+          <div className="flex flex-wrap w-[10.56rem]">
             {value.map((tag: string) => (
-              <Tag color="red" key={tag}>
-                {" "}
-                {tag}{" "}
-              </Tag>
+              <Tooltip content={tag}>
+                <Tag color="red" key={tag}>
+                  {tag}
+                </Tag>
+              </Tooltip>
             ))}
-          </p>
+          </div>
         </div>
       );
     if (type === "url")
