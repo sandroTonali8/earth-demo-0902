@@ -9,9 +9,16 @@ export default function DigitalOutcropBtn() {
 
   return (
     <BigToolBtn
-      onClick={() => window.open("https://outcrop3d.deep-time.org/")}
-      icon={<img src={DigitalOIcon} alt="" />}
-      title={t("digitalOutcrop")}
+      icon={<Icons.Outcrop />}
+      title={
+        <a
+          href="https://outcrop3d.deep-time.org/"
+          target="_blank"
+          className="hover:underline hover:text-primary"
+        >
+          {t("digitalOutcrop")}
+        </a>
+      }
     />
   );
 }

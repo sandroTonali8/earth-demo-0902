@@ -2,16 +2,14 @@ import { cn } from "@/utils/shadcn";
 
 import type { ReactNode } from "react";
 
-export type BigToolBtnProps = {
+export type BigToolBtnProps = Omit<
+  React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>,
+  "title"
+> & {
   icon: ReactNode;
   title: ReactNode;
   active?: boolean;
-  className?: string;
-  onClick?: React.MouseEventHandler<HTMLDivElement>;
-} & React.DetailedHTMLProps<
-  React.HTMLAttributes<HTMLDivElement>,
-  HTMLDivElement
->;
+};
 
 export default function BigToolBtn({
   icon,
