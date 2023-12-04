@@ -14,6 +14,7 @@ declare namespace API {
     image?: string | null;
     layers: Layer[];
     thumbnailUrl?: string;
+    method: string;
   }
 
   type StatisticParams = {

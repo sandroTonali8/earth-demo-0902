@@ -1,13 +1,14 @@
 import useUrlState from "@ahooksjs/use-url-state";
 import { Popover } from "@douyinfe/semi-ui";
 import clsx from "clsx";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import CloseBtn from "@/components/CloseBtn";
 import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
 import Legend from "@/components/Legend";
 import Tooltip from "@/components/Tooltip";
+import { eventEmitter } from "@/event";
 import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
@@ -46,6 +47,20 @@ export default function RightToolsAndPanels() {
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const showDoubleEarth = useShowDoubleEarth();
   const [showCases, setShowCases] = useState(false);
+  useEffect(() => {
+    eventEmitter.on("open_legend", () => {
+      setQueryParams({ legend: "true" });
+    });
+
+    eventEmitter.on("close_legend", () => {
+      setQueryParams({ legend: undefined });
+    });
+
+    return () => {
+      eventEmitter.off("open_legend");
+      eventEmitter.off("close_legend");
+    };
+  }, []);
 
   const Menus = useMemo(() => {
     return [
@@ -85,7 +100,7 @@ export default function RightToolsAndPanels() {
       key: "legend",
       icon: <Icons.LegendIcon className="text-lg" />,
       component: <Legend />,
-      positionStyle: "right-60",
+      positionStyle: "bottom-96",
     },
     // {
     //   name: t("app"),
