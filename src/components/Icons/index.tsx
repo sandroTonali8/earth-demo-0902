@@ -23,6 +23,7 @@ import Line from "./Line.svg?react";
 import LineChart from "./LineChart.svg?react";
 import LinkMyDDE from "./LinkMyDDE.svg?react";
 import Measure from "./Measure.svg?react";
+import Outcrop from "./Outcrop.svg?react";
 import ProfileBtn from "./ProfileBtn.svg?react";
 import RightBtn from "./RightBtn.svg?react";
 import Search from "./Search.svg?react";
@@ -140,4 +141,5 @@ export default {
   EarthRotate,
   Language,
   Case,
+  Outcrop,
 };
