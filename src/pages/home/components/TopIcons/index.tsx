@@ -19,10 +19,10 @@ export default function TopIcons() {
         key: "double",
         title: t("doubleEarth"),
         icon:
-          params["double"] == undefined ? (
-            <Icons.DoubleBtn className="text-lg m-2" />
-          ) : (
+          params["double"] == "true" ? (
             <Icons.DoubleEarth className="text-lg m-2" />
+          ) : (
+            <Icons.DoubleBtn className="text-lg m-2" />
           ),
         onClick: () => {
           if (showDoubleEarth) {
