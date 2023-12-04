@@ -1,5 +1,4 @@
 import Icons from "@/components/Icons";
-import DigitalOIcon from "@/components/Icons/DigitalOutcrop.png";
 import useT from "@/hooks/use-t";
 
 import BigToolBtn from "./BigToolBtn";
