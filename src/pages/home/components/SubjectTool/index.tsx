@@ -183,6 +183,7 @@ const SubjectTool = () => {
                 return (
                   <SubjectLi
                     data={item}
+                    noIcon={true}
                     currentSubject={currentSubject}
                     liClick={liClick}
                     key={item.name}
