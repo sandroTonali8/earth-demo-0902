@@ -3,9 +3,10 @@ import { useAtom } from "jotai";
 import { useEffect } from "react";
 
 import { rightEarthConfigAtom } from "@/globals/config";
-import { addEarth, removeEarth } from "@/globals/earth";
+import { addEarth, doubleEarth, removeEarth } from "@/globals/earth";
+import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
-import { useDoubleLayer } from "@/hooks/use-double-layer";
+import { useLayer } from "@/hooks/use-layer";
 import { TMSPaleogeographyLayers } from "@/services/mock/layers";
 import SyncViewer from "@/utils/EarthPlugins/SyncViewer";
 import { Navigator } from "@/utils/EarthPlugins/plugin-navigator";
@@ -23,7 +24,10 @@ export default function DoubleEarth({
 }: PropsWithChildren<DoubleEarthProps>) {
   const [viewer] = useAtom(viewerAtom);
   const [, setDoubleViewer] = useAtom(doubleViewerAtom);
-  const { resetLayerState } = useDoubleLayer();
+  const { resetLayerState } = useLayer({
+    earth: doubleEarth,
+    atom: doubleLayerItemsAtom,
+  });
   const [earthConfig, setEarthConfig] = useAtom(rightEarthConfigAtom);
 
   useEffect(() => {

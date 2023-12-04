@@ -1,22 +1,21 @@
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 
 import type { PropsWithChildren } from "react";
 
 import "./styles/index.scss";
 
-import useUrlState from "@ahooksjs/use-url-state";
 import clsx from "clsx";
 import { useAtom } from "jotai";
 
 import { earthConfigAtom } from "@/globals/config";
 import { addEarth, doubleEarth, earth, removeEarth } from "@/globals/earth";
 import { geotimeAtom } from "@/globals/geotime";
+import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { splitLayersAtom } from "@/globals/splitLayers";
 import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
 import { useDataSet } from "@/hooks/use-dataset";
-import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
-import useT from "@/hooks/use-t";
+import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import { getGeoTimeLayer } from "@/services/geoTime";
 import { Navigator } from "@/utils/EarthPlugins/plugin-navigator";
 import { getUrlShowData } from "@/utils/chore";
@@ -28,7 +27,6 @@ import CesiumGraticule from "./CesiumGraticule";
 import DoubleEarth from "./DoubleEarth";
 import EarthRotation from "./EarthRotation";
 import EntityPickQuery from "./EntityPickQuery";
-import GeoReconstructor from "./GeoReconstructor";
 import LayerGetFeaturesInfo from "./LayerGetFeaturesInfo";
 import LayerSplit, { LayerCompareBtn } from "./LayerSplit";
 import LoopBar from "./LoopBar";
@@ -44,14 +42,14 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const [geotime] = useAtom(geotimeAtom);
   const { addLayer, allLayers, resetLayerState } = useLayer();
   const { addDataSet } = useDataSet();
-  const { allLayers: allDoubleLayers } = useDoubleLayer();
-  const [queryParams] = useUrlState();
+  const { allLayers: allDoubleLayers } = useLayer({
+    earth: doubleEarth,
+    atom: doubleLayerItemsAtom,
+  });
   const [splitLayers] = useAtom(splitLayersAtom);
   const [earthConfig, setEarthConfig] = useAtom(earthConfigAtom);
 
-  const showDoubleEarth = useMemo(() => {
-    return !(queryParams.double === "false");
-  }, [queryParams.double]);
+  const showDoubleEarth = useShowDoubleEarth();
 
   useEffect(() => {
     const earth = createEarth("mainEarth");

@@ -5,7 +5,7 @@ export default function useShowDoubleEarth() {
   const [queryParams] = useUrlState<Record<string, any>>({});
 
   const showDoubleBaseMap = useMemo(() => {
-    return !(queryParams.double === "false");
+    return queryParams.double === "true";
   }, [queryParams.double]);
 
   return showDoubleBaseMap;

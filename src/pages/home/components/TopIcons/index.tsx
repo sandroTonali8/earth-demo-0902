@@ -5,11 +5,13 @@ import { type ReactNode, useMemo } from "react";
 import Icons from "@/components/Icons";
 import { LangSwitcher } from "@/components/LangSwitcher";
 import Tooltip from "@/components/Tooltip";
+import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 
 export default function TopIcons() {
   const t = useT("header");
   const [params, setParams] = useUrlState();
+  const showDoubleEarth = useShowDoubleEarth();
 
   const IconList = useMemo(() => {
     return [
@@ -18,17 +20,17 @@ export default function TopIcons() {
         title: t("doubleEarth"),
         icon: <Icons.DoubleEarth className="text-lg m-2" />,
         onClick: () => {
-          if (params["double"] === "false") {
+          if (showDoubleEarth) {
             setParams({
               double: undefined,
             });
           } else {
             setParams({
-              double: "false",
+              double: "true",
             });
           }
         },
-        active: params["double"] == undefined,
+        active: showDoubleEarth,
       },
       {
         key: "graticule",

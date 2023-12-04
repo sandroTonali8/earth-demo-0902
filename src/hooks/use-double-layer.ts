@@ -2,13 +2,27 @@ import { Toast } from "@douyinfe/semi-ui";
 import { useAtom } from "jotai";
 import _ from "lodash";
 
-import { doubleEarth as earth } from "@/globals/earth";
+import { earth } from "@/globals/earth";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
-import preHandleLayer from "@/utils/preHandleLayer";
+import { getAtomDetail } from "@/services/search";
+import preHandleLayer, { preHandleAtom } from "@/utils/preHandleLayer";
 
 import type { Layer } from "@/typings/layer";
 
 const AddingKeys: Map<string, boolean> = new Map();
+
+export type PropOptions = {
+  /** 添加后是否显示 */
+  show?: boolean;
+  /** 是否显示添加成功/失败信息 */
+  showMessage?: boolean;
+  /** 添加完成后是否缩放到地图范围，默认不缩放 */
+  zoom?: boolean;
+  /** 添加到某个id图层下方 */
+  topLayerId?: string;
+  /** 是否对图层进行后处理, 默认为true */
+  preHandle?: boolean;
+};
 
 export const useDoubleLayer = () => {
   const [layerManageItems, setLayerManageItems] = useAtom(doubleLayerItemsAtom);
@@ -48,26 +62,23 @@ export const useDoubleLayer = () => {
       const originTargetIndex = layerManageItems.findIndex(
         (item) => item.id === dropLayer.id,
       );
-      const temp = [...layerManageItems];
-      const item = temp.splice(originSourceIndex, 1);
-      temp.splice(originTargetIndex, 0, item[0]);
-      setLayerManageItems(temp);
+      setLayerManageItems((old) => {
+        const temp = [...old];
+        const item = temp.splice(originSourceIndex, 1);
+        temp.splice(originTargetIndex, 0, item[0]);
+        return temp;
+      });
     }
     return bool;
   };
 
-  type PropOptions = {
-    /** 添加后是否显示 */
-    show?: boolean;
-    /** 是否显示添加成功/失败信息 */
-    showMessage?: boolean;
-    /** 添加完成后是否缩放到地图范围，默认不缩放 */
-    zoom?: boolean;
-    /** 添加到某个id图层下方 */
-    topLayerId?: string;
-    /** 是否对图层进行后处理, 默认为true */
-    preHandle?: boolean;
-  };
+  async function addAtom(id: number | string, options?: PropOptions) {
+    const res = await getAtomDetail(id);
+    if (!res.data.data) return null;
+
+    const layer = preHandleAtom(res.data.data);
+    return await addLayer(layer, options);
+  }
 
   /**
    * 添加图层并处理全局变量
@@ -125,7 +136,7 @@ export const useDoubleLayer = () => {
         };
         lay.show = show;
         if (zoom) lay.zoomTo();
-        setLayerManageItems([layerItem, ...layerManageItems]);
+        setLayerManageItems((old) => [layerItem, ...old]);
         if (showMessage) {
           showMsg(layer.layerName, "添加");
         }
@@ -170,11 +181,11 @@ export const useDoubleLayer = () => {
       return false;
     }
     const layerName = layer.raw.layerName;
-    setLayerManageItems(layerManageItems.filter((item) => item !== layer.raw));
     if (await earth.removeLayer(layer.raw.layerObj)) {
       if (showMessage) {
         showMsg(layerName, "移除");
       }
+      setLayerManageItems((old) => old.filter((item) => item.id !== id));
       return true;
     }
 
@@ -186,7 +197,7 @@ export const useDoubleLayer = () => {
    * @param ids 图层id集合
    * @returns 未清除的id集合
    */
-  function removeLayerByIds(ids: string[], options?: PropOptions) {
+  async function removeLayerByIds(ids: string[], options?: PropOptions) {
     const { showMessage } = { showMessage: true, ...options };
 
     const temp: string[] = [];
@@ -200,13 +211,16 @@ export const useDoubleLayer = () => {
       return temp;
     }
     let i = 0;
-    ids.forEach((id) => {
-      if (!removeLayer(id, { showMessage: false })) {
-        temp.push(id);
-      } else {
-        i += 1;
-      }
-    });
+    await Promise.all(
+      ids.map(async (id) => {
+        if (!(await removeLayer(id, { showMessage: false }))) {
+          temp.push(id);
+        } else {
+          i += 1;
+        }
+      }),
+    );
+
     if (showMessage) {
       Toast.create({
         type: "success",
@@ -260,9 +274,11 @@ export const useDoubleLayer = () => {
       });
       return;
     }
-    const temp = [...layerManageItems];
-    temp[layer.index] = newLayer;
-    setLayerManageItems(temp);
+    setLayerManageItems((old) => {
+      const temp = [...old];
+      temp[layer.index] = newLayer;
+      return temp;
+    });
   }
 
   /**
@@ -306,9 +322,11 @@ export const useDoubleLayer = () => {
     newLayer.method = layerItem.layer.method;
     layerItem.layer = newLayer;
     layerItem.show = true;
-    const temp = [...layerManageItems];
-    layerManageItems[obj.index] = layerItem;
-    setLayerManageItems(temp);
+    setLayerManageItems((old) => {
+      const temp = [...old];
+      layerManageItems[obj.index] = layerItem;
+      return temp;
+    });
     return true;
   }
 
@@ -322,6 +340,7 @@ export const useDoubleLayer = () => {
   return {
     allLayers: layerManageItems,
     getLayerById,
+    addAtom,
     addLayer,
     removeLayer,
     removeLayerByIds,
