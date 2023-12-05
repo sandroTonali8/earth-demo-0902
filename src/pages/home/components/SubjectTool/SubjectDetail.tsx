@@ -79,12 +79,7 @@ const DetailContent = ({
 
     {
       key: t("keywords"),
-      value:
-        type === "dataSet"
-          ? data.payload.keyword
-            ? data.payload.keyword.split(",")
-            : []
-          : data.payload.baseInfo.tags || [],
+      value: data.tagNameList || [],
       type: "tags",
     },
     {
@@ -198,7 +193,7 @@ const DetailContent = ({
         <div className="flex items-center">
           <Image
             className="w-full !rounded-2xl !overflow-hidden"
-            src={thumbnail || data.cover}
+            src={data.cover || thumbnail}
             fallback={thumbnail}
           />
         </div>
