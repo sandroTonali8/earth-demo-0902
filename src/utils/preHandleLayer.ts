@@ -22,6 +22,7 @@ export async function handleGeojson(layer: Layer.GeoJsonLayer) {
     });
   }
   const summary = summaryGeoJSON(geojson);
+  layer.url = geojson;
   layer.type = layer.type ?? summary?.type ?? "mix";
   layer.columns = summary?.columns;
   layer.summary = summary;
