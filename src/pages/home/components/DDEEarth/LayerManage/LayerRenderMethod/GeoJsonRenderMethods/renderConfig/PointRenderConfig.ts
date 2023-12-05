@@ -377,13 +377,13 @@ const PointRenderConfig: RenderConfigType[] = [
     pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-point-bubble.png",
     option: PointBubbleOption,
   },
-  {
-    key: "height",
-    title: "heightRender",
-    needColumnType: "number",
-    pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-point-section.png",
-    option: PointHeightOption,
-  },
+  // {
+  //   key: "height",
+  //   title: "heightRender",
+  //   needColumnType: "number",
+  //   pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-point-section.png",
+  //   option: PointHeightOption,
+  // },
 ];
 
 export default PointRenderConfig;
