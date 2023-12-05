@@ -146,6 +146,7 @@ export async function getDatasetById(id: number) {
     name: detail.title,
     desc: detail.desc,
     tags: detail.tags,
+    method: layers[0].method,
     layers,
   };
 

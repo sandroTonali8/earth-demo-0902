@@ -67,7 +67,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
 
     const urlShowData = getUrlShowData();
     if (urlShowData) {
-      preHandleUrlAtom(urlShowData).then((res: Layer.Layer | API.DataSet) => {
+      preHandleUrlAtom(urlShowData).then((res) => {
         if (urlShowData.type === "dataSet") {
           addDataSet(res as API.DataSet);
         } else {
