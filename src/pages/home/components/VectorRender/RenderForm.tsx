@@ -17,8 +17,6 @@ import { cn } from "@/utils/shadcn";
 
 import styles from "./index.module.scss";
 
-import CustomColor from "./CustomColor";
-
 import type { GeoJsonLayerItem } from "@/utils/EarthPlugins/plugin-geojson-loader";
 import type { CustomColorProps, SpriteOption } from "./CustomColor";
 import type { RenderConfigFormType } from "./typing";
@@ -108,23 +106,6 @@ const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
               refresh: t("component-colorBar-refresh"),
             }}
           />
-          {/* {props.custom && spatialQuery ? (
-            <CustomColor
-              columnName={values[props.custom[0]]}
-              sectionType={
-                props.custom[1] ? values[props.custom[1]] : undefined
-              }
-              colors={value}
-              value={values.custom}
-              onChange={(val) => onChange(undefined, { custom: val })}
-              className={cn(
-                styles["custom-color"],
-                values.custom && styles["active"],
-              )}
-              spatialQuery={spatialQuery}
-              spriteOption={spriteOption}
-            />
-          ) : null} */}
         </div>
       );
     case "number":
