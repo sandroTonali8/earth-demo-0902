@@ -79,7 +79,7 @@ const AtomLi = ({
     // if (type === "dataSet") {
     //   return data?.thumbnailUrl ? data?.thumbnailUrl : "/default.jpg";
     // }
-    return "/default.jpg";
+    return data.cover ?? "/default.jpg";
   }, [data]);
 
   const getAtomLayer = async (id: number, ball: "first" | "double") => {
