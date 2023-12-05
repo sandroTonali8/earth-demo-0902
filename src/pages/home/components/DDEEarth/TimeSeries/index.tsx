@@ -45,7 +45,7 @@ const TimeSeries = () => {
         .then((values) => {
           const result = layers.map((item, index) => [
             item.geologicAge ?? 0,
-            +values[index][0].toFixed(2),
+            +(values[index][0] ?? 0).toFixed(2),
           ]);
           setData(result);
           setLoading(false);

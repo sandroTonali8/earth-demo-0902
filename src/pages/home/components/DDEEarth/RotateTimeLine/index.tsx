@@ -1,7 +1,8 @@
 import useUrlState from "@ahooksjs/use-url-state";
-import { IconPause, IconPlay } from "@douyinfe/semi-icons";
+import { IconInfoCircle, IconPause, IconPlay } from "@douyinfe/semi-icons";
 import {
   InputNumber,
+  Popover,
   Radio,
   RadioGroup,
   Select,
@@ -196,8 +197,72 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
             direction="horizontal"
             className="flex-nowrap"
           >
-            <Radio value={"Matthews++"}>Matthews++</Radio>
-            <Radio value={"Scotese"}>Scotese</Radio>
+            <Radio value={"Matthews++"}>
+              <div className="flex gap-1 items-center">
+                <span>Matthews++</span>
+                <Popover
+                  position="top"
+                  className="!bg-transparent "
+                  content={
+                    <div className="max-w-sm bg-component-background rounded p-2 text-white">
+                      The GPlates Plate Model data come from Matthews, K.J.
+                      in&nbsp;
+                      <a
+                        href="https://www.earthbyte.org/global-plate-boundary-evolution-and-kinematics-since-the-late-paleozoic/"
+                        target="_blank"
+                        className="text-primary underline"
+                      >
+                        https://www.earthbyte.org/global-plate-boundary-evolution-and-kinematics-since-the-late-paleozoic/
+                      </a>
+                      <br></br>For more information about this resource, see
+                      in&nbsp;
+                      <a
+                        href="https://www.sciencedirect.com/science/article/abs/pii/S0921818116302417?via%3Dihub"
+                        target="_blank"
+                        className="text-primary underline"
+                      >
+                        10.1016/j.gloplacha.2016.10.002
+                      </a>
+                    </div>
+                  }
+                >
+                  <IconInfoCircle />
+                </Popover>
+              </div>
+            </Radio>
+            <Radio value={"Scotese"}>
+              <div className="flex gap-1 items-center">
+                <span>Scotese</span>
+                <Popover
+                  position="top"
+                  className="!bg-transparent "
+                  content={
+                    <div className="max-w-sm bg-component-background rounded p-2 text-white">
+                      The GPlates Plate Model data come from Christopher
+                      R.Scotese in&nbsp;
+                      <a
+                        href="https://www.earthbyte.org/paleodem-resource-scotese-and-wright-2018/"
+                        target="_blank"
+                        className="text-primary underline"
+                      >
+                        https://www.earthbyte.org/paleodem-resource-scotese-and-wright-2018/
+                      </a>
+                      <br></br>For more information about this resource, contact
+                      Christopher R. Scotese at&nbsp;
+                      <a
+                        href="mailto:cscotese@gmail.com"
+                        className="text-primary underline"
+                      >
+                        cscotese@gmail.com
+                      </a>
+                      .
+                    </div>
+                  }
+                >
+                  <IconInfoCircle />
+                </Popover>
+              </div>
+            </Radio>
           </RadioGroup>
         </div>
       </div>

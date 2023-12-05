@@ -55,37 +55,6 @@ export const RenderLegendContent = (props: RenderLegendContentProps) => {
   const layer = layerItem.layer;
   const { renderOptions = {}, method } = layer;
 
-  if (method === "wms") {
-    return (
-      <div className={style.wmsStyle}>
-        <PicLegend
-          radio={0.5}
-          src={`${layer.url}?service=WMS&version=1.1.1&request=GetLegendGraphic&format=image%2Fpng&sld_version=1.1.0&layer=${layer.sourceLayer}&transparent=true&LEGEND_OPTIONS=fontSize%3A12%3BforceLabels%3Aon%3BfontAntiAliasing%3Atrue%3BlabelMargin%3A5%3Bdpi%3A182`}
-        />
-      </div>
-    );
-  }
-
-  const { legend = [] } = layer as Layer.RasterLayerItem;
-  if (method === "tms") {
-    return (
-      <div
-        className={classNames(style.multiColorSymbol, style.legendContent)}
-        style={userStyle}
-      >
-        {Array.isArray(legend) &&
-          (legend as Layer.TMSLegend).map((item, index) => (
-            <div className={style.legend} key={item.name + index.toString()}>
-              <div className={style.legendIcon}>
-                {geometryLegend(item.type, "#" + item.color)}
-              </div>
-              <div className={style.legendDesc}>{item.name}</div>
-            </div>
-          ))}
-      </div>
-    );
-  }
-
   if ((method === "geojson" || method === "primitive") && layer.renderOptions) {
     return (
       <GeoJsonLegend
@@ -111,7 +80,7 @@ export const LegendContent = (props: {
   }, [layer.layer.renderOptions]);
 
   const { layerName } = layer;
-  const customLegend = layer.layer.customLegend;
+  const customLegend = layer.layer.LayerLegend;
 
   if (layer.show && (content !== null || customLegend)) {
     return (

@@ -62,6 +62,15 @@ export default function RightToolsAndPanels() {
     };
   }, []);
 
+  useEffect(() => {
+    if (
+      queryParams["lineChart"] === "true" &&
+      queryParams["legend"] === "true"
+    ) {
+      setQueryParams({ legend: undefined });
+    }
+  }, [queryParams["lineChart"]]);
+
   const Menus = useMemo(() => {
     return [
       {
@@ -100,7 +109,7 @@ export default function RightToolsAndPanels() {
       key: "legend",
       icon: <Icons.LegendIcon className="text-lg" />,
       component: <Legend />,
-      positionStyle: "bottom-96",
+      positionStyle: "bottom-16",
     },
     // {
     //   name: t("app"),
@@ -221,7 +230,7 @@ export default function RightToolsAndPanels() {
             <DragablePanel
               className={clsx(
                 "absolute",
-                "right-20 bottom-40",
+                "right-56 bottom-40",
                 item?.positionStyle,
               )}
               key={"panel" + item.key}

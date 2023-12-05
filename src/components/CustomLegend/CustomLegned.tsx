@@ -1,13 +1,8 @@
-import { IconEdit } from "@douyinfe/semi-icons";
-import { Button, Tooltip } from "@douyinfe/semi-ui";
-import { useMemo, useState } from "react";
-
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
 import styles from "./CustomLegend.module.scss";
 
-import { RenderLegendContent } from "../Legend";
 import LegendItemPreview from "./LegendItemPreview";
 
 import type { Layer } from "@/typings/layer";
@@ -45,9 +40,6 @@ const CustomLegend: React.FC<CustomLegendProps> = (props) => {
   const t = useT();
   const { layerItem, legend, onChange } = props;
 
-  // const content = useMemo(() => {
-  //   return RenderLegendContent({ layerItem: layerItem });
-  // }, [layerItem.renderOptions]);
   return (
     <div className="custom-legend">
       {legend && <LegendView legend={legend} />}

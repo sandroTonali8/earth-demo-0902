@@ -13,8 +13,9 @@ import {
 import useT from "@/hooks/use-t";
 import useMergedState from "@/hooks/useMergedState";
 import { geojsonStatisticQuery } from "@/services/dataCentral";
+import { cn } from "@/utils/shadcn";
 
-import CustomColor from "./CustomColor";
+import styles from "./index.module.scss";
 
 import type { GeoJsonLayerItem } from "@/utils/EarthPlugins/plugin-geojson-loader";
 import type { CustomColorProps, SpriteOption } from "./CustomColor";
@@ -105,20 +106,6 @@ const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
               refresh: t("component-colorBar-refresh"),
             }}
           />
-          {props.custom && spatialQuery ? (
-            <CustomColor
-              columnName={values[props.custom[0]]}
-              sectionType={
-                props.custom[1] ? values[props.custom[1]] : undefined
-              }
-              colors={value}
-              value={values.custom}
-              onChange={(val) => onChange(undefined, { custom: val })}
-              className={`custom-color ${values.custom ? "active" : ""}`}
-              spatialQuery={spatialQuery}
-              spriteOption={spriteOption}
-            />
-          ) : null}
         </div>
       );
     case "number":
@@ -143,6 +130,7 @@ const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
       return !!props.step && props.range ? (
         <FormItem label={t(props.label)}>
           <Slider
+            range
             included
             value={value}
             onChange={onChange}
