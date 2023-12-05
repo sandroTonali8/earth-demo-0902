@@ -37,8 +37,7 @@ export function BaseMapContent({
       layerName: t("amap"),
       method: "amap",
       url: "https://webrd02.is.autonavi.com/appmaptile?lang=en&size=1&scale=1&style=8&x={x}&y={y}&z={z}",
-      image:
-        "https://resource.deep-time.org/resource/mapViewPic/baseMap-amap-vector-en.png",
+      image: "./amap.webp",
     },
     {
       id: "noMap",
@@ -52,7 +51,7 @@ export function BaseMapContent({
       return [
         {
           ...config.geoMap,
-          image: "/defaultBaseMapbg.jpg",
+          image: "./basemap.webp",
         },
         ...List,
       ];
@@ -77,7 +76,7 @@ export function BaseMapContent({
             >
               <div className="w-full h-24 overflow-hidden shadow-sm">
                 {!!item.image && (
-                  <img className="object-cover" src={item.image} />
+                  <img className="object-cover h-full" src={item.image} />
                 )}
               </div>
               <div className="text-center mt-1 overflow-hidden text-sm break-words line-clamp-3">
