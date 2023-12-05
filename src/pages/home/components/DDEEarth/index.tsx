@@ -65,6 +65,15 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
 
     setViewer(earth.viewer);
 
+    return () => {
+      resetLayerState();
+      removeEarth("mainEarth");
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!viewer || viewer.isDestroyed()) return;
+
     const urlShowData = getUrlShowData();
     if (urlShowData) {
       preHandleUrlAtom(urlShowData).then((res) => {
@@ -75,12 +84,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
         }
       });
     }
-
-    return () => {
-      resetLayerState();
-      removeEarth("mainEarth");
-    };
-  }, []);
+  }, [viewer]);
 
   useEffect(() => {
     const navigator = earth?.getPlugin<Navigator>(Navigator);
