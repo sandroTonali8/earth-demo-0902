@@ -121,7 +121,7 @@ export default function VectorRender({
               />
             </div>
           )} */}
-        {!!layer.summary?.columns?.length && (
+        {/* {!!layer.summary?.columns?.length && (
           <div className={style["option-item"]}>
             <TitleBefore>{t(symbolRenderOption.label)}</TitleBefore>
             <RenderForm<Record<string, any>>
@@ -140,7 +140,7 @@ export default function VectorRender({
               submitOnInitialChange
             />
           </div>
-        )}
+        )} */}
       </div>
     </div>
   );

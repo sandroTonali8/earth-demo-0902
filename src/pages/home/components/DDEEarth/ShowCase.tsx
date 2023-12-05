@@ -12,6 +12,7 @@ import { splitLayersAtom } from "@/globals/splitLayers";
 import { useDataSet } from "@/hooks/use-dataset";
 import { useLayer } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
+import { getDataAtomByName, getDataSetByName } from "@/services/case";
 import { getDatasetById } from "@/services/search";
 import { cn } from "@/utils/shadcn";
 
@@ -65,13 +66,15 @@ export function Case({ image, onMounted, onUnmounted }: CaseProps) {
 
 export default function ShowCase() {
   const t = useT("map.menu");
-  const { addAtom, removeLayerByIds } = useLayer();
-  const { addAtom: addDoubleAtom, removeLayerByIds: removeDoubleLayerByIds } =
-    useLayer({
-      earth: doubleEarth,
-      atom: doubleLayerItemsAtom,
-    });
-  const { addDataSet, removeDataSetById } = useDataSet();
+  const { addAtom, removeLayersByNames } = useLayer();
+  const {
+    addAtom: addDoubleAtom,
+    removeLayersByNames: removeDoubleLayerByNames,
+  } = useLayer({
+    earth: doubleEarth,
+    atom: doubleLayerItemsAtom,
+  });
+  const { addDataSet, removeDataSetByName } = useDataSet();
   const [, setSplitLayers] = useAtom(splitLayersAtom);
   const [, setAlbum] = useAtom(albumAtom);
   const [, setParams] = useUrlState();
@@ -83,12 +86,14 @@ export default function ShowCase() {
         setParams({
           double: undefined,
         });
-        await addAtom(515);
-        const layer = await addAtom(513);
+        const geological = (await getDataAtomByName("geological map"))[0];
+        await addAtom(geological.id);
+        const gblu = (await getDataAtomByName("gblu"))[0];
+        const layer = await addAtom(gblu.id);
         if (layer) setSplitLayers([layer]);
       },
       onUnmounted: async () => {
-        await removeLayerByIds(["515", "513"]);
+        await removeLayersByNames(["geological map", "gblu"]);
       },
     },
     {
@@ -97,17 +102,21 @@ export default function ShowCase() {
         setParams({
           double: undefined,
         });
-        const dataset = await getDatasetById(346);
+        const precipitation = (
+          await getDataSetByName("paleo-precipitation")
+        )[0];
+        const dataset = await getDatasetById(precipitation.id);
         await addDataSet(dataset);
-        await addAtom(537);
+        const boucot = (await getDataAtomByName("boucot"))[0];
+        await addAtom(boucot.id);
         setAlbum({
           id: dataset.id,
           layers: dataset.layers,
         });
       },
       onUnmounted: async () => {
-        await removeLayerByIds(["537"]);
-        await removeDataSetById("346");
+        await removeLayersByNames(["boucot"]);
+        await removeDataSetByName("paleo-precipitation");
         setAlbum({
           id: "",
           layers: [],
@@ -120,10 +129,16 @@ export default function ShowCase() {
         setParams({
           double: undefined,
         });
-        await Promise.all([530, 531, 522, 524].map((id) => addAtom(id)));
+        const ids1 = await getDataAtomByName("Igneous Rock").then((res) =>
+          res.map((atom) => atom.id),
+        );
+        const ids2 = await getDataAtomByName("Detrital").then((res) =>
+          res.map((atom) => atom.id),
+        );
+        await Promise.all([...ids1, ...ids2].map((id) => addAtom(id)));
       },
       onUnmounted: async () => {
-        await removeLayerByIds(["530", "531", "522", "524"]);
+        await removeLayersByNames(["Detrital", "Igneous Rock"]);
       },
     },
     {
@@ -132,12 +147,16 @@ export default function ShowCase() {
         setParams({
           double: "true",
         });
-        await Promise.all([527, 528].map((id) => addAtom(id)));
-        await addDoubleAtom(526);
+        const Bouguer = (await getDataAtomByName("Bouguer"))[0];
+        const Magnetism = (await getDataAtomByName("Magnetism"))[0];
+        const Crustal = (await getDataAtomByName("Crustal"))[0];
+        await addDoubleAtom(Bouguer.id);
+        await addAtom(Crustal.id);
+        await addAtom(Magnetism.id);
       },
       onUnmounted: async () => {
-        await removeLayerByIds(["527", "528"]);
-        await removeDoubleLayerByIds(["526"]);
+        await removeLayersByNames(["Crustal", "Magnetism"]);
+        await removeDoubleLayerByNames(["Bouguer"]);
         setParams({
           double: undefined,
         });

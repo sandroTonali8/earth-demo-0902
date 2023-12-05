@@ -3,7 +3,7 @@ import { useAtom } from "jotai";
 import { useEffect } from "react";
 
 import { rightEarthConfigAtom } from "@/globals/config";
-import { addEarth, doubleEarth, removeEarth } from "@/globals/earth";
+import { addEarth, doubleEarth, getEarth, removeEarth } from "@/globals/earth";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
 import { useLayer } from "@/hooks/use-layer";
@@ -32,9 +32,11 @@ export default function DoubleEarth({
 
   useEffect(() => {
     if (!viewer || viewer.isDestroyed()) return;
-    const doubleEarth = createEarth("doubleEarth", {
-      defaultViewPort: [116.3, 39.9, 10000000],
-    });
+    const doubleEarth =
+      getEarth("doubleEarth") ??
+      createEarth("doubleEarth", {
+        defaultViewPort: [116.3, 39.9, 10000000],
+      });
 
     doubleEarth.layerManager.changeBaseLayer(earthConfig.baseMap as any);
     doubleEarth.usePlugin(new Navigator());
@@ -54,7 +56,6 @@ export default function DoubleEarth({
     return () => {
       SyncViewerTool.destroy();
       resetLayerState();
-      removeEarth("doubleEarth");
     };
   }, [viewer]);
 

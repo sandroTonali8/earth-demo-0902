@@ -205,6 +205,15 @@ export const useLayer = (
     return false;
   }
 
+  async function removeLayersByNames(names: string[]) {
+    const layers = layerManageItems.filter((item) =>
+      names.some((name) =>
+        item.layerName.toLowerCase().includes(name.toLowerCase()),
+      ),
+    );
+    return removeLayerByIds(layers.map((layer) => layer.id));
+  }
+
   /**
    * 清除所有图层
    * @param ids 图层id集合
@@ -356,6 +365,7 @@ export const useLayer = (
     addAtom,
     addLayer,
     removeLayer,
+    removeLayersByNames,
     removeLayerByIds,
     moveLayerById,
     moveLayer,
