@@ -7,7 +7,7 @@
     color: var(--semi-color-text-0);
   }
   .input {
-    margin: 10px;
+    margin: 0 10px;
     :global {
       .ant-slider {
         margin: 0;
@@ -43,6 +43,9 @@
   }
 }
 .multiColorInput {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
   :global {
     .semi-select-content-wrapper {
       width: 100%;
