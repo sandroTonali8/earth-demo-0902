@@ -149,6 +149,7 @@ const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
       return !!props.step && props.range ? (
         <FormItem label={t(props.label)}>
           <Slider
+            range
             included
             value={value}
             onChange={onChange}
