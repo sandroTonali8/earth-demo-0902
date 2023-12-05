@@ -109,7 +109,7 @@ export default function RightToolsAndPanels() {
       key: "legend",
       icon: <Icons.LegendIcon className="text-lg" />,
       component: <Legend />,
-      positionStyle: "bottom-20",
+      positionStyle: "bottom-16",
     },
     // {
     //   name: t("app"),
@@ -230,7 +230,7 @@ export default function RightToolsAndPanels() {
             <DragablePanel
               className={clsx(
                 "absolute",
-                "right-52 bottom-40",
+                "right-56 bottom-40",
                 item?.positionStyle,
               )}
               key={"panel" + item.key}
