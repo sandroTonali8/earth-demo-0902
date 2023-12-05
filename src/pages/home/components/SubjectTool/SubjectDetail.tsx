@@ -134,7 +134,7 @@ const DetailContent = ({
   };
 
   const thumbnail = useMemo(() => {
-    return "./default.jpg";
+    return <img src='./default.jpg'/>;
   }, [data]);
 
   const setTemporalSpatial = () => {
@@ -193,7 +193,7 @@ const DetailContent = ({
         <div className="flex items-center">
           <Image
             className="w-full !rounded-2xl !overflow-hidden"
-            src={data.cover || thumbnail}
+            src={data.cover || './default.jpg'}
             fallback={thumbnail}
           />
         </div>
