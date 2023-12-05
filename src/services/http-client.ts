@@ -10,13 +10,8 @@ import type {
 } from "axios";
 
 export interface AxiosInstance extends Axios {
-  <T = any, D = any, R = API.Template<T>>(
-    config: AxiosRequestConfig<D>,
-  ): Promise<R>;
-  <T = any, D = any, R = API.Template<T>>(
-    url: string,
-    config?: AxiosRequestConfig<D>,
-  ): Promise<R>;
+  <T = any, D = any>(config: AxiosRequestConfig<D>): Promise<T>;
+  <T = any, D = any>(url: string, config?: AxiosRequestConfig<D>): Promise<T>;
 
   defaults: Omit<AxiosDefaults, "headers"> & {
     headers: HeadersDefaults & {

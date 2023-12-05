@@ -77,6 +77,11 @@ export const useDataSet = () => {
     return true;
   };
 
+  async function removeDataSetByName(name: string) {
+    const dataset = datasetItems.filter((item) => item.name.includes(name));
+    return removeDataSetById(dataset[0].id);
+  }
+
   /**
    * 移除数据集
    * @param id 数据集id
@@ -162,6 +167,7 @@ export const useDataSet = () => {
 
   return {
     dataSet: datasetItems,
+    removeDataSetByName,
     getDatasetById,
     addDataSet,
     removeDataSetById,
