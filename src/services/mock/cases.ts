@@ -87,6 +87,28 @@ export const caseDetailList = [
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
   },
+
+  {
+    id: "GlobalBasalt1",
+    layerName: "Global Basalt Lithogeochemical Database-1",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-GeoJson/%E5%BC%A0%E6%8C%AF%E6%9D%B0%E5%B2%A9%E7%9F%B3%E5%9C%88%E5%8E%9A%E5%BA%A6%E6%BC%94%E5%8C%96%E6%A1%88%E4%BE%8B%E6%95%B0%E6%8D%AE/Global%20Basalt%20Lithogeochemical%20Database-1.geojson",
+    method: "geojson",
+    desc: "The lithosphere, as the outermost solid layer of our planet, preserves a progressively more fragmentary record of geological events and processes from Earth's history the further back in time one looks. Thus, the evolution of lithospheric thickness and its cascading impacts on Earth’s tectonic system are presently unknown. Herein, we track the lithospheric thickness history using machine learning based on lithogeochemical big data of basalt. Our results demonstrate that four dramatic lithospheric thinning events occurred during the Paleoarchean, early Paleoproterozoic, Neoproterozoic, and Phanerozoic with intermediate thickening scenarios. These events respectively correspond to supercontinent breakup and assembly periods. Causality investigation further indicates that crustal metamorphic and deformation styles are the feedback of lithospheric thickness. Cross-correlation between lithospheric thickness and metamorphic thermal gradients record the transition from intra-oceanic subduction systems to continental margin plus intra-oceanic in the Paleoarchean and Mesoarchean, and a progressive emergence of large thick continents that allow supercontinent growth, which promoted assembly of the first supercontinent during the Neoarchean.",
+  },
+  {
+    id: "GlobalBasalt2",
+    layerName: "Global Basalt Lithogeochemical Database-2",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-GeoJson/%E5%BC%A0%E6%8C%AF%E6%9D%B0%E5%B2%A9%E7%9F%B3%E5%9C%88%E5%8E%9A%E5%BA%A6%E6%BC%94%E5%8C%96%E6%A1%88%E4%BE%8B%E6%95%B0%E6%8D%AE/Global%20Basalt%20Lithogeochemical%20Database-2.geojson",
+    method: "geojson",
+    desc: "The lithosphere, as the outermost solid layer of our planet, preserves a progressively more fragmentary record of geological events and processes from Earth's history the further back in time one looks. Thus, the evolution of lithospheric thickness and its cascading impacts on Earth’s tectonic system are presently unknown. Herein, we track the lithospheric thickness history using machine learning based on lithogeochemical big data of basalt. Our results demonstrate that four dramatic lithospheric thinning events occurred during the Paleoarchean, early Paleoproterozoic, Neoproterozoic, and Phanerozoic with intermediate thickening scenarios. These events respectively correspond to supercontinent breakup and assembly periods. Causality investigation further indicates that crustal metamorphic and deformation styles are the feedback of lithospheric thickness. Cross-correlation between lithospheric thickness and metamorphic thermal gradients record the transition from intra-oceanic subduction systems to continental margin plus intra-oceanic in the Paleoarchean and Mesoarchean, and a progressive emergence of large thick continents that allow supercontinent growth, which promoted assembly of the first supercontinent during the Neoarchean.",
+  },
+  {
+    id: "NeogeneMetamorphic",
+    layerName: "Neogene Metamorphic Thermal Gradient",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-GeoJson/%E5%BC%A0%E6%8C%AF%E6%9D%B0%E5%B2%A9%E7%9F%B3%E5%9C%88%E5%8E%9A%E5%BA%A6%E6%BC%94%E5%8C%96%E6%A1%88%E4%BE%8B%E6%95%B0%E6%8D%AE/Neogene%20Metamorphic%20Thermal%20Gradient.geojson",
+    method: "geojson",
+    desc: "The lithosphere, as the outermost solid layer of our planet, preserves a progressively more fragmentary record of geological events and processes from Earth's history the further back in time one looks. Thus, the evolution of lithospheric thickness and its cascading impacts on Earth’s tectonic system are presently unknown. Herein, we track the lithospheric thickness history using machine learning based on lithogeochemical big data of basalt. Our results demonstrate that four dramatic lithospheric thinning events occurred during the Paleoarchean, early Paleoproterozoic, Neoproterozoic, and Phanerozoic with intermediate thickening scenarios. These events respectively correspond to supercontinent breakup and assembly periods. Causality investigation further indicates that crustal metamorphic and deformation styles are the feedback of lithospheric thickness. Cross-correlation between lithospheric thickness and metamorphic thermal gradients record the transition from intra-oceanic subduction systems to continental margin plus intra-oceanic in the Paleoarchean and Mesoarchean, and a progressive emergence of large thick continents that allow supercontinent growth, which promoted assembly of the first supercontinent during the Neoarchean.",
+  },
 ];
 
 export const caseList = [
@@ -175,6 +197,25 @@ export const caseList = [
     myddeUrl:
       "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
     subjectId: 777,
+  },
+
+  {
+    id: "GlobalBasalt1",
+    title: "Global Basalt Lithogeochemical Database-1",
+    myddeUrl: "",
+    subjectId: 666,
+  },
+  {
+    id: "GlobalBasalt2",
+    title: "Global Basalt Lithogeochemical Database-2",
+    myddeUrl: "",
+    subjectId: 666,
+  },
+  {
+    id: "NeogeneMetamorphic",
+    title: "Neogene Metamorphic Thermal Gradient",
+    myddeUrl: "",
+    subjectId: 666,
   },
 ];
 
