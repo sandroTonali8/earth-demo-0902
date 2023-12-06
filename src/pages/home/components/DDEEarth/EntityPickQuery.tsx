@@ -38,12 +38,21 @@ export default function EntityPickQuery() {
     if (!viewer || viewer.isDestroyed() || !earth) return;
     const element = document.getElementById("entityPickResult");
 
-    const onClick = (move: Subscriber.EventArgs, result: MoveResult) => {
-      const values = result?.id?.properties?.propertyNames?.length
-        ? result?.id?.properties?.getValue(new JulianDate())
-        : undefined;
-      setProperties(values);
-      setPosition(values ? move.lonLat : undefined);
+    const onClick = (result: {
+      feature: any;
+      position?: number[];
+      properties: any;
+      [key: string]: any;
+    }) => {
+      const { properties, position } = result;
+      setProperties(properties);
+      setPosition(position);
+    };
+
+    const onClickMap = (move: Subscriber.EventArgs, result: MoveResult) => {
+      if (!result) {
+        setPosition(undefined);
+      }
     };
 
     const onMove = (move: Subscriber.EventArgs, result: MoveResult) => {
@@ -55,7 +64,8 @@ export default function EntityPickQuery() {
       }
     };
 
-    earth?.on("LEFT_CLICK", onClick);
+    earth?.on("LEFT_CLICK", onClickMap);
+    earth?.on("FEATURE_CLICK", onClick);
     earth?.on("MOUSE_MOVE", onMove);
 
     if (element && viewer && !viewer.isDestroyed()) {
@@ -66,7 +76,8 @@ export default function EntityPickQuery() {
       });
     }
     return () => {
-      earth?.off("LEFT_CLICK", onClick);
+      earth?.off("LEFT_CLICK", onClickMap);
+      earth?.off("FEATURE_CLICK", onClick);
       earth?.off("MOUSE_MOVE", onMove);
       PopupObj.current?.destroy();
       PopupObj.current = undefined;
@@ -100,7 +111,7 @@ export default function EntityPickQuery() {
           size="small"
         />
       </div>
-      <div className="min-w-[12rem] max-w-[25rem] p-1 overflow-auto rounded">
+      <div className="min-w-[12rem] max-w-[25rem] max-h-[20rem] p-1 overflow-auto rounded">
         {properties ? <JSONCard json={properties} /> : "No Properties"}
       </div>
       <div className="absolute -bottom-[5px] left-1/2 -translate-x-1/2">

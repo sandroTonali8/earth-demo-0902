@@ -13,11 +13,12 @@ import {
 import useT from "@/hooks/use-t";
 import useMergedState from "@/hooks/useMergedState";
 import { geojsonStatisticQuery } from "@/services/dataCentral";
+import { cn } from "@/utils/shadcn";
 
-import CustomColor from "./CustomColor";
+import styles from "./index.module.scss";
 
 import type { GeoJsonLayerItem } from "@/utils/EarthPlugins/plugin-geojson-loader";
-import type { CustomColorProps, SpriteOption } from "./CustomColor";
+import type { CustomColorProps, SpriteOption } from "./customColor";
 import type { RenderConfigFormType } from "./typing";
 
 type RenderformProps<T = any> = {
@@ -44,16 +45,8 @@ type GetRenderFormItemProps = {
 } & RenderConfigFormType;
 
 const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
-  const {
-    columns,
-    type,
-    options,
-    value,
-    values,
-    onChange,
-    spatialQuery,
-    spriteOption,
-  } = props;
+  const { columns, type, options, value, values, onChange, spriteOption } =
+    props;
 
   const t = useT("map.geojson") as any;
   switch (type) {
@@ -91,35 +84,19 @@ const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
       );
     case "colorBar":
       return (
-        <div style={{ position: "relative" }}>
-          <MultiColorInput
-            initialValue={value}
-            onChange={(val) => onChange(val, { custom: undefined })}
-            opacityControl={false}
-            numberControl={props.colorNums === undefined}
-            number={props.colorNums ? values[props.colorNums] : value?.length}
-            locales={{
-              numberControl: t("component-colorBar-number"),
-              opacityControl: t("component-colorBar-opacity"),
-              reverse: t("component-colorBar-reverse"),
-              refresh: t("component-colorBar-refresh"),
-            }}
-          />
-          {props.custom && spatialQuery ? (
-            <CustomColor
-              columnName={values[props.custom[0]]}
-              sectionType={
-                props.custom[1] ? values[props.custom[1]] : undefined
-              }
-              colors={value}
-              value={values.custom}
-              onChange={(val) => onChange(undefined, { custom: val })}
-              className={`custom-color ${values.custom ? "active" : ""}`}
-              spatialQuery={spatialQuery}
-              spriteOption={spriteOption}
-            />
-          ) : null}
-        </div>
+        <MultiColorInput
+          initialValue={value}
+          onChange={(val) => onChange(val, { custom: undefined })}
+          opacityControl={false}
+          numberControl={props.colorNums === undefined}
+          number={props.colorNums ? values[props.colorNums] : value?.length}
+          locales={{
+            numberControl: t("component-colorBar-number"),
+            opacityControl: t("component-colorBar-opacity"),
+            reverse: t("component-colorBar-reverse"),
+            refresh: t("component-colorBar-refresh"),
+          }}
+        />
       );
     case "number":
       return !!props.step && props.range ? (
@@ -143,6 +120,7 @@ const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
       return !!props.step && props.range ? (
         <FormItem label={t(props.label)}>
           <Slider
+            range
             included
             value={value}
             onChange={onChange}

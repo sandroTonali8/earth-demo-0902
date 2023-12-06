@@ -10,6 +10,7 @@ import classNames from "classnames";
 import { useRef, useState } from "react";
 
 import Tooltip from "@/components/Tooltip";
+import useT from "@/hooks/use-t";
 
 import styles from "./index.module.scss";
 
@@ -57,6 +58,7 @@ export default function LayerItemControl({
 }: LayerItemControlProps) {
   const [showRender, setShowRender] = useState(false);
 
+  const t = useT("control");
   const ref = useRef(null);
 
   const onChangeShow = (val: boolean) => {
@@ -75,7 +77,7 @@ export default function LayerItemControl({
           <Text
             style={!layerItem.show ? { color: "#222" } : undefined}
             className={styles.switchShow}
-            title={layerItem.show ? "隐藏" : "显示"}
+            title={layerItem.show ? t("hide") : t("show")}
             icon={layerItem.show ? <IconEyeOpened /> : <IconEyeClosedSolid />}
             onClick={() => {
               onChangeShow(!layerItem.show);
@@ -91,7 +93,9 @@ export default function LayerItemControl({
         </Text>
         <span className={styles.icons}>
           {!hideTools?.render && (
-            <Tooltip content={showRender ? "收起渲染面板" : "展开渲染面板"}>
+            <Tooltip
+              content={showRender ? t("collapsePanel") : t("expandPanel")}
+            >
               <Text
                 className={
                   showRender ? `${styles.activeIcon} ${styles.rotateIcon}` : ""
@@ -102,7 +106,7 @@ export default function LayerItemControl({
             </Tooltip>
           )}
           {!hideTools?.zoom && (
-            <Tooltip content={"缩放至"}>
+            <Tooltip content={t("zoomTo")}>
               <Text
                 icon={<IconSendStroked />}
                 onClick={() => {
@@ -112,7 +116,7 @@ export default function LayerItemControl({
             </Tooltip>
           )}
           {!hideTools?.delete && (
-            <Tooltip content={"移除图层"}>
+            <Tooltip content={t("removeLayer")}>
               <Text
                 icon={<IconCrossStroked />}
                 onClick={() => {

@@ -1,157 +1,18 @@
+import { preHandleDataSet } from "@/utils/preHandleLayer";
 import request from "@/utils/request";
 
-import { dataSets } from "./mock/dataSets";
-import { layers } from "./mock/layers";
-
-import type { Layer } from "@/typings/layer";
-
-export async function getDataAtom(params: {
-  keyword: string;
-  subject: string;
-  geologicAge?: [number, number];
-  page?: number;
-  pageSize?: number;
-}): Promise<{
-  list: Layer.Layer[];
-  total: number;
-}> {
-  const { keyword, subject, geologicAge, page = 1, pageSize = 10 } = params;
-
-  // 进行筛选操作
-  const filteredData = layers.filter((layer) => {
-    const {
-      desc,
-      layerName: name,
-      tags,
-      subjects,
-      geologicAge: layerGeologicAge,
-    } = layer;
-    const keywordRegex = new RegExp(keyword, "i");
-
-    // 根据关键字筛选 desc、name 和 tags 字段
-    const keywordMatch =
-      keywordRegex.test(desc ?? "") ||
-      keywordRegex.test(name) ||
-      keywordRegex.test(tags ?? "");
-
-    // 根据 subject 筛选
-    const subjectMatch = subjects?.includes(subject);
-
-    // 根据 geologicAge 筛选
-    const geologicAgeMatch =
-      geologicAge && layerGeologicAge
-        ? layerGeologicAge >= geologicAge[0] &&
-          layerGeologicAge <= geologicAge[1]
-        : true;
-
-    return keywordMatch && subjectMatch && geologicAgeMatch;
-  });
-
-  // 计算总数和分页数据
-  const total = filteredData.length;
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
-  const paginatedData = filteredData.slice(start, end);
-
-  return {
-    list: paginatedData,
-    total: total,
-  };
-}
-
-export async function getDataSet(params: {
-  keyword: string;
-  subject: string;
-  geologicAge?: [number, number];
-  page?: number;
-  pageSize?: number;
-}): Promise<{
-  list: API.DataSet[];
-  total: number;
-}> {
-  const { keyword, subject, geologicAge, page = 1, pageSize = 10 } = params;
-
-  // 进行筛选操作
-  const filteredData = dataSets.filter((dataset) => {
-    const {
-      desc,
-      name,
-      tags,
-      subjects,
-      geologicAge: datasetGeologicAge,
-    } = dataset;
-    const keywordRegex = new RegExp(keyword, "i");
-
-    // 根据关键字筛选 desc、name 和 tags 字段
-    const keywordMatch =
-      keywordRegex.test(desc) ||
-      keywordRegex.test(name) ||
-      keywordRegex.test(tags);
-
-    // 根据 subject 筛选
-    const subjectMatch = subjects?.includes(subject);
-
-    // 根据 geologicAge 筛选
-    const geologicAgeMatch =
-      geologicAge && datasetGeologicAge
-        ? !(
-            datasetGeologicAge[0] > geologicAge[1] &&
-            datasetGeologicAge[1] < geologicAge[0]
-          )
-        : true;
-
-    return keywordMatch && subjectMatch && geologicAgeMatch;
-  });
-
-  // 计算总数和分页数据
-  const total = filteredData.length;
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
-  const paginatedData = filteredData.slice(start, end);
-
-  return {
-    list: paginatedData,
-    total: total,
-  };
-}
-
-export async function getGeologicalList() {
-  const list = await fetch(
-    "http://dev.deeptime-engine.com/v1.0/api/data-central/dataset/17c5680a-ce7d-4d27-a01c-dec4de01ebcd/atoms?layered=1&pageSize=1000",
-  )
-    .then((res) => res.json())
-    .then((res) => res.data.list);
-  const res = list.map((item: any) => ({
-    name: item.name,
-    geologicAge: +item.temporal.geologicAge,
-    desc: item.description,
-    method: "tiff",
-    url: `http://47.98.238.104/oss/cog/GDL/${item.temporal.geologicAge}_.tiff`,
-    tags: item.keyword,
-    image: item.browseGraph,
-    subjects: ["Paleogeography"],
-  }));
-  return res;
-}
-
-export function getSubjectMessages() {
-  const messages: Record<string, number> = {};
-  layers.map((item) => {
-    item.subjects?.map((subject) => {
-      if (!messages[subject]) {
-        messages[subject] = 0;
-      }
-      messages[subject]++;
-    });
-  });
-  return messages;
-}
+import {
+  caseDataSetList,
+  caseDatasetDetail,
+  caseDetailList,
+  caseList,
+} from "./mock/cases";
 
 export const getSubjectNumbers = (params: Record<string, any> = {}) => {
   request.defaults.timeout = 20000;
   return request({
     method: "POST",
-    url: "http://8.218.63.141:8087/config/subject/dataAtomStat",
+    url: "/platform-open/config/subject/dataAtomStat",
     data: params,
   });
 };
@@ -162,7 +23,7 @@ export const getDataAtoms = (
 ) => {
   return request({
     method: "POST",
-    url: "http://8.218.63.141:8087/dataAtom/list/public",
+    url: "/platform-open/dataAtom/list/public",
     params,
     data,
   });
@@ -174,9 +35,97 @@ export const getDataSets = (
 ) => {
   return request({
     method: "POST",
-    url: "http://8.218.63.141:8087/dataAtom/dataset/list/public",
+    url: "/platform-open/dataAtom/dataset/list/public",
     params,
     data,
+  });
+};
+
+export const getCaseData = (
+  params: API.GetAtomOrSetParams,
+  paramData: API.GetAtomOrSetData,
+): Promise<API.CaseAtomReturnType> => {
+  const { pageSize = 10, pageNum = 1 } = params;
+  const { base, top, keywords = "" } = paramData;
+  const rows: any[] = caseList.filter((item) => {
+    const { title: name } = item;
+    const keywordRegex = new RegExp(keywords, "i");
+    const keywordMatch = keywordRegex.test(name);
+    const subjectIdMatch = item.subjectId === paramData?.subjectId;
+    const geologicAgeMatch =
+      item?.geologicAge && (Number(base) || Number(top))
+        ? item.geologicAge >= Number(top) && item.geologicAge <= Number(base)
+        : true;
+    return keywordMatch && subjectIdMatch && geologicAgeMatch;
+  });
+
+  // 计算总数和分页数据
+  const total = rows.length;
+  const start = (pageNum - 1) * pageSize;
+  const end = start + pageSize;
+  const paginatedData = rows.slice(start, end);
+
+  return new Promise((resolve, reject) => {
+    resolve({
+      data: {
+        rows: paginatedData,
+        total,
+        code: 200,
+      },
+    });
+  });
+};
+
+export const getCasSetData = async (
+  params: API.GetAtomOrSetParams,
+  paramData: API.GetAtomOrSetData,
+): Promise<API.CaseAtomReturnType> => {
+  const { pageSize = 10, pageNum = 1 } = params;
+  const { base, top, keywords = "" } = paramData;
+  const rows: any[] = caseDataSetList.filter((item) => {
+    const { title: name } = item;
+    const keywordRegex = new RegExp(keywords, "i");
+    const keywordMatch = keywordRegex.test(name);
+    const subjectIdMatch = item.subjectId === paramData?.subjectId;
+
+    const geologicAgeMatch =
+      Number(base) || Number(top)
+        ? item.children.findIndex((child) => {
+            return child?.geologicAge
+              ? child.geologicAge >= Number(top) &&
+                  child.geologicAge <= Number(base)
+              : true;
+          }) > -1
+        : true;
+    return keywordMatch && subjectIdMatch && geologicAgeMatch;
+  });
+
+  // 计算总数和分页数据
+  const total = rows.length;
+  const start = (pageNum - 1) * pageSize;
+  const end = start + pageSize;
+  const paginatedData = rows.slice(start, end);
+
+  return new Promise((resolve, reject) => {
+    resolve({
+      data: {
+        rows: paginatedData,
+        total: total,
+        code: 200,
+      },
+    });
+  });
+};
+
+export const getCaseDetail = (id: string) => {
+  return new Promise((resolve, reject) => {
+    resolve(caseDetailList.find((item) => item.id === id));
+  });
+};
+
+export const getCaseDatasetDetail = (id: string) => {
+  return new Promise((resolve, reject) => {
+    resolve(caseDatasetDetail.find((item) => item.id === id));
   });
 };
 
@@ -186,27 +135,46 @@ export const getDataSetDetail = (
     pageSize: 1000,
     pageNum: 1,
   },
-) => {
+): Promise<{ data: { data: API.DataSetDetailType } }> => {
   return request({
     method: "GET",
-    url: `http://8.218.63.141:8087/dataAtom/dataset/detail/${resId}`,
+    url: `/platform-open/dataAtom/dataset/detail/${resId}`,
     params,
   });
 };
 
-export const getAtomDetail = (resId: number) => {
+export const getAtomDetail = (
+  resId: number | string,
+): Promise<{ data: { data: API.DataAtomDetailType } }> => {
   return request({
     method: "GET",
-    url: `http://8.218.63.141:8087/resource/detail/${resId}`,
+    url: `/platform-open/resource/detail/${resId}`,
   });
 };
 
 export const batchAtomDetail = (idList: number[]) => {
   return request({
     method: "POST",
-    url: `http://8.218.63.141:8087/dataAtom/batch/detail`,
+    url: `/platform-open/dataAtom/batch/detail`,
     data: {
       idList,
     },
   });
 };
+
+export async function getDatasetById(id: number) {
+  const detail = (await getDataSetDetail(id).then((res) => res.data)).data;
+  const ids = detail.ext.children.map((item) => item.id);
+  const idsData = await batchAtomDetail(ids);
+  const layers = preHandleDataSet(idsData.data.data);
+  const setData: API.DataSet = {
+    id: "" + detail.id,
+    name: detail.title,
+    desc: detail.desc,
+    tags: detail.tags,
+    method: layers[0].method,
+    layers,
+  };
+
+  return setData;
+}

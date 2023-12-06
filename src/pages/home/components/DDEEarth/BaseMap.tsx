@@ -19,18 +19,30 @@ export function BaseMapContent({
 }: {
   title: ReactNode;
   config: EarthConfig;
-  changeBaseMap: (layer: Layer.Layer) => void;
+  changeBaseMap: (layer: Layer.Layer | null) => void;
 }) {
   const t = useT("map.baseMap");
 
-  const List: Layer.Layer[] = [
+  const List: (
+    | Layer.Layer
+    | {
+        id: string;
+        url?: string;
+        layerName: string;
+        image: string;
+      }
+  )[] = [
     {
       id: "amap",
       layerName: t("amap"),
       method: "amap",
       url: "https://webrd02.is.autonavi.com/appmaptile?lang=en&size=1&scale=1&style=8&x={x}&y={y}&z={z}",
-      image:
-        "https://resource.deep-time.org/resource/mapViewPic/baseMap-amap-vector-en.png",
+      image: "./amap.webp",
+    },
+    {
+      id: "noMap",
+      layerName: t("noMap"),
+      image: "./baseMap-none.png",
     },
   ];
 
@@ -39,7 +51,7 @@ export function BaseMapContent({
       return [
         {
           ...config.geoMap,
-          image: "/defaultBaseMapbg.jpg",
+          image: "./basemap.webp",
         },
         ...List,
       ];
@@ -59,12 +71,12 @@ export function BaseMapContent({
                 active && "shadow-lg !shadow-primary/30",
               )}
               key={item.id}
-              onClick={() => changeBaseMap(item)}
+              onClick={() => changeBaseMap(item as Layer.Layer)}
               title={item.layerName}
             >
               <div className="w-full h-24 overflow-hidden shadow-sm">
                 {!!item.image && (
-                  <img className="object-cover" src={item.image} />
+                  <img className="object-cover h-full" src={item.image} />
                 )}
               </div>
               <div className="text-center mt-1 overflow-hidden text-sm break-words line-clamp-3">

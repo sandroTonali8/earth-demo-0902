@@ -2,7 +2,7 @@ import useUrlState from "@ahooksjs/use-url-state";
 import { Button, Spin } from "@douyinfe/semi-ui";
 import domtoimage from "dom-to-image";
 import ReactECharts from "echarts-for-react";
-import { useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import useSWR from "swr";
 
 import IconsAll from "@/components/Icons";
@@ -24,6 +24,7 @@ const ProfileMap = () => {
   const t2 = useT("map.menu");
 
   const [queryParams] = useUrlState<Record<string, any>>();
+  const [hoveredItem, setHoveredItem] = useState<API.ProfileMapItem>();
 
   const positions = useMemo(() => {
     const arr = queryParams.line?.split(",").map(Number);
@@ -42,6 +43,7 @@ const ProfileMap = () => {
     () => (positions ? getProfileMap(positions) : undefined),
     {
       revalidateOnFocus: false,
+      revalidateIfStale: false,
     },
   );
 
@@ -75,7 +77,6 @@ const ProfileMap = () => {
 
   const mapData = useMemo(() => {
     if (!data) return undefined;
-
     const newData = data.list.map((item) => {
       return {
         value: item.altitude,
@@ -83,7 +84,7 @@ const ProfileMap = () => {
           landform: {
             name: t("landforms"),
             val: item.landform,
-            color: data.legend.landform[item.landform],
+            color: data.legend.landform[item.landform] || "#000",
           },
           lithology: {
             name: t("lithology"),
@@ -93,33 +94,35 @@ const ProfileMap = () => {
           magnetism: {
             name: t("magnetism"),
             val: `${item.magnetism?.toFixed(2)}%`,
+            color: "#206ccf",
           },
           gravity: {
             name: t("gravity"),
             val: item.gravity?.toFixed(2) + "N/kg",
+            color: "#551db0",
           },
           crustal: {
             name: t("mohoDepth"),
             val: item.crustal?.toFixed(2) + "km",
+            color: "#A1151E",
           },
         },
       };
     });
 
     return newData;
-  }, [data]);
+  }, [data, t]);
 
   const ChartOptions = useMemo(() => {
     if (!mapData) return undefined;
 
     const areaData = [];
-
     let idx = 0,
       lastIdx = 0;
 
     while (idx < mapData.length) {
-      const item = mapData[idx].data.landform;
-      const lastItem = mapData[lastIdx].data.landform;
+      const item = mapData[idx].data.lithology;
+      const lastItem = mapData[lastIdx].data.lithology;
       if (idx === mapData.length - 1 || item.val !== lastItem.val) {
         areaData.push([
           {
@@ -138,7 +141,6 @@ const ProfileMap = () => {
       idx++;
     }
 
-    const iconColor = ["#f7ba1e", "#7eb712", "#206ccf", "#551db0", "#A1151E"];
     const options = {
       backgroundColor: "#414B4E",
       tooltip: {
@@ -147,6 +149,8 @@ const ProfileMap = () => {
         extraCssText:
           "height:auto;border: none;background-color:rgba(0,0,0,0.8);color:#fff;padding: 10px;display: flex; flex-direction: column; z-index: 10;",
         formatter: function (params: any) {
+          const item = data?.list[params[0].dataIndex];
+          setHoveredItem(item);
           let str = "";
           const dataItem = params[0].data as DataItem;
           const msgList = [
@@ -155,11 +159,11 @@ const ProfileMap = () => {
               val: dataItem.value + t("Meters"),
               icon: Icons.Altitude,
             },
-            {
-              name: t("landforms"),
-              val: dataItem.data.landform.val,
-              icon: Icons.Mountain,
-            },
+            // {
+            //   name: t("landforms"),
+            //   val: dataItem.data.landform.val,
+            //   icon: Icons.Mountain,
+            // },
           ];
           for (const item of msgList) {
             str += `<div style='display: flex;justify-content: space-between;align-items: center;margin-bottom: 4px;'><label style='color: #C0C2C3;'><span style='display:inline-block;width:10px;height:10px;margin: 0 6px 1px 0;'>${item.icon}</span>${item.name}</label><span>${item.val}</span></div>`;
@@ -168,15 +172,19 @@ const ProfileMap = () => {
           str += `<div  style='width: 100%;height: 1px;background: #42494B;margin: 10px 0;'></div>`;
           let _i = 0;
           for (const item of Object.values(dataItem.data)) {
-            str += `<div style='display: flex; gap: 1rem; justify-content: space-between;align-items: center;margin-bottom: 4px;'><label style='color: #C0C2C3;'><span style='display:inline-block;width:8px;height:8px;background:${iconColor[_i]};margin: 0 6px 4px 0;'></span>${item.name}</label><span>${item.val}</span></div>`;
+            str += `<div style='display: flex; gap: 1rem; justify-content: space-between;align-items: center;margin-bottom: 4px;'><label style='color: #C0C2C3;'><span style='display:inline-block;width:8px;height:8px;background:${
+              (item as any).color
+            };margin: 0 6px 1px 0;'></span>${item.name}</label><span>${
+              item.val
+            }</span></div>`;
             _i += 1;
           }
           return str;
         },
       },
       grid: {
-        left: 0,
-        right: 4,
+        left: 2,
+        right: 0,
         top: 32,
         bottom: 20,
         containLabel: true, // 将标签算作图表的一部分
@@ -184,7 +192,7 @@ const ProfileMap = () => {
       xAxis: [
         {
           type: "category",
-          data: mapData.map((item) => item.data.landform.val),
+          data: mapData.map((item) => item.data.lithology.val),
           boundaryGap: true,
           axisLine: {
             lineStyle: {
@@ -237,7 +245,7 @@ const ProfileMap = () => {
           pieces: mapData.map((item, index) => ({
             gt: index,
             lte: index + 1,
-            color: item.data.lithology.color,
+            color: item.data.landform.color,
           })),
         },
       ],
@@ -247,7 +255,7 @@ const ProfileMap = () => {
           symbolSize: 0,
           data: mapData,
           lineStyle: {
-            width: 2.5,
+            width: 5,
           },
           areaStyle: {
             color: "#414B4E",
@@ -275,15 +283,22 @@ const ProfileMap = () => {
         const a = document.createElement("a");
         a.href = dataUrl;
         a.download = "ProfileMap.png";
-        console.log("Checking", a);
         a.click();
       });
     }
   }
 
+  const mouseEvents = useMemo(() => {
+    return {
+      globalout: () => {
+        setHoveredItem(undefined);
+      },
+    };
+  }, [data]);
+
   return (
     <div
-      className={cn("w-[1080px] rounded-md flex flex-col", style.profileMap)}
+      className={cn("w-[67.5rem] rounded-md flex flex-col", style.profileMap)}
     >
       <Button
         theme="solid"
@@ -294,13 +309,13 @@ const ProfileMap = () => {
       >
         {t("DownloadGraph")}
       </Button>
-      <label className="text-4 text-white font-medium mb-2.5 mt-[-15px] pt-2 w-[200px]">
+      <label className="text-4 text-white font-medium mb-2.5 mt-[-1rem] pt-2 w-[12.5rem]">
         {t("Geoinfomation") + t2("ProfileMap")}
       </label>
       <div className="w-full flex flex-row">
         <Spin spinning={isValidating} tip={t("analysis")}>
           <div
-            className="w-[740px] h-full mr-2.5 bg-[#3F4B4E] p-2.5 relative pt-[52px]"
+            className="w-[46.25rem] h-full mr-2.5 bg-[#3F4B4E] p-2.5 relative pt-[3.25rem]"
             id="ProfileMapBox"
           >
             {data && (
@@ -309,14 +324,17 @@ const ProfileMap = () => {
                   LandformList={Object.entries(data?.legend.landform).map(
                     (item) => ({ type: item[0], color: item[1] }),
                   )}
+                  LithologyList={Object.entries(data?.legend.lithology).map(
+                    (item) => ({ type: item[0], color: item[1] }),
+                  )}
                 />
-                <div className="w-full rounded pl-[30px]">
+                <div className="w-full rounded pl-8.5 flex justify-end">
                   <ReactECharts
                     option={ChartOptions}
-                    // ref={disCountRef}
+                    onEvents={mouseEvents}
                     className="mt-5 relative z-9"
                     style={{
-                      width: "100%",
+                      width: "43.25rem",
                       height: 338,
                     }}
                   />
@@ -329,11 +347,16 @@ const ProfileMap = () => {
           </div>
         </Spin>
 
-        <div className="w-[330px] h-full flex flex-col">
-          <div className="w-full h-[300px] mb-2.5 rounded">
-            <LineEarth positions={positions} />
+        <div className="w-[20.625rem] h-full flex flex-col">
+          <div className="w-full h-[18.75rem] mb-2.5 rounded">
+            <LineEarth
+              positions={positions}
+              heightLightPos={
+                hoveredItem ? [hoveredItem.lon, hoveredItem.lat] : undefined
+              }
+            />
           </div>
-          <div className="w-full h-[310px] rounded">
+          <div className="w-full h-[19.375rem] rounded">
             <Cards />
           </div>
         </div>

@@ -6,9 +6,15 @@ interface LiProps {
   data: SubjectLiType;
   liClick: (name: SubjectLiType | null) => void;
   currentSubject: SubjectLiType | null;
+  noIcon?: boolean;
 }
 
-const SubjectLi = ({ data, liClick, currentSubject }: LiProps) => {
+const SubjectLi = ({
+  data,
+  liClick,
+  currentSubject,
+  noIcon = false,
+}: LiProps) => {
   const clickLi = () => {
     liClick(data.number ? data : null);
   };
@@ -17,7 +23,7 @@ const SubjectLi = ({ data, liClick, currentSubject }: LiProps) => {
     <div
       title={data.name}
       className={cn(
-        "rounded-md  flex transition-all justify-between cursor-pointer items-center px-2 text-white h-8 w-full my-1 bg-white/[.15] ",
+        "rounded-md  flex transition-all justify-between cursor-pointer items-center p-2 text-white h-8 w-full mb-1 bg-white/[.15] ",
         data.number === 0 && "cursor-not-allowed  bg-white/[.04]",
         data.number !== 0 &&
           data.name !== currentSubject?.name &&
@@ -27,10 +33,11 @@ const SubjectLi = ({ data, liClick, currentSubject }: LiProps) => {
       onClick={clickLi}
     >
       <div className={cn("flex items-center gap-1")}>
-        {data.icon({
-          style: { opacity: `${data.number === 0 ? 0.4 : 1}` },
-          className: "w-5 h-5",
-        })}
+        {!noIcon &&
+          data.icon({
+            style: { opacity: `${data.number === 0 ? 0.4 : 1}` },
+            className: "w-5 h-5",
+          })}
         <div
           className={cn(
             "truncate w-[120px] text-sm",

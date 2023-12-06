@@ -1,5 +1,11 @@
-import { lineString } from "@turf/turf";
-import { useEffect, useState } from "react";
+import { lineString, point } from "@turf/turf";
+import {
+  Cartesian3,
+  Color,
+  ConstantPositionProperty,
+  ConstantProperty,
+} from "cesium";
+import { useEffect, useRef, useState } from "react";
 
 import { addEarth, getEarth } from "@/globals/earth";
 import { TMSPaleogeographyLayers } from "@/services/mock/layers";
@@ -7,16 +13,20 @@ import { createEarth } from "@/utils/createEarth";
 import preHandleLayer from "@/utils/preHandleLayer";
 
 import type { Earth } from "@/utils/dde-earth";
+import type { Entity } from "cesium";
 import type { PropsWithChildren } from "react";
 
 export interface LineEarthProps {
   positions?: number[][];
+  heightLightPos?: number[];
 }
 
 export default function LineEarth({
   positions,
+  heightLightPos,
 }: PropsWithChildren<LineEarthProps>) {
   const [earth, setEarth] = useState<Earth>();
+  const pointRef = useRef<Entity>();
 
   useEffect(() => {
     let obj = getEarth("lineEarth");
@@ -33,24 +43,55 @@ export default function LineEarth({
       });
     }
     setEarth(obj);
+    if (!pointRef.current) {
+      pointRef.current = obj.viewer.entities.add({
+        position: Cartesian3.fromDegrees(120, 30),
+        point: {
+          pixelSize: 5,
+          color: Color.fromCssColorString("#FC4C02"),
+          outlineColor: Color.WHITE,
+          outlineWidth: 2,
+        },
+      });
+      obj.viewer.scene.requestRender();
+    }
   }, []);
 
   useEffect(() => {
+    earth?.removeLayer("line");
     if (earth && positions) {
-      earth?.removeLayer("line");
       const line = lineString(positions);
-      preHandleLayer({
-        id: "line",
-        method: "geojson",
-        url: line,
-        layerName: "line",
-      }).then((layer: any) => {
-        earth.addLayer(layer, {
+      earth.addLayer(
+        {
+          id: "line",
+          method: "primitiveGeojson",
+          url: line,
+          layerName: "line",
+        },
+        {
           zoom: true,
-        });
-      });
+        },
+      );
     }
+
+    return () => {
+      earth?.removeLayer("line");
+    };
   }, [positions, earth]);
+
+  useEffect(() => {
+    if (earth && pointRef.current) {
+      if (heightLightPos) {
+        pointRef.current.position = new ConstantPositionProperty(
+          Cartesian3.fromDegrees(heightLightPos[0], heightLightPos[1]),
+        );
+        pointRef.current.show = true;
+      } else {
+        pointRef.current.show = false;
+      }
+      earth.viewer.scene.requestRender();
+    }
+  }, [earth, heightLightPos]);
 
   return (
     <div

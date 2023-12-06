@@ -1,7 +1,8 @@
 import useUrlState from "@ahooksjs/use-url-state";
-import { IconPause, IconPlay } from "@douyinfe/semi-icons";
+import { IconInfoCircle, IconPause, IconPlay } from "@douyinfe/semi-icons";
 import {
   InputNumber,
+  Popover,
   Radio,
   RadioGroup,
   Select,
@@ -17,11 +18,18 @@ import style from "./index.module.scss";
 
 import TimeSlider from "./TimeSlider";
 
-const RoatateTimeLine = () => {
+type RoatateTimeLineProps = {
+  maxAge?: number;
+};
+
+const RoatateTimeLine = (props: RoatateTimeLineProps) => {
+  const { maxAge = 410 } = props;
+
   const [params, setParams] = useUrlState();
   const [geoTime] = useAtom(geotimeAtom);
   const [play, setPlay] = useState(false);
   const [rewind, setRewind] = useState(false);
+  const [loop, setLoop] = useState(false);
   const [toValue, setToValue] = useAtom(geoAgeAtom);
   const [speed, setSpeed] = useState(1);
   const maInput = useRef<HTMLInputElement>(null);
@@ -31,6 +39,15 @@ const RoatateTimeLine = () => {
       setToValue(geoTime.end);
     }
   }, [geoTime]);
+
+  //如果播放完毕，根据是否循环，让播放器重新播放或暂停。
+  useEffect(() => {
+    if ((!rewind && toValue === maxAge) || (rewind && toValue === 0)) {
+      if (loop) {
+        setToValue((old) => (old = old === 0 ? maxAge : 0));
+      } else setPlay(false);
+    }
+  }, [toValue]);
 
   const speedOpts = [
     {
@@ -71,7 +88,6 @@ const RoatateTimeLine = () => {
             }}
             optionList={speedOpts}
             onChange={(val) => {
-              console.log(val);
               setSpeed(val as number);
             }}
           ></Select>
@@ -85,7 +101,7 @@ const RoatateTimeLine = () => {
             innerButtons={true}
             size="small"
             min={0}
-            max={541}
+            max={maxAge}
             style={{
               width: 52,
               height: 20,
@@ -97,8 +113,8 @@ const RoatateTimeLine = () => {
               if (maInput.current) {
                 if (Number(maInput.current.value) < 0)
                   maInput.current.value = "0";
-                else if (Number(maInput.current.value) > 541)
-                  maInput.current.value = "541";
+                else if (Number(maInput.current.value) > maxAge)
+                  maInput.current.value = "maxAge";
                 //setToValue((old) => (old = Number(maInput.current.value)));
               }
             }}
@@ -142,35 +158,135 @@ const RoatateTimeLine = () => {
           </div>
         </div>
 
+        <div className="bg-[#142428]/80 w-[86px] h-8 rounded-[2rem] flex justify-center items-center">
+          <div className="w-[33px] flex justify-around items-center">
+            {
+              <Switch
+                size="small"
+                checked={loop}
+                onChange={(v, e) => setLoop(v)}
+              ></Switch>
+            }
+          </div>
+          <div className="text-white/80 font-[400] text-[13px] text-center w-[43px]">
+            Loop
+          </div>
+        </div>
+
         <div className="semi-always-dark bg-component-background h-8 rounded-[2rem] px-2 flex items-center">
           <RadioGroup
             onChange={(e) => {
               setParams({ reconstructType: e.target.value });
             }}
-            defaultValue={params.reconstructType ?? "Polyline"}
+            defaultValue={params.reconstructType ?? "Polygon"}
             direction="horizontal"
             className="flex-nowrap"
           >
+            <Radio value={"Point"}>Point</Radio>
             <Radio value={"Polyline"}>Polyline</Radio>
             <Radio value={"Polygon"}>Polygon</Radio>
-            <Radio value={"Point"}>Point</Radio>
+          </RadioGroup>
+        </div>
+
+        <div className="semi-always-dark bg-component-background h-8 rounded-[2rem] px-2 flex items-center">
+          <RadioGroup
+            onChange={(e) => {
+              setParams({ reconstructModel: e.target.value });
+            }}
+            defaultValue={params.reconstructModel ?? "Matthews++"}
+            direction="horizontal"
+            className="flex-nowrap"
+          >
+            <Radio value={"Matthews++"}>
+              <div className="flex gap-1 items-center">
+                <span>Matthews++</span>
+                <Popover
+                  position="top"
+                  className="!bg-transparent "
+                  content={
+                    <div className="max-w-sm bg-component-background rounded p-2 text-white">
+                      The GPlates Plate Model data come from Matthews, K.J.
+                      in&nbsp;
+                      <a
+                        href="https://www.earthbyte.org/global-plate-boundary-evolution-and-kinematics-since-the-late-paleozoic/"
+                        target="_blank"
+                        className="text-primary underline"
+                      >
+                        https://www.earthbyte.org/global-plate-boundary-evolution-and-kinematics-since-the-late-paleozoic/
+                      </a>
+                      <br></br>For more information about this resource, see
+                      in&nbsp;
+                      <a
+                        href="https://www.sciencedirect.com/science/article/abs/pii/S0921818116302417?via%3Dihub"
+                        target="_blank"
+                        className="text-primary underline"
+                      >
+                        10.1016/j.gloplacha.2016.10.002
+                      </a>
+                    </div>
+                  }
+                >
+                  <IconInfoCircle />
+                </Popover>
+              </div>
+            </Radio>
+            <Radio value={"Scotese"}>
+              <div className="flex gap-1 items-center">
+                <span>Scotese</span>
+                <Popover
+                  position="top"
+                  className="!bg-transparent "
+                  content={
+                    <div className="max-w-sm bg-component-background rounded p-2 text-white">
+                      The GPlates Plate Model data come from Christopher
+                      R.Scotese in&nbsp;
+                      <a
+                        href="https://www.earthbyte.org/paleodem-resource-scotese-and-wright-2018/"
+                        target="_blank"
+                        className="text-primary underline"
+                      >
+                        https://www.earthbyte.org/paleodem-resource-scotese-and-wright-2018/
+                      </a>
+                      <br></br>For more information about this resource, contact
+                      Christopher R. Scotese at&nbsp;
+                      <a
+                        href="mailto:cscotese@gmail.com"
+                        className="text-primary underline"
+                      >
+                        cscotese@gmail.com
+                      </a>
+                      .
+                    </div>
+                  }
+                >
+                  <IconInfoCircle />
+                </Popover>
+              </div>
+            </Radio>
           </RadioGroup>
         </div>
       </div>
       <div
         className="bg-[#F05A28] cursor-pointer text-white absolute left-[20px] h-[40px] w-[40px] rounded-[20px] flex justify-center items-center"
-        onClick={() => setPlay((old) => !old)}
+        onClick={() => {
+          //若处于播放完毕状态再点击播放，则回到开头重新播放；否则直接变更播放状态
+          if ((!rewind && toValue === maxAge) || (rewind && toValue === 0)) {
+            setToValue((old) => (old = old === 0 ? maxAge : 0));
+            setPlay((old) => !old);
+          } else setPlay((old) => !old);
+        }}
       >
         {play ? <IconPause /> : <IconPlay />}
       </div>
       <TimeSlider
-        value={toValue / 541}
+        value={toValue / maxAge}
         onChange={(val) => {
-          setToValue(val * 541);
+          setToValue(val * maxAge);
         }}
         play={play}
         rewind={rewind}
         speed={speed}
+        maxAge={maxAge}
       />
     </div>
   );

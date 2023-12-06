@@ -27,6 +27,14 @@
     "drawRect": "Drawing",
     "zoomToRect": "Zoom to"
   },
+  "control": {
+    "zoomTo": "Zoom To",
+    "collapsePanel": "Collapse the rendering panel",
+    "expandPanel": "Expand rendering panel",
+    "removeLayer": "Remove layer",
+    "show": "Show",
+    "hide": "Hide"
+  },
   "map": {
     "tiff": {
       "default": "Default",
@@ -51,6 +59,7 @@
       "tools": "Measure tools"
     },
     "SubjectTool": {
+      "goMydde": "Go Mydde",
       "searchSubject": "Search Subject",
       "searchData": "search Data",
       "timeFilter": "Geological time screening",
@@ -65,13 +74,16 @@
       "equidistance": "Equidistant",
       "UnequallySpaced": "Unequal distance",
       "add": "Add layer",
+      "addDataSet": "Add dataSet",
       "remove": "Remove layer",
+      "removeDataset": "Remove dataSet",
       "add2left": "Add to left earth",
       "add2right": "Add to right earth",
       "removeFromLeft": "Remove from left earth",
       "removeFromRight": "Remove from right earth",
       "search_no_results": "Search with no results",
-      "refresh": "Refresh"
+      "refresh": "Refresh",
+      "selfBuilt": "Self built"
     },
     "menu": {
       "tool": "Tools",
@@ -88,7 +100,10 @@
       "DrawLine": "Draw Tangents",
       "rotation": "Spin the Earth",
       "stopRotation": "Stop Rotation",
-      "digitalOutcrop": "Digital Outcrop"
+      "digitalOutcrop": "Digital Outcrop",
+      "showCase": "Scenario",
+      "loadCase": "Load scenario",
+      "loading": "Loading..."
     },
     "deepTimeGeo": {
       "dataTypes": "Data Types"
@@ -263,6 +278,7 @@
       "title": "Base map settings",
       "leftBaseMap": "Left earth settings",
       "rightBaseMap": "Right earth settings",
+      "noMap": "None",
       "amap": "Gaode street map"
     },
     "reconstruct": {
@@ -291,14 +307,22 @@
     "latitude": "Latitude",
     "LonAndLat": "Lon&Lat"
   },
+  "rasterRenderMethods": {
+    "alpha": "Alpha",
+    "brightness": "Brightness",
+    "hue": "Hue",
+    "contrast": "Contrast",
+    "gamma": "Gamma",
+    "saturation": "Saturation"
+  },
   "dataSetManage": {
     "dataset": "Dataset",
     "play_dataset": "Play Dataset",
     "remove_dataset": "Remove Dataset",
     "no_layer": "No layer",
     "layer": "Layer",
-    "altogether": "Altogether",
-    "loaded": "Loaded",
+    "total": "Total {num}",
+    "loaded": "Loaded {num}",
     "clear_layers": "Clear loaded layers",
     "expand_panel": "Expand Panel",
     "fold_panel": "Fold up the panel",
@@ -306,11 +330,42 @@
     "dataset_exists": "Dataset already exists",
     "dataset_add_success": "Dataset added successfully",
     "dataset_is_empty": "Dataset is empty",
-    "removed": "Removed",
-    "removal": "Removal",
+    "removed": "removed",
+    "removal": "Remove",
     "successfully": "Successfully",
     "dataset_not_exist": "The dataset does not exist",
     "associate_layers": "Associate layers",
-    "no_layers": "No layers can be removed"
+    "no_layers": "No layers can be removed",
+    "Successfully_removed_num": "Successfully removed {num} associated layers",
+    "Successfully_removed_name": "Successfully removed {name}",
+    "Failed_remove_num": "Failed to remove {num} associated layers"
+  },
+  "SubjectDetail": {
+    "dataDetail": "Data Details",
+    "linkAtoms": "Link Atoms",
+    "version": "Version",
+    "source": "Source ",
+    "discipline": "Discipline",
+    "keywords": "Keywords",
+    "createTime": "CreateTime",
+    "desc": "Description",
+    "spatial": "Spatial",
+    "temporal": "Temporal",
+    "authorName": "Author"
+  },
+  "useLayer": {
+    "success_motivation": "Successfully {motivation} {name}",
+    "failed_to_motivation": "Failed to {motivation} {name}",
+    "Layer_empty": "Layer cannot be empty",
+    "Layer_missing_method": "Layer missing method",
+    "Repeatedly_adding_layers": "Repeatedly adding layers {str}",
+    "increase": "added",
+    "layer_not_found": "The layer was not found",
+    "remove": "removed",
+    "No_layers_removed": "No layers need to be removed",
+    "Successfully_removed_num": "Successfully removed {num} layers",
+    "Removal_failed_num": "Removal failed for remaining {num} layers",
+    "layer_notfound": "The layer could not be found",
+    "Rendering_failed": "Rendering failed  "
   }
 }

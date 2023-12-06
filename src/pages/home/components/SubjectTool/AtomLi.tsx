@@ -1,17 +1,21 @@
-import useUrlState from "@ahooksjs/use-url-state";
 import { IconLoading, IconSpin, IconTickCircle } from "@douyinfe/semi-icons";
-import { Image } from "@douyinfe/semi-ui";
+import { Image, Toast } from "@douyinfe/semi-ui";
 import { useMemo, useState } from "react";
 
 import Icons from "@/components/Icons";
 import Tooltip from "@/components/Tooltip";
+import { openDoubleLayerManage, openLayerManage } from "@/event";
+import { doubleEarth } from "@/globals/earth";
+import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { useDataSet } from "@/hooks/use-dataset";
-import { useDoubleLayer } from "@/hooks/use-double-layer";
 import { useLayer } from "@/hooks/use-layer";
+import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 import {
   batchAtomDetail,
   getAtomDetail,
+  getCaseDatasetDetail,
+  getCaseDetail,
   getDataSetDetail,
 } from "@/services/search";
 import { preHandleAtom, preHandleDataSet } from "@/utils/preHandleLayer";
@@ -19,38 +23,43 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
-import type { Layer } from "@/typings/layer";
-
 const AtomLi = ({
   data,
   type,
+  showPanel = "discipline",
+  showDetail,
 }:
   | {
       data: API.DataListLiType;
       type: "dataAtom";
+      showPanel?: "discipline" | "cases";
+      showDetail?: (id: number, type: string) => void;
     }
   | {
       data: API.DataListLiType;
       type: "dataSet";
+      showDetail?: (id: number, type: string) => void;
+      showPanel?: "discipline" | "cases";
     }) => {
   const t = useT("map.SubjectTool");
-  const [queryParams] = useUrlState();
 
   const { addLayer, allLayers, removeLayer } = useLayer();
   const {
     addLayer: addDoubleLayer,
     allLayers: allDoubleLayers,
     removeLayer: removeDoubleLayer,
-  } = useDoubleLayer();
+  } = useLayer({
+    earth: doubleEarth,
+    atom: doubleLayerItemsAtom,
+  });
 
   const { addDataSet, dataSet, removeDataSetById } = useDataSet();
   const [iconLoading, setIconLoading] = useState({
     first: false,
     double: false,
   });
-  const showDoubleEarth = useMemo(() => {
-    return !(queryParams.double === "false");
-  }, [queryParams.double]);
+
+  const showDoubleEarth = useShowDoubleEarth();
 
   const isAdded = useMemo(() => {
     return type === "dataAtom"
@@ -71,18 +80,105 @@ const AtomLi = ({
     // if (type === "dataSet") {
     //   return data?.thumbnailUrl ? data?.thumbnailUrl : "/default.jpg";
     // }
-    return "/default.jpg";
+    return data.cover ?? "/default.jpg";
   }, [data]);
 
+  const isRepository = useMemo(() => {
+    return data?.tagNameList?.includes("Repository");
+  }, [data]);
+
+  const toolTipText = useMemo(() => {
+    return showDoubleEarth
+      ? isAdded
+        ? t("removeFromLeft")
+        : t("add2left")
+      : isAdded
+        ? type === "dataSet"
+          ? t("removeDataset")
+          : t("remove")
+        : type === "dataSet"
+          ? t("addDataSet")
+          : t("add");
+  }, [showDoubleEarth, isAdded, type]);
+
   const getAtomLayer = async (id: number, ball: "first" | "double") => {
-    const atomDetail = await getAtomDetail(id).catch((cat) => {
-      setIconLoading((old) => ({
-        ...old,
-        [ball]: false,
-      }));
-    });
-    const { code, data: detailData } = atomDetail.data;
-    return preHandleAtom(detailData);
+    if (showPanel === "discipline") {
+      const atomDetail = await getAtomDetail(id).catch((cat) => {
+        setIconLoading((old) => ({
+          ...old,
+          [ball]: false,
+        }));
+      });
+      if (atomDetail) {
+        const { data: detailData } = atomDetail.data;
+        return preHandleAtom(detailData);
+      }
+    } else {
+      const atomDetail = await getCaseDetail(String(id));
+      return atomDetail;
+    }
+  };
+
+  const getDataSetLayer = async (id: number, ball: "first" | "double") => {
+    if (showPanel === "discipline") {
+      const setDetail = await getDataSetDetail(id).catch((cat) => {
+        setIconLoading((old) => ({
+          ...old,
+          [ball]: false,
+        }));
+      });
+      if (setDetail) {
+        const { data: detailData } = setDetail.data;
+        if (!detailData.ext.childrenTotal) {
+          setIconLoading((old) => ({
+            ...old,
+            [ball]: false,
+          }));
+          return;
+        }
+        const { children } = detailData.ext;
+        const ids = children.map((item) => item.id);
+        const idsData = await batchAtomDetail(ids)
+          .then((res) => {
+            const layers = preHandleDataSet(res.data.data);
+            const setData = {
+              id: "" + detailData.id,
+              name: detailData.title,
+              desc: detailData.desc,
+              tags: detailData.tags,
+              geologicAge: [],
+              layers,
+              method: layers[0].method,
+            };
+            addDataSet(setData).then((res) => {
+              openLayerManage();
+            });
+          })
+          .finally(() => {
+            setIconLoading((old) => ({
+              ...old,
+              [ball]: false,
+            }));
+          });
+      }
+    } else {
+      const setDetail: any = await getCaseDatasetDetail(String(id));
+      const setData = {
+        id: "" + setDetail.id,
+        name: setDetail.title,
+        desc: setDetail.desc,
+        tags: setDetail?.tags,
+        geologicAge: [],
+        layers: setDetail.children,
+        method: setDetail.method,
+      };
+      addDataSet(setData).finally(() => {
+        setIconLoading((old) => ({
+          ...old,
+          [ball]: false,
+        }));
+      });
+    }
   };
 
   const iconClick = async (ballIndex: "first" | "double") => {
@@ -99,6 +195,7 @@ const AtomLi = ({
               ...old,
               [ballIndex]: false,
             }));
+            openLayerManage();
           });
         } else {
           removeLayer("" + data?.id).then(() => {
@@ -119,6 +216,7 @@ const AtomLi = ({
               ...old,
               [ballIndex]: false,
             }));
+            openDoubleLayerManage();
           });
         } else {
           removeDoubleLayer("" + data?.id).then(() => {
@@ -132,37 +230,7 @@ const AtomLi = ({
     }
     if (type === "dataSet") {
       if (!isAdded) {
-        const setDetail = await getDataSetDetail(data.id).catch((cat) => {
-          setIconLoading((old) => ({
-            ...old,
-            [ballIndex]: false,
-          }));
-        });
-        const { code, data: detailData } = setDetail.data;
-        if (!detailData.childrenTotal) {
-          return;
-        }
-        const ids = detailData.children.map((item) => item.id);
-        const idsData = await batchAtomDetail(ids)
-          .then((res) => {
-            const layers = preHandleDataSet(res.data.data);
-            const setData = {
-              id: "" + detailData.id,
-              name: detailData.title,
-              desc: detailData.desc,
-              tags: detailData.tags,
-              geologicAge: [],
-              layers,
-              method: layers[0].method,
-            };
-            addDataSet(setData);
-          })
-          .finally(() => {
-            setIconLoading((old) => ({
-              ...old,
-              [ballIndex]: false,
-            }));
-          });
+        getDataSetLayer(data.id, ballIndex);
       } else {
         removeDataSetById("" + data.id);
         setIconLoading((old) => ({
@@ -173,97 +241,115 @@ const AtomLi = ({
     }
   };
 
-  return (
-    <div
-      className={cn(
-        "text-white px-2 w-full rounded-md bg-[#444F52]/90 flex items-center justify-between cursor-auto transition-colors duration-75 hover:bg-[#444F52]",
-        style.atomli,
-      )}
-    >
-      <div className="flex items-center justify-between">
-        <Image className="min-w-[80px]" src={thumbnail} />
-        <div className="flex flex-col h-full min-h-[6rem] gap-2 py-3 justify-between mx-2">
-          <div
-            title={type === "dataAtom" ? data.title : data.title}
-            className="text-sm line-clamp-3"
-          >
-            {type === "dataAtom" ? data.title : data.title}
-          </div>
-          <div className="flex flex-wrap">
-            {data.tags?.split(",").length &&
-              data.tags?.split(",").every((item) => !!item) &&
-              data.tags
-                ?.split(",")
-                .splice(0, 4)
-                .map((item: string) => (
-                  <div
-                    title={item}
-                    key={item}
-                    className="text-xs truncate mr-1 mb-1 p-1 text-white/[0.5] rounded-md border border-white border-opacity-10"
-                  >
-                    {item}
-                  </div>
-                ))}
-          </div>
-        </div>
-      </div>
-      <div className="h-full flex flex-col justify-end pb-3.5">
-        <Tooltip
-          content={
-            showDoubleEarth
-              ? isAdded
-                ? t("removeFromLeft")
-                : t("add2left")
-              : isAdded
-                ? t("remove")
-                : t("add")
-          }
-        >
-          <div
-            className={cn(
-              "p-1 rounded-md hover:bg-white/[0.3] cursor-pointer",
-              isAdded && "h-[26px] w-[26px] flex justify-center items-center ",
-            )}
-            onClick={() => iconClick("first")}
-          >
-            {isAdded ? (
-              // <IconCheckboxIndeterminate className="text-rose-600" />
-              <IconTickCircle size="large" />
-            ) : iconLoading.first ? (
-              <IconSpin spin size="large" />
-            ) : (
-              <Icons.AddBtn className="w-[24px] h-[24px] font-bold" />
-            )}
-          </div>
-        </Tooltip>
+  const toShowDetail = (id: number) => {
+    showDetail?.(id, type);
+  };
 
-        {showDoubleEarth && type === "dataAtom" && (
-          <Tooltip
-            content={isDoubleAdded ? t("removeFromRight") : t("add2right")}
-          >
+  return (
+    <>
+      <div
+        className={cn(
+          "text-white px-2 w-full rounded-md bg-[#444F52]/90 flex items-center justify-between cursor-auto transition-colors duration-75 hover:bg-[#444F52]",
+          style.atomli,
+        )}
+      >
+        <div className="flex items-center justify-between">
+          <Image className="min-w-[80px]" src={thumbnail} />
+          <div className="flex flex-col h-full min-h-[6rem] gap-2 py-3 justify-between mx-2">
             <div
-              className={cn(
-                "p-1 rounded-md hover:bg-white/[0.3] cursor-pointer",
-                isDoubleAdded &&
-                  "h-[26px] w-[26px] flex justify-center items-center ",
-              )}
+              title={type === "dataAtom" ? data.title : data.title}
+              className="text-sm line-clamp-3 cursor-pointer"
+              style={{ wordBreak: "break-word" }}
               onClick={() => {
-                iconClick("double");
+                toShowDetail(data.id);
               }}
             >
-              {isDoubleAdded ? (
+              {type === "dataAtom" ? data.title : data.title}
+              {isRepository && (
+                <>
+                  <span className="text-gray-300 text-xs"> -- </span>
+                  <span className="text-primary text-xs">{t("selfBuilt")}</span>
+                </>
+              )}
+            </div>
+            <div className="flex flex-wrap">
+              {data?.tagNameList?.map((item: string) => (
+                <div
+                  title={item}
+                  key={item}
+                  className="text-xs line-clamp-1 mr-1 mb-1 p-1 text-white/[0.5] rounded-md border border-white border-opacity-10"
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
+            {showPanel === "cases" && (
+              <div className="w-7">
+                <Tooltip content={t("goMydde")}>
+                  <div
+                    className={cn(
+                      "w-6 h-5 flex cursor-pointer rounded-md items-center justify-center bg-[var(--semi-color-primary)]",
+                    )}
+                    onClick={() => {
+                      if (data?.myddeUrl) {
+                        window.open(data?.myddeUrl);
+                      } else {
+                        Toast.info("Waiting for publication");
+                      }
+                    }}
+                  >
+                    <Icons.LinkMyDDE className="w-5 h-4" />
+                  </div>
+                </Tooltip>
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="h-full flex flex-col justify-end pb-3.5">
+          <Tooltip content={toolTipText}>
+            <div
+              className={cn(
+                "h-[28px] w-[28px] flex justify-center items-center rounded-md hover:bg-white/[0.3] cursor-pointer",
+              )}
+              onClick={() => iconClick("first")}
+            >
+              {isAdded ? (
                 // <IconCheckboxIndeterminate className="text-rose-600" />
                 <IconTickCircle size="large" />
-              ) : iconLoading.double ? (
+              ) : iconLoading.first ? (
                 <IconSpin spin size="large" />
               ) : (
                 <Icons.AddBtn className="w-[24px] h-[24px] font-bold" />
               )}
             </div>
           </Tooltip>
-        )}
+
+          {showDoubleEarth && type === "dataAtom" && (
+            <Tooltip
+              content={isDoubleAdded ? t("removeFromRight") : t("add2right")}
+            >
+              <div
+                className={cn(
+                  "h-[28px] w-[28px] flex justify-center items-center rounded-md hover:bg-white/[0.3] cursor-pointer",
+                )}
+                onClick={() => {
+                  iconClick("double");
+                }}
+              >
+                {isDoubleAdded ? (
+                  // <IconCheckboxIndeterminate className="text-rose-600" />
+                  <IconTickCircle size="large" />
+                ) : iconLoading.double ? (
+                  <IconSpin spin size="large" />
+                ) : (
+                  <Icons.AddBtn className="w-[24px] h-[24px] font-bold" />
+                )}
+              </div>
+            </Tooltip>
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

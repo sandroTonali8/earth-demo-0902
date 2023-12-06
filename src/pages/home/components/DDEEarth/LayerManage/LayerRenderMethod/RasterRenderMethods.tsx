@@ -1,11 +1,10 @@
 import { Form } from "@douyinfe/semi-ui";
 import { withField } from "@douyinfe/semi-ui/lib/es/form";
-import { useEffect, useRef } from "react";
 
 import { NumberInputItem } from "@/components/FormComponents";
+import useT from "@/hooks/use-t";
 
 import type { Layer } from "@/typings/layer";
-import type { FormApi } from "@douyinfe/semi-ui/lib/es/form";
 
 interface RasterRenderMethodsProps {
   value?: Layer.RasterOptions;
@@ -16,44 +15,46 @@ interface RasterRenderMethodsProps {
 }
 
 const RasterRenderMethods = ({ value, onChange }: RasterRenderMethodsProps) => {
+  const t = useT("rasterRenderMethods");
+
   const formItems = [
     {
-      label: "透明度",
+      label: t("alpha"),
       field: "alpha",
       min: 0,
       max: 1,
       step: 0.01,
     },
     {
-      label: "亮度",
+      label: t("brightness"),
       field: "brightness",
       min: 0,
       max: 3,
       step: 0.01,
     },
     {
-      label: "色度",
+      label: t("hue"),
       field: "hue",
       min: 0,
       max: 3,
       step: 0.01,
     },
     {
-      label: "对比度",
+      label: t("contrast"),
       field: "contrast",
       min: 0,
       max: 3,
       step: 0.01,
     },
     {
-      label: "明暗",
+      label: t("gamma"),
       field: "gamma",
       min: 0.01,
       max: 3,
       step: 0.01,
     },
     {
-      label: "饱和度",
+      label: t("saturation"),
       field: "saturation",
       min: 0,
       max: 3,

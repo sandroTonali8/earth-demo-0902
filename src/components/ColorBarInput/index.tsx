@@ -214,7 +214,7 @@ const MultiColorInput: React.FC<MultiColorInputProps> = ({
 
 export default MultiColorInput;
 
-export const MultiColorInputItem = withField((props: MultiColorInputProps) => {
+export const MultiColorInputItem = (props: MultiColorInputProps) => {
   const { validateStatus, ...rest } = props as any;
   return <MultiColorInput {...rest} />;
-});
+};

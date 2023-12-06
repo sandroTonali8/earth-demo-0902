@@ -1,11 +1,10 @@
 import Icons from "@/components/Icons";
-import { getSubjectMessages } from "@/services/search";
 
-const subjectList = [
+export const subjectList = [
   {
     name: "Paleogeography",
     number: 218,
-    icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
+    icon: (props: any) => <Icons.SubjectPal {...props} />,
     id: 30,
   },
 
@@ -24,7 +23,7 @@ const subjectList = [
   {
     name: "Paleontology",
     number: 0,
-    icon: (props: any) => <Icons.SubjectPal {...props} />,
+    icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
     id: 2,
   },
   {
@@ -177,12 +176,31 @@ const subjectList = [
     icon: (props: any) => <Icons.SubjectPlanetaryGeology {...props} />,
     id: 155,
   },
-]
-  .map((item) => {
-    const mesg = getSubjectMessages();
-    item.number = mesg[item.name] ?? 0;
-    return item;
-  })
-  .sort((a, b) => b.number - a.number);
+];
 
-export default subjectList;
+export const mockCaseList = [
+  {
+    name: "Paleo Coastlines Correction",
+    number: 2,
+    icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
+    id: 999,
+  },
+  {
+    name: "Science Reproduction of papers",
+    number: 3,
+    icon: (props: any) => <Icons.SubjectPhotogrammetry {...props} />,
+    id: 888,
+  },
+  {
+    name: "Reconstructing paleotopography in the Loess Plateau",
+    number: 8,
+    icon: (props: any) => <Icons.SubjectDrilling {...props} />,
+    id: 777,
+  },
+  {
+    name: "Global lithospheric thickness reconstruction",
+    number: 3,
+    icon: (props: any) => <Icons.SubjectDrilling {...props} />,
+    id: 666,
+  },
+];

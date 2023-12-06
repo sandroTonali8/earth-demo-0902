@@ -27,6 +27,14 @@
     "drawRect": "绘制矩形",
     "zoomToRect": "缩放至范围"
   },
+  "control": {
+    "zoomTo": "缩放至",
+    "collapsePanel": "收起渲染面板",
+    "expandPanel": "展开渲染面板",
+    "removeLayer": "移除图层",
+    "show": "显示",
+    "hide": "隐藏"
+  },
   "map": {
     "tiff": {
       "default": "默认样式",
@@ -43,6 +51,7 @@
       "expressionPlaceholder": "设置要在绘图上评估的数学表达式。表达式可以包含具有整数/浮点值、波段标识符或带有单个参数的GLSL支持函数的数学运算。按下回车后生效。"
     },
     "SubjectTool": {
+      "goMydde": "跳转至Mydde",
       "searchSubject": "搜索学科",
       "searchData": "搜索数据",
       "timeFilter": "地质时间筛选",
@@ -56,13 +65,16 @@
       "equidistance": "等距",
       "UnequallySpaced": "非等距",
       "add": "添加图层",
+      "addDataSet": "添加数据集",
       "remove": "移除图层",
+      "removeDataset": "移除数据集",
       "add2left": "添加到左球",
       "add2right": "添加到右球",
       "removeFromLeft": "从左球移除",
       "removeFromRight": "从右球移除",
       "search_no_results": "搜索无结果",
-      "refresh": "刷新"
+      "refresh": "刷新",
+      "selfBuilt": "自建"
     },
     "measure": {
       "measure": "量算",
@@ -87,7 +99,10 @@
       "DrawLine": "绘制切线",
       "rotation": "旋转地球",
       "stopRotation": "停止旋转",
-      "digitalOutcrop": "数字露头"
+      "digitalOutcrop": "数字露头",
+      "showCase": "场景案例",
+      "loadCase": "加载场景",
+      "loading": "加载中..."
     },
     "deepTimeGeo": {
       "dataTypes": "数据类型"
@@ -261,6 +276,7 @@
       "title": "底图管理",
       "leftBaseMap": "左球设置",
       "rightBaseMap": "右球设置",
+      "noMap": "纯色底图",
       "amap": "高德街道底图"
     },
     "reconstruct": {
@@ -280,6 +296,14 @@
     "exit": "退出",
     "second": "秒"
   },
+  "rasterRenderMethods": {
+    "alpha": "透明度",
+    "brightness": "亮度",
+    "hue": "色度",
+    "contrast": "对比度",
+    "gamma": "明暗",
+    "saturation": "饱和度"
+  },
   "timeSeries": {
     "Please_select_tiff": "请选择有效的tiff数据集",
     "Time_series_diagram": "时间序列图",
@@ -295,8 +319,8 @@
     "remove_dataset": "移除数据集",
     "no_layer": "无图层",
     "layer": "图层",
-    "altogether": "共",
-    "loaded": "已加载",
+    "total": "共 {num}",
+    "loaded": "已加载 {num}",
     "clear_layers": "清除已加载图层",
     "expand_panel": "展开面板",
     "fold_panel": "收起面板",
@@ -309,6 +333,37 @@
     "successfully": "成功",
     "dataset_not_exist": "数据集不存在",
     "associate_layers": "个关联图层",
-    "no_layers": "没有图层可以移除"
+    "no_layers": "没有图层可以移除",
+    "Successfully_removed_num": "成功移除了{num}个关联图层",
+    "Successfully_removed_name": "移除{name}成功",
+    "Failed_remove_num": "有{num}个关联图层移除失败"
+  },
+  "SubjectDetail": {
+    "dataDetail": "数据详情",
+    "linkAtoms": "关联Atom",
+    "version": "版本",
+    "source": "来源",
+    "discipline": "学科",
+    "keywords": "关键词",
+    "createTime": "创建时间",
+    "desc": "数据介绍",
+    "spatial": "空间信息",
+    "temporal": "年代信息",
+    "authorName": "作者"
+  },
+  "useLayer": {
+    "success_motivation": "{motivation}{name}成功",
+    "failed_to_motivation": "{motivation}{name}失败",
+    "Layer_empty": "图层不能为空",
+    "Layer_missing_method": "图层缺少方法",
+    "Repeatedly_adding_layers": "重复添加图层 {str}",
+    "increase": "添加",
+    "layer_not_found": "未找到该图层",
+    "remove": "移除",
+    "No_layers_removed": "没有图层需要移除",
+    "Successfully_removed_num": "成功移除了{num}个图层",
+    "Removal_failed_num": "剩余{num}个图层移除失败",
+    "layer_notfound": "未能找到该图层",
+    "Rendering_failed": "渲染失败  "
   }
 }

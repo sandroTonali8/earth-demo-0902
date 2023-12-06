@@ -1,4 +1,11 @@
-import { Pagination, Popover, Spin, TabPane, Tabs } from "@douyinfe/semi-ui";
+import {
+  Modal,
+  Pagination,
+  Popover,
+  Spin,
+  TabPane,
+  Tabs,
+} from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
 import { debounce } from "lodash";
 import { useEffect, useState } from "react";
@@ -9,12 +16,15 @@ import TemplateSkeleton from "@/components/TemplateSkeleton";
 import { Input } from "@/components/ui/input";
 import useT from "@/hooks/use-t";
 import { getDataAtoms, getDataSets } from "@/services/search";
+import { getAtomDetail, getDataSetDetail } from "@/services/search";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
 import AtomLi from "./AtomLi";
 import GeoTime from "./GeoTime";
+// import CloseBtn from "@/components/CloseBtn";
+import SubjectDetail from "./SubjectDetail";
 
 import type { SubjectLiType } from ".";
 
@@ -28,11 +38,12 @@ type SearchParamsType = {
 
 const ActiveSubject = ({
   currentSubject,
+  showPanel,
 }: {
   currentSubject: SubjectLiType | null;
+  showPanel: "discipline" | "cases";
 }) => {
   const t = useT("map.SubjectTool");
-
   const {
     data: atomData,
     loading: atomLoading,
@@ -57,16 +68,20 @@ const ActiveSubject = ({
     top: 0,
     base: 0,
   });
+  const [dataDetail, setDataDetail] = useState<any>();
+  const [isShowDetail, setShowDetail] = useState(false);
   const [currentTab, setCurrentTab] = useState("dataAtom");
   useEffect(() => {
-    if (currentSubject) {
+    if (currentSubject && showPanel === "discipline") {
+      const top = !params.top && !params.base ? "" : params.top;
+      const base = !params.top && !params.base ? "" : params.base;
+
       const paramData = {
         keywords: params.keyword,
         subjectId: currentSubject.id,
         spatial: params.spatialWkt,
-        // geologicAge: [params.top, params.base],
-        top: params.top ? params.top : "",
-        base: params.base ? params.base : "",
+        top,
+        base,
       };
       const param = {
         pageSize: 10,
@@ -78,7 +93,7 @@ const ActiveSubject = ({
         runDataSet(param, paramData);
       }
     }
-  }, [currentSubject, currentTab, params]);
+  }, [currentSubject, showPanel, currentTab, params]);
 
   useEffect(() => {
     if (params.page !== 1) {
@@ -97,6 +112,17 @@ const ActiveSubject = ({
   if (!currentSubject) {
     return <></>;
   }
+  const toShowDetail = async (id: any, type: any) => {
+    if (type === "dataSet") {
+      const setDetail = await getDataSetDetail(id).catch((cat) => {});
+      setDataDetail(setDetail.data.data);
+      setShowDetail(true);
+    } else {
+      const atomDetail = await getAtomDetail(id).catch((cat) => {});
+      setDataDetail(atomDetail.data.data);
+      setShowDetail(true);
+    }
+  };
 
   return (
     <>
@@ -128,7 +154,7 @@ const ActiveSubject = ({
               className="flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm"
             >
               <Icons.BallIcon />
-              <span>{(params?.base ?? 0) + " - " + (params?.top ?? 0)}</span>
+              <span>{(params?.base ?? 0) + " - " + (params?.top ?? 0)} Ma</span>
             </div>
           </Popover>
           <RectDrawer
@@ -167,6 +193,7 @@ const ActiveSubject = ({
                 ) : (
                   dataSetData?.data.rows?.map((item: any, index: number) => (
                     <AtomLi
+                      showDetail={toShowDetail}
                       type="dataSet"
                       data={item}
                       key={`${item.title}-${index}`}
@@ -186,7 +213,8 @@ const ActiveSubject = ({
                     <AtomLi
                       type="dataAtom"
                       data={item}
-                      key={`${item.layerName}-${index}`}
+                      showDetail={toShowDetail}
+                      key={`${item.title}-${index}`}
                     />
                   ))
                 )}
@@ -210,6 +238,19 @@ const ActiveSubject = ({
           ></Pagination>
         </div>
       </div>
+
+      <Modal
+        visible={isShowDetail}
+        closeOnEsc={true}
+        centered={true}
+        onCancel={() => setShowDetail(false)}
+        hasCancel={false}
+        mask={true}
+        width={"50rem"}
+        className={style.detailModel}
+      >
+        <SubjectDetail data={dataDetail} type={currentTab} />
+      </Modal>
     </>
   );
 };

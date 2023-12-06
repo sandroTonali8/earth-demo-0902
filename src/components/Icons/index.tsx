@@ -2,8 +2,11 @@ import Analysis from "./Analysis.svg?react";
 import App from "./App.svg?react";
 import AreaMeasure from "./AreaMeasure.svg?react";
 import BaseMap from "./BaseMap.svg?react";
+import Case from "./Case.svg?react";
 import Close from "./Close.svg?react";
+import Digital from "./Digital.svg?react";
 import DistanceMeasure from "./DistanceMeasure.svg?react";
+import DoubleBtn from "./DoubleBtn.svg?react";
 import DoubleEarth from "./DoubleEarth.svg?react";
 import Download from "./Download.svg?react";
 import Drag from "./Drag.svg?react";
@@ -17,9 +20,12 @@ import Language from "./Language.svg?react";
 import Layer from "./Layer.svg?react";
 import LayerCompare from "./LayerCompare.svg?react";
 import LayerManager2 from "./LayerManager2.svg?react";
+import LegendIcon from "./LegendIcon.svg?react";
 import Line from "./Line.svg?react";
 import LineChart from "./LineChart.svg?react";
+import LinkMyDDE from "./LinkMyDDE.svg?react";
 import Measure from "./Measure.svg?react";
+import Outcrop from "./Outcrop.svg?react";
 import ProfileBtn from "./ProfileBtn.svg?react";
 import RightBtn from "./RightBtn.svg?react";
 import Search from "./Search.svg?react";
@@ -67,6 +73,10 @@ import ListModeIcon from "./listMode.svg?react";
 import Logo from "./logo.svg?react";
 
 export default {
+  DoubleBtn,
+  Digital,
+  LegendIcon,
+  LinkMyDDE,
   SubjectPlanetaryGeology,
   SubjectPhotogrammetry,
   SubjectApplied,
@@ -134,4 +144,6 @@ export default {
   Download,
   EarthRotate,
   Language,
+  Case,
+  Outcrop,
 };

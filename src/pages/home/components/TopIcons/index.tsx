@@ -5,30 +5,37 @@ import { type ReactNode, useMemo } from "react";
 import Icons from "@/components/Icons";
 import { LangSwitcher } from "@/components/LangSwitcher";
 import Tooltip from "@/components/Tooltip";
+import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 
 export default function TopIcons() {
   const t = useT("header");
   const [params, setParams] = useUrlState();
+  const showDoubleEarth = useShowDoubleEarth();
 
   const IconList = useMemo(() => {
     return [
       {
         key: "double",
         title: t("doubleEarth"),
-        icon: <Icons.DoubleEarth className="text-lg m-2" />,
+        icon:
+          params["double"] == "true" ? (
+            <Icons.DoubleEarth className="text-lg m-2" />
+          ) : (
+            <Icons.DoubleBtn className="text-lg m-2" />
+          ),
         onClick: () => {
-          if (params["double"] === "false") {
+          if (showDoubleEarth) {
             setParams({
               double: undefined,
             });
           } else {
             setParams({
-              double: "false",
+              double: "true",
             });
           }
         },
-        active: params["double"] == undefined,
+        active: showDoubleEarth,
       },
       {
         key: "graticule",
@@ -73,7 +80,7 @@ export default function TopIcons() {
           <div
             key={item.key}
             className={clsx(
-              "rounded-[20px] border-white/20 border-[0.5px] bg-component-background text-white flex justify-center items-center cursor-pointer hover:bg-primary/80",
+              "w-9 h-9 rounded-full border-white/20 border-[0.5px] bg-component-background text-white flex justify-center items-center cursor-pointer hover:bg-primary/80",
               item.active && "!bg-primary",
             )}
             onClick={item.onClick}

@@ -2,9 +2,12 @@ import { Toast } from "@douyinfe/semi-ui";
 import { useAtom } from "jotai";
 import _ from "lodash";
 
+import { closeLegend, openLegend } from "@/event";
 import { earth } from "@/globals/earth";
 import { layerItemsAtom } from "@/globals/layerItems";
-import preHandleLayer from "@/utils/preHandleLayer";
+import useT from "@/hooks/use-t";
+import { getAtomDetail } from "@/services/search";
+import preHandleLayer, { preHandleAtom } from "@/utils/preHandleLayer";
 
 import type { Layer } from "@/typings/layer";
 
@@ -23,14 +26,21 @@ export type PropOptions = {
   preHandle?: boolean;
 };
 
-export const useLayer = () => {
-  const [layerManageItems, setLayerManageItems] = useAtom(layerItemsAtom);
+export const useLayer = (
+  options = {
+    earth,
+    atom: layerItemsAtom,
+  },
+) => {
+  const { earth, atom } = options;
+  const [layerManageItems, setLayerManageItems] = useAtom(atom);
+  const t = useT("useLayer");
 
   function showMsg(name: string, motivation: string, bool: boolean = true) {
     if (bool) {
-      Toast.success(`${motivation}${name}成功`);
+      Toast.success(t("success_motivation", { motivation, name }));
     } else {
-      Toast.error(`${motivation}${name}失败`);
+      Toast.error(t("failed_to_motivation", { motivation, name }));
     }
   }
 
@@ -71,6 +81,14 @@ export const useLayer = () => {
     return bool;
   };
 
+  async function addAtom(id: number | string, options?: PropOptions) {
+    const res = await getAtomDetail(id);
+    if (!res.data.data) return null;
+
+    const layer = preHandleAtom(res.data.data);
+    return await addLayer(layer, options);
+  }
+
   /**
    * 添加图层并处理全局变量
    * @param layer 图层元数据
@@ -83,14 +101,14 @@ export const useLayer = () => {
     if (!layer || !layer.url) {
       Toast.create({
         type: "warning",
-        content: "图层不能为空",
+        content: t("Layer_empty"),
       });
       return null;
     }
     if (!layer.method) {
       Toast.create({
         type: "warning",
-        content: "图层缺少方法",
+        content: t("Layer_missing_method"),
       });
       return null;
     }
@@ -104,7 +122,7 @@ export const useLayer = () => {
       if (showMessage) {
         Toast.create({
           type: "warning",
-          content: `重复添加图层 ${layer.layerName}`,
+          content: t("Repeatedly_adding_layers", { str: layer.layerName }),
         });
       }
       return null;
@@ -129,22 +147,25 @@ export const useLayer = () => {
         if (zoom) lay.zoomTo();
         setLayerManageItems((old) => [layerItem, ...old]);
         if (showMessage) {
-          showMsg(layer.layerName, "添加");
+          showMsg(layer.layerName, t("increase"));
         }
         if (topLayerId) {
           const topLayer = getLayerById(topLayerId);
           if (topLayer?.raw) moveLayerItem(layerItem, topLayer.raw);
         }
+        if (layer.LayerLegend) {
+          openLegend();
+        }
         return layerItem;
       }
       if (showMessage) {
-        showMsg(layer.layerName, "添加", false);
+        showMsg(layer.layerName, t("increase"), false);
       }
     } catch (e: any) {
       console.error(e);
       Toast.error(e.message);
       if (showMessage) {
-        showMsg(layer.layerName, "添加", false);
+        showMsg(layer.layerName, t("increase"), false);
       }
     }
     return null;
@@ -166,7 +187,7 @@ export const useLayer = () => {
       if (showMessage) {
         Toast.create({
           type: "error",
-          content: "未找到该图层",
+          content: t("layer_not_found"),
         });
       }
       return false;
@@ -174,13 +195,25 @@ export const useLayer = () => {
     const layerName = layer.raw.layerName;
     if (await earth.removeLayer(layer.raw.layerObj)) {
       if (showMessage) {
-        showMsg(layerName, "移除");
+        showMsg(layerName, t("remove"));
       }
       setLayerManageItems((old) => old.filter((item) => item.id !== id));
+      if (window.location.search.includes("legend")) {
+        closeLegend();
+      }
       return true;
     }
 
     return false;
+  }
+
+  async function removeLayersByNames(names: string[]) {
+    const layers = layerManageItems.filter((item) =>
+      names.some((name) =>
+        item.layerName.toLowerCase().includes(name.toLowerCase()),
+      ),
+    );
+    return removeLayerByIds(layers.map((layer) => layer.id));
   }
 
   /**
@@ -197,7 +230,7 @@ export const useLayer = () => {
       if (showMessage)
         Toast.create({
           type: "warning",
-          content: "没有图层需要移除",
+          content: t("No_layers_removed"),
         });
       return temp;
     }
@@ -215,12 +248,12 @@ export const useLayer = () => {
     if (showMessage) {
       Toast.create({
         type: "success",
-        content: `成功移除了${i}个图层`,
+        content: t("Successfully_removed_num", { num: i }),
       });
       if (temp.length > 0) {
         Toast.create({
           type: "warning",
-          content: `剩余${i}个图层移除失败`,
+          content: t("Removal_failed_num", { num: i }),
         });
       }
     }
@@ -261,7 +294,7 @@ export const useLayer = () => {
     if (layer === null) {
       Toast.create({
         type: "warning",
-        content: `未能找到该图层`,
+        content: t("layer_notfound"),
       });
       return;
     }
@@ -283,7 +316,7 @@ export const useLayer = () => {
     if (obj === null) {
       Toast.create({
         type: "warning",
-        content: `未能找到该图层`,
+        content: t("layer_notfound"),
       });
       return false;
     }
@@ -306,7 +339,7 @@ export const useLayer = () => {
       await layerItem.layerObj.render(options);
     } catch (e) {
       console.error(e);
-      Toast.warning(`渲染失败 ${e}`);
+      Toast.warning(`${t("Rendering_failed") + e}`);
     }
 
     newLayer.renderOptions = newRenderOptions;
@@ -331,8 +364,10 @@ export const useLayer = () => {
   return {
     allLayers: layerManageItems,
     getLayerById,
+    addAtom,
     addLayer,
     removeLayer,
+    removeLayersByNames,
     removeLayerByIds,
     moveLayerById,
     moveLayer,

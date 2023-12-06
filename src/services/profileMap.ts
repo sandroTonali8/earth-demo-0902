@@ -4,8 +4,8 @@ import { request } from "./http-client";
 import { getTifValueByPos } from "./tiff";
 
 export async function getProfileMap(points: number[][]) {
-  const res = await request<API.ProfileMap>(
-    "http://8.218.63.141:8087/dataAtom/section/stat",
+  const res = await request<API.Template<API.ProfileMap>>(
+    "/platform-open/dataAtom/section/stat",
     {
       method: "POST",
       data: {
@@ -76,14 +76,18 @@ export async function getProfileMap(points: number[][]) {
     "#e9837f",
     "#2452b2",
   ];
-
   const landformLenged: Record<string, string> = {},
     lithologyLegend: Record<string, string> = {};
 
+  const landforms = {} as any;
+  res.data.legend.landform.forEach(
+    (item: { type: string | number; color: any }) => {
+      landforms[item.type] = item.color;
+    },
+  );
   list.map((item) => {
     if (!landformLenged[item.landform]) {
-      landformLenged[item.landform] =
-        colors[(Object.keys(landformLenged).length + 1) % colors.length];
+      landformLenged[item.landform] = landforms[item.landform];
     }
   });
 

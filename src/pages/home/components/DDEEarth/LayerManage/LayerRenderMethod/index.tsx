@@ -57,9 +57,9 @@ const LayerRenderMethod = ({ layerItem, renderLayer }: RenderMethodProps) => {
               }}
             />
           )}
-          {method === "geojson" && (
+          {["geojson", "primitiveGeojson"].indexOf(method) > -1 && (
             <GeoJsonRenderFormItem
-              geoType={(layerItem.layerObj as GeoJsonLayerItem)?.type}
+              geoType={(layerItem.layerObj.data as GeoJsonLayerItem)?.type}
               initValue={renderOptions}
               field="geojson"
               noLabel
@@ -71,7 +71,7 @@ const LayerRenderMethod = ({ layerItem, renderLayer }: RenderMethodProps) => {
                   },
                 });
               }}
-              layer={layerItem.layerObj as GeoJsonLayerItem}
+              layer={layerItem.layerObj.data as GeoJsonLayerItem}
             />
           )}
           {["tiff", "tms", "wmts", "wms"].indexOf(method) > -1 && (

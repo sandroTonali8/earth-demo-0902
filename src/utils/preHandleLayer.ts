@@ -1,5 +1,11 @@
 import { Resource } from "cesium";
 
+import {
+  batchAtomDetail,
+  getAtomDetail,
+  getDataSetDetail,
+} from "@/services/search";
+
 import { DefaultGeoJsonRenderOptions } from "./EarthPlugins/plugin-geojson-loader";
 import { summaryGeoJSON } from "./EarthPlugins/plugin-geojson-loader/func";
 
@@ -15,14 +21,17 @@ export async function handleGeojson(layer: Layer.GeoJsonLayer) {
       headers,
     });
   }
-  if (!layer.type) {
-    const summary = summaryGeoJSON(geojson);
-    layer.type = summary?.type ?? "mix";
-  }
+  const summary = summaryGeoJSON(geojson);
+  layer.url = geojson;
+  layer.type = layer.type ?? summary?.type ?? "mix";
+  layer.columns = summary?.columns;
+  layer.summary = summary;
+
   if (!layer.renderOptions) {
     const renderOptions = DefaultGeoJsonRenderOptions[layer.type];
     layer.renderOptions = renderOptions;
   }
+  layer.method = "primitiveGeojson";
   return layer;
 }
 
@@ -79,9 +88,11 @@ export default async function preHandleLayer(
 /**
  * 为不同类型的atom数据处理成layer类型
  */
-export function preHandleAtom(detailData: API.DataAtomDetailType) {
-  const url = detailData.eeData;
+export function preHandleAtom(detailData: API.DataAtomDetailType): Layer.Layer {
+  const { ext } = detailData;
   const { register, baseInfo } = detailData.payload;
+  const url = ext.eeData;
+
   const layerData = {
     id: "" + detailData.id,
     layerName: detailData.title,
@@ -91,6 +102,7 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
     srs: baseInfo.coordinateReferenceSystem,
     geologicAge: Number(baseInfo.geologicTime),
     subjects: JSON.parse(detailData.subjects),
+    LayerLegend: ext.legend,
   };
 
   const ruleWmtsParams = () => {
@@ -102,9 +114,14 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
     for (const item of arr) {
       if (item) {
         const [key, value] = item.split("=");
-        const realKey = key.charAt(0).toLowerCase() + key.slice(1);
+        const realKey =
+          register.mapProtocol === "WMTS"
+            ? key.charAt(0).toLowerCase() + key.slice(1)
+            : key.toLowerCase();
         result[realKey] =
-          (key === "TileMatrixLabels" ? JSON.parse(value) : value) ?? "";
+          (key === "TileMatrixLabels"
+            ? JSON.parse(value)
+            : value?.replace("%3A", ":")) ?? "";
       }
     }
     return result;
@@ -112,6 +129,7 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
 
   let newLayerData = null;
   switch (register.mapProtocol) {
+    case "WMS":
     case "WMTS":
       newLayerData = { ...layerData, ...ruleWmtsParams() };
       break;
@@ -128,4 +146,53 @@ export function preHandleAtom(detailData: API.DataAtomDetailType) {
  */
 export function preHandleDataSet(atoms: API.DataAtomDetailType[]) {
   return atoms.map((atom) => preHandleAtom(atom));
+}
+
+/**
+ * 将url上type和dataUrl转成可以添加的layer
+ */
+
+export async function preHandleUrlAtom({
+  type = "geojson",
+  dataUrl,
+  id,
+}: {
+  type: string;
+  dataUrl?: string;
+  id?: string;
+}) {
+  if (type === "dataAtom" && id) {
+    const atomDetail = await getAtomDetail(Number(id));
+    const { data: detailData } = atomDetail.data;
+    return preHandleAtom(detailData);
+  } else if (type === "dataSet" && id) {
+    const setDetail = await getDataSetDetail(Number(id));
+    if (setDetail) {
+      const { data: detailData } = setDetail.data;
+      if (!detailData.childrenTotal) {
+        return;
+      }
+      const ids = detailData.children.map((item) => item.id);
+      const idsData = await batchAtomDetail(ids);
+      const layers = preHandleDataSet(idsData.data.data);
+      const setData = {
+        id: "" + detailData.id,
+        name: detailData.title,
+        desc: detailData.desc,
+        tags: detailData.tags,
+        geologicAge: [],
+        layers,
+        method: layers[0].method,
+      };
+      return setData;
+    }
+  } else {
+    const baseInfo = {
+      id: new Date().getTime().toString(),
+      layerName: dataUrl,
+      url: dataUrl,
+      method: type,
+    };
+    return baseInfo;
+  }
 }

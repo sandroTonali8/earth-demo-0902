@@ -8,12 +8,12 @@
  .cardModel{
     position: absolute;
     left: 50%;
-    width: 124px;
-    height: 124px;
+    width: 7.75rem;
+    height: 7.75rem;
     transform: rotate(36deg) rotateX(298deg) rotateY(31deg) rotateZ(28deg) translate(-50%, 0);
     backdrop-filter: blur(2px);
-    border-radius: 12px;
-    margin-left: -20px;
+    border-radius: 0.75rem;
+    margin-left: -1.25rem;
     cursor: pointer;
  }
  .cardModel::before {
