@@ -56,9 +56,19 @@ export default function RightToolsAndPanels() {
       setQueryParams({ legend: undefined });
     });
 
+    eventEmitter.on("open_layerManage", () => {
+      setActiveMenu("layer");
+    });
+
+    eventEmitter.on("open_doubleLayerManage", () => {
+      setActiveMenu("doubleLayer");
+    });
+
     return () => {
       eventEmitter.off("open_legend");
       eventEmitter.off("close_legend");
+      eventEmitter.off("open_layerManage");
+      eventEmitter.off("open_doubleLayerManage");
     };
   }, []);
 
