@@ -83,6 +83,10 @@ const AtomLi = ({
     return data.cover ?? "/default.jpg";
   }, [data]);
 
+  const isRepository = useMemo(() => {
+    return data.tagNameList.includes("Repository");
+  }, [data]);
+
   const toolTipText = useMemo(() => {
     return showDoubleEarth
       ? isAdded
@@ -260,6 +264,12 @@ const AtomLi = ({
               }}
             >
               {type === "dataAtom" ? data.title : data.title}
+              {isRepository && (
+                <>
+                  <span className="text-gray-300 text-xs"> -- </span>
+                  <span className="text-primary text-xs">{t("selfBuilt")}</span>
+                </>
+              )}
             </div>
             <div className="flex flex-wrap">
               {data?.tagNameList?.map((item: string) => (

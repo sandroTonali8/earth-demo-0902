@@ -82,7 +82,8 @@
       "removeFromLeft": "Remove from left earth",
       "removeFromRight": "Remove from right earth",
       "search_no_results": "Search with no results",
-      "refresh": "Refresh"
+      "refresh": "Refresh",
+      "selfBuilt": "Self built"
     },
     "menu": {
       "tool": "Tools",

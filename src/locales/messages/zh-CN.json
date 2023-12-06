@@ -73,7 +73,8 @@
       "removeFromLeft": "从左球移除",
       "removeFromRight": "从右球移除",
       "search_no_results": "搜索无结果",
-      "refresh": "刷新"
+      "refresh": "刷新",
+      "selfBuilt": "自建"
     },
     "measure": {
       "measure": "量算",
