@@ -101,13 +101,16 @@ export const useDataSet = () => {
       Toast.destroyAll();
       Toast.create({
         type: "success",
-        content: `${t("removal") + dataSetItem.name + t("successfully")}`,
+        content: `${
+          t("removal") + " " + dataSetItem.name + " " + t("successfully")
+        }`,
       });
       if (num) {
         Toast.create({
           type: "success",
           content:
             t("successfully") +
+            " " +
             t("removed") +
             `  ${num}  ` +
             t("associate_layers"),
