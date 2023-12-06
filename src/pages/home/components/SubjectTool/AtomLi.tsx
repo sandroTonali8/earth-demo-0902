@@ -258,7 +258,7 @@ const AtomLi = ({
           <div className="flex flex-col h-full min-h-[6rem] gap-2 py-3 justify-between mx-2">
             <div
               title={type === "dataAtom" ? data.title : data.title}
-              className="text-sm line-clamp-3 cursor-pointer"
+              className="text-sm line-clamp-3 cursor-pointer break-all"
               onClick={() => {
                 toShowDetail(data.id);
               }}
