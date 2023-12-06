@@ -83,6 +83,24 @@ const AtomLi = ({
     return data.cover ?? "/default.jpg";
   }, [data]);
 
+  const isRepository = useMemo(() => {
+    return data?.tagNameList?.includes("Repository");
+  }, [data]);
+
+  const toolTipText = useMemo(() => {
+    return showDoubleEarth
+      ? isAdded
+        ? t("removeFromLeft")
+        : t("add2left")
+      : isAdded
+        ? type === "dataSet"
+          ? t("removeDataset")
+          : t("remove")
+        : type === "dataSet"
+          ? t("addDataSet")
+          : t("add");
+  }, [showDoubleEarth, isAdded, type]);
+
   const getAtomLayer = async (id: number, ball: "first" | "double") => {
     if (showPanel === "discipline") {
       const atomDetail = await getAtomDetail(id).catch((cat) => {
@@ -246,6 +264,12 @@ const AtomLi = ({
               }}
             >
               {type === "dataAtom" ? data.title : data.title}
+              {isRepository && (
+                <>
+                  <span className="text-gray-300 text-xs"> -- </span>
+                  <span className="text-primary text-xs">{t("selfBuilt")}</span>
+                </>
+              )}
             </div>
             <div className="flex flex-wrap">
               {data?.tagNameList?.map((item: string) => (
@@ -281,17 +305,7 @@ const AtomLi = ({
           </div>
         </div>
         <div className="h-full flex flex-col justify-end pb-3.5">
-          <Tooltip
-            content={
-              showDoubleEarth
-                ? isAdded
-                  ? t("removeFromLeft")
-                  : t("add2left")
-                : isAdded
-                  ? t("remove")
-                  : t("add")
-            }
-          >
+          <Tooltip content={toolTipText}>
             <div
               className={cn(
                 "h-[28px] w-[28px] flex justify-center items-center rounded-md hover:bg-white/[0.3] cursor-pointer",

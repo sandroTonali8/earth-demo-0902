@@ -74,13 +74,16 @@
       "equidistance": "Equidistant",
       "UnequallySpaced": "Unequal distance",
       "add": "Add layer",
+      "addDataSet": "Add dataSet",
       "remove": "Remove layer",
+      "removeDataset": "Remove dataSet",
       "add2left": "Add to left earth",
       "add2right": "Add to right earth",
       "removeFromLeft": "Remove from left earth",
       "removeFromRight": "Remove from right earth",
       "search_no_results": "Search with no results",
-      "refresh": "Refresh"
+      "refresh": "Refresh",
+      "selfBuilt": "Self built"
     },
     "menu": {
       "tool": "Tools",

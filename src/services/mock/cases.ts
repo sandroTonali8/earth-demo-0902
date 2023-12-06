@@ -30,6 +30,69 @@ export const caseDetailList = [
     method: "geojson",
     desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
   },
+  {
+    id: "COGdata65Ma",
+    layerName: "goSPL modelling results COGdata65Ma",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata65Ma.tif",
+    method: "tiff",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata60Ma",
+    layerName: "goSPL modelling results COGdata60Ma",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata60Ma.tif",
+    method: "tiff",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata100Ma",
+    layerName: "goSPL modelling results COGdata100Ma",
+    method: "tiff",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata100Ma.tif",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata95Ma",
+    layerName: "goSPL modelling results COGdata95Ma",
+    method: "tiff",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata95Ma.tif",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata90Ma",
+    layerName: "goSPL modelling results COGdata90Ma",
+    method: "tiff",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata90Ma.tif",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata85Ma",
+    layerName: "goSPL modelling results COGdata85Ma",
+    method: "tiff",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata85Ma.tif",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata80Ma",
+    layerName: "goSPL modelling results COGdata80Ma",
+    method: "tiff",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata80Ma.tif",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata75Ma",
+    layerName: "goSPL modelling results COGdata75Ma",
+    method: "tiff",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata75Ma.tif",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata70Ma",
+    layerName: "goSPL modelling results COGdata70Ma",
+    method: "tiff",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata70Ma.tif",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
 
   {
     id: "IDW_modified",
@@ -141,6 +204,69 @@ export const caseList = [
       "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
     subjectId: 888,
   },
+  {
+    id: "COGdata65Ma",
+    title: "goSPL modelling results COGdata65Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+    subjectId: 888,
+  },
+  {
+    id: "COGdata60Ma",
+    title: "goSPL modelling results COGdata60Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+    subjectId: 888,
+  },
+  {
+    id: "COGdata100Ma",
+    title: "goSPL modelling results COGdata100Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+    subjectId: 888,
+  },
+  {
+    id: "COGdata95Ma",
+    title: "goSPL modelling results COGdata95Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+    subjectId: 888,
+  },
+  {
+    id: "COGdata90Ma",
+    title: "goSPL modelling results COGdata90Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+    subjectId: 888,
+  },
+  {
+    id: "COGdata85Ma",
+    title: "goSPL modelling results COGdata85Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+    subjectId: 888,
+  },
+  {
+    id: "COGdata80Ma",
+    title: "goSPL modelling results COGdata80Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+    subjectId: 888,
+  },
+  {
+    id: "COGdata75Ma",
+    title: "goSPL modelling results COGdata75Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+    subjectId: 888,
+  },
+  {
+    id: "COGdata70Ma",
+    title: "goSPL modelling results COGdata70Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+    subjectId: 888,
+  },
 
   {
     id: "IDW_modified",
@@ -222,7 +348,7 @@ export const caseList = [
 export const caseDataSetList = [
   {
     id: "goSPLmodellingresultsXXma",
-    title: "goSPL modelling results XXma",
+    title: "goSPL modelling results",
     myddeUrl:
       "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
     subjectId: 888,
@@ -232,7 +358,7 @@ export const caseDataSetList = [
 export const caseDatasetDetail = [
   {
     id: "goSPLmodellingresultsXXma",
-    title: "goSPL modelling results XXma",
+    title: "goSPL modelling results",
     children: [
       {
         id: "COGdata65Ma",

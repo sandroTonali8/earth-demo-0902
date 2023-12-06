@@ -45,6 +45,7 @@ export const getCaseData = (
   params: API.GetAtomOrSetParams,
   paramData: API.GetAtomOrSetData,
 ): Promise<API.CaseAtomReturnType> => {
+  const { pageSize = 10, pageNum = 1 } = params;
   let rows: any[] = [];
   if (paramData?.keywords) {
     rows = caseList.filter((item) =>
@@ -53,12 +54,17 @@ export const getCaseData = (
   } else {
     rows = caseList.filter((item) => item.subjectId === paramData?.subjectId);
   }
+  // 计算总数和分页数据
+  const total = rows.length;
+  const start = (pageNum - 1) * pageSize;
+  const end = start + pageSize;
+  const paginatedData = rows.slice(start, end);
 
   return new Promise((resolve, reject) => {
     resolve({
       data: {
-        rows,
-        total: rows.length,
+        rows: paginatedData,
+        total,
         code: 200,
       },
     });
