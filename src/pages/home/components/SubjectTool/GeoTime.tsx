@@ -66,11 +66,11 @@ const GeoTime = ({
     formRef.current?.formApi?.setValues({
       style: true,
       top: 0,
-      base: 4000,
+      base: 0,
     });
     if (setParams) {
       setParams({
-        base: 4000,
+        base: 0,
         top: 0,
       });
     }
