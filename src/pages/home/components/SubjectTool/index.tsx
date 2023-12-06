@@ -89,6 +89,15 @@ const SubjectTool = () => {
     setShowPanel(cardTab);
   };
 
+  const goDdeIndex = () => {
+    const hostName = window.location.hostname;
+    window.open(
+      hostName.includes("us")
+        ? "https://us.deep-time.org/"
+        : "https://deep-time.org/",
+    );
+  };
+
   return (
     <div
       className={cn(
@@ -102,7 +111,7 @@ const SubjectTool = () => {
         )}
       >
         <div className="flex justify-between">
-          <Icons.Logo />
+          <Icons.Logo className="cursor-pointer" onClick={goDdeIndex} />
           {/* <div className="cursor-pointer" onClick={modeChange}>
             {currentMode === "list" ? (
               <Icons.ListModeIcon />
