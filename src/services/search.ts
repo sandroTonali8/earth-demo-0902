@@ -46,14 +46,19 @@ export const getCaseData = (
   paramData: API.GetAtomOrSetData,
 ): Promise<API.CaseAtomReturnType> => {
   const { pageSize = 10, pageNum = 1 } = params;
-  let rows: any[] = [];
-  if (paramData?.keywords) {
-    rows = caseList.filter((item) =>
-      item.title.includes(paramData?.keywords ?? ""),
-    );
-  } else {
-    rows = caseList.filter((item) => item.subjectId === paramData?.subjectId);
-  }
+  const { base, top, keywords = "" } = paramData;
+  const rows: any[] = caseList.filter((item) => {
+    const { title: name } = item;
+    const keywordRegex = new RegExp(keywords, "i");
+    const keywordMatch = keywordRegex.test(name);
+    const subjectIdMatch = item.subjectId === paramData?.subjectId;
+    const geologicAgeMatch =
+      item?.geologicAge && (Number(base) || Number(top))
+        ? item.geologicAge >= Number(top) && item.geologicAge <= Number(base)
+        : true;
+    return keywordMatch && subjectIdMatch && geologicAgeMatch;
+  });
+
   // 计算总数和分页数据
   const total = rows.length;
   const start = (pageNum - 1) * pageSize;
@@ -71,26 +76,41 @@ export const getCaseData = (
   });
 };
 
-export const getCasSetData = (
+export const getCasSetData = async (
   params: API.GetAtomOrSetParams,
   paramData: API.GetAtomOrSetData,
 ): Promise<API.CaseAtomReturnType> => {
-  let rows: any[] = [];
-  if (paramData?.keywords) {
-    rows = caseDataSetList.filter((item) =>
-      item.title.includes(paramData?.keywords ?? ""),
-    );
-  } else {
-    rows = caseDataSetList.filter(
-      (item) => item.subjectId === paramData?.subjectId,
-    );
-  }
+  const { pageSize = 10, pageNum = 1 } = params;
+  const { base, top, keywords = "" } = paramData;
+  const rows: any[] = caseDataSetList.filter((item) => {
+    const { title: name } = item;
+    const keywordRegex = new RegExp(keywords, "i");
+    const keywordMatch = keywordRegex.test(name);
+    const subjectIdMatch = item.subjectId === paramData?.subjectId;
+
+    const geologicAgeMatch =
+      Number(base) || Number(top)
+        ? item.children.findIndex((child) => {
+            return child?.geologicAge
+              ? child.geologicAge >= Number(top) &&
+                  child.geologicAge <= Number(base)
+              : true;
+          }) > -1
+        : true;
+    return keywordMatch && subjectIdMatch && geologicAgeMatch;
+  });
+
+  // 计算总数和分页数据
+  const total = rows.length;
+  const start = (pageNum - 1) * pageSize;
+  const end = start + pageSize;
+  const paginatedData = rows.slice(start, end);
 
   return new Promise((resolve, reject) => {
     resolve({
       data: {
-        rows,
-        total: rows.length,
+        rows: paginatedData,
+        total: total,
         code: 200,
       },
     });
