@@ -136,7 +136,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
               optionList={bandsList}
               value={single.band}
               onChange={(val) => {
-                setSingle((old) => ({ ...old, bands: val }));
+                setSingle((old) => ({ ...old, band: Number(val) }));
               }}
             />
           )}
