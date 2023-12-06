@@ -101,19 +101,12 @@ export const useDataSet = () => {
       Toast.destroyAll();
       Toast.create({
         type: "success",
-        content: `${
-          t("removal") + " " + dataSetItem.name + " " + t("successfully")
-        }`,
+        content: t("Successfully_removed_name", { name: dataSetItem.name }),
       });
       if (num) {
         Toast.create({
           type: "success",
-          content:
-            t("successfully") +
-            " " +
-            t("removed") +
-            `  ${num}  ` +
-            t("associate_layers"),
+          content: t("Successfully_removed_num", { num }),
         });
       }
       return true;
@@ -150,13 +143,12 @@ export const useDataSet = () => {
     setDatasetItems(temp);
     Toast.create({
       type: "success",
-      content:
-        t("successfully") + t("removed") + `  ${i}  ` + t("associate_layers"),
+      content: t("Successfully_removed_num", { num: i }),
     });
     if (temp.length > 0) {
       Toast.create({
         type: "warning",
-        content: `Failed to remove ${temp.length} associated layers`,
+        content: t("Failed_remove_num", { num: temp.length }),
       });
     }
   };

@@ -332,7 +332,10 @@
     "successfully": "Successfully",
     "dataset_not_exist": "The dataset does not exist",
     "associate_layers": "Associate layers",
-    "no_layers": "No layers can be removed"
+    "no_layers": "No layers can be removed",
+    "Successfully_removed_num": "Successfully removed {num} associated layers",
+    "Successfully_removed_name": "Successfully removed {name}",
+    "Failed_remove_num": "Failed to remove {num} associated layers"
   },
   "SubjectDetail": {
     "dataDetail": "Data Details",

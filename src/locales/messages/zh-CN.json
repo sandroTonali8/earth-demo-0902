@@ -330,7 +330,10 @@
     "successfully": "成功",
     "dataset_not_exist": "数据集不存在",
     "associate_layers": "个关联图层",
-    "no_layers": "没有图层可以移除"
+    "no_layers": "没有图层可以移除",
+    "Successfully_removed_num": "成功移除了{num}个关联图层",
+    "Successfully_removed_name": "移除{name}成功",
+    "Failed_remove_num": "有{num}个关联图层移除失败"
   },
   "SubjectDetail": {
     "dataDetail": "数据详情",
