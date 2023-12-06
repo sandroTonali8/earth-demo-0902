@@ -15,17 +15,6 @@ export const TMSPaleogeographyLayers: Layer.Layer[] = [
     maximumLevel: 3,
   },
   {
-    id: "2486",
-    layerName: "Last Glacial Maximum  (Pleistocene, 21 ky)",
-    tags: "Scotese&Wright Map",
-    desc: "paleogeographic map in Last Glacial Maximum  (Pleistocene, 21 ky)",
-    geologicAge: 1,
-    url: "https://alpha.deep-time.org/tms/Scotese2018/14326/{z}/{x}/{reverseY}.png",
-    method: "tms",
-    image: null,
-    subjects: ["Paleogeography"],
-  },
-  {
     id: "2487",
     layerName: "Early Pliocene (Zanclean, 4.47 Ma)",
     tags: "Scotese&Wright Map",
