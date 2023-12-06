@@ -147,7 +147,7 @@ export const subjectList = [
     id: 132,
   },
   {
-    name: "Meteorology, atmospheric physics and chemistry, climatology",
+    name: "Paleoclimate",
     number: 0,
     icon: (props: any) => <Icons.SubjectNaoacc {...props} />,
     id: 142,
