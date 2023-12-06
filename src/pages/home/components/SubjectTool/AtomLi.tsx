@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 
 import Icons from "@/components/Icons";
 import Tooltip from "@/components/Tooltip";
+import { openDoubleLayerManage, openLayerManage } from "@/event";
 import { doubleEarth } from "@/globals/earth";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { useDataSet } from "@/hooks/use-dataset";
@@ -131,7 +132,9 @@ const AtomLi = ({
               layers,
               method: layers[0].method,
             };
-            addDataSet(setData);
+            addDataSet(setData).then((res) => {
+              openLayerManage();
+            });
           })
           .finally(() => {
             setIconLoading((old) => ({
@@ -174,6 +177,7 @@ const AtomLi = ({
               ...old,
               [ballIndex]: false,
             }));
+            openLayerManage();
           });
         } else {
           removeLayer("" + data?.id).then(() => {
@@ -194,6 +198,7 @@ const AtomLi = ({
               ...old,
               [ballIndex]: false,
             }));
+            openDoubleLayerManage();
           });
         } else {
           removeDoubleLayer("" + data?.id).then(() => {
@@ -247,7 +252,7 @@ const AtomLi = ({
                 <div
                   title={item}
                   key={item}
-                  className="text-xs truncate mr-1 mb-1 p-1 text-white/[0.5] rounded-md border border-white border-opacity-10"
+                  className="text-xs line-clamp-1 mr-1 mb-1 p-1 text-white/[0.5] rounded-md border border-white border-opacity-10"
                 >
                   {item}
                 </div>
