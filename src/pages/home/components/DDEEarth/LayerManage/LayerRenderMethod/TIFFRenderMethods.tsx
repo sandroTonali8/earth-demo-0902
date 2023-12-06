@@ -8,6 +8,7 @@ import {
   Row,
   Select,
   Slider,
+  Switch,
   TextArea,
   withField,
 } from "@douyinfe/semi-ui";
@@ -44,9 +45,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
   imageryProvider,
 }) => {
   const t = useT("map.tiff");
-  const [mode, setMode] = useState<"default" | "single" | "multi" | "rgb">(
-    "default",
-  );
+  const [mode, setMode] = useState<"default" | "single">("default");
   const [single, setSingle] = useState<
     SingleBandRenderOptions & { ribbonType: string; noData: number }
   >({
@@ -54,10 +53,6 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
     colors: [],
     ribbonType: "default",
     type: "continuous",
-    domain: [
-      imageryProvider?.bands[1]?.min ?? 0,
-      imageryProvider?.bands[1]?.max ?? 255,
-    ],
     displayRange: [
       imageryProvider?.bands[1]?.min ?? 0,
       imageryProvider?.bands[1]?.max ?? 255,
@@ -70,32 +65,10 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
     return imageryProvider?.bands[single?.band ?? 1];
   }, [imageryProvider, single]);
 
-  const [domain, setDomain] = useState<[number, number]>([
-    currentBand.min,
-    currentBand.max,
-  ]);
   const [displayRange, setDisplayRange] = useState<[number, number]>([
     currentBand.min,
     currentBand.max,
   ]);
-
-  const [multi, setMulti] = useState<
-    MultiBandRenderOptions & { noData?: number }
-  >({
-    r: {
-      band: 1,
-      ...value?.multi?.r,
-    },
-    g: {
-      band: 2,
-      ...value?.multi?.g,
-    },
-    b: {
-      band: 3,
-      ...value?.multi?.b,
-    },
-    noData: imageryProvider?.noData,
-  });
 
   const defaultStyle = useMemo(() => value, []);
 
@@ -116,16 +89,8 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
       );
     } else if (mode === "default") {
       onChange(defaultStyle);
-    } else if (mode === "multi") {
-      const multiValue = JSON.parse(
-        JSON.stringify({ ...multi, noData: undefined }),
-      );
-      onChange({ multi: multiValue, nodata: multi.noData });
     }
-    if (mode === "rgb") {
-      onChange({ convertToRGB: true });
-    }
-  }, [mode, single, defaultStyle, multi]);
+  }, [mode, single, defaultStyle]);
 
   const bandsList = useMemo(() => {
     return imageryProvider?.bands
@@ -139,20 +104,14 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
 
   useEffect(
     debounce(() => {
-      setSingle((old) => ({ ...old, domain }));
-    }, 50),
-    [domain],
-  );
-  useEffect(
-    debounce(() => {
-      setSingle((old) => ({ ...old, displayRange }));
+      setSingle((old) => ({ ...old, displayRange, applyDisplayRange: true }));
     }, 50),
     [displayRange],
   );
 
   const colStyle = {
     label: 6,
-    input: 13,
+    input: 18,
   };
 
   return (
@@ -200,7 +159,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
           onChange={(colors) => setSingle((old) => ({ ...old, colors }))}
           initialValue={value?.single?.colors as any}
         />
-        <FormItem col={colStyle} label={"display Range"}>
+        <FormItem col={colStyle} label={"Display range"}>
           <Slider
             min={currentBand?.min ?? 0}
             max={currentBand?.max ?? 255}
@@ -219,41 +178,6 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
         </FormItem>
       </div>
 
-      <div className={mode === "multi" ? styles.show : styles.hide}>
-        <Form<MultiBandRenderOptions>
-          layout="horizontal"
-          labelPosition="left"
-          labelAlign="right"
-          onValueChange={debounce((multi) => {
-            setMulti((old) => ({ ...old, ...multi }));
-          }, 300)}
-          initValues={multi}
-          style={{
-            margin: "10px 0",
-          }}
-          labelWidth={52}
-        >
-          {["r", "g", "b"].map((band) => (
-            <Row key={band}>
-              <Col span={8}>
-                <Form.InputNumber
-                  label={band}
-                  field={`${band}.band`}
-                  step={1}
-                  min={1}
-                />
-              </Col>
-              <Col span={8}>
-                <Form.InputNumber label={"min"} field={`${band}.min`} />
-              </Col>
-              <Col span={8}>
-                <Form.InputNumber label={"max"} field={`${band}.max`} />
-              </Col>
-            </Row>
-          ))}
-          <Form.InputNumber field="noData" label="noData:" />
-        </Form>
-      </div>
       <Divider className="!mt-4" />
     </div>
   );
