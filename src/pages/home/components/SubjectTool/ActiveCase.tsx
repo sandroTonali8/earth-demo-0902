@@ -80,12 +80,14 @@ const ActiveCase = ({
   const [currentTab, setCurrentTab] = useState("dataAtom");
   useEffect(() => {
     if (currentSubject && showPanel === "cases") {
+      const top = !params.top && !params.base ? "" : params.top;
+      const base = !params.top && !params.base ? "" : params.base;
       const paramData = {
         keywords: params.keyword,
         subjectId: currentSubject.id,
         spatial: params.spatialWkt,
-        top: params.top ? params.top : "",
-        base: params.base ? params.base : "",
+        top,
+        base,
       };
       const param = {
         pageSize: 10,
