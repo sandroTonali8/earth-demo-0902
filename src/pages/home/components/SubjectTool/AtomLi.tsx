@@ -247,7 +247,7 @@ const AtomLi = ({
                 <div
                   title={item}
                   key={item}
-                  className="text-xs truncate mr-1 mb-1 p-1 text-white/[0.5] rounded-md border border-white border-opacity-10"
+                  className="text-xs line-clamp-1 mr-1 mb-1 p-1 text-white/[0.5] rounded-md border border-white border-opacity-10"
                 >
                   {item}
                 </div>

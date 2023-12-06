@@ -159,7 +159,7 @@ const ActiveCase = ({
               className="flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm"
             >
               <Icons.BallIcon />
-              <span>{(params?.base ?? 0) + " - " + (params?.top ?? 0)}</span>
+              <span>{(params?.base ?? 0) + " - " + (params?.top ?? 0)} Ma</span>
             </div>
           </Popover>
           <RectDrawer
