@@ -18,7 +18,7 @@ import { cn } from "@/utils/shadcn";
 import styles from "./index.module.scss";
 
 import type { GeoJsonLayerItem } from "@/utils/EarthPlugins/plugin-geojson-loader";
-import type { CustomColorProps, SpriteOption } from "./CustomColor";
+import type { CustomColorProps, SpriteOption } from "./customColor";
 import type { RenderConfigFormType } from "./typing";
 
 type RenderformProps<T = any> = {
@@ -45,16 +45,8 @@ type GetRenderFormItemProps = {
 } & RenderConfigFormType;
 
 const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
-  const {
-    columns,
-    type,
-    options,
-    value,
-    values,
-    onChange,
-    spatialQuery,
-    spriteOption,
-  } = props;
+  const { columns, type, options, value, values, onChange, spriteOption } =
+    props;
 
   const t = useT("map.geojson") as any;
   switch (type) {
@@ -92,21 +84,19 @@ const GetRenderFormItem: React.FC<GetRenderFormItemProps> = (props) => {
       );
     case "colorBar":
       return (
-        <div style={{ position: "relative" }}>
-          <MultiColorInput
-            initialValue={value}
-            onChange={(val) => onChange(val, { custom: undefined })}
-            opacityControl={false}
-            numberControl={props.colorNums === undefined}
-            number={props.colorNums ? values[props.colorNums] : value?.length}
-            locales={{
-              numberControl: t("component-colorBar-number"),
-              opacityControl: t("component-colorBar-opacity"),
-              reverse: t("component-colorBar-reverse"),
-              refresh: t("component-colorBar-refresh"),
-            }}
-          />
-        </div>
+        <MultiColorInput
+          initialValue={value}
+          onChange={(val) => onChange(val, { custom: undefined })}
+          opacityControl={false}
+          numberControl={props.colorNums === undefined}
+          number={props.colorNums ? values[props.colorNums] : value?.length}
+          locales={{
+            numberControl: t("component-colorBar-number"),
+            opacityControl: t("component-colorBar-opacity"),
+            reverse: t("component-colorBar-reverse"),
+            refresh: t("component-colorBar-refresh"),
+          }}
+        />
       );
     case "number":
       return !!props.step && props.range ? (

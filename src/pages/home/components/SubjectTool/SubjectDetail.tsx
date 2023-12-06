@@ -79,7 +79,7 @@ const DetailContent = ({
 
     {
       key: t("keywords"),
-      value: data.subjectNameList,
+      value: data.tagNameList || [],
       type: "tags",
     },
     {
@@ -96,7 +96,8 @@ const DetailContent = ({
     if (type === "status")
       return (
         <div className={style.meta_item} key={label}>
-          <label>{label}</label> <p className="primary-color">{value}</p>
+          <label>{label}</label>{" "}
+          <p className="primary-color w-[10.56rem]">{value}</p>
         </div>
       );
     if (type === "tags")
@@ -104,13 +105,18 @@ const DetailContent = ({
         <div className={style.meta_item} key={label}>
           <label>{label}</label>{" "}
           <div className="flex flex-wrap w-[10.56rem]">
-            {value.map((tag: string) => (
-              <Tooltip content={tag}>
-                <Tag color="red" key={tag}>
-                  {tag}
-                </Tag>
-              </Tooltip>
-            ))}
+            {value
+              ? value.map((tag: string) => (
+                  <Tooltip content={typeof tag === "object" ? tag.name : tag}>
+                    <Tag
+                      color="red"
+                      key={typeof tag === "object" ? tag.name : tag}
+                    >
+                      {typeof tag === "object" ? tag.name : tag}
+                    </Tag>
+                  </Tooltip>
+                ))
+              : ""}
           </div>
         </div>
       );
@@ -122,13 +128,13 @@ const DetailContent = ({
       );
     return (
       <div className={style.meta_item} key={label}>
-        <label>{label}</label> <p>{value}</p>
+        <label>{label}</label> <p className="w-[10.56rem]">{value}</p>
       </div>
     );
   };
 
   const thumbnail = useMemo(() => {
-    return "./default.jpg";
+    return <img src='./default.jpg'/>;
   }, [data]);
 
   const setTemporalSpatial = () => {
@@ -187,7 +193,7 @@ const DetailContent = ({
         <div className="flex items-center">
           <Image
             className="w-full !rounded-2xl !overflow-hidden"
-            src={thumbnail || data.cover}
+            src={data.cover || './default.jpg'}
             fallback={thumbnail}
           />
         </div>

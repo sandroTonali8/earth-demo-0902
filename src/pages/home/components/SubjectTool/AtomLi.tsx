@@ -1,5 +1,5 @@
 import { IconLoading, IconSpin, IconTickCircle } from "@douyinfe/semi-icons";
-import { Image } from "@douyinfe/semi-ui";
+import { Image, Toast } from "@douyinfe/semi-ui";
 import { useMemo, useState } from "react";
 
 import Icons from "@/components/Icons";
@@ -79,7 +79,7 @@ const AtomLi = ({
     // if (type === "dataSet") {
     //   return data?.thumbnailUrl ? data?.thumbnailUrl : "/default.jpg";
     // }
-    return "/default.jpg";
+    return data.cover ?? "/default.jpg";
   }, [data]);
 
   const getAtomLayer = async (id: number, ball: "first" | "double") => {
@@ -261,7 +261,11 @@ const AtomLi = ({
                       "w-6 h-5 flex cursor-pointer rounded-md items-center justify-center bg-[var(--semi-color-primary)]",
                     )}
                     onClick={() => {
-                      window.open(data?.myddeUrl);
+                      if (data?.myddeUrl) {
+                        window.open(data?.myddeUrl);
+                      } else {
+                        Toast.info("Waiting for publication");
+                      }
                     }}
                   >
                     <Icons.LinkMyDDE className="w-5 h-4" />

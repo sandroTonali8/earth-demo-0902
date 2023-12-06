@@ -165,7 +165,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
       </div>
       <div
         className={cn(
-          "!flex flex-col gap-1",
+          "!flex flex-col gap-2",
           mode === "single" ? styles.show : styles.hide,
         )}
       >
@@ -197,20 +197,9 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
           </RadioGroup>
         </FormItem>
         <MultiColorInputItem
-          field="colors"
           onChange={(colors) => setSingle((old) => ({ ...old, colors }))}
           initialValue={value?.single?.colors as any}
-          noLabel
         />
-        <FormItem col={colStyle} label={"domain"}>
-          <Slider
-            min={currentBand?.min ?? 0}
-            max={currentBand?.max ?? 255}
-            value={domain}
-            onChange={(val: any) => setDomain(val)}
-            range
-          ></Slider>
-        </FormItem>
         <FormItem col={colStyle} label={"display Range"}>
           <Slider
             min={currentBand?.min ?? 0}
@@ -219,16 +208,6 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
             onChange={(val: any) => setDisplayRange(val)}
             range
           ></Slider>
-        </FormItem>
-        <FormItem col={colStyle} label={"expression"}>
-          <TextArea
-            placeholder={t("expressionPlaceholder")}
-            rows={4}
-            onEnterPress={(e: any) =>
-              setSingle((old) => ({ ...old, expression: e.target.value }))
-            }
-            style={{ height: 100, width: 200 }}
-          />
         </FormItem>
         <FormItem col={colStyle} label={"NoData"}>
           <InputNumber
@@ -275,7 +254,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
           <Form.InputNumber field="noData" label="noData:" />
         </Form>
       </div>
-      <Divider />
+      <Divider className="!mt-4" />
     </div>
   );
 };
