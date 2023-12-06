@@ -84,7 +84,7 @@ const AtomLi = ({
   }, [data]);
 
   const isRepository = useMemo(() => {
-    return data.tagNameList.includes("Repository");
+    return data?.tagNameList?.includes("Repository");
   }, [data]);
 
   const toolTipText = useMemo(() => {
