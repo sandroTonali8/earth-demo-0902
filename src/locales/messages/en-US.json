@@ -327,12 +327,15 @@
     "dataset_exists": "Dataset already exists",
     "dataset_add_success": "Dataset added successfully",
     "dataset_is_empty": "Dataset is empty",
-    "removed": "Removed",
-    "removal": "Removal",
+    "removed": "removed",
+    "removal": "Remove",
     "successfully": "Successfully",
     "dataset_not_exist": "The dataset does not exist",
     "associate_layers": "Associate layers",
-    "no_layers": "No layers can be removed"
+    "no_layers": "No layers can be removed",
+    "Successfully_removed_num": "Successfully removed {num} associated layers",
+    "Successfully_removed_name": "Successfully removed {name}",
+    "Failed_remove_num": "Failed to remove {num} associated layers"
   },
   "SubjectDetail": {
     "dataDetail": "Data Details",
@@ -346,5 +349,20 @@
     "spatial": "Spatial",
     "temporal": "Temporal",
     "authorName": "Author"
+  },
+  "useLayer": {
+    "success_motivation": "Successfully {motivation} {name}",
+    "failed_to_motivation": "Failed to {motivation} {name}",
+    "Layer_empty": "Layer cannot be empty",
+    "Layer_missing_method": "Layer missing method",
+    "Repeatedly_adding_layers": "Repeatedly adding layers {str}",
+    "increase": "added",
+    "layer_not_found": "The layer was not found",
+    "remove": "removed",
+    "No_layers_removed": "No layers need to be removed",
+    "Successfully_removed_num": "Successfully removed {num} layers",
+    "Removal_failed_num": "Removal failed for remaining {num} layers",
+    "layer_notfound": "The layer could not be found",
+    "Rendering_failed": "Rendering failed  "
   }
 }

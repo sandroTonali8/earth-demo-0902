@@ -4,7 +4,7 @@ export const subjectList = [
   {
     name: "Paleogeography",
     number: 218,
-    icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
+    icon: (props: any) => <Icons.SubjectPal {...props} />,
     id: 30,
   },
 
@@ -23,7 +23,7 @@ export const subjectList = [
   {
     name: "Paleontology",
     number: 0,
-    icon: (props: any) => <Icons.SubjectPal {...props} />,
+    icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
     id: 2,
   },
   {

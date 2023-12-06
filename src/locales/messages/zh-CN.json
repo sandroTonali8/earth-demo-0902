@@ -330,7 +330,10 @@
     "successfully": "成功",
     "dataset_not_exist": "数据集不存在",
     "associate_layers": "个关联图层",
-    "no_layers": "没有图层可以移除"
+    "no_layers": "没有图层可以移除",
+    "Successfully_removed_num": "成功移除了{num}个关联图层",
+    "Successfully_removed_name": "移除{name}成功",
+    "Failed_remove_num": "有{num}个关联图层移除失败"
   },
   "SubjectDetail": {
     "dataDetail": "数据详情",
@@ -344,5 +347,20 @@
     "spatial": "空间信息",
     "temporal": "年代信息",
     "authorName": "作者"
+  },
+  "useLayer": {
+    "success_motivation": "{motivation}{name}成功",
+    "failed_to_motivation": "{motivation}{name}失败",
+    "Layer_empty": "图层不能为空",
+    "Layer_missing_method": "图层缺少方法",
+    "Repeatedly_adding_layers": "重复添加图层 {str}",
+    "increase": "添加",
+    "layer_not_found": "未找到该图层",
+    "remove": "移除",
+    "No_layers_removed": "没有图层需要移除",
+    "Successfully_removed_num": "成功移除了{num}个图层",
+    "Removal_failed_num": "剩余{num}个图层移除失败",
+    "layer_notfound": "未能找到该图层",
+    "Rendering_failed": "渲染失败  "
   }
 }

@@ -3,14 +3,14 @@ import { Layer } from "@/typings/layer";
 export const caseDetailList = [
   {
     id: "corrected_coastlines",
-    layerName: "corrected_coastlines",
+    layerName: "Corrected coastlines",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-GeoJson/corrected_coastlines.geojson",
     method: "geojson",
     desc: "With the growth of geological and geographical information, we need to continuously update and improve models of ancient organism distribution environments. Accurately reconstructing ancient coastlines is important for understanding changes in organism distribution and diversity. Currently, there are various prediction models for the variation of continental shallow sea ranges in academia. This model establishes a framework that can correct paleo-coastlines by integrating digital paleogeographic datasets and combining fossil distribution data from paleobiology databases.",
   },
   {
     id: "coastlines_before_corrected",
-    layerName: "coastlines_before_corrected",
+    layerName: "Coastlines before corrected",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-GeoJson/coastlines_before_corrected.geojson",
     method: "geojson",
     desc: "With the growth of geological and geographical information, we need to continuously update and improve models of ancient organism distribution environments. Accurately reconstructing ancient coastlines is important for understanding changes in organism distribution and diversity. Currently, there are various prediction models for the variation of continental shallow sea ranges in academia. This model establishes a framework that can correct paleo-coastlines by integrating digital paleogeographic datasets and combining fossil distribution data from paleobiology databases.",
