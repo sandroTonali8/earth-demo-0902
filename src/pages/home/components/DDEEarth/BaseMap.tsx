@@ -61,13 +61,13 @@ export function BaseMapContent({
   return (
     <div className="mt-2">
       {!!title && <div className="mb-2">{title}</div>}
-      <div className="flex gap-4">
+      <div className="gap-4 grid grid-cols-3">
         {BaseMapList.map((item) => {
           const active = item.id === config.baseMap?.id;
           return (
             <div
               className={cn(
-                "w-1/2 cursor-pointer transition-all rounded box-border p-1 overflow-hidden shadow hover:shadow-lg",
+                "cursor-pointer transition-all rounded box-border p-1 overflow-hidden shadow hover:shadow-lg",
                 active && "shadow-lg !shadow-primary/30",
               )}
               key={item.id}
@@ -76,7 +76,10 @@ export function BaseMapContent({
             >
               <div className="w-full h-24 overflow-hidden shadow-sm">
                 {!!item.image && (
-                  <img className="object-cover h-full" src={item.image} />
+                  <img
+                    className="object-cover w-full h-full"
+                    src={item.image}
+                  />
                 )}
               </div>
               <div className="text-center mt-1 overflow-hidden text-sm break-words line-clamp-3">
