@@ -181,6 +181,7 @@ export const caseList = [
     myddeUrl:
       "https://mydde.deep-time.org/org-portal/MyDDE/project/6566aad150bf1dfda01b729e",
     subjectId: 999,
+    cover: "/Correctedcoastlinescover.webp",
   },
   {
     id: "coastlines_before_corrected",
@@ -188,6 +189,7 @@ export const caseList = [
     myddeUrl:
       "https://mydde.deep-time.org/org-portal/MyDDE/project/6566aad150bf1dfda01b729e",
     subjectId: 999,
+    cover: "/Coastlinesbeforecorrectedcover.webp",
   },
 
   {
