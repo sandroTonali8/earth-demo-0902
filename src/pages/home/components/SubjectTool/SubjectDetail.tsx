@@ -102,7 +102,7 @@ const DetailContent = ({
           <label>{label}</label>{" "}
           <div className="flex flex-wrap w-[10.56rem]">
             {value
-              ? value.map((tag: string) => (
+              ? value.map((tag: any) => (
                   <Tooltip content={typeof tag === "object" ? tag.name : tag}>
                     <Tag
                       color="red"
@@ -192,7 +192,7 @@ const DetailContent = ({
         <div className="flex items-center w-full h-[19.3rem]">
           <Image
             className="w-full max-w-full h-full !rounded-2xl !overflow-hidden"
-            src={data.cover || './default.jpg'}
+            src={(type === "dataSet"? data.payload.browseGraph : data.payload.baseInfo.browseGraph) || './default.jpg'}
             fallback={thumbnail}
           />
         </div>
