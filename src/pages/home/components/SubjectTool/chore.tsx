@@ -186,7 +186,7 @@ export const mockCaseList = [
     id: 999,
   },
   {
-    name: "Science Reproduction of papers",
+    name: "Hundred million years of landscape dynamics from catchment to global scale",
     number: 3,
     icon: (props: any) => <Icons.SubjectPhotogrammetry {...props} />,
     id: 888,
