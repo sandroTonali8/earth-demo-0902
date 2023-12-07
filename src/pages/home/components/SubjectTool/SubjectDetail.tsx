@@ -130,7 +130,7 @@ const DetailContent = ({
   };
 
   const thumbnail = useMemo(() => {
-    return <img src='./default.jpg'/>;
+    return <img src="./default.jpg" />;
   }, [data]);
   const isRepository = useMemo(() => {
     return data?.tagNameList?.includes("Repository");
@@ -192,7 +192,7 @@ const DetailContent = ({
         <div className="flex items-center w-full h-[19.3rem]">
           <Image
             className="w-full max-w-full h-full !rounded-2xl !overflow-hidden"
-            src={(type === "dataSet"? data.payload.browseGraph : data.payload.baseInfo.browseGraph) || './default.jpg'}
+            src={data.cover || "./default.jpg"}
             fallback={thumbnail}
           />
         </div>
@@ -200,7 +200,9 @@ const DetailContent = ({
           <p className="pt-5 pb-5 font-bold font-6 break-words text-white text-base">
             {data.title}
             {isRepository && (
-              <span className="text-[#84B6AD] text-[10px] ml-2 border border-[#84B6AD] rounded px-1 whitespace-nowrap ">{t2("selfBuilt")}</span>
+              <span className="text-[#84B6AD] text-[10px] ml-2 border border-[#84B6AD] rounded px-1 whitespace-nowrap ">
+                {t2("selfBuilt")}
+              </span>
             )}
           </p>
           <div className="items">
@@ -228,7 +230,7 @@ const DetailContent = ({
             </RadioGroup>
           </div>
           {tab === "detail" ? (
-            <div className="flex flex-col overflow-auto min-h-[31rem]">
+            <div className="flex flex-col overflow-auto min-h-[32rem]">
               <div className="relative flex pl-1 flex-col before:content-[''] before:absolute before:block before:top-0.5 before:w-1 before:h-4 before:bg-[rgba(252,76,2,0.8)]">
                 <div className="flex align-center h-4 mb-3 pl-2.5 font-bold font-4 text-white">
                   {t("desc")}
@@ -288,7 +290,7 @@ const DetailContent = ({
               })}
             </div>
           ) : (
-            <div className={"min-h-[31rem]  " + style.atomTable}>
+            <div className={"min-h-[32rem]  " + style.atomTable}>
               <Table
                 columns={columns}
                 dataSource={atomList}
