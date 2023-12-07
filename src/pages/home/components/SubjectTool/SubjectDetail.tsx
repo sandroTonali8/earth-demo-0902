@@ -192,7 +192,7 @@ const DetailContent = ({
         <div className="flex items-center w-full h-[19.3rem]">
           <Image
             className="w-full max-w-full h-full !rounded-2xl !overflow-hidden"
-            src={data.payload.baseInfo.browseGraph || './default.jpg'}
+            src={(type === "dataSet"? data.payload.browseGraph : data.payload.baseInfo.browseGraph) || './default.jpg'}
             fallback={thumbnail}
           />
         </div>
