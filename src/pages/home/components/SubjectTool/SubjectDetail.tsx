@@ -41,6 +41,7 @@ const DetailContent = ({
       type: string;
     }) => {
   const t = useT("SubjectDetail");
+  const t2 = useT("map.SubjectTool");
 
   const [tab, setTab] = useState<"detail" | "atoms">("detail");
   const [temporal, setTemporal] = useState<TemporalType>({
@@ -64,19 +65,14 @@ const DetailContent = ({
     //   key: t("version"),
     //   value: data.outid,
     // },
-    // {
-    //   key: t("source"),
-    //   value: data.authorName,
-    // },
+    {
+      key: t("source"),
+      value: data.authorName,
+    },
     // {
     //   key: t("discipline"),
     //   value: data.userName,
     // },
-    {
-      key: t("authorName"),
-      value: data.authorName,
-    },
-
     {
       key: t("keywords"),
       value: data.tagNameList || [],
@@ -136,6 +132,9 @@ const DetailContent = ({
   const thumbnail = useMemo(() => {
     return <img src='./default.jpg'/>;
   }, [data]);
+  const isRepository = useMemo(() => {
+    return data?.tagNameList?.includes("Repository");
+  }, [data]);
 
   const setTemporalSpatial = () => {
     const _temporal = data.payload.temporal.replace(`/\\/g`, "");
@@ -192,7 +191,7 @@ const DetailContent = ({
       <div className="relative border-r border-[#505B5F] w-[19.375rem]">
         <div className="flex items-center">
           <Image
-            className="w-full !rounded-2xl !overflow-hidden"
+            className="w-full max-w-full !rounded-2xl !overflow-hidden"
             src={data.cover || './default.jpg'}
             fallback={thumbnail}
           />
@@ -200,6 +199,9 @@ const DetailContent = ({
         <div className="flex flex-col max-h-92 px-5 overflow-auto">
           <p className="pt-5 pb-5 font-bold font-6 break-words text-white">
             {data.title}
+            {isRepository && (
+              <span className="text-[#84B6AD] text-[10px] ml-2 border border-[#84B6AD] rounded px-1 whitespace-nowrap ">{t2("selfBuilt")}</span>
+            )}
           </p>
           <div className="items">
             <div className="item">
@@ -211,7 +213,7 @@ const DetailContent = ({
         </div>
       </div>
       <div className="h-full pb-2 pl-0 pt-4 overflow-hidden flex-grow">
-        <div className="flex flex-col h-full pt-t pr-1.5 pl-3.5 overflow-hidden">
+        <div className="flex flex-col h-full pt-t pr-2.5 pl-3.5 overflow-hidden">
           <div className="font-bold mt-0 mb-5 mx-auto text-center rounded">
             <RadioGroup
               value={tab}
@@ -231,7 +233,7 @@ const DetailContent = ({
                 <div className="flex align-center h-4 mb-3 pl-2.5 font-bold font-4 text-white">
                   {t("desc")}
                 </div>
-                <div className="ml-4">
+                <div className="ml-3 pr-1.5">
                   <p className="block w-full break-word h-[4rem] overflow-ellipsis overflow-hidden text-white">
                     {data.desc}
                   </p>
