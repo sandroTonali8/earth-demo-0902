@@ -147,7 +147,7 @@ export const subjectList = [
     id: 132,
   },
   {
-    name: "Meteorology, atmospheric physics and chemistry, climatology",
+    name: "Paleoclimate",
     number: 0,
     icon: (props: any) => <Icons.SubjectNaoacc {...props} />,
     id: 142,
@@ -186,7 +186,7 @@ export const mockCaseList = [
     id: 999,
   },
   {
-    name: "Science Reproduction of papers",
+    name: "Hundred million years of landscape dynamics from catchment to global scale",
     number: 3,
     icon: (props: any) => <Icons.SubjectPhotogrammetry {...props} />,
     id: 888,

@@ -58,11 +58,6 @@ export default function TopIcons() {
         key: "lang",
         icon: <LangSwitcher className="p-2" />,
       },
-      {
-        key: "setting",
-        title: t("setting"),
-        icon: <Icons.Setting className="text-lg m-2" />,
-      },
     ] as {
       key: string;
       icon: ReactNode;
