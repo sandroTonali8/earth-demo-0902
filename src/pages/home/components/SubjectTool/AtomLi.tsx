@@ -23,6 +23,8 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
+import type { Layer } from "@/typings/layer";
+
 const AtomLi = ({
   data,
   type,
@@ -85,6 +87,12 @@ const AtomLi = ({
 
   const isRepository = useMemo(() => {
     return data?.tagNameList?.includes("Repository");
+  }, [data]);
+
+  const isCanToBall = useMemo(() => {
+    const { type } = data;
+    const canArr = [20003, 20006, 60001];
+    return !(type && !canArr.includes(type));
   }, [data]);
 
   const toolTipText = useMemo(() => {
@@ -182,6 +190,11 @@ const AtomLi = ({
   };
 
   const iconClick = async (ballIndex: "first" | "double") => {
+    if (!isCanToBall) {
+      Toast.info(t("waitPublication"));
+      return;
+    }
+
     setIconLoading((old) => ({
       ...old,
       [ballIndex]: true,
@@ -190,7 +203,7 @@ const AtomLi = ({
       if (ballIndex === "first") {
         if (!isAdded) {
           const layerData = await getAtomLayer(data.id, ballIndex);
-          addLayer(layerData).then(() => {
+          addLayer(layerData as Layer.Layer).then(() => {
             setIconLoading((old) => ({
               ...old,
               [ballIndex]: false,
@@ -209,7 +222,7 @@ const AtomLi = ({
       if (ballIndex === "double") {
         if (!isDoubleAdded) {
           const layerData = await getAtomLayer(data.id, ballIndex);
-          addDoubleLayer(layerData, {
+          addDoubleLayer(layerData as Layer.Layer, {
             zoom: false,
           }).then(() => {
             setIconLoading((old) => ({
@@ -258,18 +271,23 @@ const AtomLi = ({
           <div className="flex flex-col h-full min-h-[6rem] gap-2 py-3 justify-between mx-2">
             <div
               title={type === "dataAtom" ? data.title : data.title}
-              className="text-sm line-clamp-3 cursor-pointer"
+              className={cn(
+                "text-sm line-clamp-3 cursor-pointer ",
+                isRepository && "text-primary " + style.selfBuilt,
+              )}
               style={{ wordBreak: "break-word" }}
               onClick={() => {
                 toShowDetail(data.id);
               }}
             >
-              {type === "dataAtom" ? data.title : data.title}
-              {isRepository && (
-                <>
-                  <span className="text-gray-300 text-xs"> -- </span>
-                  <span className="text-primary text-xs">{t("selfBuilt")}</span>
-                </>
+              {isRepository ? (
+                <Tooltip content={<div>{t("selfBuilt")}</div>}>
+                  {type === "dataAtom" ? data.title : data.title}
+                </Tooltip>
+              ) : type === "dataAtom" ? (
+                data.title
+              ) : (
+                data.title
               )}
             </div>
             <div className="flex flex-wrap">

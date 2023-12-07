@@ -197,10 +197,10 @@ export const mockCaseList = [
     icon: (props: any) => <Icons.SubjectDrilling {...props} />,
     id: 777,
   },
-  {
-    name: "Global lithospheric thickness reconstruction",
-    number: 3,
-    icon: (props: any) => <Icons.SubjectDrilling {...props} />,
-    id: 666,
-  },
+  // {
+  //   name: "Global lithospheric thickness reconstruction",
+  //   number: 3,
+  //   icon: (props: any) => <Icons.SubjectDrilling {...props} />,
+  //   id: 666,
+  // },
 ];

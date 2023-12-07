@@ -14,8 +14,6 @@ import { useEffect, useRef, useState } from "react";
 import Icons from "@/components/Icons";
 import { geoAgeAtom, geotimeAtom } from "@/globals/geotime";
 
-import style from "./index.module.scss";
-
 import TimeSlider from "./TimeSlider";
 
 type RoatateTimeLineProps = {
@@ -27,7 +25,7 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
 
   const [params, setParams] = useUrlState();
   const [geoTime] = useAtom(geotimeAtom);
-  const [play, setPlay] = useState(false);
+  const [play, setPlay] = useState(true);
   const [rewind, setRewind] = useState(false);
   const [loop, setLoop] = useState(false);
   const [toValue, setToValue] = useAtom(geoAgeAtom);
@@ -73,41 +71,30 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
   ];
 
   return (
-    <div className="bg-gradient-to-t from-[#142428]/80 to-[#142428]/0 absolute w-full h-[80px] bottom-0 flex justify-center items-center">
+    <div className="bg-gradient-to-t from-[#142428]/80 to-[#142428]/0 absolute w-full h-[80px] bottom-0 flex justify-center items-center semi-always-dark ">
       <div className="absolute top-[-30px] left-5 h-10 rounded-[2rem] flex gap-2 justify-around items-center">
-        <div className="bg-[#142428]/80 h-8 rounded-[2rem] flex gap-2 justify-center items-center">
+        <div className="bg-[#142428]/80 h-8 px-2 rounded-[2rem] flex gap-2 justify-center items-center">
           <Select
             defaultValue={"1"}
-            className={style.mySelect}
-            style={{
-              width: 45,
-              height: 20,
-              background: "#FFF",
-              color: "#fff",
-              overflow: "hidden",
-            }}
+            className="!rounded-[2rem]"
             optionList={speedOpts}
             onChange={(val) => {
               setSpeed(val as number);
             }}
+            size="small"
           ></Select>
 
           <Icons.SpeedSelect className="w-[30px]" />
         </div>
-        <div className="bg-[#142428]/80 w-[100px] h-8 rounded-[2rem] flex gap-2 justify-center items-center">
+        <div className="bg-[#142428]/80 h-8 rounded-[2rem] px-2 flex gap-2 justify-center items-center">
           <InputNumber
             id="ma-input"
             placeholder="Ma"
             innerButtons={true}
             size="small"
+            className="w-16"
             min={0}
             max={maxAge}
-            style={{
-              width: 52,
-              height: 20,
-              borderRadius: 10,
-              overflow: "hidden",
-            }}
             ref={maInput}
             onChange={() => {
               if (maInput.current) {
@@ -120,7 +107,7 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
             }}
           />
           <div
-            className="text-white/80 font-[400] text-[13px] text-center w-[43px] cursor-pointer hover:text-[#F05A28] duration-100"
+            className="text-white/80 font-[400] text-[13px] text-center px-2 cursor-pointer hover:text-[#F05A28] duration-100"
             onClick={() => {
               if (maInput.current) {
                 setToValue(
@@ -136,7 +123,7 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
           </div>
         </div>
 
-        <div className="bg-[#142428]/80 w-[86px] h-8 rounded-[2rem] flex justify-center items-center">
+        <div className="bg-[#142428]/80 px-2 h-8 rounded-[2rem] flex justify-center items-center">
           <div className="w-[33px] flex justify-around items-center">
             {play ? (
               <Switch
@@ -158,7 +145,7 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
           </div>
         </div>
 
-        <div className="bg-[#142428]/80 w-[86px] h-8 rounded-[2rem] flex justify-center items-center">
+        <div className="bg-[#142428]/80 px-2 h-8 rounded-[2rem] flex justify-center items-center">
           <div className="w-[33px] flex justify-around items-center">
             {
               <Switch
@@ -173,7 +160,7 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
           </div>
         </div>
 
-        <div className="semi-always-dark bg-component-background h-8 rounded-[2rem] px-2 flex items-center">
+        <div className="bg-component-background h-8 rounded-[2rem] px-2 flex items-center">
           <RadioGroup
             onChange={(e) => {
               setParams({ reconstructType: e.target.value });
@@ -188,7 +175,7 @@ const RoatateTimeLine = (props: RoatateTimeLineProps) => {
           </RadioGroup>
         </div>
 
-        <div className="semi-always-dark bg-component-background h-8 rounded-[2rem] px-2 flex items-center">
+        <div className="bg-component-background h-8 rounded-[2rem] px-2 flex items-center">
           <RadioGroup
             onChange={(e) => {
               setParams({ reconstructModel: e.target.value });

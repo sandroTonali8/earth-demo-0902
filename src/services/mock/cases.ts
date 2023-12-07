@@ -179,7 +179,7 @@ export const caseList = [
     id: "corrected_coastlines",
     title: "Corrected coastlines",
     myddeUrl:
-      "https://mydde.deep-time.org/org-portal/MyDDE/project/6566aad150bf1dfda01b729e",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/656fe88503cb8cf68cdbdc98",
     subjectId: 999,
     cover: "/Correctedcoastlinescover.webp",
   },
@@ -187,7 +187,7 @@ export const caseList = [
     id: "coastlines_before_corrected",
     title: "Coastlines before corrected",
     myddeUrl:
-      "https://mydde.deep-time.org/org-portal/MyDDE/project/6566aad150bf1dfda01b729e",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/656fe88503cb8cf68cdbdc98",
     subjectId: 999,
     cover: "/Coastlinesbeforecorrectedcover.webp",
   },
@@ -196,21 +196,21 @@ export const caseList = [
     id: "waterfluxes",
     title: "water fluxes",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
     subjectId: 888,
   },
   {
     id: "sedimentfluxes",
     title: "sediment fluxes",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
     subjectId: 888,
   },
   {
     id: "COGdata65Ma",
     title: "goSPL modelling results COG data65Ma",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
     subjectId: 888,
     geologicAge: 65,
   },
@@ -218,7 +218,7 @@ export const caseList = [
     id: "COGdata60Ma",
     title: "goSPL modelling results COG data60Ma",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
     subjectId: 888,
     geologicAge: 60,
   },
@@ -226,7 +226,7 @@ export const caseList = [
     id: "COGdata100Ma",
     title: "goSPL modelling results COG data100Ma",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
     subjectId: 888,
     geologicAge: 100,
   },
@@ -234,7 +234,7 @@ export const caseList = [
     id: "COGdata95Ma",
     title: "goSPL modelling results COG data95Ma",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
     subjectId: 888,
     geologicAge: 95,
   },
@@ -242,7 +242,7 @@ export const caseList = [
     id: "COGdata90Ma",
     title: "goSPL modelling results COG data90Ma",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
     subjectId: 888,
     geologicAge: 90,
   },
@@ -250,7 +250,7 @@ export const caseList = [
     id: "COGdata85Ma",
     title: "goSPL modelling results COG data85Ma",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
     subjectId: 888,
     geologicAge: 85,
   },
@@ -258,7 +258,7 @@ export const caseList = [
     id: "COGdata80Ma",
     title: "goSPL modelling results COG data80Ma",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
     subjectId: 888,
     geologicAge: 80,
   },
@@ -266,7 +266,7 @@ export const caseList = [
     id: "COGdata75Ma",
     title: "goSPL modelling results COG data75Ma",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
     subjectId: 888,
     geologicAge: 75,
   },
@@ -274,7 +274,7 @@ export const caseList = [
     id: "COGdata70Ma",
     title: "goSPL modelling results COG data70Ma",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
     subjectId: 888,
     geologicAge: 70,
   },
