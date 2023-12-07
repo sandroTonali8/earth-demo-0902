@@ -50,7 +50,7 @@ export default function DoubleEarth({
     });
 
     setEarthConfig({
-      geoMap: TMSPaleogeographyLayers[108],
+      geoMap: TMSPaleogeographyLayers[TMSPaleogeographyLayers.length - 1],
     });
 
     return () => {
