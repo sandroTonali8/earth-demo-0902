@@ -62,6 +62,7 @@ const SubjectTool = () => {
             ...item,
             number:
               result.find((temp) => temp.id === item.id)?.dataAtomCount ?? 0,
+            name: result.find((temp) => temp.id === item.id)?.name ?? "",
           }))
           .sort((a, b) => b.number - a.number);
         setInitList(newArr);
