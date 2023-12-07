@@ -258,19 +258,15 @@ const AtomLi = ({
           <div className="flex flex-col h-full min-h-[6rem] gap-2 py-3 justify-between mx-2">
             <div
               title={type === "dataAtom" ? data.title : data.title}
-              className="text-sm line-clamp-3 cursor-pointer"
+              className={cn("text-sm line-clamp-3 cursor-pointer ",isRepository && ('text-primary '+ style.selfBuilt))}
               style={{ wordBreak: "break-word" }}
               onClick={() => {
                 toShowDetail(data.id);
               }}
-            >
-              {type === "dataAtom" ? data.title : data.title}
-              {isRepository && (
-                <>
-                  <span className="text-gray-300 text-xs"> -- </span>
-                  <span className="text-primary text-xs">{t("selfBuilt")}</span>
-                </>
-              )}
+            > 
+              { isRepository ? ( <Tooltip content={ <div>{t("selfBuilt")}</div> }>
+                {type === "dataAtom" ? data.title : data.title}
+              </Tooltip> ) : type === "dataAtom" ? data.title : data.title }
             </div>
             <div className="flex flex-wrap">
               {data?.tagNameList?.map((item: string) => (
