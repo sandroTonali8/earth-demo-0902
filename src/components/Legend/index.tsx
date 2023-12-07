@@ -77,7 +77,7 @@ const Legend = (props: { layers?: Layer.layerManageItem[] }) => {
   const layers = props.layers ?? allLayers;
 
   return (
-    <div className="w-[200px] min-w-[150px] min-h-[200px] max-h-[400px] overflow-auto">
+    <div className={style.legendItemContainer}>
       {layers.map((layer) => (
         <LegendContent key={layer.id} layer={layer} />
       ))}

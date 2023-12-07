@@ -201,7 +201,12 @@ declare namespace API {
     views: number;
   };
 
-  type DataSetDetailType = DataAtomDetailType & { children: any[] };
+  type DataSetDetailType = DataAtomDetailType & {
+    ext: {
+      children: any[];
+      childrenTotal: number;
+    };
+  };
 
   type CaseAtomReturnType = {
     data: {

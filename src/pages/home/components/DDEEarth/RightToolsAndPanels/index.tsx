@@ -244,7 +244,7 @@ export default function RightToolsAndPanels() {
             <DragablePanel
               className={clsx(
                 "absolute",
-                "right-56 bottom-40",
+                "right-[16rem] bottom-5",
                 item?.positionStyle,
               )}
               key={"panel" + item.key}

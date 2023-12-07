@@ -21,11 +21,9 @@ export const LegendView: React.FC<LegendViewProps> = (props) => {
     <div className={cn(`${className}`, styles["legend-view"])} style={style}>
       {!!name && <div className={cn(styles["name"])}>{name}</div>}
       {!!tip && <div className={cn(styles["tip"])}>{tip}</div>}
-      <div className={cn(styles["legend-container"])}>
-        {legends?.map((item, index) => (
-          <LegendItemPreview key={item.desc + index.toString()} legend={item} />
-        ))}
-      </div>
+      {legends?.map((item, index) => (
+        <LegendItemPreview key={item.desc + index.toString()} legend={item} />
+      ))}
     </div>
   );
 };
