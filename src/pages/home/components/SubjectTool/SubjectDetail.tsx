@@ -189,15 +189,15 @@ const DetailContent = ({
   return (
     <div className={cn(style.detail_content, "z-50")}>
       <div className="relative border-r border-[#505B5F] w-[19.375rem]">
-        <div className="flex items-center">
+        <div className="flex items-center w-full h-[19.3rem]">
           <Image
-            className="w-full max-w-full !rounded-2xl !overflow-hidden"
+            className="w-full max-w-full h-full !rounded-2xl !overflow-hidden"
             src={data.cover || './default.jpg'}
             fallback={thumbnail}
           />
         </div>
         <div className="flex flex-col max-h-92 px-5 overflow-auto">
-          <p className="pt-5 pb-5 font-bold font-6 break-words text-white">
+          <p className="pt-5 pb-5 font-bold font-6 break-words text-white text-base">
             {data.title}
             {isRepository && (
               <span className="text-[#84B6AD] text-[10px] ml-2 border border-[#84B6AD] rounded px-1 whitespace-nowrap ">{t2("selfBuilt")}</span>
