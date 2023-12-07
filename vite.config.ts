@@ -29,7 +29,7 @@ export default defineConfig(() => {
     server: {
       proxy: {
         "/platform-open": {
-          target: "http://8.217.44.137/platform-open",
+          target: "https://earth.deep-time.org/platform-open",
           changeOrigin: true,
           secure: true,
           bypass(req, res, options: any) {
