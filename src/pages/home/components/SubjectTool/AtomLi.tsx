@@ -1,9 +1,8 @@
 import { IconLoading, IconSpin, IconTickCircle } from "@douyinfe/semi-icons";
-import { Image, Toast } from "@douyinfe/semi-ui";
+import { Image, Toast, Tooltip } from "@douyinfe/semi-ui";
 import { useMemo, useState } from "react";
 
 import Icons from "@/components/Icons";
-import Tooltip from "@/components/Tooltip";
 import { openDoubleLayerManage, openLayerManage } from "@/event";
 import { doubleEarth } from "@/globals/earth";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
@@ -282,10 +281,8 @@ const AtomLi = ({
             >
               {isRepository ? (
                 <Tooltip content={<div>{t("selfBuilt")}</div>}>
-                  {type === "dataAtom" ? data.title : data.title}
+                  {data.title}
                 </Tooltip>
-              ) : type === "dataAtom" ? (
-                data.title
               ) : (
                 data.title
               )}
