@@ -203,14 +203,18 @@ export default function RightToolsAndPanels() {
               </div>
             }
           >
-            <div
-              className={cn(
-                "cursor-pointer bg-component-background rounded-full border-white/20 border z-20 p-3 overflow-hidden",
-                showCases && "bg-primary",
-              )}
-              onClick={() => setShowCases((old) => !old)}
-            >
-              <Icons.Geology className="text-lg" />
+            <div>
+              <Tooltip content={t("app")}>
+                <div
+                  className={cn(
+                    "cursor-pointer bg-component-background rounded-full border-white/20 border z-20 p-3 overflow-hidden",
+                    showCases && "bg-primary",
+                  )}
+                  onClick={() => setShowCases((old) => !old)}
+                >
+                  <Icons.App className="text-lg" />
+                </div>
+              </Tooltip>
             </div>
           </Popover>
         </div>
