@@ -96,56 +96,56 @@ export const caseDetailList = [
 
   {
     id: "IDW_modified",
-    layerName: "IDW_modified.tif",
+    layerName: "Interpolation Result Repair Map_IDW",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/COGIDW_modified.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
   },
   {
     id: "IDW_Soil",
-    layerName: "IDW_Soil.tif",
+    layerName: "Loess Deposition_IDW",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/COGIDW_Soil.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
   },
   {
     id: "Kriging_modified",
-    layerName: "Kriging_modified.tif",
+    layerName: "Interpolation Result Repair Map_Kriging",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/GOCKriging_modified.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
   },
   {
     id: "Kriging_Soil",
-    layerName: "Kriging_Soil.tif",
+    layerName: "Loess Deposition_Kriging",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/COGKriging_Soil.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
   },
   {
     id: "NN_modified",
-    layerName: "NN_modified.tif",
+    layerName: "Interpolation Result Repair Map_NN",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/COGNN_modified.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
   },
   {
     id: "NN_Soil",
-    layerName: "NN_Soil.tif",
+    layerName: "Loess Deposition_NN",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/COGNN_Soil.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
   },
   {
     id: "Tin_modified",
-    layerName: "Tin_modified.tif",
+    layerName: "Interpolation Result Repair Map_Tin",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/COGTin_modified.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
   },
   {
     id: "Tin_Soil",
-    layerName: "Tin_Soil.tif",
+    layerName: "Loess Deposition_Tin",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/COGTin_Soil.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
@@ -279,56 +279,56 @@ export const caseList = [
 
   {
     id: "IDW_modified",
-    title: "IDW_modified.tif",
+    title: "Interpolation Result Repair Map_IDW",
     myddeUrl:
       "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
     subjectId: 777,
   },
   {
     id: "IDW_Soil",
-    title: "IDW_Soil.tif",
+    title: "Loess Deposition_IDW",
     myddeUrl:
       "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
     subjectId: 777,
   },
   {
     id: "Kriging_modified",
-    title: "Kriging_modified.tif",
+    title: "Interpolation Result Repair Map_Kriging",
     myddeUrl:
       "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
     subjectId: 777,
   },
   {
     id: "Kriging_Soil",
-    title: "Kriging_Soil.tif",
+    title: "Loess Deposition_Kriging",
     myddeUrl:
       "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
     subjectId: 777,
   },
   {
     id: "NN_modified",
-    title: "NN_modified.tif",
+    title: "Interpolation Result Repair Map_NN",
     myddeUrl:
       "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
     subjectId: 777,
   },
   {
     id: "NN_Soil",
-    title: "NN_Soil.tif",
+    title: "Loess Deposition_NN",
     myddeUrl:
       "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
     subjectId: 777,
   },
   {
     id: "Tin_modified",
-    title: "Tin_modified.tif",
+    title: "Interpolation Result Repair Map_Tin",
     myddeUrl:
       "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
     subjectId: 777,
   },
   {
     id: "Tin_Soil",
-    title: "Tin_Soil.tif",
+    title: "Loess Deposition_Tin",
     myddeUrl:
       "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
     subjectId: 777,
