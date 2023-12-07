@@ -260,13 +260,14 @@ declare namespace API {
       /** 地貌图例 */
       landform: [];
       /** 岩性, 1:500万地质图图例 */
-      lithology?: [];
+      geology: [];
     };
     list: {
       index: number;
       lon: number;
       lat: number;
       landform: string;
+      geology?: string;
     }[];
   }
 }
