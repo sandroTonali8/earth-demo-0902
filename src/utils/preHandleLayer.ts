@@ -100,7 +100,7 @@ export function preHandleAtom(detailData: API.DataAtomDetailType): Layer.Layer {
     url,
     method: register.mapProtocol.toLowerCase(),
     srs: baseInfo.coordinateReferenceSystem,
-    geologicAge: Number(baseInfo.geologicTime),
+    geologicAge: Number(baseInfo.geologicAge),
     subjects: JSON.parse(detailData.subjects),
     LayerLegend: ext.legend,
   };

@@ -7,9 +7,7 @@ import useT from "@/hooks/use-t";
 import style from "./index.module.scss";
 
 import EditableLegendContent from "../EditableLegendContent";
-import { GeoJsonLegend } from "../VectorLegend";
 import { MapColorChange } from "../VectorLegend/ColorChange";
-import PicLegend from "./PicLegend";
 
 import type { Layer } from "@/typings/layer";
 import type { GeoJsonColor } from "./typing";
@@ -46,28 +44,6 @@ export function geometryLegend(
   return null;
 }
 
-interface RenderLegendContentProps {
-  layerItem: Layer.layerManageItem;
-  style?: React.CSSProperties;
-}
-export const RenderLegendContent = (props: RenderLegendContentProps) => {
-  const { layerItem, style: userStyle } = props;
-  const layer = layerItem.layer;
-  const { renderOptions = {}, method } = layer;
-
-  if ((method === "geojson" || method === "primitive") && layer.renderOptions) {
-    return (
-      <GeoJsonLegend
-        className={style.legendContent}
-        style={{ ...userStyle, padding: 0 }}
-        layerItem={layer}
-      />
-    );
-  }
-
-  return null;
-};
-
 export const LegendContent = (props: {
   layer: Layer.layerManageItem;
   contentStyle?: React.CSSProperties;
@@ -75,14 +51,10 @@ export const LegendContent = (props: {
   const { layer, contentStyle } = props;
   const [close, setClose] = useState(false);
 
-  const content = useMemo(() => {
-    return RenderLegendContent({ layerItem: layer, style: contentStyle });
-  }, [layer.layer.renderOptions]);
-
   const { layerName } = layer;
   const customLegend = layer.layer.LayerLegend;
 
-  if (layer.show && (content !== null || customLegend)) {
+  if (layer.show && customLegend) {
     return (
       <div className={style.legendItem} key={layerName}>
         <h2

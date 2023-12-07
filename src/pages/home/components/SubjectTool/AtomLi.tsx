@@ -259,6 +259,7 @@ const AtomLi = ({
             <div
               title={type === "dataAtom" ? data.title : data.title}
               className="text-sm line-clamp-3 cursor-pointer"
+              style={{ wordBreak: "break-word" }}
               onClick={() => {
                 toShowDetail(data.id);
               }}
