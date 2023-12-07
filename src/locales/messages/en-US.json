@@ -59,6 +59,7 @@
       "tools": "Measure tools"
     },
     "SubjectTool": {
+      "waitPublication": "Waiting for publication",
       "goMydde": "Go Mydde",
       "searchSubject": "Search Subject",
       "searchData": "search Data",
