@@ -187,15 +187,13 @@ const DetailContent = ({
   ];
 
   return (
-    <div className={cn(style.detail_content, "z-50")}>
-      <div className="relative border-r border-[#505B5F] w-[19.375rem]">
-        <div className="flex items-center w-full h-[19.3rem]">
-          <Image
-            className="w-full max-w-full h-full !rounded-2xl !overflow-hidden"
-            src={data.cover || "./default.jpg"}
-            fallback={thumbnail}
-          />
-        </div>
+    <div className={cn(style.detail_content, "semi-always-dark z-50")}>
+      <div className="border-r border-[#505B5F]">
+        <Image
+          className="w-full h-[14rem]"
+          src={data.cover || "./default.jpg"}
+          fallback={thumbnail}
+        />
         <div className="flex flex-col max-h-92 px-5 overflow-auto">
           <p className="pt-5 pb-5 font-bold font-6 break-words text-white text-base">
             {data.title}
@@ -214,7 +212,7 @@ const DetailContent = ({
           </div>
         </div>
       </div>
-      <div className="h-full pb-2 pl-0 pt-4 overflow-hidden flex-grow">
+      <div className="h-full pb-2 pl-0 pt-4 overflow-hidden">
         <div className="flex flex-col h-full pt-t pr-2.5 pl-3.5 overflow-hidden">
           <div className="font-bold mt-0 mb-5 mx-auto text-center rounded">
             <RadioGroup
@@ -261,7 +259,7 @@ const DetailContent = ({
                               className="m-3 text-base text-white w-[50%] !mb-1"
                             >
                               {" "}
-                              <label className="ml-1.5 whitespace-wrap text-[#BCC0C1] mr-1">
+                              <label className=" whitespace-wrap text-[#BCC0C1] mr-1">
                                 {key}:
                               </label>{" "}
                               {val}
