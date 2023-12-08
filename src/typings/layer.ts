@@ -8,6 +8,7 @@ import type {
   WMTSLayerItem,
 } from "@/utils/EarthPlugins/recommend-plugins/index";
 import type { LayerItem } from "@/utils/dde-earth";
+import type { EntityStyle } from "cesium-extends";
 
 export namespace Layer {
   export type LayerObj = LayerItem;
