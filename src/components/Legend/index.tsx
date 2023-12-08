@@ -8,9 +8,55 @@ import style from "./index.module.scss";
 
 import EditableLegendContent from "../EditableLegendContent";
 import { MapColorChange } from "../VectorLegend/ColorChange";
+import GeoJsonLegend from "../VectorLegend/GeoJsonLegend";
+import PicLegend from "./PicLegend";
 
 import type { Layer } from "@/typings/layer";
+import type { WMSLayerItem } from "@/utils/EarthPlugins/recommend-plugins";
 import type { GeoJsonColor } from "./typing";
+
+/**
+ * 返回不同类型图层的图例内容
+ */
+interface RenderLegendContentProps {
+  layerItem: Layer.layerManageItem;
+  style?: React.CSSProperties;
+}
+export const RenderLegendContent = (props: RenderLegendContentProps) => {
+  const { layerItem, style: userStyle } = props;
+  const layer = layerItem.layer;
+  const { renderOptions = {}, method } = layer;
+
+  if (method === "wms") {
+    return (
+      <div className={style.wmsStyle}>
+        <PicLegend
+          radio={0.5}
+          src={`${
+            layer.url
+          }?service=WMS&version=1.1.1&request=GetLegendGraphic&format=image%2Fpng&sld_version=1.1.0&layer=${
+            (layer as WMSLayerItem.Data).layers
+          }&transparent=true&LEGEND_OPTIONS=fontSize%3A12%3BforceLabels%3Aon%3BfontAntiAliasing%3Atrue%3BlabelMargin%3A5%3Bdpi%3A182`}
+        />
+      </div>
+    );
+  }
+
+  if (
+    (method === "geojson" || method === "primitiveGeojson") &&
+    layer.renderOptions
+  ) {
+    return (
+      <GeoJsonLegend
+        className={style.legendContent}
+        style={{ ...userStyle, padding: 0 }}
+        layerItem={layerItem}
+      />
+    );
+  }
+
+  return null;
+};
 
 /**
  * 返回不同多边形图例内容
@@ -51,10 +97,14 @@ export const LegendContent = (props: {
   const { layer, contentStyle } = props;
   const [close, setClose] = useState(false);
 
+  const content = useMemo(() => {
+    return RenderLegendContent({ layerItem: layer, style: contentStyle });
+  }, [layer.layer.renderOptions]);
+
   const { layerName } = layer;
   const customLegend = layer.layer.LayerLegend;
 
-  if (layer.show && customLegend) {
+  if (layer.show && (content !== null || customLegend)) {
     return (
       <div className={style.legendItem} key={layerName}>
         <h2
@@ -65,7 +115,12 @@ export const LegendContent = (props: {
         >
           {layerName}
         </h2>
-        {close ? null : <EditableLegendContent layerItem={layer} />}
+        {close ? null : (
+          <div>
+            {content}
+            <EditableLegendContent layerItem={layer} />
+          </div>
+        )}
       </div>
     );
   }

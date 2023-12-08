@@ -282,6 +282,13 @@
     },
     "reconstruct": {
       "tip": "古地理重建中..."
+    },
+    "legend": {
+      "cluster": "聚类",
+      "line": "线",
+      "name": "名称",
+      "point": "点",
+      "polygon": "面"
     }
   },
   "loopBar": {

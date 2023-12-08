@@ -284,6 +284,13 @@
     },
     "reconstruct": {
       "tip": "Reconstruction in progress..."
+    },
+    "legend": {
+      "cluster": "Cluster",
+      "line": "Line",
+      "name": "Name",
+      "point": "Point",
+      "polygon": "Polygon"
     }
   },
   "loopBar": {

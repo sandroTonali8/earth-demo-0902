@@ -7,7 +7,7 @@ import { getGeoJsonViewPort, summaryGeoJSON } from "./func";
 
 import type { LayerManager } from "@/utils/dde-earth";
 import type { Rectangle } from "cesium";
-import type { GeoJsonRenderConfig, GeoJsonStyle } from "cesium-extends";
+import type { EntityStyle, GeoJsonStyle } from "cesium-extends";
 import type { GeoJsonType } from "./constant";
 
 export class PrimitiveGeojsonLayerItem extends LayerItem<
@@ -17,6 +17,7 @@ export class PrimitiveGeojsonLayerItem extends LayerItem<
   defaultRenderOptions: undefined;
   private _type: GeoJsonType = "mix";
   private _viewPort!: Rectangle;
+  entityStyle?: EntityStyle;
 
   get show() {
     return this.instance?.show ?? false;
@@ -56,7 +57,7 @@ export class PrimitiveGeojsonLayerItem extends LayerItem<
     this._renderOptions = renderOptions;
 
     if (renderOptions)
-      await renderPrimitiveGeoJson(primitiveLayer, {
+      this.entityStyle = await renderPrimitiveGeoJson(primitiveLayer, {
         type,
         style: renderOptions,
       } as any);
@@ -73,7 +74,7 @@ export class PrimitiveGeojsonLayerItem extends LayerItem<
         ...this._renderOptions,
         ...options,
       } as PrimitiveGeojsonLayerItem.RenderOptions;
-      renderPrimitiveGeoJson(instance, {
+      this.entityStyle = await renderPrimitiveGeoJson(instance, {
         type: this.type,
         style: this._renderOptions,
       } as any);

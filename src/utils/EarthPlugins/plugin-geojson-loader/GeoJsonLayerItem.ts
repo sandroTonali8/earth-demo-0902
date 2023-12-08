@@ -8,6 +8,7 @@ import { summaryGeoJSON } from "./func";
 import type { LayerManager } from "@/utils/dde-earth";
 import type { DataSource } from "cesium";
 import type {
+  EntityStyle,
   GeoJsonCommonStyle,
   GeoJsonLineStyle,
   GeoJsonMixStyle,
@@ -24,6 +25,7 @@ export class GeoJsonLayerItem extends LayerItem<
   defaultRenderOptions: undefined;
   private _type: GeoJsonType = "mix";
   private _summary: Summary = null;
+  entityStyle?: EntityStyle;
 
   get show() {
     return this.instance?.show ?? false;
@@ -66,7 +68,7 @@ export class GeoJsonLayerItem extends LayerItem<
     this.defaultRenderOptions = renderOptions;
     this._renderOptions = renderOptions;
     if (renderOptions)
-      await renderGeoJson(dataSource, {
+      this.entityStyle = await renderGeoJson(dataSource, {
         type,
         style: renderOptions,
       } as any);
@@ -84,7 +86,7 @@ export class GeoJsonLayerItem extends LayerItem<
         ...options,
       } as GeoJsonLayerItem.RenderOptions;
 
-      renderGeoJson(instance, {
+      this.entityStyle = await renderGeoJson(instance, {
         type: this.type,
         style: this._renderOptions,
       } as any);
