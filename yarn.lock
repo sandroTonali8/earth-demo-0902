@@ -288,7 +288,16 @@
   resolved "https://registry.npmmirror.com/@cesium-extends/popup/-/popup-1.0.0.tgz#206d6d717a1fb55d847c1cfa845194c5c05772d8"
   integrity sha512-7B8Yhqc4qPwi1I6VL540PCpLKFoMosOa7FbX4pvakrokr1pGCQk4h+8xO8dFP1RBRIOAdYFJ43THPm6iuRMyPA==
 
-"@cesium-extends/primitive-geojson@1.0.3", "@cesium-extends/primitive-geojson@^1.0.1":
+"@cesium-extends/primitive-geojson@1.0.4":
+  version "1.0.4"
+  resolved "https://registry.npmjs.org/@cesium-extends/primitive-geojson/-/primitive-geojson-1.0.4.tgz#f1f623dcaf23eaf14d2c1121ddf386b5fa08ce44"
+  integrity sha512-z2YIhqZU5HUv8oTwbem6zHv6fIwaQb/I/7WmiLewPzSGv+48JUXiUx2IyG5HlCu2t1OgllTzQKCiZ4uN4UYs3Q==
+  dependencies:
+    "@turf/centroid" "^6.5.0"
+    "@turf/helpers" "^6.5.0"
+    nanoid "^4.0.2"
+
+"@cesium-extends/primitive-geojson@^1.0.1":
   version "1.0.3"
   resolved "https://registry.npmmirror.com/@cesium-extends/primitive-geojson/-/primitive-geojson-1.0.3.tgz#d157fec89b3c5b5f3c28475f31573bdf0331abdc"
   integrity sha512-ekGKcVMfuKd0+ZRUIcMRCisCCs+lmvSxAkrbIF4Q+EHP4WMD3+zKftdmpTDCiWWxHhAB94EC9p6LJ+z9ZmV9UQ==
@@ -2955,10 +2964,10 @@ caniuse-lite@^1.0.30001538, caniuse-lite@^1.0.30001565:
   resolved "https://registry.npmmirror.com/caniuse-lite/-/caniuse-lite-1.0.30001566.tgz#61a8e17caf3752e3e426d4239c549ebbb37fef0d"
   integrity sha512-ggIhCsTxmITBAMmK8yZjEhCO5/47jKXPu6Dha/wuCS4JePVL+3uiDEBuhu2aIoT+bqTOR8L76Ip1ARL9xYsEJA==
 
-cesium-extends@^1.8.5:
-  version "1.8.6"
-  resolved "https://registry.npmmirror.com/cesium-extends/-/cesium-extends-1.8.6.tgz#dfb3efffc983b7dc120753755765dcf51a6ed90d"
-  integrity sha512-Uc+57HNInk6Bya8bnXZ/aC/kns+wXAHN00YKMslsG3622uMWtrxPYCN1mUcMnGHRWVewLXVWMnZopuex1Eemyw==
+cesium-extends@1.8.7:
+  version "1.8.7"
+  resolved "https://registry.npmjs.org/cesium-extends/-/cesium-extends-1.8.7.tgz#b2327168e0c9ad2da18279354fe8e91ea43c6a30"
+  integrity sha512-EGICtdMbdO5JmZhqKO0xAe6xHY0cKW6YRR9bFojFcGa1WjcfQdOAJagfCwcqbHEaZhT+PeF2JGHI7YwfGu/mzA==
   dependencies:
     "@cesium-extends/compass" "1.1.1"
     "@cesium-extends/drawer" "1.3.1"
@@ -2966,7 +2975,7 @@ cesium-extends@^1.8.5:
     "@cesium-extends/heat" "1.0.2"
     "@cesium-extends/measure" "1.1.2"
     "@cesium-extends/popup" "1.0.0"
-    "@cesium-extends/primitive-geojson" "1.0.3"
+    "@cesium-extends/primitive-geojson" "1.0.4"
     "@cesium-extends/subscriber" "1.1.0"
     "@cesium-extends/sync-viewer" "1.0.0"
     "@cesium-extends/tooltip" "1.2.2"
