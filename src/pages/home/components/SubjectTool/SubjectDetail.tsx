@@ -102,16 +102,17 @@ const DetailContent = ({
           <label>{label}</label>{" "}
           <div className="flex flex-wrap w-[10.56rem]">
             {value
-              ? value.map((tag: any) => (
-                  <Tooltip content={typeof tag === "object" ? tag.name : tag}>
-                    <Tag
-                      color="red"
-                      key={typeof tag === "object" ? tag.name : tag}
-                    >
-                      {typeof tag === "object" ? tag.name : tag}
-                    </Tag>
-                  </Tooltip>
-                ))
+              ? value.map((tag: string) => {
+                  return tag !== "LinkData" ? (
+                    <Tooltip content={tag} key={tag}>
+                      <Tag color="red" key={tag}>
+                        {tag}
+                      </Tag>
+                    </Tooltip>
+                  ) : (
+                    ""
+                  );
+                })
               : ""}
           </div>
         </div>

@@ -288,15 +288,19 @@ const AtomLi = ({
               )}
             </div>
             <div className="flex flex-wrap">
-              {data?.tagNameList?.map((item: string) => (
-                <div
-                  title={item}
-                  key={item}
-                  className="text-xs line-clamp-1 mr-1 mb-1 p-1 text-white/[0.5] rounded-md border border-white border-opacity-10"
-                >
-                  {item}
-                </div>
-              ))}
+              {data?.tagNameList?.map((item: string) => {
+                return item !== "LinkData" ? (
+                  <div
+                    title={item}
+                    key={item}
+                    className="text-xs line-clamp-1 mr-1 mb-1 p-1 text-white/[0.5] rounded-md border border-white border-opacity-10"
+                  >
+                    {item}
+                  </div>
+                ) : (
+                  ""
+                );
+              })}
             </div>
             {showPanel === "cases" && (
               <div className="w-7">
