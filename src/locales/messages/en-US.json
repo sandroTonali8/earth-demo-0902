@@ -290,7 +290,8 @@
       "line": "Line",
       "name": "Name",
       "point": "Point",
-      "polygon": "Polygon"
+      "polygon": "Polygon",
+      "Field": "Field"
     }
   },
   "loopBar": {

@@ -288,7 +288,8 @@
       "line": "线",
       "name": "名称",
       "point": "点",
-      "polygon": "面"
+      "polygon": "面",
+      "Field": "字段"
     }
   },
   "loopBar": {
