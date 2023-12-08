@@ -1,10 +1,12 @@
 import {
   Cesium3DTileset,
+  GeoJsonDataSource,
   ImageryLayer,
   Primitive,
   PrimitiveCollection,
 } from "cesium";
 import { DataSource } from "cesium";
+import { GeoJsonPrimitiveLayer } from "cesium-extends";
 
 import { BasePlugin, Debug } from "@/utils/dde-earth";
 
@@ -140,8 +142,15 @@ export class LayerSwitcher extends BasePlugin {
   moveLayer(source: LayerItem, target: LayerItem) {
     let bool = false,
       avaliable = false;
-    const sourceLayer = source.instance,
+    let sourceLayer = source.instance,
       targetLayer = target.instance;
+    if (
+      sourceLayer instanceof GeoJsonPrimitiveLayer &&
+      targetLayer instanceof GeoJsonPrimitiveLayer
+    ) {
+      sourceLayer = sourceLayer.primitiveCollection;
+      targetLayer = targetLayer.primitiveCollection;
+    }
 
     if (
       sourceLayer instanceof ImageryLayer &&
@@ -151,8 +160,9 @@ export class LayerSwitcher extends BasePlugin {
       bool = this._moveImageLayer(sourceLayer, targetLayer);
     }
     if (
-      sourceLayer instanceof DataSource &&
-      targetLayer instanceof DataSource
+      [sourceLayer, targetLayer].every((layer) =>
+        [DataSource, GeoJsonDataSource].some((type) => layer instanceof type),
+      )
     ) {
       avaliable = true;
       bool = this._moveVectorLayer(sourceLayer, targetLayer);
