@@ -85,10 +85,22 @@ export async function getProfileMap(points: number[][]) {
       landforms[item.type] = item.color;
     },
   );
+
+  // const lithologys = {} as any;
+  // res.data.legend.geology.forEach(
+  //   (item: { type: string | number; color: any }) => {
+  //     lithologys[item.type] = item.color;
+  //   },
+  // );
+
   list.map((item) => {
     if (!landformLenged[item.landform]) {
       landformLenged[item.landform] = landforms[item.landform];
     }
+
+    // if (!lithologyLegend[item.geology]) {
+    //   lithologyLegend[item.geology] = landforms[item.geology];
+    // }
   });
 
   const lithologys = list.map(() => {
