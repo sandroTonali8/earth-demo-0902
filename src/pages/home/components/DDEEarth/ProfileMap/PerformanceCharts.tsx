@@ -41,7 +41,7 @@ const PerformanceCharts = ({ data }: { data: API.ProfileMapResult }) => {
           "Crustal",
           "Gravity",
           "Magnetism",
-          "lithology",
+          "Age",
           "Terrain",
           "Landform",
         ],

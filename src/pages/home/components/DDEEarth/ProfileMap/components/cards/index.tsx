@@ -17,7 +17,7 @@ export default function Cards() {
       className: style.card_2,
     },
     {
-      name: t("lithology"),
+      name: "Age",
       className: style.card_3,
     },
     {

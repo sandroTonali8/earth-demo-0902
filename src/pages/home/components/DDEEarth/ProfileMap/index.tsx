@@ -87,7 +87,7 @@ const ProfileMap = () => {
             color: data.legend.landform[item.landform] || "#000",
           },
           lithology: {
-            name: t("lithology"),
+            name: "Age",
             val: item.lithology,
             color: item.lithology
               ? data.legend.lithology[item.lithology] || "#000"

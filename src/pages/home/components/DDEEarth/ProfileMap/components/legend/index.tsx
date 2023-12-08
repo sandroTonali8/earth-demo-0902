@@ -165,12 +165,12 @@ export default function Legend({
       <div className="w-[37.5rem] flex">
         {isOpen ? (
           <div className="text-xs min-w-[5.75rem] flex flex-col">
-            <label className="text-[#D4D7D8] mb-1">{t("lithology")}</label>
+            <label className="text-[#D4D7D8] mb-1">{"Age"}</label>
             <span className="text-[#90979A]">1:5M{t("geologicmMap")}</span>
           </div>
         ) : (
           <div className="text-[#D4D7D8] text-xs mr-2 whitespace-nowrap">
-            {t("lithology")}(1:5M{t("geologicmMap")})
+            {"Age"}(1:5M{t("geologicmMap")})
           </div>
         )}
 
