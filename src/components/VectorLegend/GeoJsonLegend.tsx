@@ -14,7 +14,7 @@ import StretchLegend from "../Legend/StretchLegend";
 
 import type { Layer } from "@/typings/layer";
 import type { PrimitiveGeojsonLayerItem } from "@/utils/EarthPlugins/plugin-geojson-loader/PrimitiveGeoJsonLayerItem";
-import type { EntityStyle } from "cesium-extends";
+import type { EntityStyle, GeoJsonRenderConfig } from "cesium-extends";
 import type { CSSProperties } from "react";
 
 const GeneratedLegend = (props: {
@@ -286,11 +286,17 @@ const GeoJsonLegend: React.FC<GeoJsonLegendProps> = (props) => {
   const t = useT("map.legend");
   const { layerItem, className, style: userStyle } = props;
   const { layerName } = layerItem;
+  const filed = layerItem.layer.renderOptions?.config?.field;
   const entityStyle = (layerItem.layerObj as PrimitiveGeojsonLayerItem)
     .entityStyle;
 
   return (
     <div className={classNames("vector-legend", className)} style={userStyle}>
+      {!!filed && (
+        <div className="text-sm font-bold my-1 break-words overflow-hidden">
+          <span className="mx-2">{t("Field")}: </span> <span>{filed}</span>{" "}
+        </div>
+      )}
       <GeneratedLegend layerName={layerName} entityStyle={entityStyle} />
       {entityStyle?.type === "point" &&
         entityStyle.cluster?.colorBar &&

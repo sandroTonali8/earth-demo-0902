@@ -29,7 +29,12 @@ export async function handleGeojson(layer: Layer.GeoJsonLayer) {
 
   if (!layer.renderOptions) {
     const renderOptions = DefaultGeoJsonRenderOptions[layer.type];
-    layer.renderOptions = renderOptions;
+    layer.renderOptions = {
+      ...renderOptions,
+      sprite: {
+        url: "https://resource.deep-time.org/resource/mapViewPic/spriteIcon/sprite",
+      },
+    } as any;
   }
   layer.method = "primitiveGeojson";
   return layer;
