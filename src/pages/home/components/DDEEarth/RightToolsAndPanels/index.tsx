@@ -115,7 +115,7 @@ export default function RightToolsAndPanels() {
       relates: ["dataset"],
     },
     {
-      name: "legend",
+      name: t("legend"),
       key: "legend",
       icon: <Icons.LegendIcon className="text-lg" />,
       component: <Legend />,

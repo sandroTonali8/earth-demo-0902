@@ -17,7 +17,7 @@ export default function Cards() {
       className: style.card_2,
     },
     {
-      name: "Age",
+      name: t("Age"),
       className: style.card_3,
     },
     {

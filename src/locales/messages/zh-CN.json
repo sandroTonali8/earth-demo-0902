@@ -33,7 +33,8 @@
     "expandPanel": "展开渲染面板",
     "removeLayer": "移除图层",
     "show": "显示",
-    "hide": "隐藏"
+    "hide": "隐藏",
+    "close": "关闭"
   },
   "map": {
     "tiff": {
@@ -103,6 +104,7 @@
       "digitalOutcrop": "数字露头",
       "showCase": "场景案例",
       "loadCase": "加载场景",
+      "legend": "图例",
       "loading": "加载中..."
     },
     "deepTimeGeo": {
@@ -271,6 +273,7 @@
       "retract": "收起",
       "geologicmMap": "地质图",
       "DownloadGraph": "下载图谱",
+      "Age": "年代",
       "analysis": "分析中..."
     },
     "baseMap": {
