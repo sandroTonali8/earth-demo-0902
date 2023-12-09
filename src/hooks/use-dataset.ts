@@ -45,9 +45,7 @@ export const useDataSet = () => {
     }
 
     const layers: any[] = await Promise.all(dataset.layers.map(preHandleLayer));
-    const newLayers = layers
-      .filter((item) => Boolean(item))
-      .sort((a, b) => (a.geologicAge ?? 0) - (b.geologicAge ?? 0));
+    const newLayers = layers.filter((item) => Boolean(item));
     if (newLayers.length) {
       const item = {
         ...dataset,
