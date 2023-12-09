@@ -4,7 +4,7 @@ export const subjectList = [
   {
     name: "Paleogeography",
     number: 218,
-    icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
+    icon: (props: any) => <Icons.SubjectPal {...props} />,
     id: 30,
   },
 
@@ -23,7 +23,7 @@ export const subjectList = [
   {
     name: "Paleontology",
     number: 0,
-    icon: (props: any) => <Icons.SubjectPal {...props} />,
+    icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
     id: 2,
   },
   {
@@ -147,7 +147,7 @@ export const subjectList = [
     id: 132,
   },
   {
-    name: "Meteorology, atmospheric physics and chemistry, climatology",
+    name: "Paleoclimate",
     number: 0,
     icon: (props: any) => <Icons.SubjectNaoacc {...props} />,
     id: 142,
@@ -186,7 +186,7 @@ export const mockCaseList = [
     id: 999,
   },
   {
-    name: "Science Reproduction of papers",
+    name: "Hundred million years of landscape dynamics from catchment to global scale",
     number: 3,
     icon: (props: any) => <Icons.SubjectPhotogrammetry {...props} />,
     id: 888,
@@ -197,10 +197,10 @@ export const mockCaseList = [
     icon: (props: any) => <Icons.SubjectDrilling {...props} />,
     id: 777,
   },
-  {
-    name: "Global lithospheric thickness reconstruction",
-    number: 3,
-    icon: (props: any) => <Icons.SubjectDrilling {...props} />,
-    id: 666,
-  },
+  // {
+  //   name: "Global lithospheric thickness reconstruction",
+  //   number: 3,
+  //   icon: (props: any) => <Icons.SubjectDrilling {...props} />,
+  //   id: 666,
+  // },
 ];

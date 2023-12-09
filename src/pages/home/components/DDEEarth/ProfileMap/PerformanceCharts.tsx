@@ -19,7 +19,7 @@ const PerformanceCharts = ({ data }: { data: API.ProfileMapResult }) => {
         triggerOn: "mousemove", // 仅在鼠标移动时触发 Tooltip
         formatter: function () {
           if ((window as any).currentBoxInfo)
-            return `name: ${(window as any).currentBoxInfo.name} </br> value: ${
+            return `Name: ${(window as any).currentBoxInfo.name} </br> Value: ${
               (window as any).currentBoxInfo.value
             } `;
         },
@@ -41,7 +41,7 @@ const PerformanceCharts = ({ data }: { data: API.ProfileMapResult }) => {
           "Crustal",
           "Gravity",
           "Magnetism",
-          "lithology",
+          "Age",
           "Terrain",
           "Landform",
         ],

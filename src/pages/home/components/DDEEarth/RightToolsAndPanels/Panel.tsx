@@ -1,6 +1,7 @@
 import clsx from "clsx";
 
 import Icons from "@/components/Icons";
+import useT from "@/hooks/use-t";
 
 import styles from "./index.module.scss";
 
@@ -21,6 +22,8 @@ const Panel: React.FC<PanelProps> = ({
   style,
   onClose,
 }) => {
+  const t = useT("control");
+
   return (
     <div
       className={clsx(styles["home-panel"], className, !open && "!hidden")}
@@ -31,7 +34,7 @@ const Panel: React.FC<PanelProps> = ({
         {onClose && (
           <span
             className={styles["home-panel-closebtn"]}
-            title="关闭"
+            title={t('close')}
             onClick={onClose}
           >
             <Icons.Close />

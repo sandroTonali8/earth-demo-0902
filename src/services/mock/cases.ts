@@ -3,14 +3,14 @@ import { Layer } from "@/typings/layer";
 export const caseDetailList = [
   {
     id: "corrected_coastlines",
-    layerName: "corrected_coastlines",
+    layerName: "Corrected coastlines",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-GeoJson/corrected_coastlines.geojson",
     method: "geojson",
     desc: "With the growth of geological and geographical information, we need to continuously update and improve models of ancient organism distribution environments. Accurately reconstructing ancient coastlines is important for understanding changes in organism distribution and diversity. Currently, there are various prediction models for the variation of continental shallow sea ranges in academia. This model establishes a framework that can correct paleo-coastlines by integrating digital paleogeographic datasets and combining fossil distribution data from paleobiology databases.",
   },
   {
     id: "coastlines_before_corrected",
-    layerName: "coastlines_before_corrected",
+    layerName: "Coastlines before corrected",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-GeoJson/coastlines_before_corrected.geojson",
     method: "geojson",
     desc: "With the growth of geological and geographical information, we need to continuously update and improve models of ancient organism distribution environments. Accurately reconstructing ancient coastlines is important for understanding changes in organism distribution and diversity. Currently, there are various prediction models for the variation of continental shallow sea ranges in academia. This model establishes a framework that can correct paleo-coastlines by integrating digital paleogeographic datasets and combining fossil distribution data from paleobiology databases.",
@@ -30,59 +30,122 @@ export const caseDetailList = [
     method: "geojson",
     desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
   },
+  {
+    id: "COGdata65Ma",
+    layerName: "goSPL modelling results COG data65Ma",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata65Ma.tif",
+    method: "tiff",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata60Ma",
+    layerName: "goSPL modelling results COG data60Ma",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata60Ma.tif",
+    method: "tiff",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata100Ma",
+    layerName: "goSPL modelling results COG data100Ma",
+    method: "tiff",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata100Ma.tif",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata95Ma",
+    layerName: "goSPL modelling results COG data95Ma",
+    method: "tiff",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata95Ma.tif",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata90Ma",
+    layerName: "goSPL modelling results COG data90Ma",
+    method: "tiff",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata90Ma.tif",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata85Ma",
+    layerName: "goSPL modelling results COG data85Ma",
+    method: "tiff",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata85Ma.tif",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata80Ma",
+    layerName: "goSPL modelling results COG data80Ma",
+    method: "tiff",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata80Ma.tif",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata75Ma",
+    layerName: "goSPL modelling results COG data75Ma",
+    method: "tiff",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata75Ma.tif",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
+  {
+    id: "COGdata70Ma",
+    layerName: "goSPL modelling results COG data70Ma",
+    method: "tiff",
+    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata70Ma.tif",
+    desc: "This work reproduces the paper published in Science 《Hundred million years of landscape dynamics from catchment to global scale》Salles, T., Husson, L., Rey, P., Mallard, C., Zahirovic, S., Boggiani, B.H., Coltice, N., and Arnould, M., 2023, Hundred million years of landscape dynamics from catchment to global scale: Science, v. 379, p. 918–923, doi:10.1126/science.add2541.",
+  },
 
   {
     id: "IDW_modified",
-    layerName: "IDW_modified.tif",
+    layerName: "Interpolation Result Repair Map_IDW",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/COGIDW_modified.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
   },
   {
     id: "IDW_Soil",
-    layerName: "IDW_Soil.tif",
+    layerName: "Loess Deposition_IDW",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/COGIDW_Soil.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
   },
   {
     id: "Kriging_modified",
-    layerName: "Kriging_modified.tif",
+    layerName: "Interpolation Result Repair Map_Kriging",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/GOCKriging_modified.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
   },
   {
     id: "Kriging_Soil",
-    layerName: "Kriging_Soil.tif",
+    layerName: "Loess Deposition_Kriging",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/COGKriging_Soil.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
   },
   {
     id: "NN_modified",
-    layerName: "NN_modified.tif",
+    layerName: "Interpolation Result Repair Map_NN",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/COGNN_modified.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
   },
   {
     id: "NN_Soil",
-    layerName: "NN_Soil.tif",
+    layerName: "Loess Deposition_NN",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/COGNN_Soil.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
   },
   {
     id: "Tin_modified",
-    layerName: "Tin_modified.tif",
+    layerName: "Interpolation Result Repair Map_Tin",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/COGTin_modified.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
   },
   {
     id: "Tin_Soil",
-    layerName: "Tin_Soil.tif",
+    layerName: "Loess Deposition_Tin",
     url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/loessPlateau/COGTin_Soil.tif",
     method: "tiff",
     desc: "The objective of this case is to use geographic interpolation methods based on DEM and bedrock surface data to rebuild the underlying paleotopography in loess regions, and to study the inheritance of modern topography. This case provides an inspiration for paleotopography reconstruction by combining digital elevation models and geological maps. The result is also an important basis for exploring the evolutionary processes of the Loess Plateau.",
@@ -116,86 +179,160 @@ export const caseList = [
     id: "corrected_coastlines",
     title: "Corrected coastlines",
     myddeUrl:
-      "https://mydde.deep-time.org/org-portal/MyDDE/project/6566aad150bf1dfda01b729e",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/656fe88503cb8cf68cdbdc98",
     subjectId: 999,
+    cover: "/Correctedcoastlinescover.webp",
   },
   {
     id: "coastlines_before_corrected",
     title: "Coastlines before corrected",
     myddeUrl:
-      "https://mydde.deep-time.org/org-portal/MyDDE/project/6566aad150bf1dfda01b729e",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/656fe88503cb8cf68cdbdc98",
     subjectId: 999,
+    cover: "/Coastlinesbeforecorrectedcover.webp",
   },
 
   {
     id: "waterfluxes",
     title: "water fluxes",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
     subjectId: 888,
   },
   {
     id: "sedimentfluxes",
     title: "sediment fluxes",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
     subjectId: 888,
+  },
+  {
+    id: "COGdata65Ma",
+    title: "goSPL modelling results COG data65Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
+    subjectId: 888,
+    geologicAge: 65,
+  },
+  {
+    id: "COGdata60Ma",
+    title: "goSPL modelling results COG data60Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
+    subjectId: 888,
+    geologicAge: 60,
+  },
+  {
+    id: "COGdata100Ma",
+    title: "goSPL modelling results COG data100Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
+    subjectId: 888,
+    geologicAge: 100,
+  },
+  {
+    id: "COGdata95Ma",
+    title: "goSPL modelling results COG data95Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
+    subjectId: 888,
+    geologicAge: 95,
+  },
+  {
+    id: "COGdata90Ma",
+    title: "goSPL modelling results COG data90Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
+    subjectId: 888,
+    geologicAge: 90,
+  },
+  {
+    id: "COGdata85Ma",
+    title: "goSPL modelling results COG data85Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
+    subjectId: 888,
+    geologicAge: 85,
+  },
+  {
+    id: "COGdata80Ma",
+    title: "goSPL modelling results COG data80Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
+    subjectId: 888,
+    geologicAge: 80,
+  },
+  {
+    id: "COGdata75Ma",
+    title: "goSPL modelling results COG data75Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
+    subjectId: 888,
+    geologicAge: 75,
+  },
+  {
+    id: "COGdata70Ma",
+    title: "goSPL modelling results COG data70Ma",
+    myddeUrl:
+      "https://mydde.deep-time.org/mw-org/MyDDE/project/64f97cdbbc84d7d76f0f1f97",
+    subjectId: 888,
+    geologicAge: 70,
   },
 
   {
     id: "IDW_modified",
-    title: "IDW_modified.tif",
+    title: "Interpolation Result Repair Map_IDW",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
   {
     id: "IDW_Soil",
-    title: "IDW_Soil.tif",
+    title: "Loess Deposition_IDW",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
   {
     id: "Kriging_modified",
-    title: "Kriging_modified.tif",
+    title: "Interpolation Result Repair Map_Kriging",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
   {
     id: "Kriging_Soil",
-    title: "Kriging_Soil.tif",
+    title: "Loess Deposition_Kriging",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
   {
     id: "NN_modified",
-    title: "NN_modified.tif",
+    title: "Interpolation Result Repair Map_NN",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
   {
     id: "NN_Soil",
-    title: "NN_Soil.tif",
+    title: "Loess Deposition_NN",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
   {
     id: "Tin_modified",
-    title: "Tin_modified.tif",
+    title: "Interpolation Result Repair Map_Tin",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
   {
     id: "Tin_Soil",
-    title: "Tin_Soil.tif",
+    title: "Loess Deposition_Tin",
     myddeUrl:
-      "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
 
@@ -222,17 +359,82 @@ export const caseList = [
 export const caseDataSetList = [
   {
     id: "goSPLmodellingresultsXXma",
-    title: "goSPL modelling results XXma",
+    title: "goSPL modelling results",
     myddeUrl:
       "https://mydde.deep-time.org/org/MyDDE/coc-invitation/d8b61d4b767e5b592103b801#",
     subjectId: 888,
+    children: [
+      {
+        id: "COGdata65Ma",
+        layerName: "COGdata65Ma",
+        url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata65Ma.tif",
+        method: "tiff",
+        geologicAge: 65,
+      },
+      {
+        id: "COGdata60Ma",
+        layerName: "COGdata60Ma",
+        url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata60Ma.tif",
+        method: "tiff",
+        geologicAge: 60,
+      },
+      {
+        id: "COGdata100Ma",
+        layerName: "COGdata100Ma",
+        url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata100Ma.tif",
+        method: "tiff",
+        geologicAge: 100,
+      },
+      {
+        id: "COGdata95Ma",
+        layerName: "COGdata95Ma",
+        url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata95Ma.tif",
+        method: "tiff",
+        geologicAge: 95,
+      },
+      {
+        id: "COGdata90Ma",
+        layerName: "COGdata90Ma",
+        url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata90Ma.tif",
+        method: "tiff",
+        geologicAge: 90,
+      },
+      {
+        id: "COGdata85Ma",
+        layerName: "COGdata85Ma",
+        url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata85Ma.tif",
+        method: "tiff",
+        geologicAge: 85,
+      },
+      {
+        id: "COGdata80Ma",
+        layerName: "COGdata80Ma",
+        url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata80Ma.tif",
+        method: "tiff",
+        geologicAge: 80,
+      },
+      {
+        id: "COGdata75Ma",
+        layerName: "COGdata75Ma",
+        url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata75Ma.tif",
+        method: "tiff",
+        geologicAge: 75,
+      },
+      {
+        id: "COGdata70Ma",
+        layerName: "COGdata70Ma",
+        url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/dataset/COGdata70Ma.tif",
+        method: "tiff",
+        geologicAge: 70,
+      },
+    ],
   },
 ];
 
 export const caseDatasetDetail = [
   {
     id: "goSPLmodellingresultsXXma",
-    title: "goSPL modelling results XXma",
+    title: "goSPL modelling results",
     children: [
       {
         id: "COGdata65Ma",

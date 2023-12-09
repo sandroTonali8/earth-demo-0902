@@ -41,6 +41,7 @@ const DetailContent = ({
       type: string;
     }) => {
   const t = useT("SubjectDetail");
+  const t2 = useT("map.SubjectTool");
 
   const [tab, setTab] = useState<"detail" | "atoms">("detail");
   const [temporal, setTemporal] = useState<TemporalType>({
@@ -64,19 +65,14 @@ const DetailContent = ({
     //   key: t("version"),
     //   value: data.outid,
     // },
-    // {
-    //   key: t("source"),
-    //   value: data.authorName,
-    // },
+    {
+      key: t("source"),
+      value: data.authorName,
+    },
     // {
     //   key: t("discipline"),
     //   value: data.userName,
     // },
-    {
-      key: t("authorName"),
-      value: data.authorName,
-    },
-
     {
       key: t("keywords"),
       value: data.tagNameList || [],
@@ -106,16 +102,17 @@ const DetailContent = ({
           <label>{label}</label>{" "}
           <div className="flex flex-wrap w-[10.56rem]">
             {value
-              ? value.map((tag: string) => (
-                  <Tooltip content={typeof tag === "object" ? tag.name : tag}>
-                    <Tag
-                      color="red"
-                      key={typeof tag === "object" ? tag.name : tag}
-                    >
-                      {typeof tag === "object" ? tag.name : tag}
-                    </Tag>
-                  </Tooltip>
-                ))
+              ? value.map((tag: string) => {
+                  return tag !== "LinkData" ? (
+                    <Tooltip content={tag} key={tag}>
+                      <Tag color="red" key={tag}>
+                        {tag}
+                      </Tag>
+                    </Tooltip>
+                  ) : (
+                    ""
+                  );
+                })
               : ""}
           </div>
         </div>
@@ -134,7 +131,10 @@ const DetailContent = ({
   };
 
   const thumbnail = useMemo(() => {
-    return <img src='./default.jpg'/>;
+    return <img src="./default.jpg" />;
+  }, [data]);
+  const isRepository = useMemo(() => {
+    return data?.tagNameList?.includes("Repository");
   }, [data]);
 
   const setTemporalSpatial = () => {
@@ -188,18 +188,21 @@ const DetailContent = ({
   ];
 
   return (
-    <div className={cn(style.detail_content, "z-50")}>
-      <div className="relative border-r border-[#505B5F] w-[19.375rem]">
-        <div className="flex items-center">
-          <Image
-            className="w-full !rounded-2xl !overflow-hidden"
-            src={data.cover || './default.jpg'}
-            fallback={thumbnail}
-          />
-        </div>
+    <div className={cn(style.detail_content, "semi-always-dark z-50")}>
+      <div className="border-r border-[#505B5F]">
+        <Image
+          className="w-full h-[14rem]"
+          src={data.cover || "./default.jpg"}
+          fallback={thumbnail}
+        />
         <div className="flex flex-col max-h-92 px-5 overflow-auto">
-          <p className="pt-5 pb-5 font-bold font-6 break-words text-white">
+          <p className="pt-5 pb-5 font-bold font-6 break-words text-white text-base">
             {data.title}
+            {isRepository && (
+              <span className="text-[#84B6AD] text-[10px] ml-2 border border-[#84B6AD] rounded px-1 whitespace-nowrap ">
+                {t2("selfBuilt")}
+              </span>
+            )}
           </p>
           <div className="items">
             <div className="item">
@@ -210,8 +213,8 @@ const DetailContent = ({
           </div>
         </div>
       </div>
-      <div className="h-full pb-2 pl-0 pt-4 overflow-hidden flex-grow">
-        <div className="flex flex-col h-full pt-t pr-1.5 pl-3.5 overflow-hidden">
+      <div className="h-full pb-2 pl-0 pt-4 overflow-hidden">
+        <div className="flex flex-col h-full pt-t pr-2.5 pl-3.5 overflow-hidden">
           <div className="font-bold mt-0 mb-5 mx-auto text-center rounded">
             <RadioGroup
               value={tab}
@@ -226,12 +229,12 @@ const DetailContent = ({
             </RadioGroup>
           </div>
           {tab === "detail" ? (
-            <div className="flex flex-col overflow-auto min-h-[31rem]">
+            <div className="flex flex-col overflow-auto min-h-[32rem]">
               <div className="relative flex pl-1 flex-col before:content-[''] before:absolute before:block before:top-0.5 before:w-1 before:h-4 before:bg-[rgba(252,76,2,0.8)]">
                 <div className="flex align-center h-4 mb-3 pl-2.5 font-bold font-4 text-white">
                   {t("desc")}
                 </div>
-                <div className="ml-4">
+                <div className="ml-3 pr-1.5">
                   <p className="block w-full break-word h-[4rem] overflow-ellipsis overflow-hidden text-white">
                     {data.desc}
                   </p>
@@ -257,7 +260,7 @@ const DetailContent = ({
                               className="m-3 text-base text-white w-[50%] !mb-1"
                             >
                               {" "}
-                              <label className="ml-1.5 whitespace-wrap text-[#BCC0C1] mr-1">
+                              <label className=" whitespace-wrap text-[#BCC0C1] mr-1">
                                 {key}:
                               </label>{" "}
                               {val}
@@ -286,7 +289,7 @@ const DetailContent = ({
               })}
             </div>
           ) : (
-            <div className={"min-h-[31rem]  " + style.atomTable}>
+            <div className={"min-h-[32rem]  " + style.atomTable}>
               <Table
                 columns={columns}
                 dataSource={atomList}

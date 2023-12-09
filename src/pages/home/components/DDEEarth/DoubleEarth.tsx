@@ -4,9 +4,11 @@ import { useEffect } from "react";
 
 import { rightEarthConfigAtom } from "@/globals/config";
 import { addEarth, doubleEarth, getEarth, removeEarth } from "@/globals/earth";
+import { geotimeAtom } from "@/globals/geotime";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
 import { useLayer } from "@/hooks/use-layer";
+import { getGeoTimeLayer } from "@/services/geoTime";
 import { TMSPaleogeographyLayers } from "@/services/mock/layers";
 import SyncViewer from "@/utils/EarthPlugins/SyncViewer";
 import { Navigator } from "@/utils/EarthPlugins/plugin-navigator";
@@ -29,6 +31,7 @@ export default function DoubleEarth({
     atom: doubleLayerItemsAtom,
   });
   const [earthConfig, setEarthConfig] = useAtom(rightEarthConfigAtom);
+  const [geotime] = useAtom(geotimeAtom);
 
   useEffect(() => {
     if (!viewer || viewer.isDestroyed()) return;
@@ -49,15 +52,16 @@ export default function DoubleEarth({
       obj: doubleEarth,
     });
 
-    setEarthConfig({
-      geoMap: TMSPaleogeographyLayers[108],
-    });
-
     return () => {
       SyncViewerTool.destroy();
       resetLayerState();
     };
   }, [viewer]);
+
+  useEffect(() => {
+    const geoLayer = getGeoTimeLayer(geotime);
+    setEarthConfig({ geoMap: geoLayer });
+  }, [geotime, setEarthConfig]);
 
   return (
     <div id="doubleEarth" className={clsx("relative", className)}>

@@ -36,10 +36,7 @@ $lengdHeight: 8px;
 
 }
 .legendItemContainer {
-  width: 200px;
-  min-width: 150px;
-  max-width: 200px;
-  min-height: 200px;
+  width: 220px;
   max-height: 400px;
   overflow: auto;
   cursor: auto;
@@ -48,16 +45,10 @@ $lengdHeight: 8px;
 .legendItem {
   color: #fff !important;
   h2 {
-    min-width: 50px;
-    min-height: 20px;
-    margin-top: 0;
-    margin-bottom: 20px;
-    overflow: hidden;
+    padding-left: 4px;
     font-weight: 700;
     font-size: 16px;
-    line-height: 20px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    overflow: hidden;
     word-wrap: break-word;
     cursor: pointer;
   }

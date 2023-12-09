@@ -1,9 +1,9 @@
 import { IconLoading, IconSpin, IconTickCircle } from "@douyinfe/semi-icons";
-import { Image, Toast } from "@douyinfe/semi-ui";
+import { Image, Toast, Tooltip } from "@douyinfe/semi-ui";
 import { useMemo, useState } from "react";
 
 import Icons from "@/components/Icons";
-import Tooltip from "@/components/Tooltip";
+import { openDoubleLayerManage, openLayerManage } from "@/event";
 import { doubleEarth } from "@/globals/earth";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { useDataSet } from "@/hooks/use-dataset";
@@ -21,6 +21,8 @@ import { preHandleAtom, preHandleDataSet } from "@/utils/preHandleLayer";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
+
+import type { Layer } from "@/typings/layer";
 
 const AtomLi = ({
   data,
@@ -82,6 +84,30 @@ const AtomLi = ({
     return data.cover ?? "/default.jpg";
   }, [data]);
 
+  const isRepository = useMemo(() => {
+    return data?.tagNameList?.includes("Repository");
+  }, [data]);
+
+  const isCanToBall = useMemo(() => {
+    const { type } = data;
+    const canArr = [20003, 20006, 60001];
+    return !(type && !canArr.includes(type));
+  }, [data]);
+
+  const toolTipText = useMemo(() => {
+    return showDoubleEarth
+      ? isAdded
+        ? t("removeFromLeft")
+        : t("add2left")
+      : isAdded
+        ? type === "dataSet"
+          ? t("removeDataset")
+          : t("remove")
+        : type === "dataSet"
+          ? t("addDataSet")
+          : t("add");
+  }, [showDoubleEarth, isAdded, type]);
+
   const getAtomLayer = async (id: number, ball: "first" | "double") => {
     if (showPanel === "discipline") {
       const atomDetail = await getAtomDetail(id).catch((cat) => {
@@ -131,7 +157,9 @@ const AtomLi = ({
               layers,
               method: layers[0].method,
             };
-            addDataSet(setData);
+            addDataSet(setData).then((res) => {
+              openLayerManage();
+            });
           })
           .finally(() => {
             setIconLoading((old) => ({
@@ -161,6 +189,11 @@ const AtomLi = ({
   };
 
   const iconClick = async (ballIndex: "first" | "double") => {
+    if (!isCanToBall) {
+      Toast.info(t("waitPublication"));
+      return;
+    }
+
     setIconLoading((old) => ({
       ...old,
       [ballIndex]: true,
@@ -169,11 +202,12 @@ const AtomLi = ({
       if (ballIndex === "first") {
         if (!isAdded) {
           const layerData = await getAtomLayer(data.id, ballIndex);
-          addLayer(layerData).then(() => {
+          addLayer(layerData as Layer.Layer).then(() => {
             setIconLoading((old) => ({
               ...old,
               [ballIndex]: false,
             }));
+            openLayerManage();
           });
         } else {
           removeLayer("" + data?.id).then(() => {
@@ -187,13 +221,14 @@ const AtomLi = ({
       if (ballIndex === "double") {
         if (!isDoubleAdded) {
           const layerData = await getAtomLayer(data.id, ballIndex);
-          addDoubleLayer(layerData, {
+          addDoubleLayer(layerData as Layer.Layer, {
             zoom: false,
           }).then(() => {
             setIconLoading((old) => ({
               ...old,
               [ballIndex]: false,
             }));
+            openDoubleLayerManage();
           });
         } else {
           removeDoubleLayer("" + data?.id).then(() => {
@@ -235,23 +270,37 @@ const AtomLi = ({
           <div className="flex flex-col h-full min-h-[6rem] gap-2 py-3 justify-between mx-2">
             <div
               title={type === "dataAtom" ? data.title : data.title}
-              className="text-sm line-clamp-3 cursor-pointer"
+              className={cn(
+                "text-sm line-clamp-3 cursor-pointer ",
+                isRepository && "text-primary " + style.selfBuilt,
+              )}
+              style={{ wordBreak: "break-word" }}
               onClick={() => {
                 toShowDetail(data.id);
               }}
             >
-              {type === "dataAtom" ? data.title : data.title}
+              {isRepository ? (
+                <Tooltip content={<div>{t("selfBuilt")}</div>}>
+                  {data.title}
+                </Tooltip>
+              ) : (
+                data.title
+              )}
             </div>
             <div className="flex flex-wrap">
-              {data?.tagNameList?.map((item: string) => (
-                <div
-                  title={item}
-                  key={item}
-                  className="text-xs truncate mr-1 mb-1 p-1 text-white/[0.5] rounded-md border border-white border-opacity-10"
-                >
-                  {item}
-                </div>
-              ))}
+              {data?.tagNameList?.map((item: string) => {
+                return item !== "LinkData" ? (
+                  <div
+                    title={item}
+                    key={item}
+                    className="text-xs line-clamp-1 mr-1 mb-1 p-1 text-white/[0.5] rounded-md border border-white border-opacity-10"
+                  >
+                    {item}
+                  </div>
+                ) : (
+                  ""
+                );
+              })}
             </div>
             {showPanel === "cases" && (
               <div className="w-7">
@@ -276,17 +325,7 @@ const AtomLi = ({
           </div>
         </div>
         <div className="h-full flex flex-col justify-end pb-3.5">
-          <Tooltip
-            content={
-              showDoubleEarth
-                ? isAdded
-                  ? t("removeFromLeft")
-                  : t("add2left")
-                : isAdded
-                  ? t("remove")
-                  : t("add")
-            }
-          >
+          <Tooltip content={toolTipText}>
             <div
               className={cn(
                 "h-[28px] w-[28px] flex justify-center items-center rounded-md hover:bg-white/[0.3] cursor-pointer",

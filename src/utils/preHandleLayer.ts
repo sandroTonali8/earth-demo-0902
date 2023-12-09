@@ -29,7 +29,12 @@ export async function handleGeojson(layer: Layer.GeoJsonLayer) {
 
   if (!layer.renderOptions) {
     const renderOptions = DefaultGeoJsonRenderOptions[layer.type];
-    layer.renderOptions = renderOptions;
+    layer.renderOptions = {
+      ...renderOptions,
+      sprite: {
+        url: "https://resource.deep-time.org/resource/mapViewPic/spriteIcon/sprite",
+      },
+    } as any;
   }
   layer.method = "primitiveGeojson";
   return layer;
@@ -169,10 +174,10 @@ export async function preHandleUrlAtom({
     const setDetail = await getDataSetDetail(Number(id));
     if (setDetail) {
       const { data: detailData } = setDetail.data;
-      if (!detailData.childrenTotal) {
+      if (!detailData.ext?.childrenTotal) {
         return;
       }
-      const ids = detailData.children.map((item) => item.id);
+      const ids = detailData.ext.children.map((item) => item.id);
       const idsData = await batchAtomDetail(ids);
       const layers = preHandleDataSet(idsData.data.data);
       const setData = {

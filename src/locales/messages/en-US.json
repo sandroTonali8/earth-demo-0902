@@ -6,7 +6,7 @@
     "gohome": "Go home",
     "login": "Login",
     "language": "Switch language",
-    "graticule": "Switch graticlue",
+    "graticule": "Switch graticule",
     "doubleEarth": "Switch double earth mode",
     "setting": "Setting"
   },
@@ -33,7 +33,8 @@
     "expandPanel": "Expand rendering panel",
     "removeLayer": "Remove layer",
     "show": "Show",
-    "hide": "Hide"
+    "hide": "Hide",
+    "close": "Close"
   },
   "map": {
     "tiff": {
@@ -59,6 +60,7 @@
       "tools": "Measure tools"
     },
     "SubjectTool": {
+      "waitPublication": "Waiting for publication",
       "goMydde": "Go Mydde",
       "searchSubject": "Search Subject",
       "searchData": "search Data",
@@ -74,13 +76,16 @@
       "equidistance": "Equidistant",
       "UnequallySpaced": "Unequal distance",
       "add": "Add layer",
+      "addDataSet": "Add dataSet",
       "remove": "Remove layer",
+      "removeDataset": "Remove dataSet",
       "add2left": "Add to left earth",
       "add2right": "Add to right earth",
       "removeFromLeft": "Remove from left earth",
       "removeFromRight": "Remove from right earth",
       "search_no_results": "Search with no results",
-      "refresh": "Refresh"
+      "refresh": "Refresh",
+      "selfBuilt": "Self built"
     },
     "menu": {
       "tool": "Tools",
@@ -99,6 +104,7 @@
       "stopRotation": "Stop Rotation",
       "digitalOutcrop": "Digital Outcrop",
       "showCase": "Scenario",
+      "legend": "Legend",
       "loadCase": "Load scenario",
       "loading": "Loading..."
     },
@@ -264,11 +270,12 @@
       "altitude": "Altitude",
       "Meters": "M",
       "Geoinfomation": "Geoinfomation ",
-      "legend": "legend",
+      "legend": "Legend",
       "All": "All",
       "retract": "Retract",
       "geologicmMap": "Geologicm Map",
       "DownloadGraph": "Download Graph",
+      "Age": "Age",
       "analysis": "Analyzing..."
     },
     "baseMap": {
@@ -280,6 +287,14 @@
     },
     "reconstruct": {
       "tip": "Reconstruction in progress..."
+    },
+    "legend": {
+      "cluster": "Cluster",
+      "line": "Line",
+      "name": "Name",
+      "point": "Point",
+      "polygon": "Polygon",
+      "Field": "Field"
     }
   },
   "loopBar": {
@@ -327,12 +342,15 @@
     "dataset_exists": "Dataset already exists",
     "dataset_add_success": "Dataset added successfully",
     "dataset_is_empty": "Dataset is empty",
-    "removed": "Removed",
-    "removal": "Removal",
+    "removed": "removed",
+    "removal": "Remove",
     "successfully": "Successfully",
     "dataset_not_exist": "The dataset does not exist",
     "associate_layers": "Associate layers",
-    "no_layers": "No layers can be removed"
+    "no_layers": "No layers can be removed",
+    "Successfully_removed_num": "Successfully removed {num} associated layers",
+    "Successfully_removed_name": "Successfully removed {name}",
+    "Failed_remove_num": "Failed to remove {num} associated layers"
   },
   "SubjectDetail": {
     "dataDetail": "Data Details",
@@ -346,5 +364,20 @@
     "spatial": "Spatial",
     "temporal": "Temporal",
     "authorName": "Author"
+  },
+  "useLayer": {
+    "success_motivation": "Successfully {motivation} {name}",
+    "failed_to_motivation": "Failed to {motivation} {name}",
+    "Layer_empty": "Layer cannot be empty",
+    "Layer_missing_method": "Layer missing method",
+    "Repeatedly_adding_layers": "Repeatedly adding layers {str}",
+    "increase": "added",
+    "layer_not_found": "The layer was not found",
+    "remove": "removed",
+    "No_layers_removed": "No layers need to be removed",
+    "Successfully_removed_num": "Successfully removed {num} layers",
+    "Removal_failed_num": "Removal failed for remaining {num} layers",
+    "layer_notfound": "The layer could not be found",
+    "Rendering_failed": "Rendering failed  "
   }
 }

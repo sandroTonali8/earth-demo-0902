@@ -56,9 +56,19 @@ export default function RightToolsAndPanels() {
       setQueryParams({ legend: undefined });
     });
 
+    eventEmitter.on("open_layerManage", () => {
+      setActiveMenu("layer");
+    });
+
+    eventEmitter.on("open_doubleLayerManage", () => {
+      setActiveMenu("doubleLayer");
+    });
+
     return () => {
       eventEmitter.off("open_legend");
       eventEmitter.off("close_legend");
+      eventEmitter.off("open_layerManage");
+      eventEmitter.off("open_doubleLayerManage");
     };
   }, []);
 
@@ -105,7 +115,7 @@ export default function RightToolsAndPanels() {
       relates: ["dataset"],
     },
     {
-      name: "legend",
+      name: t("legend"),
       key: "legend",
       icon: <Icons.LegendIcon className="text-lg" />,
       component: <Legend />,
@@ -193,14 +203,18 @@ export default function RightToolsAndPanels() {
               </div>
             }
           >
-            <div
-              className={cn(
-                "cursor-pointer bg-component-background rounded-full border-white/20 border z-20 p-3 overflow-hidden",
-                showCases && "bg-primary",
-              )}
-              onClick={() => setShowCases((old) => !old)}
-            >
-              <Icons.Geology className="text-lg" />
+            <div>
+              <Tooltip content={t("app")}>
+                <div
+                  className={cn(
+                    "cursor-pointer bg-component-background rounded-full border-white/20 border z-20 p-3 overflow-hidden",
+                    showCases && "bg-primary",
+                  )}
+                  onClick={() => setShowCases((old) => !old)}
+                >
+                  <Icons.App className="text-lg" />
+                </div>
+              </Tooltip>
             </div>
           </Popover>
         </div>
@@ -230,7 +244,7 @@ export default function RightToolsAndPanels() {
             <DragablePanel
               className={clsx(
                 "absolute",
-                "right-56 bottom-40",
+                "right-[16rem] bottom-5",
                 item?.positionStyle,
               )}
               key={"panel" + item.key}

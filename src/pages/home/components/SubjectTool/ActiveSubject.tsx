@@ -73,13 +73,15 @@ const ActiveSubject = ({
   const [currentTab, setCurrentTab] = useState("dataAtom");
   useEffect(() => {
     if (currentSubject && showPanel === "discipline") {
+      const top = !params.top && !params.base ? "" : params.top;
+      const base = !params.top && !params.base ? "" : params.base;
+
       const paramData = {
         keywords: params.keyword,
         subjectId: currentSubject.id,
         spatial: params.spatialWkt,
-        // geologicAge: [params.top, params.base],
-        top: params.top ? params.top : "",
-        base: params.base ? params.base : "",
+        top,
+        base,
       };
       const param = {
         pageSize: 10,
@@ -152,7 +154,7 @@ const ActiveSubject = ({
               className="flex px-2 py-1 cursor-pointer rounded-md border bg-[#142428BF] border-gray-200 border-opacity-25 items-center justify-between gap-1 text-white text-sm"
             >
               <Icons.BallIcon />
-              <span>{(params?.base ?? 0) + " - " + (params?.top ?? 0)}</span>
+              <span>{(params?.base ?? 0) + " - " + (params?.top ?? 0)} Ma</span>
             </div>
           </Popover>
           <RectDrawer

@@ -201,7 +201,12 @@ declare namespace API {
     views: number;
   };
 
-  type DataSetDetailType = DataAtomDetailType & { children: any[] };
+  type DataSetDetailType = DataAtomDetailType & {
+    ext: {
+      children: any[];
+      childrenTotal: number;
+    };
+  };
 
   type CaseAtomReturnType = {
     data: {
@@ -260,13 +265,14 @@ declare namespace API {
       /** 地貌图例 */
       landform: [];
       /** 岩性, 1:500万地质图图例 */
-      lithology?: [];
+      lithology: [];
     };
     list: {
       index: number;
       lon: number;
       lat: number;
       landform: string;
+      lithology: string;
     }[];
   }
 }

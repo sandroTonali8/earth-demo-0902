@@ -25,11 +25,12 @@ import styles from "./TIFFRenderMethods.module.scss";
 import type {
   MultiBandRenderOptions,
   SingleBandRenderOptions,
+  TIFFImageryProvider,
   TIFFImageryProviderRenderOptions,
 } from "tiff-imagery-provider";
 
 type TIFFRenderMethodsProps = {
-  imageryProvider?: any;
+  imageryProvider?: TIFFImageryProvider;
   onChange?: (values?: TIFFImageryProviderRenderOptions) => void;
   value?: TIFFImageryProviderRenderOptions;
   range?: {
@@ -48,7 +49,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
     "default",
   );
   const [single, setSingle] = useState<
-    SingleBandRenderOptions & { ribbonType: string; noData: number }
+    SingleBandRenderOptions & { ribbonType: string; noData?: number }
   >({
     band: 1,
     colors: [],
@@ -67,7 +68,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
   });
 
   const currentBand = useMemo(() => {
-    return imageryProvider?.bands[single?.band ?? 1];
+    return imageryProvider?.bands[single?.band ?? 1] ?? { min: 0, max: 255 };
   }, [imageryProvider, single]);
 
   const [domain, setDomain] = useState<[number, number]>([
@@ -94,7 +95,6 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
       band: 3,
       ...value?.multi?.b,
     },
-    noData: imageryProvider?.noData,
   });
 
   const defaultStyle = useMemo(() => value, []);
@@ -145,7 +145,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
   );
   useEffect(
     debounce(() => {
-      setSingle((old) => ({ ...old, displayRange }));
+      setSingle((old) => ({ ...old, displayRange, applyDisplayRange: true }));
     }, 50),
     [displayRange],
   );
@@ -161,6 +161,9 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
         <Radio.Group value={mode} onChange={(e) => setMode(e.target.value)}>
           <Radio value={"default"}>{t("default")}</Radio>
           <Radio value={"single"}>{t("single")}</Radio>
+          {/* {Object.keys(imageryProvider?.bands ?? {}).length > 1 && (
+            <Radio value={"multi"}>{t("multi")}</Radio>
+          )} */}
         </Radio.Group>
       </div>
       <div
@@ -177,7 +180,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
               optionList={bandsList}
               value={single.band}
               onChange={(val) => {
-                setSingle((old) => ({ ...old, bands: val }));
+                setSingle((old) => ({ ...old, band: val as number }));
               }}
             />
           )}
@@ -231,27 +234,16 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
           style={{
             margin: "10px 0",
           }}
-          labelWidth={52}
         >
           {["r", "g", "b"].map((band) => (
-            <Row key={band}>
-              <Col span={8}>
-                <Form.InputNumber
-                  label={band}
-                  field={`${band}.band`}
-                  step={1}
-                  min={1}
-                />
-              </Col>
-              <Col span={8}>
-                <Form.InputNumber label={"min"} field={`${band}.min`} />
-              </Col>
-              <Col span={8}>
-                <Form.InputNumber label={"max"} field={`${band}.max`} />
-              </Col>
-            </Row>
+            <Form.InputNumber
+              label={band}
+              field={`${band}.band`}
+              labelWidth={100}
+              step={1}
+              min={1}
+            />
           ))}
-          <Form.InputNumber field="noData" label="noData:" />
         </Form>
       </div>
       <Divider className="!mt-4" />

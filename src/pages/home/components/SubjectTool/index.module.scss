@@ -44,6 +44,14 @@
   }
   
 }
+.selfBuilt {
+  :global{
+    button {
+      text-align:left;
+    }
+  }
+
+}
 .cardTabs{
   height: calc(100% - 35px);
   margin-top: 1rem;
