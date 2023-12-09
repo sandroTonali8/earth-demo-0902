@@ -283,56 +283,56 @@ export const caseList = [
     id: "IDW_modified",
     title: "Interpolation Result Repair Map_IDW",
     myddeUrl:
-      "https://mydde.deep-time.org/org-portal/MyDDE/project/6569e1b350bf1dfda021e54e",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
   {
     id: "IDW_Soil",
     title: "Loess Deposition_IDW",
     myddeUrl:
-      "https://mydde.deep-time.org/org-portal/MyDDE/project/6569e1b350bf1dfda021e54e",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
   {
     id: "Kriging_modified",
     title: "Interpolation Result Repair Map_Kriging",
     myddeUrl:
-      "https://mydde.deep-time.org/org-portal/MyDDE/project/6569e1b350bf1dfda021e54e",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
   {
     id: "Kriging_Soil",
     title: "Loess Deposition_Kriging",
     myddeUrl:
-      "https://mydde.deep-time.org/org-portal/MyDDE/project/6569e1b350bf1dfda021e54e",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
   {
     id: "NN_modified",
     title: "Interpolation Result Repair Map_NN",
     myddeUrl:
-      "https://mydde.deep-time.org/org-portal/MyDDE/project/6569e1b350bf1dfda021e54e",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
   {
     id: "NN_Soil",
     title: "Loess Deposition_NN",
     myddeUrl:
-      "https://mydde.deep-time.org/org-portal/MyDDE/project/6569e1b350bf1dfda021e54e",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
   {
     id: "Tin_modified",
     title: "Interpolation Result Repair Map_Tin",
     myddeUrl:
-      "https://mydde.deep-time.org/org-portal/MyDDE/project/6569e1b350bf1dfda021e54e",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
   {
     id: "Tin_Soil",
     title: "Loess Deposition_Tin",
     myddeUrl:
-      "https://mydde.deep-time.org/org-portal/MyDDE/project/6569e1b350bf1dfda021e54e",
+      "https://mydde.deep-time.org/org-portal/MyDDE/project/65732448ce48256c7492e6b4",
     subjectId: 777,
   },
 
