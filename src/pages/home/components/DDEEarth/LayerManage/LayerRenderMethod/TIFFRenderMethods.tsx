@@ -39,12 +39,15 @@ type TIFFRenderMethodsProps = {
   };
 };
 
+type BandListItemType = { value: number; label: string; otherKey: number };
+
 const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
   value,
   onChange,
   imageryProvider,
 }) => {
   const t = useT("map.tiff");
+  const [bandsList, setBandsList] = useState<BandListItemType[]>([]);
   const [mode, setMode] = useState<"default" | "single" | "multi" | "rgb">(
     "default",
   );
@@ -127,14 +130,23 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
     }
   }, [mode, single, defaultStyle, multi]);
 
-  const bandsList = useMemo(() => {
-    return imageryProvider?.bands
-      ? Object.keys(imageryProvider?.bands ?? {}).map((item) => ({
+  useEffect(() => {
+    const fetchBandsList = async () => {
+      const bandNum =
+        // eslint-disable-next-line no-unsafe-optional-chaining
+        (await imageryProvider?._source.getImage()).getSamplesPerPixel() ?? 0;
+
+      const list = Array.from({ length: bandNum }, (_, i) => i + 1).map(
+        (item) => ({
           value: Number(item),
           label: `band ${item}`,
           otherKey: Number(item),
-        }))
-      : [];
+        }),
+      );
+      setBandsList(list);
+    };
+
+    fetchBandsList();
   }, [imageryProvider]);
 
   useEffect(
@@ -161,9 +173,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
         <Radio.Group value={mode} onChange={(e) => setMode(e.target.value)}>
           <Radio value={"default"}>{t("default")}</Radio>
           <Radio value={"single"}>{t("single")}</Radio>
-          {/* {Object.keys(imageryProvider?.bands ?? {}).length > 1 && (
-            <Radio value={"multi"}>{t("multi")}</Radio>
-          )} */}
+          {bandsList.length > 1 && <Radio value={"multi"}>{t("multi")}</Radio>}
         </Radio.Group>
       </div>
       <div
@@ -236,12 +246,13 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
           }}
         >
           {["r", "g", "b"].map((band) => (
-            <Form.InputNumber
+            <Form.Select
               label={band}
               field={`${band}.band`}
+              placeholder="band"
+              style={{ width: "150px" }}
+              optionList={bandsList}
               labelWidth={100}
-              step={1}
-              min={1}
             />
           ))}
         </Form>
