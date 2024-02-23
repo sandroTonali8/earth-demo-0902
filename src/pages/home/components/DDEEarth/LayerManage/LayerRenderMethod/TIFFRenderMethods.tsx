@@ -33,6 +33,7 @@ type TIFFRenderMethodsProps = {
   imageryProvider?: TIFFImageryProvider;
   onChange?: (values?: TIFFImageryProviderRenderOptions) => void;
   value?: TIFFImageryProviderRenderOptions;
+  renderOptions?: TIFFImageryProviderRenderOptions;
   range?: {
     min: number;
     max: number;
@@ -45,6 +46,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
   value,
   onChange,
   imageryProvider,
+  renderOptions = {},
 }) => {
   const t = useT("map.tiff");
   const [bandsList, setBandsList] = useState<BandListItemType[]>([]);
@@ -99,8 +101,15 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
       ...value?.multi?.b,
     },
   });
+  const defaultInitStyle = useMemo(() => value, []);
 
-  const defaultStyle = useMemo(() => value, []);
+  const defaultStyle = useMemo(() => {
+    let style = defaultInitStyle;
+    if (Object.keys(renderOptions).length === 1) {
+      style = { ...style, ...renderOptions };
+    }
+    return style;
+  }, [defaultInitStyle, renderOptions]);
 
   useEffect(() => {
     if (!onChange) return;
@@ -112,10 +121,14 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
       onChange(
         single.noData
           ? {
+              ...defaultStyle,
               single: singleValue,
               nodata: single.noData,
             }
-          : { single: singleValue },
+          : {
+              ...defaultStyle,
+              single: singleValue,
+            },
       );
     } else if (mode === "default") {
       onChange(defaultStyle);
@@ -123,12 +136,12 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
       const multiValue = JSON.parse(
         JSON.stringify({ ...multi, noData: undefined }),
       );
-      onChange({ multi: multiValue, nodata: multi.noData });
+      onChange({ ...defaultStyle, multi: multiValue, nodata: multi.noData });
     }
     if (mode === "rgb") {
       onChange({ convertToRGB: true });
     }
-  }, [mode, single, defaultStyle, multi]);
+  }, [mode, single, multi]);
 
   useEffect(() => {
     const fetchBandsList = async () => {

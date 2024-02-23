@@ -1,3 +1,4 @@
+import _ from "lodash";
 import { TIFFImageryProvider } from "tiff-imagery-provider";
 
 import { LayerItem } from "@/utils/dde-earth";
@@ -72,10 +73,17 @@ export class TIFFLayerItem extends LayerItem<
   }
 
   async render(options: TIFFLayerItem.RenderOptions, instance = this.instance) {
-    this._renderOptions = {
-      ...this._renderOptions,
-      ...options,
-    };
+    if (Object.keys(options).length === 1) {
+      this._renderOptions = {
+        ...this._renderOptions,
+        ...options,
+      };
+    } else {
+      this._renderOptions = {
+        ...options,
+      };
+    }
+
     if (
       Object.keys(options).some(
         (name) => !Object.keys(basicRenderOptions).includes(name),

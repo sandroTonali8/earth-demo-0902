@@ -50,6 +50,7 @@ const LayerRenderMethod = ({ layerItem, renderLayer }: RenderMethodProps) => {
             <TIFFRenderFormItem
               imageryProvider={layerItem.layerObj.instance?.imageryProvider}
               initValue={renderOptions}
+              renderOptions={renderOptions}
               field="tiff"
               noLabel
               onChange={(values) => {
