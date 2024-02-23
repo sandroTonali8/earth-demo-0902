@@ -246,7 +246,15 @@
   dependencies:
     "@cesium-extends/common" "^1.0.1"
 
-"@cesium-extends/drawer@1.3.1", "@cesium-extends/drawer@^1.2.2":
+"@cesium-extends/drawer@1.3.2":
+  version "1.3.2"
+  resolved "https://registry.npmmirror.com/@cesium-extends/drawer/-/drawer-1.3.2.tgz#c61d6fa0ae6c29faa5a74664bd4c037c8d3503ef"
+  integrity sha512-sb0kaNsOFozXRUwPWyO7tvTkyWdq9T7+WzEOvdkjgSk7b6O0ovnqga0j6eOEGLTAgaL+pQhHyjM9d1rz//6ZoQ==
+  dependencies:
+    "@cesium-extends/subscriber" "^1.0.1"
+    "@cesium-extends/tooltip" "^1.2.1"
+
+"@cesium-extends/drawer@^1.2.2":
   version "1.3.1"
   resolved "https://registry.npmmirror.com/@cesium-extends/drawer/-/drawer-1.3.1.tgz#d5875e6ad06cd929f4d005ebd10bf8f13383aced"
   integrity sha512-wpz5kuCm9UyEKFjCZGpJYjH+FUWCpYQGTPuaAHJAl+dBVwBLPf9khGNUXV5eGzM64/U5uhq5Z/Lfgd828G/J1g==
@@ -254,20 +262,20 @@
     "@cesium-extends/subscriber" "^1.0.1"
     "@cesium-extends/tooltip" "^1.2.1"
 
-"@cesium-extends/geojson-render@1.0.3":
-  version "1.0.3"
-  resolved "https://registry.npmmirror.com/@cesium-extends/geojson-render/-/geojson-render-1.0.3.tgz#b044f2685bc58e603c4401ff2a116615319a1f0b"
-  integrity sha512-xKvYW5fh3jc18SysFWFpWB8pr0DTMjYjx2OMwbLRp1IKwoXMubYM0X/AOICkX61wH4K303Qw5uXTFpVSmDRRYg==
+"@cesium-extends/geojson-render@1.0.4":
+  version "1.0.4"
+  resolved "https://registry.npmmirror.com/@cesium-extends/geojson-render/-/geojson-render-1.0.4.tgz#587ec20f7c7451b8bef39d9c70fd0242fb9319d5"
+  integrity sha512-o4sdxdqyofhySD63F1F6TyhSU0ZUnY2AkqUmFk7njkkWbJylZ7NgcRPitzI1BfQYKjME2Plpv0+oBYGW/qFTWQ==
   dependencies:
     "@cesium-extends/primitive-geojson" "^1.0.1"
     "@turf/turf" "^6.5.0"
 
-"@cesium-extends/heat@1.0.2":
-  version "1.0.2"
-  resolved "https://registry.npmmirror.com/@cesium-extends/heat/-/heat-1.0.2.tgz#43513d0269c4d5598bb36de08152684430128517"
-  integrity sha512-v9Djn1Vb0q+5ogyeGsupT5lnMHW6V/uO8yQZTGi12scfyF0bJc/3hCl+Du25EMBDNHy14gDTGEdq1H9mvxiHsg==
+"@cesium-extends/heat@1.0.3":
+  version "1.0.3"
+  resolved "https://registry.npmmirror.com/@cesium-extends/heat/-/heat-1.0.3.tgz#7eaf83b72f10ca951cc81bea8afabb60f3ad7e73"
+  integrity sha512-NCjlaXyP6CST4J+m23GkLWXZC7me+/6EvZQ3WD/4aUZyZyCX0wQFHiODRWjOp503WRIdCOkBGl4GXO3T4AXndA==
   dependencies:
-    heatmap.js "^2.0.5"
+    "@mars3d/heatmap.js" "^2.0.7"
 
 "@cesium-extends/measure@1.1.2":
   version "1.1.2"
@@ -288,10 +296,10 @@
   resolved "https://registry.npmmirror.com/@cesium-extends/popup/-/popup-1.0.0.tgz#206d6d717a1fb55d847c1cfa845194c5c05772d8"
   integrity sha512-7B8Yhqc4qPwi1I6VL540PCpLKFoMosOa7FbX4pvakrokr1pGCQk4h+8xO8dFP1RBRIOAdYFJ43THPm6iuRMyPA==
 
-"@cesium-extends/primitive-geojson@1.0.5":
-  version "1.0.5"
-  resolved "https://registry.npmjs.org/@cesium-extends/primitive-geojson/-/primitive-geojson-1.0.5.tgz#dcd0b21326c8e73e0b97cef72e85cdb2b50560ef"
-  integrity sha512-yct++BAG530gdIFdRyCoKvRG74UesWVmpgQv+OSQaDfhYiFXzJIF8uYOjyIvgktdQq7fwWLEbxy3vfpA2ClLrQ==
+"@cesium-extends/primitive-geojson@1.0.7":
+  version "1.0.7"
+  resolved "https://registry.npmmirror.com/@cesium-extends/primitive-geojson/-/primitive-geojson-1.0.7.tgz#114af027b1409f662fd6459ecfe57a2f9ec93f10"
+  integrity sha512-v9CZ1Eru9M1TV3Dt0lSpiDohWdIAR+202nlrpMEryJeWGm60QlxjpV04udBNsvYWLeVlI3d7nyzPwZhW4GbynQ==
   dependencies:
     "@turf/centroid" "^6.5.0"
     "@turf/helpers" "^6.5.0"
@@ -715,6 +723,11 @@
   dependencies:
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
+
+"@mars3d/heatmap.js@^2.0.7":
+  version "2.0.7"
+  resolved "https://registry.npmmirror.com/@mars3d/heatmap.js/-/heatmap.js-2.0.7.tgz#d1d5a131d4537b1a5c2f203526e566835536c6ae"
+  integrity sha512-cIXF6XF761d0ZS0XB43UlNvvXZrHj9VIJv4H6da2AiGS/R1gUs7KvSeu0XEEztiG4FdoeLrwIjIV0yZYDwIDZg==
 
 "@nodelib/fs.scandir@2.1.5":
   version "2.1.5"
@@ -2964,18 +2977,18 @@ caniuse-lite@^1.0.30001538, caniuse-lite@^1.0.30001565:
   resolved "https://registry.npmmirror.com/caniuse-lite/-/caniuse-lite-1.0.30001566.tgz#61a8e17caf3752e3e426d4239c549ebbb37fef0d"
   integrity sha512-ggIhCsTxmITBAMmK8yZjEhCO5/47jKXPu6Dha/wuCS4JePVL+3uiDEBuhu2aIoT+bqTOR8L76Ip1ARL9xYsEJA==
 
-cesium-extends@1.8.8:
-  version "1.8.8"
-  resolved "https://registry.npmjs.org/cesium-extends/-/cesium-extends-1.8.8.tgz#6196b4c0fc2f3cf9e187d5c87afc77e84dc9a066"
-  integrity sha512-AuNQ43rnZrCK05/8QF1s87U2UfJpCZXQLA9W5bE8MlHi21xlJ85akRQK9yk0SCEmT8hRzoZnz7ZKr9VOQwg9tw==
+cesium-extends@^1.8.12:
+  version "1.8.12"
+  resolved "https://registry.npmmirror.com/cesium-extends/-/cesium-extends-1.8.12.tgz#67a04a23bf8588aec24599a68944141e77ab7610"
+  integrity sha512-jiF2on39tx/UU3pVEgbiHuohSn9Q+Ta+MD2V0rPD4KBvmB0nF3O0bRhEaLJsLv3OtFapX753CWeeTkiFOZ4jRA==
   dependencies:
     "@cesium-extends/compass" "1.1.1"
-    "@cesium-extends/drawer" "1.3.1"
-    "@cesium-extends/geojson-render" "1.0.3"
-    "@cesium-extends/heat" "1.0.2"
+    "@cesium-extends/drawer" "1.3.2"
+    "@cesium-extends/geojson-render" "1.0.4"
+    "@cesium-extends/heat" "1.0.3"
     "@cesium-extends/measure" "1.1.2"
     "@cesium-extends/popup" "1.0.0"
-    "@cesium-extends/primitive-geojson" "1.0.5"
+    "@cesium-extends/primitive-geojson" "1.0.7"
     "@cesium-extends/subscriber" "1.1.0"
     "@cesium-extends/sync-viewer" "1.0.0"
     "@cesium-extends/tooltip" "1.2.2"
@@ -4189,11 +4202,6 @@ hasown@^2.0.0:
   integrity sha512-vUptKVTpIJhcczKBbgnS+RtcuYMB8+oNzPK2/Hp3hanz8JmpATdmmgLgSaadVREkDm+e2giHwY3ZRkyjSIDDFA==
   dependencies:
     function-bind "^1.1.2"
-
-heatmap.js@^2.0.5:
-  version "2.0.5"
-  resolved "https://registry.npmmirror.com/heatmap.js/-/heatmap.js-2.0.5.tgz#466d3b86513f5d49112a49d25700ab2730149153"
-  integrity sha512-CG2gYFP5Cv9IQCXEg3ZRxnJDyAilhWnQlAuHYGuWVzv6mFtQelS1bR9iN80IyDmFECbFPbg6I0LR5uAFHgCthw==
 
 http-errors@2.0.0:
   version "2.0.0"
