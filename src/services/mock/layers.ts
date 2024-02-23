@@ -1201,26 +1201,3 @@ export const TMSPaleogeographyLayers: Layer.Layer[] = [
       maximumLevel: 3,
     }) as Layer.Layer,
 );
-
-export async function getPaleogeographyLayers() {
-  const layers = await fetch(
-    "http://dev.deeptime-engine.com/v1.0/api/data-central/dataset/17c5680a-ce7d-4d27-a01c-dec4de01ebcd/atoms?layered=1&pageSize=1000",
-  )
-    .then((res) => res.json())
-    .then((res) => res.data.list);
-  const res: Layer.Layer[] = [];
-  layers.map((item: any) => {
-    res.push({
-      id: String(item.id),
-      layerName: item.name,
-      tags: "Scotese&Wright Map",
-      desc: item.description,
-      geologicAge: +item.temporal.geologicAge,
-      url: item.layerServiceInfo.url,
-      method: "tms",
-      image: null,
-      subjects: ["Paleogeography"],
-    });
-  });
-  return res;
-}

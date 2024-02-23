@@ -80,9 +80,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
     currentBand.max,
   ]);
 
-  const [multi, setMulti] = useState<
-    MultiBandRenderOptions & { noData?: number }
-  >({
+  const [multi, setMulti] = useState<MultiBandRenderOptions>({
     r: {
       band: 1,
       ...value?.multi?.r,
@@ -120,7 +118,7 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
       const multiValue = JSON.parse(
         JSON.stringify({ ...multi, noData: undefined }),
       );
-      onChange({ multi: multiValue, nodata: multi.noData });
+      onChange({ multi: multiValue });
     }
     if (mode === "rgb") {
       onChange({ convertToRGB: true });
