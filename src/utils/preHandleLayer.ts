@@ -123,10 +123,12 @@ export function preHandleAtom(detailData: API.DataAtomDetailType): Layer.Layer {
           register.mapProtocol === "WMTS"
             ? key.charAt(0).toLowerCase() + key.slice(1)
             : key.toLowerCase();
-        result[realKey] =
-          (key === "TileMatrixLabels"
-            ? JSON.parse(value)
-            : value?.replace("%3A", ":")) ?? "";
+        if (value) {
+          result[realKey] =
+            (key === "TileMatrixLabels"
+              ? JSON.parse(value)
+              : decodeURIComponent(value)) ?? "";
+        }
       }
     }
     return result;
