@@ -102,10 +102,23 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
   const defaultInitStyle = useMemo(() => value, []);
 
   const defaultStyle = useMemo(() => {
-    let style = defaultInitStyle;
+    let style = defaultInitStyle ?? {};
     if (Object.keys(renderOptions).length === 1) {
       style = { ...style, ...renderOptions };
     }
+
+    const keys: Array<keyof TIFFImageryProviderRenderOptions> = Object.keys(
+      renderOptions,
+    ).filter((key) => key !== "single" && key !== "multi") as Array<
+      keyof TIFFImageryProviderRenderOptions
+    >;
+
+    keys.forEach((key) => {
+      if (style[key] !== renderOptions[key]) {
+        (style[key] as any) = renderOptions[key];
+      }
+    });
+
     return style;
   }, [defaultInitStyle, renderOptions]);
 
