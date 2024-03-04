@@ -1,5 +1,4 @@
 import DDEEarth from "@/components/DDEEarth";
-import RightToolsAndPanels from "@/components/DDEEarth/RightToolsAndPanels";
 import ScalablePanel from "@/components/ScalablePanel";
 import SubjectTool from "@/components/SubjectTool";
 import TopGeotime from "@/components/TopGeotime";
@@ -18,7 +17,6 @@ export default function Home() {
       <div className="flex-1 overflow-hidden relative">
         <TopIcons />
         <DDEEarth>
-          <RightToolsAndPanels />
           <ScalablePanel
             unExpandedStyle={{
               transform: "translateX(-100%)",

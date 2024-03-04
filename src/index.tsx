@@ -6,14 +6,14 @@ import "./styles/globals.css";
 
 import LocaleProvider from "./components/LocaleProvider";
 import Home from "./pages/home";
-import NewHome from "./pages/new";
+import OldHome from "./pages/old";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
     <LocaleProvider>
       <Routes>
-        <Route path="/" element={<NewHome />} />
-        <Route path="/old" element={<Home />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/old" element={<OldHome />} />
       </Routes>
     </LocaleProvider>
   </BrowserRouter>,
