@@ -11,8 +11,8 @@ import {
 import React, { useEffect, useState } from "react";
 import { SketchPicker } from "react-color";
 
+import SpriteIcon from "@/components/DDEEarth/LayerManage/LayerRenderMethod/GeoJsonRenderMethods/renderConfig2Style/SpriteIcon";
 import useMergedState from "@/hooks/useMergedState";
-import SpriteIcon from "@/pages/home/components/DDEEarth/LayerManage/LayerRenderMethod/GeoJsonRenderMethods/renderConfig2Style/SpriteIcon";
 import { cn } from "@/utils/shadcn";
 
 import styles from "./index.module.scss";

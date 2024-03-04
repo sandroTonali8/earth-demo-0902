@@ -34,7 +34,7 @@ const Panel: React.FC<PanelProps> = ({
         {onClose && (
           <span
             className={styles["home-panel-closebtn"]}
-            title={t('close')}
+            title={t("close")}
             onClick={onClose}
           >
             <Icons.Close />

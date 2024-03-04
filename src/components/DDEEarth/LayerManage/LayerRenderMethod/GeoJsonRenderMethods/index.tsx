@@ -1,6 +1,6 @@
 import { withField } from "@douyinfe/semi-ui";
 
-import VectorRender from "@/pages/home/components/VectorRender";
+import VectorRender from "@/components/VectorRender";
 
 import GeoJsonRenderConfig from "./renderConfig";
 import GeoJsonClusterRenderOption from "./renderConfig/ClusterRenderConfig";

@@ -30,7 +30,6 @@ import EntityPickQuery from "./EntityPickQuery";
 import LayerGetFeaturesInfo from "./LayerGetFeaturesInfo";
 import LayerSplit, { LayerCompareBtn } from "./LayerSplit";
 import LoopBar from "./LoopBar";
-import RightToolsAndPanels from "./RightToolsAndPanels";
 import SelectionIndicator from "./SelectionIndicator";
 import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
 
@@ -155,7 +154,6 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
           <ViewerModeSwitchBtn />
         </div>
       </div>
-      <RightToolsAndPanels />
       <LoopBar />
       {children}
     </div>

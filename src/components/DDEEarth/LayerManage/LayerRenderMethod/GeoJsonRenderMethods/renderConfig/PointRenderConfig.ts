@@ -4,7 +4,7 @@ import type {
   RenderConfigFormType,
   RenderConfigOptionType,
   RenderConfigType,
-} from "@/pages/home/components/VectorRender/typing";
+} from "@/components/VectorRender/typing";
 import type {
   PointBubbleStyle,
   PointCommonOptions,

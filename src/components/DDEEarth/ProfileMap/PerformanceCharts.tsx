@@ -37,14 +37,7 @@ const PerformanceCharts = ({ data }: { data: API.ProfileMapResult }) => {
       },
       yAxis: {
         type: "category",
-        data: [
-          "Crustal",
-          "Gravity",
-          "Magnetism",
-          "Age",
-          "Terrain",
-          "Landform",
-        ],
+        data: ["Crustal", "Gravity", "Magnetism", "Age", "Terrain", "Landform"],
         axisLabel: {
           color: "white",
           formatter: function (value: string, index: number) {

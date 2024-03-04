@@ -1,4 +1,4 @@
-import type { RenderConfigOptionType } from "@/pages/home/components/VectorRender/typing";
+import type { RenderConfigOptionType } from "@/components/VectorRender/typing";
 import type { SymbolStyle } from "cesium-extends";
 
 export const fontFamaliyCh = [

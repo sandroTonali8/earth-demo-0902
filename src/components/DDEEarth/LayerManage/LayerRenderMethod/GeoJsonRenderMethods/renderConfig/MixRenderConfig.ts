@@ -1,7 +1,7 @@
 import type {
   RenderConfigOptionType,
   RenderConfigType,
-} from "@/pages/home/components/VectorRender/typing";
+} from "@/components/VectorRender/typing";
 import type { GeoJsonMixStyle } from "cesium-extends";
 
 export const MixSingleOption: RenderConfigOptionType<
