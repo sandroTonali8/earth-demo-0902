@@ -68,7 +68,7 @@ export default function DrawLineBtn({
       }}
     >
       <Icons.DrawLine className={cn("text-lg")} />
-      <span className="text-[13px] ml-1.5 font-medium">{t("DrawLine")}</span>
+      {/* <span className="text-[13px] ml-1.5 font-medium">{t("DrawLine")}</span> */}
     </div>
   );
 }

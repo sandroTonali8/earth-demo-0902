@@ -36,6 +36,12 @@
   }
 }
 
+.d_line {
+  width: 30px;
+  height: 1px;
+  background: rgba(56, 74, 84, 1);
+}
+
 @keyframes test {
   0% {
     transform: translateY(5px);

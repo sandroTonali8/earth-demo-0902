@@ -1,8 +1,8 @@
 import DDEEarth from "@/components/DDEEarth";
+import RightToolsAndPanels from "@/components/DDEEarth/RightToolsAndPanels";
+import LeftLand from "@/components/LeftLand";
 import ScalablePanel from "@/components/ScalablePanel";
-import SubjectTool from "@/components/SubjectTool";
 import TopGeotime from "@/components/TopGeotime";
-import TopIcons from "@/components/TopIcons";
 
 export default function Home() {
   return (
@@ -14,19 +14,22 @@ export default function Home() {
       >
         <TopGeotime />
       </ScalablePanel>
+
       <div className="flex-1 overflow-hidden relative">
-        <TopIcons />
-        <DDEEarth>
+        <div className="absolute left-0 top-0 h-full w-0 z-10">
           <ScalablePanel
             unExpandedStyle={{
               transform: "translateX(-100%)",
             }}
-            className="h-[calc(100%-20px)]"
+            className="absolute h-[calc(100%)]"
             position={"left"}
             needControlType={"subjectTool"}
           >
-            <SubjectTool />
+            <LeftLand />
           </ScalablePanel>
+        </div>
+        <DDEEarth>
+          <RightToolsAndPanels />
         </DDEEarth>
       </div>
     </div>

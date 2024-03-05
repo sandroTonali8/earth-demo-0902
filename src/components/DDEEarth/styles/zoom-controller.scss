@@ -8,6 +8,7 @@
   flex-direction: row;
   padding: 4px 12px;
   border: 0.5px solid rgba(255, 255, 255, 0.2);
+  transition: all 75ms ease-in-out;
   .cesium-button {
     background: transparent;
   }

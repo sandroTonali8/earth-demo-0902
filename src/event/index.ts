@@ -7,7 +7,9 @@ export type IEventType =
   | "open_legend"
   | "close_legend"
   | "open_layerManage"
-  | "open_doubleLayerManage";
+  | "open_doubleLayerManage"
+  | "open_RightPanel"
+  | "close_RightPanel";
 
 export type CheckReadyEvents = "check_form";
 
@@ -34,4 +36,14 @@ export const openLayerManage = () => {
 /** 打开双球图层管理面板 */
 export const openDoubleLayerManage = () => {
   eventEmitter.emit("open_doubleLayerManage");
+};
+
+/** 打开屏幕右侧Panel */
+export const openRightPanel = () => {
+  eventEmitter.emit("open_RightPanel");
+};
+
+/** 关闭屏幕右侧Panel */
+export const closeRightPanel = () => {
+  eventEmitter.emit("close_RightPanel");
 };

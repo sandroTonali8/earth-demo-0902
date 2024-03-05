@@ -7,17 +7,13 @@ export default function DigitalOutcropBtn() {
   const t = useT("map.menu");
 
   return (
-    <BigToolBtn
-      icon={<Icons.Outcrop />}
-      title={
-        <a
-          href="https://outcrop3d.deep-time.org/"
-          target="_blank"
-          className="hover:underline hover:text-primary"
-        >
-          {t("digitalOutcrop")}
-        </a>
-      }
-    />
+    <a
+      href="https://outcrop3d.deep-time.org/"
+      target="_blank"
+      className="hover:underline hover:text-primary"
+    >
+      <BigToolBtn icon={<Icons.Outcrop />} hideTitle={true} title={""} />
+      {/*  {t("digitalOutcrop")} */}
+    </a>
   );
 }

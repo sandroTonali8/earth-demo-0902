@@ -1,0 +1,86 @@
+import clsx from "clsx";
+import { useEffect, useMemo, useState } from "react";
+
+import { LangSwitcher } from "@/components/LangSwitcher";
+import SubjectTool from "@/components/SubjectTool";
+import { cn } from "@/utils/shadcn";
+
+import Icons from "./Icons";
+
+export default function LeftLand() {
+  type TabType = "discipline" | "cases" | "account" | "";
+  const [tabKey, setTabKey] = useState<TabType>("");
+
+  const onChangeTab = (key: string) => {
+    if (key === "language") {
+      return;
+    }
+    setTabKey(key);
+  };
+
+  const goDdeIndex = () => {
+    const hostName = window.location.hostname;
+    window.open(
+      hostName.includes("us")
+        ? "https://us.deep-time.org/"
+        : "https://deep-time.org/",
+    );
+  };
+  const Tabs = [
+    {
+      name: "Cases",
+      key: "cases",
+      icon: <Icons.Cases className="text-lg" />,
+    },
+    {
+      name: "Discipline",
+      key: "discipline",
+      icon: <Icons.Book className="text-lg" />,
+    },
+    {
+      name: "Account",
+      key: "account",
+      icon: <Icons.User className="text-lg" />,
+    },
+
+    {
+      name: "Language",
+      key: "language",
+      icon: <LangSwitcher className="p-2" />,
+      position: "bottom",
+    },
+  ];
+
+  return (
+    <div className={clsx(`h-full flex z-10`)}>
+      <div className="flex flex-col pt-4 h-full w-[3.75rem] z-10 bg-[#2D3E48] border-r border-[#384A54]">
+        <div className="pb-3">
+          <Icons.Logo_s
+            className="cursor-pointer w-full"
+            onClick={goDdeIndex}
+          />
+        </div>
+        {Tabs.map((item) => {
+          return (
+            <div
+              key={item.key}
+              className={cn(
+                "cursor-pointer w-[3.75rem] flex flex-col justify-center items-center h-[3.375rem] text-white/60 hover:text-[#F05A28]",
+                tabKey === item.key
+                  ? "bg-[#384A54] text-[#F05A28] font-semibold"
+                  : "",
+                item.position ? "absolute bottom-3.5" : "",
+              )}
+              onClick={() => onChangeTab(item.key)}
+            >
+              {item.icon}
+              <span className="text-xs">{item.name}</span>
+            </div>
+          );
+        })}
+      </div>
+
+      {tabKey ? <SubjectTool tabKey={tabKey} /> : ""}
+    </div>
+  );
+}

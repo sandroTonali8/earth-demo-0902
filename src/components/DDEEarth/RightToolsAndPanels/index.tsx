@@ -1,5 +1,5 @@
 import useUrlState from "@ahooksjs/use-url-state";
-import { Popover } from "@douyinfe/semi-ui";
+import { Collapsible, Popover } from "@douyinfe/semi-ui";
 import clsx from "clsx";
 import { useEffect, useMemo, useState } from "react";
 
@@ -7,8 +7,11 @@ import CloseBtn from "@/components/CloseBtn";
 import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
 import Legend from "@/components/Legend";
+import ScalablePanel from "@/components/ScalablePanel";
 import Tooltip from "@/components/Tooltip";
+import TopIcons from "@/components/TopIcons";
 import { eventEmitter } from "@/event";
+import { closeRightPanel, openRightPanel } from "@/event";
 import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
@@ -47,6 +50,7 @@ export default function RightToolsAndPanels() {
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const showDoubleEarth = useShowDoubleEarth();
   const [showCases, setShowCases] = useState(false);
+  const [isOpenColl, setOpenColl] = useState(false);
   useEffect(() => {
     eventEmitter.on("open_legend", () => {
       setQueryParams({ legend: "true" });
@@ -141,22 +145,40 @@ export default function RightToolsAndPanels() {
     setQueryParams(params);
   };
 
+  const openRight = useMemo(() => {
+    if (activeMenu === "layer") {
+      openRightPanel();
+      return true;
+    } else {
+      closeRightPanel();
+      return false;
+    }
+  }, [activeMenu]);
+  const panelChange = () => {
+    setActiveMenu("");
+  };
+
+  const toggleOpenColl = () => {
+    setOpenColl(!isOpenColl);
+  };
+
   const bgClass =
-    "bg-component-background rounded-[20px] flex flex-col gap-2 items-center border-[0.5px] border-white/20";
+    "bg-tools-background w-10 rounded-lg flex flex-col gap-1 items-center";
 
   const btnBgClass =
-    "cursor-pointer bg-component-background rounded-full border-white/20 border w-11 h-11 items-center justify-center  flex hover:!bg-primary";
+    "cursor-pointer rounded-lg w-8 h-8 items-center justify-center  flex hover:!bg-primary";
 
   return (
     <>
       <div
         className={cn(
-          "absolute right-5 top-20 z-10 flex flex-col gap-3 items-end",
+          "absolute top-3.5 z-10 flex flex-col gap-3 items-end transition-all duration-75 ease-in-out",
+          openRight ? "right-80" : "right-5",
           style.menus,
         )}
       >
-        <div className=" flex flex-col gap-3 items-center w-fit">
-          <div className={clsx(bgClass, "px-1 py-3")}>
+        <div className="flex flex-col gap-2 items-center w-fit">
+          <div className={clsx(bgClass, "py-2")}>
             {Menus.map((item) => (
               <Tooltip key={item.key} content={item.name}>
                 <div
@@ -174,66 +196,88 @@ export default function RightToolsAndPanels() {
                 </div>
               </Tooltip>
             ))}
+            <div className={style.d_line}></div>
+            {Tools.map((item) => {
+              const active = queryParams[item.key] === "true";
+              return (
+                <Tooltip key={item.key} content={item.name}>
+                  <div
+                    className={clsx(btnBgClass, active && "!bg-primary")}
+                    onClick={() => onSwitchTool(item.key, !active)}
+                  >
+                    {item.icon}
+                  </div>
+                </Tooltip>
+              );
+            })}
+            <div className={style.d_line}></div>
+            <TopIcons />
           </div>
-          {Tools.map((item) => {
-            const active = queryParams[item.key] === "true";
-            return (
-              <Tooltip key={item.key} content={item.name}>
-                <div
-                  className={clsx(btnBgClass, active && "!bg-primary")}
-                  onClick={() => onSwitchTool(item.key, !active)}
-                >
-                  {item.icon}
-                </div>
-              </Tooltip>
-            );
-          })}
-          <Popover
-            position="bottomLeft"
-            className="!bg-transparent !rounded-lg"
-            keepDOM
-            trigger="custom"
-            visible={showCases}
-            content={
-              <div className="bg-component-background rounded-lg flex flex-col gap-3 p-2">
-                <DeeptimeGeoBtn />
-                <ProfileMapBtn />
-                <DigitalOutcropBtn />
-                <ShowCase />
+
+          <Tooltip content={t("app")}>
+            <div className="flex flex-col bg-tools-background rounded-lg">
+              <div
+                className={cn(
+                  "cursor-pointer rounded-lg z-20 w-10 h-10 flex justify-center items-center overflow-hidden",
+                  isOpenColl && "bg-primary",
+                )}
+                onClick={() => toggleOpenColl()}
+              >
+                <Icons.App className="text-lg" />
               </div>
-            }
-          >
-            <div>
-              <Tooltip content={t("app")}>
-                <div
-                  className={cn(
-                    "cursor-pointer bg-component-background rounded-full border-white/20 border z-20 p-3 overflow-hidden",
-                    showCases && "bg-primary",
-                  )}
-                  onClick={() => setShowCases((old) => !old)}
-                >
-                  <Icons.App className="text-lg" />
-                </div>
-              </Tooltip>
+
+              <Collapsible isOpen={isOpenColl}>
+                {
+                  <div className="flex flex-col items-center gap-1 mt-1">
+                    <DeeptimeGeoBtn />
+                    <ProfileMapBtn />
+                    <DigitalOutcropBtn />
+                    <ShowCase />
+                  </div>
+                }
+              </Collapsible>
             </div>
-          </Popover>
+          </Tooltip>
         </div>
       </div>
 
       {Menus.map((item) => {
         const active = item.key === activeMenu;
         if (!item.component) return null;
-        return (
-          <Panel
-            key={"panel" + item.key}
-            open={active}
-            onClose={() => setActiveMenu(undefined)}
-            className="absolute right-24 top-20 z-20"
-            title={item.name}
-          >
-            {item.component}
-          </Panel>
-        );
+        if (item.key === "layer") {
+          return (
+            <div className="h-full w-0 absolute top-0 right-0">
+              <ScalablePanel
+                key={"panel" + item.key}
+                unExpandedStyle={{
+                  transform: "translateX(-100%)",
+                }}
+                className="h-[calc(100%)]"
+                position={"right"}
+                controlSwitch={active ? "off" : "on"}
+                hideBtn={true}
+                showClose={true}
+                changeExpanded={panelChange}
+              >
+                <div className="w-[300px] h-full bg-tools-background">
+                  {item.component}
+                </div>
+              </ScalablePanel>
+            </div>
+          );
+        } else {
+          return (
+            <Panel
+              key={"panel" + item.key}
+              open={active}
+              onClose={() => setActiveMenu(undefined)}
+              className="absolute right-24 top-20 z-20"
+              title={item.name}
+            >
+              {item.component}
+            </Panel>
+          );
+        }
       })}
 
       {Tools.map((item) => {

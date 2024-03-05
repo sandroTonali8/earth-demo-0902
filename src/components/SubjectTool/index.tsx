@@ -19,6 +19,8 @@ import Empty from "./Empty";
 import SubjectLi from "./SubjectLi";
 import { mockCaseList, subjectList } from "./chore";
 
+import type { PropsWithChildren } from "react";
+
 export interface SubjectLiType {
   name: string;
   number: number;
@@ -26,16 +28,19 @@ export interface SubjectLiType {
   id: number;
 }
 
-type CardType = "discipline" | "cases";
+type CardType = "discipline" | "cases" | "";
 
-const SubjectTool = () => {
+export interface SubjectTolProps {
+  tabKey: string;
+}
+
+const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
   const t = useT("map.SubjectTool");
   const [currentMode, setCurrentMode] = useState<"list" | "icon">("list");
   const [currentSubject, setCurrentSubject] = useState<SubjectLiType | null>(
     null,
   );
-  const [cardTab, setcardTab] = useState<CardType>("discipline");
-  const [showPanel, setShowPanel] = useState<CardType>("discipline");
+  const [showPanel, setShowPanel] = useState("discipline");
   const [list, setList] = useState<SubjectLiType[]>(
     subjectList as SubjectLiType[],
   );
@@ -47,6 +52,9 @@ const SubjectTool = () => {
   useEffect(() => {
     reserch();
   }, []);
+  useEffect(() => {
+    setCurrentSubject(null);
+  }, [tabKey]);
 
   const reserch = () => {
     setEmpty(false);
@@ -87,127 +95,99 @@ const SubjectTool = () => {
       name: item?.name === currentSubject?.name ? null : item?.name ?? null,
     });
     setCurrentSubject(item?.id === currentSubject?.id ? null : item);
-    setShowPanel(cardTab);
-  };
-
-  const goDdeIndex = () => {
-    const hostName = window.location.hostname;
-    window.open(
-      hostName.includes("us")
-        ? "https://us.deep-time.org/"
-        : "https://deep-time.org/",
-    );
+    setShowPanel(tabKey);
   };
 
   return (
     <div
       className={cn(
-        "h-full pl-4 pt-4 flex  overflow-hidden transition-all duration-300 ease-in-out",
+        "h-full flex  overflow-hidden transition-all duration-300 ease-in-out",
       )}
     >
       <div
         className={cn(
-          "rounded-md border border-gray-200 border-opacity-25 h-full  p-3  bg-opacity-80 bg-[#142428CC]",
+          "h-full p-3  bg-opacity-80 bg-[#142428CC]",
           currentMode === "list" ? "w-[13.75rem]" : "w-[9.5rem]",
         )}
       >
-        <div className="flex justify-between">
-          <Icons.Logo className="cursor-pointer" onClick={goDdeIndex} />
-          {/* <div className="cursor-pointer" onClick={modeChange}>
-            {currentMode === "list" ? (
-              <Icons.ListModeIcon />
-            ) : (
-              <Icons.IconMode />
-            )}
-          </div> */}
-        </div>
-        <Tabs
-          type="card"
-          className={style.cardTabs}
-          activeKey={cardTab}
-          onChange={(activeKey: string) => setcardTab(activeKey as CardType)}
-        >
-          <TabPane tab="Discipline" itemKey="discipline">
-            <div className="h-full overflow-y-auto flex flex-col">
-              <div
-                className={cn(
-                  "h-full flex flex-col	overflow-y-auto pr-2 overflow-x-hidden",
-                  currentMode === "list" ? "flex" : "hidden",
-                  style.emptyBox,
-                )}
-              >
-                {list.map((item) => (
-                  <SubjectLi
-                    data={item}
-                    currentSubject={currentSubject}
-                    liClick={liClick}
-                    key={item.name}
-                  />
-                ))}
-                {!initList.length && (
-                  <Empty
-                    isEmpty={isEmpty}
-                    onReserch={() => {
-                      reserch();
-                    }}
-                  ></Empty>
-                )}
-              </div>
-              <div
-                className={cn(
-                  "grid grid-cols-2 pl-1 pr-2 gap-3 mt-4 w-full h-[calc(100%-78px)] overflow-x-hidden	overflow-y-auto text-white",
-                  currentMode === "icon" ? "grid" : "hidden",
-                )}
-              >
-                {list.map((item) => (
-                  <Tooltip
-                    content={<article>{item.name}</article>}
-                    arrowPointAtCenter={false}
-                    position={"top"}
-                    key={item.name}
+        {tabKey === "discipline" ? (
+          <div className="h-full overflow-y-auto flex flex-col">
+            <div
+              className={cn(
+                "h-full flex flex-col	overflow-y-auto pr-2 overflow-x-hidden",
+                currentMode === "list" ? "flex" : "hidden",
+                style.emptyBox,
+              )}
+            >
+              {list.map((item) => (
+                <SubjectLi
+                  data={item}
+                  currentSubject={currentSubject}
+                  liClick={liClick}
+                  key={item.name}
+                />
+              ))}
+              {!initList.length && (
+                <Empty
+                  isEmpty={isEmpty}
+                  onReserch={() => {
+                    reserch();
+                  }}
+                ></Empty>
+              )}
+            </div>
+            <div
+              className={cn(
+                "grid grid-cols-2 pl-1 pr-2 gap-3 mt-4 w-full h-[calc(100%-78px)] overflow-x-hidden	overflow-y-auto text-white",
+                currentMode === "icon" ? "grid" : "hidden",
+              )}
+            >
+              {list.map((item) => (
+                <Tooltip
+                  content={<article>{item.name}</article>}
+                  arrowPointAtCenter={false}
+                  position={"top"}
+                  key={item.name}
+                >
+                  <div
+                    className={cn(
+                      "w-[50px] h-[50px] transition-all flex items-center justify-center rounded-md  cursor-pointer",
+                      item.number === 0 && "cursor-not-allowed bg-white/[0.08]",
+                      item.number !== 0 &&
+                        item.name !== currentSubject?.name &&
+                        "bg-white/[0.15] hover:bg-primary/80",
+                      item.name === currentSubject?.name && "bg-primary",
+                    )}
+                    onClick={() => liClick(item.number ? item : null)}
                   >
-                    <div
-                      className={cn(
-                        "w-[50px] h-[50px] transition-all flex items-center justify-center rounded-md  cursor-pointer",
-                        item.number === 0 &&
-                          "cursor-not-allowed bg-white/[0.08]",
-                        item.number !== 0 &&
-                          item.name !== currentSubject?.name &&
-                          "bg-white/[0.15] hover:bg-primary/80",
-                        item.name === currentSubject?.name && "bg-primary",
-                      )}
-                      onClick={() => liClick(item.number ? item : null)}
-                    >
-                      {item.icon({
-                        style: { opacity: `${item.number === 0 ? 0.4 : 1}` },
-                      })}
-                    </div>
-                  </Tooltip>
-                ))}
-              </div>
+                    {item.icon({
+                      style: { opacity: `${item.number === 0 ? 0.4 : 1}` },
+                    })}
+                  </div>
+                </Tooltip>
+              ))}
             </div>
-          </TabPane>
-          <TabPane tab="Cases" itemKey="cases">
-            <div className={cn("w-full flex-1 overflow-y-auto")}>
-              {mockCaseList.map((item) => {
-                return (
-                  <SubjectLi
-                    data={item}
-                    noIcon={true}
-                    currentSubject={currentSubject}
-                    liClick={liClick}
-                    key={item.name}
-                  />
-                );
-              })}
-            </div>
-          </TabPane>
-        </Tabs>
+          </div>
+        ) : (
+          <div className={cn("w-full flex-1 overflow-y-auto")}>
+            {mockCaseList.map((item) => {
+              return (
+                <SubjectLi
+                  data={item}
+                  noIcon={true}
+                  currentSubject={currentSubject}
+                  liClick={liClick}
+                  key={item.name}
+                />
+              );
+            })}
+          </div>
+        )}
       </div>
 
       <div
         className={cn(
-          "w-[318px] overflow-hidden h-full flex flex-col rounded-md border border-gray-200 border-opacity-25 p-3 bg-[#142428E5]/90",
+          "w-[318px] overflow-hidden h-full flex flex-col border border-gray-200 border-opacity-25 p-3 bg-[#142428E5]/90",
           currentSubject ? "flex" : "hidden",
         )}
       >

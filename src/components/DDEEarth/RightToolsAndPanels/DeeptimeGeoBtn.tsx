@@ -13,6 +13,7 @@ export default function DeeptimeGeoBtn() {
   return (
     <BigToolBtn
       active={active}
+      hideTitle={true}
       onClick={() => {
         if (active) {
           setQueryParams({

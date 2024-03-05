@@ -28,4 +28,12 @@
       background-color: var(--component-background);
     }
   }
+  .onRightPanel {
+    .cesium-compass{
+      right: 320px !important;
+    }
+    .cesium-zoom-controller{
+      right: 410px !important;
+    }
+  }
 }

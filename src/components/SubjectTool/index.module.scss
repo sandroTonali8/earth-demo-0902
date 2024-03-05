@@ -52,37 +52,7 @@
   }
 
 }
-.cardTabs{
-  height: calc(100% - 35px);
-  margin-top: 1rem;
-  border-color: rgba(255, 255, 255, 0.2);
-  :global{
-    .semi-tabs-tab-top.semi-tabs-tab {
-      color: #fff;
-    }
-    .semi-tabs-tab-top.semi-tabs-tab-active{
-      color: var(--semi-color-primary);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-bottom: none !important;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.2), rgb(252 76 2 / 49%)) !important;
-    }
-    .semi-tabs-tab-top.semi-tabs-tab-active:hover{
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .semi-tabs-bar-card.semi-tabs-bar-top::before{
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .semi-tabs-content{
-      height: calc(100% - 35px);
-    }
-    .semi-tabs-pane{
-      height: 100%;
-    }
-    .semi-tabs-pane-motion-overlay{
-      height: 100%;
-    }
-  }
-}
+
 .emptyBox {
   :global{
     .semi-empty-description {

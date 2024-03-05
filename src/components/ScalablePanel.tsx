@@ -9,6 +9,8 @@ import type { PropsWithChildren } from "react";
 export interface ScalablePanelProps {
   position: "right" | "left" | "top" | "bottom";
   defaultOpen?: boolean;
+  hideBtn?: boolean;
+  showClose?: boolean;
   className?: string;
   expandedStyle?: React.CSSProperties;
   unExpandedStyle?: React.CSSProperties;
@@ -24,6 +26,8 @@ export default function ScalablePanel({
   position,
   defaultOpen = true,
   className,
+  hideBtn = false,
+  showClose = false,
   expandedStyle,
   unExpandedStyle,
   needControlType,
@@ -85,24 +89,36 @@ export default function ScalablePanel({
   return (
     <div
       className={clsx(
-        `relative transition-all duration-75 ease-in-out inline-block z-10`,
+        `relative transition-all duration-75 ease-in-out inline-block z-9`,
         className,
       )}
       style={isExpanded ? expandedStyle : unExpandedStyle}
     >
-      <button
-        className={`absolute ${getPanelPositionClasses()} z-10 bg-slate-800/80 flex items-center justify-center hover:bg-primary/80 transition-all`}
-        onClick={togglePanel}
-      >
-        <div
-          className={`text-white transition-all`}
-          style={{
-            transform: `rotate(${deg}deg)`,
-          }}
+      {hideBtn ? (
+        ""
+      ) : (
+        <button
+          className={`absolute ${getPanelPositionClasses()} z-10 bg-slate-800/80 flex items-center justify-center hover:bg-primary/80 transition-all`}
+          onClick={togglePanel}
         >
-          <Icons.Expand />
-        </div>
-      </button>
+          <div
+            className={`text-white transition-all`}
+            style={{
+              transform: `rotate(${deg}deg)`,
+            }}
+          >
+            <Icons.Expand />
+          </div>
+        </button>
+      )}
+      {showClose ? (
+        <Icons.Close
+          className="text-xs text-white/70 absolute top-3 right-3 cursor-pointer hover:text-primary font-semibold"
+          onClick={togglePanel}
+        />
+      ) : (
+        ""
+      )}
       {children}
     </div>
   );

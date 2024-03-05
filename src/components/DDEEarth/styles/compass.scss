@@ -10,6 +10,7 @@ $compass-size: 80px;
   cursor: pointer;
   user-select: none;
   pointer-events: auto;
+  transition: all 75ms ease-in-out;
 
   .out-ring {
     position: absolute;

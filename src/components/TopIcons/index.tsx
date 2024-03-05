@@ -3,7 +3,6 @@ import clsx from "clsx";
 import { type ReactNode, useMemo } from "react";
 
 import Icons from "@/components/Icons";
-import { LangSwitcher } from "@/components/LangSwitcher";
 import Tooltip from "@/components/Tooltip";
 import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
@@ -20,9 +19,9 @@ export default function TopIcons() {
         title: t("doubleEarth"),
         icon:
           params["double"] == "true" ? (
-            <Icons.DoubleEarth className="text-lg m-2" />
+            <Icons.DoubleEarth className="text-lg m-1" />
           ) : (
-            <Icons.DoubleBtn className="text-lg m-2" />
+            <Icons.DoubleBtn className="text-lg m-1" />
           ),
         onClick: () => {
           if (showDoubleEarth) {
@@ -40,7 +39,7 @@ export default function TopIcons() {
       {
         key: "graticule",
         title: t("graticule"),
-        icon: <Icons.Globe className="text-lg m-2" />,
+        icon: <Icons.Globe className="text-lg" />,
         onClick: () => {
           if (params["graticule"] === "true") {
             setParams({
@@ -54,10 +53,6 @@ export default function TopIcons() {
         },
         active: params["graticule"] === "true",
       },
-      {
-        key: "lang",
-        icon: <LangSwitcher className="p-2" />,
-      },
     ] as {
       key: string;
       icon: ReactNode;
@@ -69,13 +64,13 @@ export default function TopIcons() {
   }, [params]);
 
   return (
-    <div className="flex absolute top-2.5 right-5 z-10 gap-2.5">
+    <div className="flex gap-1 flex-col">
       {IconList.map((item, i) => {
         const Div = (
           <div
             key={item.key}
             className={clsx(
-              "w-9 h-9 rounded-full border-white/20 border-[0.5px] bg-component-background text-white flex justify-center items-center cursor-pointer hover:bg-primary/80",
+              "w-8 h-8 rounded-lg text-white flex justify-center items-center cursor-pointer hover:bg-primary/80",
               item.active && "!bg-primary",
             )}
             onClick={item.onClick}
@@ -86,7 +81,6 @@ export default function TopIcons() {
             )}
           </div>
         );
-        if (!item.title) return Div;
         return (
           <Tooltip key={item.key} content={item.title}>
             {Div}

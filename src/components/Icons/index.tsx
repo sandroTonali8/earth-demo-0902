@@ -2,7 +2,9 @@ import Analysis from "./Analysis.svg?react";
 import App from "./App.svg?react";
 import AreaMeasure from "./AreaMeasure.svg?react";
 import BaseMap from "./BaseMap.svg?react";
+import Book from "./Book.svg?react";
 import Case from "./Case.svg?react";
+import Cases from "./Cases.svg?react";
 import Close from "./Close.svg?react";
 import Digital from "./Digital.svg?react";
 import DistanceMeasure from "./DistanceMeasure.svg?react";
@@ -24,6 +26,7 @@ import LegendIcon from "./LegendIcon.svg?react";
 import Line from "./Line.svg?react";
 import LineChart from "./LineChart.svg?react";
 import LinkMyDDE from "./LinkMyDDE.svg?react";
+import Logo_s from "./Logo_s.svg?react";
 import Measure from "./Measure.svg?react";
 import Outcrop from "./Outcrop.svg?react";
 import ProfileBtn from "./ProfileBtn.svg?react";
@@ -146,4 +149,7 @@ export default {
   Language,
   Case,
   Outcrop,
+  Logo_s,
+  Cases,
+  Book,
 };

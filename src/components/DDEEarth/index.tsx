@@ -1,4 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+
+import { cn } from "@/utils/shadcn";
 
 import type { PropsWithChildren } from "react";
 
@@ -7,6 +9,7 @@ import "./styles/index.scss";
 import clsx from "clsx";
 import { useAtom } from "jotai";
 
+import { eventEmitter } from "@/event";
 import { earthConfigAtom } from "@/globals/config";
 import { addEarth, doubleEarth, earth, removeEarth } from "@/globals/earth";
 import { geotimeAtom } from "@/globals/geotime";
@@ -47,10 +50,17 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   });
   const [splitLayers] = useAtom(splitLayersAtom);
   const [earthConfig, setEarthConfig] = useAtom(earthConfigAtom);
+  const [openRightPanel, setRightPanel] = useState<boolean>(false);
 
   const showDoubleEarth = useShowDoubleEarth();
 
   useEffect(() => {
+    eventEmitter.on("open_RightPanel", () => {
+      setRightPanel(true);
+    });
+    eventEmitter.on("close_RightPanel", () => {
+      setRightPanel(false);
+    });
     const earth = createEarth("mainEarth");
     earth.usePlugin(new Navigator());
 
@@ -67,6 +77,8 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     return () => {
       resetLayerState();
       removeEarth("mainEarth");
+      eventEmitter.off("open_RightPanel");
+      eventEmitter.off("close_RightPanel");
     };
   }, []);
 
@@ -117,6 +129,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
         className={clsx(
           "absolute w-full h-full overflow-hidden",
           showDoubleEarth && "grid grid-cols-2",
+          openRightPanel ? "onRightPanel" : "",
         )}
       >
         <div id="mainEarth" className="relative w-full h-full">
@@ -147,7 +160,12 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
           )}
         </DoubleEarth>
       </div>
-      <div className="absolute right-5 bottom-[110px] z-10">
+      <div
+        className={cn(
+          "absolute bottom-[110px] z-10 transition-all duration-75 ease-in-out",
+          openRightPanel ? "right-80" : "right-5",
+        )}
+      >
         <div className="right-tools rounded-[20px] bg-component-background flex flex-col gap-2 px-1 py-3 border-[0.5px] border-white/20">
           <LayerCompareBtn />
           <EarthRotation />

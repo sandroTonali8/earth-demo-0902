@@ -181,6 +181,7 @@ export default function ShowCase() {
         <BigToolBtn
           icon={<Icons.Case className="text-lg" />}
           title={t("showCase")}
+          hideTitle={true}
         />
       </div>
     </Popover>
