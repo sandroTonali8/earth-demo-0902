@@ -246,9 +246,11 @@ export default function RightToolsAndPanels() {
         if (!item.component) return null;
         if (item.key === "layer") {
           return (
-            <div className="h-full w-0 absolute top-0 right-0">
+            <div
+              className="h-full w-0 absolute top-0 right-0"
+              key={"panel" + item.key}
+            >
               <ScalablePanel
-                key={"panel" + item.key}
                 unExpandedStyle={{
                   transform: "translateX(-100%)",
                 }}
