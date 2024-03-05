@@ -47,6 +47,7 @@
     "geotiff": "^2.1.0",
     "husky": "^8.0.3",
     "jotai": "^2.5.0",
+    "js-base64": "^3.7.7",
     "lint-staged": "^14.0.1",
     "lodash": "^4.17.21",
     "lucide-react": "^0.291.0",
