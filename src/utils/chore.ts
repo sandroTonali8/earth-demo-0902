@@ -1,3 +1,4 @@
+import { Base64 } from "js-base64";
 import Cookies from "js-cookie";
 
 export function getUrlShowData() {
@@ -15,7 +16,9 @@ export function getUrlShowData() {
 }
 
 export function getLoginUrl() {
-  const currentLocation = window.location.href;
+  const currentLocation = Base64.encode(
+    JSON.stringify({ redirectUrl: window.location.href }),
+  );
   //appcode hk: dde-portal Us: dde-us-portal
   const appCode = window.location.host.includes("us")
     ? "dde-us-portal"
