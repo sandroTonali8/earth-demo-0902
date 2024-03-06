@@ -49,7 +49,6 @@ export default function RightToolsAndPanels() {
   const [activeMenu, setActiveMenu] = useState<string>();
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const showDoubleEarth = useShowDoubleEarth();
-  const [showCases, setShowCases] = useState(false);
   const [isOpenColl, setOpenColl] = useState(false);
   useEffect(() => {
     eventEmitter.on("open_legend", () => {
@@ -114,14 +113,14 @@ export default function RightToolsAndPanels() {
     {
       name: t("lineChart"),
       key: "lineChart",
-      icon: <Icons.LineChart className="text-lg" />,
+      icon: <Icons.LineChartN className="text-lg" />,
       component: <TimeSeries />,
       relates: ["dataset"],
     },
     {
       name: t("legend"),
       key: "legend",
-      icon: <Icons.LegendIcon className="text-lg" />,
+      icon: <Icons.LegendIconN className="text-lg" />,
       component: <Legend />,
       positionStyle: "bottom-16",
     },

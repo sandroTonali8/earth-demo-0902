@@ -166,7 +166,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
           openRightPanel ? "right-80" : "right-5",
         )}
       >
-        <div className="right-tools rounded-[20px] bg-component-background flex flex-col gap-2 px-1 py-3 border-[0.5px] border-white/20">
+        <div className="right-tools bg-tools-background rounded-lg w-[2.125rem] flex flex-col items-center gap-2 px-1 py-2 ">
           <LayerCompareBtn />
           <EarthRotation />
           <ViewerModeSwitchBtn />

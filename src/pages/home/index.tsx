@@ -45,7 +45,6 @@ export default function Home() {
             }}
             className="absolute h-[calc(100%)]"
             position={"left"}
-            closePrimary={true}
             needControlType={"subjectTool"}
           >
             <LeftLand />
