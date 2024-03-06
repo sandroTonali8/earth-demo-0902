@@ -27,7 +27,17 @@ const User: React.FC<UserProps> = (props) => {
   };
 
   if (!currentUser.name) {
-    return <Icons.User onClick={login} />;
+    return (
+      <div
+        className="h-full w-full flex flex-col items-center justify-center"
+        onClick={login}
+      >
+        <Icons.User className="colorSvg" />
+        <span className="text-xs transition-all duration-100 ease-in-out">
+          Account
+        </span>
+      </div>
+    );
   }
 
   return (
@@ -41,7 +51,7 @@ const User: React.FC<UserProps> = (props) => {
           </Dropdown.Menu>
         </Dropdown.Menu>
       }
-      position="bottom"
+      position="right"
     >
       <div className={className} role={"button"} tabIndex={0}>
         {currentUser?.avatar ? (
@@ -49,6 +59,7 @@ const User: React.FC<UserProps> = (props) => {
         ) : (
           <Icons.User />
         )}
+        <span className="text-xs">{currentUser.name}</span>
       </div>
     </Dropdown>
   );

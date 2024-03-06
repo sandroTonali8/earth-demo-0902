@@ -6,13 +6,18 @@ import SubjectTool from "@/components/SubjectTool";
 import { cn } from "@/utils/shadcn";
 
 import Icons from "./Icons";
+import User from "./User";
 
 export default function LeftLand() {
   type TabType = "discipline" | "cases" | "account" | "";
   const [tabKey, setTabKey] = useState<TabType>("");
 
   const onChangeTab = (key: string) => {
-    if (key === "language") {
+    if (["language", "account"].includes(key)) {
+      return;
+    }
+    if (tabKey === key) {
+      setTabKey("");
       return;
     }
     setTabKey(key);
@@ -30,17 +35,17 @@ export default function LeftLand() {
     {
       name: "Cases",
       key: "cases",
-      icon: <Icons.Cases className="text-lg" />,
+      icon: <Icons.Cases className="text-lg colorSvg" />,
     },
     {
       name: "Discipline",
       key: "discipline",
-      icon: <Icons.Book className="text-lg" />,
+      icon: <Icons.Book className="text-lg colorSvg" />,
     },
     {
-      name: "Account",
+      name: "",
       key: "account",
-      icon: <Icons.User className="text-lg" />,
+      icon: <User />,
     },
 
     {
@@ -53,7 +58,11 @@ export default function LeftLand() {
 
   return (
     <div className={clsx(`h-full flex z-10`)}>
-      <div className="flex flex-col pt-4 h-full w-[3.75rem] z-10 bg-[#2D3E48] border-r border-[#384A54]">
+      <div
+        className={cn(
+          "flex flex-col pt-4 h-full w-[3.75rem] z-10 bg-[#2D3E48] border-r border-[#384A54]",
+        )}
+      >
         <div className="pb-3">
           <Icons.Logo_s
             className="cursor-pointer w-full"
@@ -65,7 +74,7 @@ export default function LeftLand() {
             <div
               key={item.key}
               className={cn(
-                "cursor-pointer w-[3.75rem] flex flex-col justify-center items-center h-[3.375rem] text-white/60 hover:text-[#F05A28]",
+                "cursor-pointer w-[3.75rem] flex flex-col justify-center items-center h-[3.375rem] text-white/70 hover:text-[#F05A28]",
                 tabKey === item.key
                   ? "bg-[#384A54] text-[#F05A28] font-semibold"
                   : "",
@@ -74,13 +83,22 @@ export default function LeftLand() {
               onClick={() => onChangeTab(item.key)}
             >
               {item.icon}
-              <span className="text-xs">{item.name}</span>
+              {item.name ? (
+                <span className="text-xs transition-all duration-100 ease-in-out">
+                  {item.name}
+                </span>
+              ) : (
+                ""
+              )}
             </div>
           );
         })}
       </div>
-
-      {tabKey ? <SubjectTool tabKey={tabKey} /> : ""}
+      {/* <div className={cn("transition-all duration-200 ease-in-out h-full w-0",
+        tabKey ? "w-auto" : "w-0"
+      )}> */}
+      <SubjectTool tabKey={tabKey} />
+      {/* </div> */}
     </div>
   );
 }

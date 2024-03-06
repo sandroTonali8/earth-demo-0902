@@ -126,7 +126,7 @@ const ActiveSubject = ({
 
   return (
     <>
-      <div className="text-sm text-white/[0.8]">{currentSubject.name}</div>
+      <div className="text-sm text-white">{currentSubject.name}</div>
       <Input
         type="search"
         placeholder={t("searchData")}

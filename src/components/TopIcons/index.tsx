@@ -7,8 +7,6 @@ import Tooltip from "@/components/Tooltip";
 import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 
-import User from "../User";
-
 export default function TopIcons() {
   const t = useT("header");
   const [params, setParams] = useUrlState();
@@ -54,10 +52,6 @@ export default function TopIcons() {
           }
         },
         active: params["graticule"] === "true",
-      },
-      {
-        key: "login",
-        icon: <User className="p-2" />,
       },
     ] as {
       key: string;

@@ -101,20 +101,20 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
   return (
     <div
       className={cn(
-        "h-full flex  overflow-hidden transition-all duration-300 ease-in-out",
+        "h-full flex overflow-hidden transition-all duration-200 ease-in-out",
+        tabKey ? (currentSubject ? "w-[32.375rem]" : "w-[12.5rem]") : "w-0",
       )}
     >
       <div
         className={cn(
-          "h-full p-3  bg-opacity-80 bg-[#142428CC]",
-          currentMode === "list" ? "w-[13.75rem]" : "w-[9.5rem]",
+          "h-full bg-[#23343D] pt-3.5 border-r border-[#384A54] w-[12.5rem]",
         )}
       >
         {tabKey === "discipline" ? (
           <div className="h-full overflow-y-auto flex flex-col">
             <div
               className={cn(
-                "h-full flex flex-col	overflow-y-auto pr-2 overflow-x-hidden",
+                "h-full flex flex-col	overflow-y-auto overflow-x-hidden",
                 currentMode === "list" ? "flex" : "hidden",
                 style.emptyBox,
               )}
@@ -169,6 +169,9 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
             </div>
           </div>
         ) : (
+          ""
+        )}
+        {tabKey === "cases" ? (
           <div className={cn("w-full flex-1 overflow-y-auto")}>
             {mockCaseList.map((item) => {
               return (
@@ -182,13 +185,15 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
               );
             })}
           </div>
+        ) : (
+          ""
         )}
       </div>
 
       <div
         className={cn(
-          "w-[318px] overflow-hidden h-full flex flex-col border border-gray-200 border-opacity-25 p-3 bg-[#142428E5]/90",
-          currentSubject ? "flex" : "hidden",
+          "w-[318px] overflow-hidden h-full flex flex-col border-r border-[#384A54] p-3 bg-[#1C2B34] transition-width duration-200 ease-in-out",
+          currentSubject ? "flex" : "w-0 p-0 border-0",
         )}
       >
         {showPanel === "discipline" ? (
