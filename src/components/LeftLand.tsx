@@ -13,9 +13,7 @@ export default function LeftLand() {
   const [tabKey, setTabKey] = useState<TabType>("");
 
   const onChangeTab = (key: string) => {
-    if (key === "language") {
-      return;
-    } else if (key === "") {
+    if (["language", "account"].includes(key)) {
       return;
     }
     setTabKey(key);
