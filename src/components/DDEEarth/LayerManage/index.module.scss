@@ -13,11 +13,11 @@
   width: 100%;
   padding: 0 8px;
   overflow: hidden;
-  background-color: var(--semi-color-bg-0);
   border-bottom: 1px solid var(--semi-color-border);
   transition: all ease 0.2s;
 
   .header {
+    color: white;
     display: flex;
     align-items: center;
     height: 42px;
@@ -28,6 +28,7 @@
       margin: 0 2px;
     }
     .layerName {
+      color: white;
       flex-grow: 1;
       overflow: hidden;
       white-space: nowrap;
