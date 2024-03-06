@@ -6,6 +6,7 @@ import SubjectTool from "@/components/SubjectTool";
 import { cn } from "@/utils/shadcn";
 
 import Icons from "./Icons";
+import User from "./User";
 
 export default function LeftLand() {
   type TabType = "discipline" | "cases" | "account" | "";
@@ -13,6 +14,8 @@ export default function LeftLand() {
 
   const onChangeTab = (key: string) => {
     if (key === "language") {
+      return;
+    } else if (key === "") {
       return;
     }
     setTabKey(key);
@@ -38,9 +41,9 @@ export default function LeftLand() {
       icon: <Icons.Book className="text-lg" />,
     },
     {
-      name: "Account",
+      name: "",
       key: "account",
-      icon: <Icons.User className="text-lg" />,
+      icon: <User />,
     },
 
     {
@@ -74,7 +77,7 @@ export default function LeftLand() {
               onClick={() => onChangeTab(item.key)}
             >
               {item.icon}
-              <span className="text-xs">{item.name}</span>
+              {item.name ? <span className="text-xs">{item.name}</span> : ""}
             </div>
           );
         })}

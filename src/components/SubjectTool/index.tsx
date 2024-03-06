@@ -106,15 +106,15 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
     >
       <div
         className={cn(
-          "h-full p-3  bg-opacity-80 bg-[#142428CC]",
-          currentMode === "list" ? "w-[13.75rem]" : "w-[9.5rem]",
+          "h-full bg-[#23343D]",
+          currentMode === "list" ? "w-[12.5rem]" : "w-[9.5rem]",
         )}
       >
         {tabKey === "discipline" ? (
           <div className="h-full overflow-y-auto flex flex-col">
             <div
               className={cn(
-                "h-full flex flex-col	overflow-y-auto pr-2 overflow-x-hidden",
+                "h-full flex flex-col	overflow-y-auto overflow-x-hidden",
                 currentMode === "list" ? "flex" : "hidden",
                 style.emptyBox,
               )}
@@ -187,7 +187,7 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
 
       <div
         className={cn(
-          "w-[318px] overflow-hidden h-full flex flex-col border border-gray-200 border-opacity-25 p-3 bg-[#142428E5]/90",
+          "w-[318px] overflow-hidden h-full flex flex-col border border-gray-200 border-opacity-25 p-3 bg-[#1C2B34]",
           currentSubject ? "flex" : "hidden",
         )}
       >
