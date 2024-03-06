@@ -22,12 +22,15 @@ $compass-size: 80px;
     background-size: contain;
     border-radius: 50%;
     transition: all ease 0.3s;
-    fill: #FFFFFF33;
+    fill: var(--tools-background);
     svg {
       width: $compass-size;
       height: $compass-size;
-      border: 0.5px solid rgba(255, 255, 255, 0.2);
       border-radius: 50%;
+      color: var(--tools-background);
+      path:first-child {
+        fill: currentColor;
+      }
     }
   }
 

@@ -74,9 +74,9 @@ export default function LeftLand() {
             <div
               key={item.key}
               className={cn(
-                "cursor-pointer w-[3.75rem] flex flex-col justify-center items-center h-[3.375rem] text-white/70 hover:text-[#F05A28]",
+                "cursor-pointer w-[3.75rem] flex flex-col justify-center items-center h-[3.375rem] text-white/70 hover:text-[#F05A28] hover:font-medium",
                 tabKey === item.key
-                  ? "bg-[#384A54] text-[#F05A28] font-semibold"
+                  ? "bg-[#384A54] text-[#F05A28] font-medium"
                   : "",
                 item.position ? "absolute bottom-3.5" : "",
               )}

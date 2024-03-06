@@ -23,8 +23,10 @@ import Layer from "./Layer.svg?react";
 import LayerCompare from "./LayerCompare.svg?react";
 import LayerManager2 from "./LayerManager2.svg?react";
 import LegendIcon from "./LegendIcon.svg?react";
+import LegendIconN from "./LegendIconN.svg?react";
 import Line from "./Line.svg?react";
 import LineChart from "./LineChart.svg?react";
+import LineChartN from "./LineChartN.svg?react";
 import LinkMyDDE from "./LinkMyDDE.svg?react";
 import Logo_s from "./Logo_s.svg?react";
 import Measure from "./Measure.svg?react";
@@ -152,4 +154,6 @@ export default {
   Logo_s,
   Cases,
   Book,
+  LegendIconN,
+  LineChartN,
 };
