@@ -32,8 +32,10 @@ const User: React.FC<UserProps> = (props) => {
         className="h-full w-full flex flex-col items-center justify-center"
         onClick={login}
       >
-        <Icons.User />
-        <span className="text-xs">Account</span>
+        <Icons.User className="colorSvg" />
+        <span className="text-xs transition-all duration-100 ease-in-out">
+          Account
+        </span>
       </div>
     );
   }

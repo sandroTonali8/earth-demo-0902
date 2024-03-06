@@ -40,8 +40,9 @@ const SubjectLi = ({
           })}
         <div
           className={cn(
-            "truncate w-[120px] text-sm",
+            "truncate text-sm",
             data.number === 0 && "text-white/[.4]",
+            noIcon ? "w-[10.625rem]" : "w-[8.5rem]",
           )}
         >
           {data.name}

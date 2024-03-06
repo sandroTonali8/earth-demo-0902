@@ -3,3 +3,9 @@ $primary: #FC4C02;
 .semi-spin-wrapper > svg {
   display: inline-block;
 }
+svg.colorSvg {
+  path {
+    fill: currentColor !important;
+  }
+  transition: all 100ms ease-in-out;
+}
