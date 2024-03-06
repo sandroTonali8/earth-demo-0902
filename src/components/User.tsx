@@ -24,7 +24,6 @@ const User: React.FC<UserProps> = (props) => {
     removeToken();
     setCurrentUser({});
     const logoutUrl = getLoginUrl();
-    console.log("logoutUrl", logoutUrl);
     window.location.href = logoutUrl;
   };
 
