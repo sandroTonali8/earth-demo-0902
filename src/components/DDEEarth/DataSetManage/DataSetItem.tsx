@@ -118,7 +118,12 @@ const DataSetItem = ({ setItem, hideLayerPlayer }) => {
           </div>
         </div>
         <div className={styles.tools}>
-          <div className={cn(iconStyle, "duration-300")}>
+          <div
+            className={cn(
+              iconStyle,
+              "child-container hidden group-hover:block duration-300",
+            )}
+          >
             <Icons.DeleteBtn
               onClick={() => {
                 removeDataSetById(setItem.id);
@@ -149,7 +154,16 @@ const DataSetItem = ({ setItem, hideLayerPlayer }) => {
                 title={layer.layerName}
                 key={layer.id}
               >
-                <span className={styles.layerName}>{layer.layerName}</span>
+                <span
+                  className={cn(
+                    styles.layerName,
+                    checkedKeys(setItem.layers as any).includes(layer.id)
+                      ? "text-white"
+                      : "",
+                  )}
+                >
+                  {layer.layerName}
+                </span>
               </div>
             ),
             key: layer.id,

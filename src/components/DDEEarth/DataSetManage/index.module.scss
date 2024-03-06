@@ -3,7 +3,6 @@ $dataSet-height: 330px;
 
 .dataSetManage {
   // height: $dataSet-height + $header-height;
-  margin: 10px 0 0 0;
   .dataSetItem {
     .header {
       display: flex;
@@ -47,11 +46,13 @@ $dataSet-height: 330px;
         }
       } 
     }
+    border-bottom: 1px solid #384A54;
   }
  
   .legendContainer {
     max-height: 0;
     overflow: hidden;
+    padding: 0.2rem 2rem;
     transition: all 0.3s cubic-bezier(0, 0, 0.2, 1);
     &.open {
       max-height: 1000px;
