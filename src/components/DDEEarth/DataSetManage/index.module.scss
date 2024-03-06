@@ -4,61 +4,51 @@ $dataSet-height: 330px;
 .dataSetManage {
   // height: $dataSet-height + $header-height;
   margin: 10px 0 0 0;
-  .header {
-    // display: grid;
-    // grid-template-columns: 170px auto;
-    display: flex;
-    justify-content: space-between;
-    height: $header-height;
-    margin-bottom: 10px;
-    padding: 0 10px;
-    font-weight: bold;
-    font-size: 12px;
-    line-height: $header-height;
-    background: var(--semi-color-fill-2);
-    border-radius: 5px;
-    cursor: pointer;
-    .leftMsg{
+  .dataSetItem {
+    .header {
       display: flex;
-      gap: 10px;
+      justify-content: space-between;
       align-items: center;
-      justify-content: flex-start;
-      span {
-        transition: all ease 0.3s;
-        width: 16px;
-        height: 16px;
+      height: $header-height;
+      padding: 0 10px;
+      font-weight: bold;
+      font-size: 14px;
+      line-height: $header-height;
+      background: var(--semi-color-fill-2);
+      border-radius: 5px;
+      cursor: pointer;
+      .tools{
+        display: flex;
+        gap: 0.1rem;
+        .rotateIcon {
+          transition: all ease 0.2s;
+          transform: rotate(180deg);
+        }
+        .normalIcon{
+          transition: all ease 0.2s;
+          transform: rotate(0deg);
+        }
       }
-      .activeIcon  {
-        color: var(--semi-color-primary);
-        font-size: 14px;
-      }
-      .activeIcon :hover span {
-        color: var(--semi-color-primary) !important;
-      }
-      .rotateIcon {
-        transform: rotate(-90deg);
-      }
-    }
-    .rightMsg {
-      .tools {
-        float: right;
-        span {
+      
+      :global {
+        .semi-typography-icon {
           cursor: pointer;
+          color: var(--semi-color-text-1);
+          padding: 2px;
           transition: all ease 0.3s;
-          transform: translate(0, 3px);
-          :hover {
-            color: var(--semi-color-primary);
-            transition: all ease 0.3s;
+          &:hover {
+            color: var(--semi-color-text-0);
+            background: var(--semi-color-tertiary-light-hover);
+            border-radius: 3px;
+          }
+          .semi-icon-default {
+            font-size: 14px;
           }
         }
-        .active {
-          color: var(--semi-color-primary);
-        }
-      }
- 
+      } 
     }
-  
   }
+ 
   .legendContainer {
     max-height: 0;
     overflow: hidden;
@@ -67,10 +57,19 @@ $dataSet-height: 330px;
       max-height: 1000px;
       transition-timing-function: ease-in;
     }
+    :global{
+      .semi-checkbox-inner-display{
+        // background: #152127;
+        box-shadow: inset 0 0 0 1px rgba(112, 112, 111, 0.35);
+      }
+      .semi-page-item{
+        color: rgba(255, 255, 255, 0.688)
+      }
+    }
   }
   .dataSetContent {
     position: relative;
-    height: $dataSet-height - 30px;
+    // height: $dataSet-height - 30px;
     width: 100%;
     padding: 4px;
     overflow: hidden;
@@ -144,6 +143,7 @@ $dataSet-height: 330px;
   }
 }
 .dataSetTitle {
+  color: #ffffff83;
   display: flex;
   align-items: center;
   width: 100%;

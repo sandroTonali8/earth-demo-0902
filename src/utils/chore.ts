@@ -48,7 +48,7 @@ const mainDomain = domain.split(".").slice(-2).join("."); // 不匹配特殊域�
  * 移除token
  */
 export const removeToken = () => {
-  Cookies.remove("token", {
+  Cookies.remove("portal-token", {
     domain: mainDomain,
     path: "/",
   });

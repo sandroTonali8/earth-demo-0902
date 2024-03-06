@@ -23,6 +23,8 @@ import useT from "@/hooks/use-t";
 
 import styles from "./index.module.scss";
 
+import DataSetItem from "./DataSetItem";
+
 import type { Layer } from "@/typings/layer";
 import type { TreeNodeData } from "@douyinfe/semi-ui/lib/es/tree";
 
@@ -109,11 +111,8 @@ const DataSetManage = (props: DataSetManageProps) => {
   const { hideLayerPlayer, disableRemove, loading, className } = props;
 
   const { dataSet, removeDataSetById } = useDataSet();
-  const { allLayers, addLayer, removeLayer, removeLayerByIds } = useLayer();
-  const [checkingKeys, setCheckingKeys] = useState<string[]>([]);
+  const { allLayers, removeLayerByIds } = useLayer();
   const [activeDataSetKey, setActiveDataSetKey] = useState("");
-  const [, setAlbum] = useAtom(albumAtom);
-  const [showRender, setShowRender] = useState(true);
 
   const t = useT("dataSetManage");
 
@@ -135,39 +134,6 @@ const DataSetManage = (props: DataSetManageProps) => {
     [allLayers],
   );
 
-  const startVideo = (dataSetId: string) => {
-    const dataSetLayers = findDataSetLayersById(dataSetId);
-    const loadedKeys = checkedKeys(dataSetLayers);
-    removeLayerByIds(loadedKeys, { showMessage: false });
-    setAlbum({
-      id: dataSetId,
-      layers: dataSetLayers,
-    });
-  };
-
-  const DataSetHeader = (datasetItem: API.DataSet) => (
-    <div className={styles.dataSetHeader}>
-      <div className={styles.title} title={datasetItem.name}>
-        {datasetItem.name}
-      </div>
-      <div className={styles.tool}>
-        {!hideLayerPlayer && (
-          <IconPlayCircle
-            title={t("play_dataset")}
-            onClick={() => startVideo(datasetItem.id)}
-          />
-        )}
-
-        {!disableRemove && (
-          <IconClose
-            title={t("remove_dataset")}
-            onClick={() => removeDataSetById(datasetItem.id)}
-          />
-        )}
-      </div>
-    </div>
-  );
-
   useEffect(() => {
     if (dataSet.length) {
       setActiveDataSetKey(dataSet[0].id);
@@ -175,26 +141,6 @@ const DataSetManage = (props: DataSetManageProps) => {
       setActiveDataSetKey("");
     }
   }, [dataSet.length]);
-
-  const onCheck = async (dataSetId: string, id: string, checked: boolean) => {
-    const checking = checkingKeys.includes(id);
-    if (checking) return;
-    if (checked) {
-      setCheckingKeys((old) => [...old, id]);
-      const checkedLayer = dataSet
-        .filter((item) => item.id === dataSetId)[0]
-        .layers.filter((layer) => layer.id === id)[0];
-      await addLayer(checkedLayer, {
-        zoom: false,
-      });
-      setCheckingKeys((old) => old.filter((item) => item !== id));
-    } else {
-      removeLayer(id, {
-        showMessage: true,
-      });
-      setCheckingKeys((old) => old.filter((item) => item !== id));
-    }
-  };
 
   const RightMsg = () => {
     if (!dataSet.length) return null;
@@ -225,80 +171,16 @@ const DataSetManage = (props: DataSetManageProps) => {
 
   return (
     <div className={clsx(styles.dataSetManage, className)}>
-      <div
-        className={styles.header}
-        style={{
-          color: showRender
-            ? "var(--semi-color-text-0)"
-            : "var(--semi-color-text-2)",
-        }}
-        onClick={() => setShowRender((oldval) => !oldval)}
-      >
-        <div className={styles.leftMsg}>
-          <Tooltip content={!showRender ? t("expand_panel") : t("fold_panel")}>
-            <IconChevronDownStroked
-              style={{ cursor: "pointer" }}
-              className={
-                showRender ? `${styles.activeIcon}` : styles.rotateIcon
-              }
-            />
-          </Tooltip>
-          <div className="cursor-pointer">
-            {t("dataset")}(
-            {dataSet.length
-              ? t("loaded", { num: dataSet.length })
-              : t("not_added")}
-            )
-          </div>
-        </div>
-        <RightMsg />
-      </div>
-      <div
-        className={clsx(styles.legendContainer, {
-          [styles.open]: showRender,
-        })}
-      >
-        {loading ? (
-          <Spin />
-        ) : (
-          dataSet.length > 0 && (
-            <Tabs
-              tabPosition={"left"}
-              activeKey={activeDataSetKey}
-              onChange={(val) => setActiveDataSetKey(val)}
-            >
-              {dataSet.map((item) => (
-                <TabPane
-                  tab={<DataSetHeader {...item} />}
-                  itemKey={item.id}
-                  key={item.id}
-                >
-                  <TreeData
-                    checkedKeys={checkedKeys(item.layers as any)}
-                    checkingKeys={checkingKeys}
-                    onCheck={(key, checked) => onCheck(item.id, key, checked)}
-                    key={item.id}
-                    treeData={item.layers.map((layer) => ({
-                      label: (
-                        <div
-                          className={styles.dataSetTitle}
-                          title={layer.layerName}
-                          key={layer.id}
-                        >
-                          <span className={styles.layerName}>
-                            {layer.layerName}
-                          </span>
-                        </div>
-                      ),
-                      key: layer.id,
-                    }))}
-                  />
-                </TabPane>
-              ))}
-            </Tabs>
-          )
-        )}
-      </div>
+      {loading ? (
+        <Spin />
+      ) : (
+        dataSet.length > 0 &&
+        dataSet.map((item) => {
+          return (
+            <DataSetItem setItem={item} hideLayerPlayer={hideLayerPlayer} />
+          );
+        })
+      )}
     </div>
   );
 };

@@ -1,11 +1,14 @@
+import AddBtn from "./Addbtn.svg?react";
 import Analysis from "./Analysis.svg?react";
 import App from "./App.svg?react";
 import AreaMeasure from "./AreaMeasure.svg?react";
+import BallIcon from "./BallIcon.svg?react";
 import BaseMap from "./BaseMap.svg?react";
 import Book from "./Book.svg?react";
 import Case from "./Case.svg?react";
 import Cases from "./Cases.svg?react";
 import Close from "./Close.svg?react";
+import DeleteBtn from "./DeleteBtn.svg?react";
 import Digital from "./Digital.svg?react";
 import DistanceMeasure from "./DistanceMeasure.svg?react";
 import DoubleBtn from "./DoubleBtn.svg?react";
@@ -16,8 +19,12 @@ import Draw from "./Draw.svg?react";
 import DrawLine from "./DrawLine.svg?react";
 import Earth from "./Earth.svg?react";
 import EarthRotate from "./EarthRotate.svg?react";
+import Expand from "./Expand.svg?react";
+import ExpandBtn from "./ExpandBtn.svg?react";
+import FoldBtn from "./FoldBtn.svg?react";
 import Geology from "./Geology.svg?react";
 import Globe from "./Globe.svg?react";
+import IconMode from "./IconMode.svg?react";
 import Language from "./Language.svg?react";
 import Layer from "./Layer.svg?react";
 import LayerCompare from "./LayerCompare.svg?react";
@@ -28,14 +35,18 @@ import Line from "./Line.svg?react";
 import LineChart from "./LineChart.svg?react";
 import LineChartN from "./LineChartN.svg?react";
 import LinkMyDDE from "./LinkMyDDE.svg?react";
+import ListModeIcon from "./ListMode.svg?react";
+import Logo from "./Logo.svg?react";
 import Logo_s from "./Logo_s.svg?react";
 import Measure from "./Measure.svg?react";
 import Outcrop from "./Outcrop.svg?react";
+import Play from "./Play.svg?react";
 import ProfileBtn from "./ProfileBtn.svg?react";
 import RightBtn from "./RightBtn.svg?react";
 import Search from "./Search.svg?react";
 import Setting from "./Setting.svg?react";
 import SpeedSelect from "./SpeedSelect.svg?react";
+import Stop from "./Stop.svg?react";
 import SubjectApplied from "./SubjectApplied.svg?react";
 import SubjectDrilling from "./SubjectDrilling.svg?react";
 import SubjectEcon from "./SubjectEcon.svg?react";
@@ -70,14 +81,13 @@ import SurfaceDistanceMeasure from "./SurfaceDistanceMeasure.svg?react";
 import Swap from "./Swap.svg?react";
 import Tool from "./Tool.svg?react";
 import User from "./User.svg?react";
-import AddBtn from "./addbtn.svg?react";
-import BallIcon from "./ballIcon.svg?react";
-import Expand from "./expand.svg?react";
-import IconMode from "./iconMode.svg?react";
-import ListModeIcon from "./listMode.svg?react";
-import Logo from "./logo.svg?react";
 
 export default {
+  Play,
+  Stop,
+  DeleteBtn,
+  ExpandBtn,
+  FoldBtn,
   DoubleBtn,
   Digital,
   LegendIcon,

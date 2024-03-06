@@ -70,7 +70,10 @@ export default function LayerItemControl({
   };
 
   return (
-    <div ref={ref} className={classNames(styles.layerItemControl)}>
+    <div
+      ref={ref}
+      className={classNames(styles.layerItemControl, "bg-tools-background")}
+    >
       <div className={styles.header}>
         <div className={styles.dragHandle}>{dragHandle}</div>
         {!hideTools?.visible && (
