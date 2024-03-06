@@ -42,7 +42,7 @@ export const getToken = () => {
 };
 
 const domain = document.domain;
-const mainDomain = "." + domain.split(".").slice(-2).join("."); // 不匹配特殊域名,如.com.cn
+const mainDomain = domain.split(".").slice(-2).join("."); // 不匹配特殊域名,如.com.cn
 
 /**
  * 移除token

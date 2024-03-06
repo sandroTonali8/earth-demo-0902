@@ -113,7 +113,6 @@ const DataSetManage = (props: DataSetManageProps) => {
   const { dataSet, removeDataSetById } = useDataSet();
   const { allLayers, removeLayerByIds } = useLayer();
   const [activeDataSetKey, setActiveDataSetKey] = useState("");
-  const [, setAlbum] = useAtom(albumAtom);
 
   const t = useT("dataSetManage");
 
@@ -133,22 +132,6 @@ const DataSetManage = (props: DataSetManageProps) => {
       return keys;
     },
     [allLayers],
-  );
-
-  const DataSetHeader = (datasetItem: API.DataSet) => (
-    <div className={styles.dataSetHeader}>
-      <div className={styles.title} title={datasetItem.name}>
-        {datasetItem.name}
-      </div>
-      <div className={styles.tool}>
-        {!disableRemove && (
-          <IconClose
-            title={t("remove_dataset")}
-            onClick={() => removeDataSetById(datasetItem.id)}
-          />
-        )}
-      </div>
-    </div>
   );
 
   useEffect(() => {
