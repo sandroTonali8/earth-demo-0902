@@ -22,6 +22,8 @@ import Earth from "./Earth.svg?react";
 import EarthRotate from "./EarthRotate.svg?react";
 import Expand from "./Expand.svg?react";
 import ExpandBtn from "./ExpandBtn.svg?react";
+import EyeClose from "./EyeClose.svg?react";
+import EyeOpen from "./EyeOpen.svg?react";
 import FoldBtn from "./FoldBtn.svg?react";
 import Geology from "./Geology.svg?react";
 import Globe from "./Globe.svg?react";
@@ -40,6 +42,7 @@ import ListModeIcon from "./ListMode.svg?react";
 import Logo from "./Logo.svg?react";
 import Logo_s from "./Logo_s.svg?react";
 import Measure from "./Measure.svg?react";
+import NewDragBtn from "./NewDragBtn.svg?react";
 import Outcrop from "./Outcrop.svg?react";
 import Play from "./Play.svg?react";
 import ProfileBtn from "./ProfileBtn.svg?react";
@@ -82,8 +85,13 @@ import SurfaceDistanceMeasure from "./SurfaceDistanceMeasure.svg?react";
 import Swap from "./Swap.svg?react";
 import Tool from "./Tool.svg?react";
 import User from "./User.svg?react";
+import ZoomToBtn from "./ZoomToBtn.svg?react";
 
 export default {
+  NewDragBtn,
+  EyeOpen,
+  EyeClose,
+  ZoomToBtn,
   Play,
   Stop,
   DeleteBtn,

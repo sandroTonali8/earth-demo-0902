@@ -19,6 +19,7 @@
   .header {
     color: white;
     display: flex;
+    justify-content: space-between;
     align-items: center;
     height: 42px;
     padding: 8px 0;
@@ -28,6 +29,7 @@
       margin: 0 2px;
     }
     .layerName {
+      display: block;
       width: 130px;
       color: white;
       flex-grow: 1;
@@ -43,6 +45,14 @@
       justify-self: flex-end;
       span {
         transition: all ease 0.2s;
+      }
+      .rotateIcon {
+        transition: all ease 0.2s;
+        transform: rotate(180deg);
+      }
+      .normalIcon{
+        transition: all ease 0.2s;
+        transform: rotate(0deg);
       }
       .activeIcon span {
         color: var(--semi-color-primary);

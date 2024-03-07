@@ -4,6 +4,7 @@ import { useAtom } from "jotai";
 import Icons from "@/components/Icons";
 import { userAtom } from "@/globals/user";
 import { getLoginOutUrl, getLoginUrl, removeToken } from "@/utils/chore";
+import { cn } from "@/utils/shadcn";
 
 interface UserProps {
   className?: string;
@@ -27,19 +28,19 @@ const User: React.FC<UserProps> = (props) => {
     window.location.href = logoutUrl;
   };
 
-  if (!currentUser.name) {
-    return (
-      <div
-        className="h-full w-full flex flex-col items-center justify-center"
-        onClick={login}
-      >
-        <Icons.User className="colorSvg" />
-        <span className="text-xs transition-all duration-100 ease-in-out">
-          Account
-        </span>
-      </div>
-    );
-  }
+  // if (!currentUser.name) {
+  //   return (
+  //     <div
+  //       className="h-full w-full flex flex-col items-center justify-center"
+  //       onClick={login}
+  //     >
+  //       <Icons.User className="colorSvg" />
+  //       <span className="text-xs transition-all duration-100 ease-in-out">
+  //         Account
+  //       </span>
+  //     </div>
+  //   );
+  // }
 
   return (
     <Dropdown
@@ -54,13 +55,17 @@ const User: React.FC<UserProps> = (props) => {
       }
       position="right"
     >
-      <div className={className} role={"button"} tabIndex={0}>
+      <div
+        className={cn(className, "flex flex-col items-center")}
+        role={"button"}
+        tabIndex={0}
+      >
         {currentUser?.avatar ? (
           <Avatar src={currentUser?.avatar} alt="avatar" />
         ) : (
           <Icons.User />
         )}
-        <span className="text-xs">{currentUser.name}</span>
+        <span className="text-xs">luanlinpeng{currentUser.name}</span>
       </div>
     </Dropdown>
   );

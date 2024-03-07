@@ -18,7 +18,7 @@ import type { SortableContainerProps } from "react-sortable-hoc";
 
 export const DragHandle = SortableHandle<React.SVGProps<SVGSVGElement>>(
   (props: React.SVGProps<SVGSVGElement>) => (
-    <Icons.Drag
+    <Icons.NewDragBtn
       {...props}
       className={classNames(styles.dragHandle, props.className)}
     />
