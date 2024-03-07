@@ -1,10 +1,3 @@
-import {
-  IconChevronDownStroked,
-  IconCrossStroked,
-  IconEyeClosedSolid,
-  IconEyeOpened,
-  IconSendStroked,
-} from "@douyinfe/semi-icons";
 import { Typography } from "@douyinfe/semi-ui";
 import classNames from "classnames";
 import { useRef, useState } from "react";

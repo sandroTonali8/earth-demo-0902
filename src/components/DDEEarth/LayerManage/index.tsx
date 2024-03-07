@@ -25,7 +25,10 @@ const LayerManage = ({
   ...props
 }: LayerMangeProps) => {
   return (
-    <div className={clsx(styles.layerMangeContainer, className)}>
+    <div
+      className={clsx(styles.layerMangeContainer, className)}
+      theme-mode="dark"
+    >
       <DragableLayerItems
         layers={layers}
         onDrop={(startIndex, endIndex) => moveLayer(startIndex, endIndex)}
