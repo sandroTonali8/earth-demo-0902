@@ -18,7 +18,7 @@ export default function Home() {
     if (token && token.length >= 36) {
       getCurrentUser()
         .then((res) => {
-          if (res.status == 200) {
+          if (!!res.data && res.data.code === 200) {
             const info = res.data.data;
             setCurrentUser(info);
           } else {
