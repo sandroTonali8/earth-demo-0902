@@ -1,4 +1,4 @@
-import AddBtn from "./Addbtn.svg?react";
+import AddBtn from "./AddBtn.svg?react";
 import Analysis from "./Analysis.svg?react";
 import App from "./App.svg?react";
 import AreaMeasure from "./AreaMeasure.svg?react";
