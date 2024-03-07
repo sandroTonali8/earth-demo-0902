@@ -1,7 +1,8 @@
-import AddBtn from "./Addbtn.svg?react";
+import AddBtn from "./AddBtn.svg?react";
 import Analysis from "./Analysis.svg?react";
 import App from "./App.svg?react";
 import AreaMeasure from "./AreaMeasure.svg?react";
+import ArrowTop from "./ArrowTop.svg?react";
 import BallIcon from "./BallIcon.svg?react";
 import BaseMap from "./BaseMap.svg?react";
 import Book from "./Book.svg?react";
@@ -166,4 +167,5 @@ export default {
   Book,
   LegendIconN,
   LineChartN,
+  ArrowTop,
 };

@@ -70,7 +70,7 @@ export default function TopIcons() {
           <div
             key={item.key}
             className={clsx(
-              "w-8 h-8 rounded-lg text-white flex justify-center items-center cursor-pointer hover:bg-primary/80",
+              "w-8 h-8 rounded-lg text-white flex justify-center items-center cursor-pointer hover:bg-primary",
               item.active && "!bg-primary",
             )}
             onClick={item.onClick}

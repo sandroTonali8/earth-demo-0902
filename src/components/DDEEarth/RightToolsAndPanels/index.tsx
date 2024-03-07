@@ -214,15 +214,19 @@ export default function RightToolsAndPanels() {
           </div>
 
           <Tooltip content={t("app")}>
-            <div className="flex flex-col bg-tools-background rounded-lg">
+            <div className="flex flex-col bg-tools-background rounded-lg w-10 p-1 items-center">
               <div
                 className={cn(
-                  "cursor-pointer rounded-lg z-20 w-10 h-10 flex justify-center items-center overflow-hidden",
-                  isOpenColl && "bg-primary",
+                  "cursor-pointer rounded-lg z-20 w-8 h-8 flex justify-center items-center overflow-hidden hover:bg-primary",
+                  isOpenColl && "bg-[#384A54]",
                 )}
                 onClick={() => toggleOpenColl()}
               >
-                <Icons.App className="text-lg" />
+                {isOpenColl ? (
+                  <Icons.ArrowTop className="text-lg" />
+                ) : (
+                  <Icons.App className="text-lg" />
+                )}
               </div>
 
               <Collapsible isOpen={isOpenColl}>
