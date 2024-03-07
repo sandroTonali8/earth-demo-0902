@@ -4,6 +4,7 @@ import { useAtom } from "jotai";
 import Icons from "@/components/Icons";
 import { userAtom } from "@/globals/user";
 import { getLoginOutUrl, getLoginUrl, removeToken } from "@/utils/chore";
+import { cn } from "@/utils/shadcn";
 
 interface UserProps {
   className?: string;
@@ -54,13 +55,19 @@ const User: React.FC<UserProps> = (props) => {
       }
       position="right"
     >
-      <div className={className} role={"button"} tabIndex={0}>
+      <div
+        className={cn(className, "flex flex-col items-center w-full")}
+        role={"button"}
+        tabIndex={0}
+      >
         {currentUser?.avatar ? (
           <Avatar src={currentUser?.avatar} alt="avatar" />
         ) : (
           <Icons.User />
         )}
-        <span className="text-xs">{currentUser.name}</span>
+        <span title={currentUser.name} className="text-xs w-full truncate">
+          {currentUser.name}
+        </span>
       </div>
     </Dropdown>
   );

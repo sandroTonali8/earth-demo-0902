@@ -19,9 +19,7 @@ export default function DataManager() {
   const { dataSet } = useDataSet();
 
   return (
-    <div
-      className={cn(styles.dataManager, "flex flex-col h-full overflow-auto")}
-    >
+    <div className={cn(styles.dataManager, "flex flex-col h-full")}>
       <div className="p-4 text-white">{t("layerManager")}</div>
       <div className={cn(styles.managerTab, "")}>
         <Tabs type="button">
