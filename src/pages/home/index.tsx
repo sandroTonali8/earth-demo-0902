@@ -18,8 +18,13 @@ export default function Home() {
     if (token && token.length >= 36) {
       getCurrentUser()
         .then((res) => {
-          const info = res.data.data;
-          setCurrentUser(info);
+          if (res.code == 200) {
+            const info = res.data.data;
+            setCurrentUser(info);
+          } else {
+            setCurrentUser({});
+            removeToken();
+          }
         })
         .catch(() => {
           removeToken();

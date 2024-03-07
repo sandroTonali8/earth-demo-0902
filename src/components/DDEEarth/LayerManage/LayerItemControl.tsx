@@ -9,8 +9,10 @@ import { Typography } from "@douyinfe/semi-ui";
 import classNames from "classnames";
 import { useRef, useState } from "react";
 
+import Icons from "@/components/Icons";
 import Tooltip from "@/components/Tooltip";
 import useT from "@/hooks/use-t";
+import { cn } from "@/utils/shadcn";
 
 import styles from "./index.module.scss";
 
@@ -61,6 +63,9 @@ export default function LayerItemControl({
   const t = useT("control");
   const ref = useRef(null);
 
+  const iconStyle =
+    "cursor-pointer p-[2px] hover:bg-gray-700 hover:border-3 hover:border-semi-color-text-0 hover:rounded-md child-container hidden group-hover:block duration-300";
+
   const onChangeShow = (val: boolean) => {
     const newLayer = { ...layerItem, show: val };
     if (updateLayer) {
@@ -74,7 +79,7 @@ export default function LayerItemControl({
       ref={ref}
       className={classNames(styles.layerItemControl, "bg-tools-background")}
     >
-      <div className={styles.header}>
+      <div className={cn(styles.header, "group")}>
         <div className={styles.dragHandle}>{dragHandle}</div>
         {!hideTools?.visible && (
           <Text
@@ -110,8 +115,8 @@ export default function LayerItemControl({
           )}
           {!hideTools?.zoom && (
             <Tooltip content={t("zoomTo")}>
-              <Text
-                icon={<IconSendStroked />}
+              <IconSendStroked
+                className={cn(iconStyle)}
                 onClick={() => {
                   layerItem.layerObj.zoomTo();
                 }}
@@ -119,14 +124,13 @@ export default function LayerItemControl({
             </Tooltip>
           )}
           {!hideTools?.delete && (
-            <Tooltip content={t("removeLayer")}>
-              <Text
-                icon={<IconCrossStroked />}
+            <div className={cn(iconStyle)}>
+              <Icons.DeleteBtn
                 onClick={() => {
                   removeLayer(layerItem.id);
                 }}
               />
-            </Tooltip>
+            </div>
           )}
         </span>
       </div>
