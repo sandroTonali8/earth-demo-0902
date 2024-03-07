@@ -28,19 +28,19 @@ const User: React.FC<UserProps> = (props) => {
     window.location.href = logoutUrl;
   };
 
-  // if (!currentUser.name) {
-  //   return (
-  //     <div
-  //       className="h-full w-full flex flex-col items-center justify-center"
-  //       onClick={login}
-  //     >
-  //       <Icons.User className="colorSvg" />
-  //       <span className="text-xs transition-all duration-100 ease-in-out">
-  //         Account
-  //       </span>
-  //     </div>
-  //   );
-  // }
+  if (!currentUser.name) {
+    return (
+      <div
+        className="h-full w-full flex flex-col items-center justify-center"
+        onClick={login}
+      >
+        <Icons.User className="colorSvg" />
+        <span className="text-xs transition-all duration-100 ease-in-out">
+          Account
+        </span>
+      </div>
+    );
+  }
 
   return (
     <Dropdown
@@ -56,7 +56,7 @@ const User: React.FC<UserProps> = (props) => {
       position="right"
     >
       <div
-        className={cn(className, "flex flex-col items-center")}
+        className={cn(className, "flex flex-col items-center w-full")}
         role={"button"}
         tabIndex={0}
       >
@@ -65,7 +65,9 @@ const User: React.FC<UserProps> = (props) => {
         ) : (
           <Icons.User />
         )}
-        <span className="text-xs">luanlinpeng{currentUser.name}</span>
+        <span title={currentUser.name} className="text-xs w-full truncate">
+          {currentUser.name}
+        </span>
       </div>
     </Dropdown>
   );
