@@ -94,7 +94,7 @@ export const NumberInput = (props: NumberInputProps) => {
   const span = {
     label: 5,
     slider: 13,
-    number: 5,
+    number: 6,
     ...props.span,
   };
 
