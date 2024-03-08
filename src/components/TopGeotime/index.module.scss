@@ -36,7 +36,8 @@
   -webkit-user-select: none; /* Chrome/Safari/Opera */
   -moz-user-select: none; /* Firefox */
   -ms-user-select: none; /* Internet Explorer/Edge */
-  user-select: none; 
+  user-select: none;
+  position: relative;
 }
 .linebox {
   flex-grow: 1;
@@ -73,11 +74,13 @@
 
 .lightBlock {
   position: absolute;
+  width: 0;
   background-color: rgba(240, 90, 40, 0.5);
   top: -15px;
   left: 20px;
   height: 20px;
   box-sizing: content-box;
+  transition: all 200ms ease-in-out;
 }
 .lightBlock::after,.lightBlock::before {
   content: '';
