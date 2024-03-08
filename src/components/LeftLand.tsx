@@ -94,11 +94,7 @@ export default function LeftLand() {
           );
         })}
       </div>
-      {/* <div className={cn("transition-all duration-200 ease-in-out h-full w-0",
-        tabKey ? "w-auto" : "w-0"
-      )}> */}
       <SubjectTool tabKey={tabKey} />
-      {/* </div> */}
     </div>
   );
 }

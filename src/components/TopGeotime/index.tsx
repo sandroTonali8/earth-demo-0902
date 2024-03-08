@@ -89,7 +89,7 @@ export default function TopGeotime() {
           const showTip1 =
             (!index && val1 > 3800) ||
             (index && val1 >= item && val1 <= lineList[index - 1]) ||
-            (index == lineList.length - 1 && val1 < 1.8);
+            (index == lineList.length - 1 && val1 < 1.8 && val1 + val2);
           return (
             <div className={style.linebox} key={item}>
               <div className={style.scale}></div>

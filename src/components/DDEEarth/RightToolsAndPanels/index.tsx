@@ -101,6 +101,13 @@ export default function RightToolsAndPanels() {
           }
         : undefined,
       {
+        name: t("legend"),
+        key: "legend",
+        icon: <Icons.LegendIconN className="text-lg" />,
+        component: <Legend />,
+        positionStyle: "bottom-16",
+      },
+      {
         name: t("baseMap"),
         key: "baseMap",
         icon: <Icons.BaseMap className="text-lg" />,
@@ -117,13 +124,6 @@ export default function RightToolsAndPanels() {
       component: <TimeSeries />,
       relates: ["dataset"],
     },
-    {
-      name: t("legend"),
-      key: "legend",
-      icon: <Icons.LegendIconN className="text-lg" />,
-      component: <Legend />,
-      positionStyle: "bottom-16",
-    },
     // {
     //   name: t("app"),
     //   key: "app",
@@ -135,12 +135,21 @@ export default function RightToolsAndPanels() {
     const params: any = {
       [tool]: open ? "true" : undefined,
     };
-
     /** 移除关联url参数 */
-    if (!open)
+    if (tool === "legend") {
+      Tools.forEach((k) => {
+        params[k.key] = undefined;
+      });
+    }
+    if (!open) {
       Tools.find((item) => item.key === tool)?.relates?.map((k) => {
         params[k] = undefined;
       });
+      Menus.find((item) => item.key === tool)?.relates?.map((k) => {
+        params[k] = undefined;
+        setActiveMenu("");
+      });
+    }
     setQueryParams(params);
   };
 
@@ -161,6 +170,26 @@ export default function RightToolsAndPanels() {
     setOpenColl(!isOpenColl);
   };
 
+  const getDragable = (item: any, active: boolean) => {
+    return (
+      <DragablePanel
+        className={clsx(
+          "absolute",
+          "right-[16rem] bottom-5",
+          item?.positionStyle,
+        )}
+        key={"panel" + item.key}
+        visible={active}
+        onClose={() => {
+          onSwitchTool(item.key, false);
+        }}
+        title={!item.noTitle ? item.name : null}
+      >
+        {active && item.component}
+      </DragablePanel>
+    );
+  };
+
   const bgClass =
     "bg-tools-background w-10 rounded-lg flex flex-col gap-1 items-center";
 
@@ -178,23 +207,31 @@ export default function RightToolsAndPanels() {
       >
         <div className="flex flex-col gap-2 items-center w-fit">
           <div className={clsx(bgClass, "py-2")}>
-            {Menus.map((item) => (
-              <Tooltip key={item.key} content={item.name}>
-                <div
-                  className={clsx(
-                    "btn",
-                    activeMenu === item.key && "!bg-primary",
-                  )}
-                  onClick={() =>
-                    setActiveMenu((old) =>
-                      old === item.key ? undefined : item.key,
-                    )
-                  }
-                >
-                  {item.icon}
-                </div>
-              </Tooltip>
-            ))}
+            {Menus.map((item) => {
+              const active = queryParams[item.key] === "true";
+              return (
+                <Tooltip key={item.key} content={item.name}>
+                  <div
+                    className={clsx(
+                      "btn",
+                      activeMenu === item.key && "!bg-primary",
+                      active && "!bg-primary",
+                    )}
+                    onClick={() => {
+                      if (item.key === "legend") {
+                        onSwitchTool(item.key, !active);
+                      } else {
+                        setActiveMenu((old) =>
+                          old === item.key ? undefined : item.key,
+                        );
+                      }
+                    }}
+                  >
+                    {item.icon}
+                  </div>
+                </Tooltip>
+              );
+            })}
             <div className={style.d_line}></div>
             {Tools.map((item) => {
               const active = queryParams[item.key] === "true";
@@ -270,6 +307,9 @@ export default function RightToolsAndPanels() {
               </ScalablePanel>
             </div>
           );
+        } else if (item.key === "legend") {
+          const active_l = queryParams[item.key] === "true";
+          return getDragable(item, active_l);
         } else {
           return (
             <Panel
@@ -288,24 +328,7 @@ export default function RightToolsAndPanels() {
       {Tools.map((item) => {
         const active = queryParams[item.key] === "true";
         if (!item.component) return null;
-        else
-          return (
-            <DragablePanel
-              className={clsx(
-                "absolute",
-                "right-[16rem] bottom-5",
-                item?.positionStyle,
-              )}
-              key={"panel" + item.key}
-              visible={active}
-              onClose={() => {
-                onSwitchTool(item.key, false);
-              }}
-              title={!item.noTitle ? item.name : null}
-            >
-              {active && item.component}
-            </DragablePanel>
-          );
+        else return getDragable(item, active);
       })}
 
       {queryParams.deepTimeGeo === "true" && (
