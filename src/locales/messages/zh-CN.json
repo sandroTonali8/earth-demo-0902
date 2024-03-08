@@ -21,6 +21,9 @@
     "export": "输出",
     "day": "天"
   },
+  "user": {
+    "logOut": "退出"
+  },
   "rectDrawer": {
     "addRect": "选择范围",
     "changeRect": "更改范围",

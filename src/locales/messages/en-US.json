@@ -10,6 +10,9 @@
     "doubleEarth": "Switch double earth mode",
     "setting": "Setting"
   },
+  "user": {
+    "logOut": "LogOut"
+  },
   "theme": {
     "light": "Light",
     "dark": "Dark",
