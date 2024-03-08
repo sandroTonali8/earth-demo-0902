@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { geotimeAtom } from "@/globals/geotime";
 import { getGeoTimeScale } from "@/services/geoTime";
+import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
@@ -89,27 +90,33 @@ export default function TopGeotime() {
               <div className={style.scale}></div>
               {!index ? <label className={style.number1}>4600</label> : ""}
               <span className={style.number}>{item}</span>
-              {showTip1 ? (
+              {/* {showTip1 ? ( */}
+              <div
+                className={style.lightBlock}
+                style={{
+                  opacity: showTip1 ? 1 : 0,
+                  left: `${firstL}%`,
+                  width: `${lightW}%`,
+                  paddingRight: `${widthI + 1 ? (widthI + 1) * 2 : 0}px`,
+                }}
+              >
                 <div
-                  className={style.lightBlock}
+                  className={cn(style.firstTip)}
                   style={{
-                    left: `${firstL}%`,
-                    width: `${lightW}%`,
-                    paddingRight: `${widthI + 1 ? (widthI + 1) * 2 : 0}px`,
+                    left: lightW < 43 ? "50%" : 0,
                   }}
                 >
-                  <div className={style.firstTip}>
-                    <span>{lightW < 40 ? `${val1}~${val2}` : val1}</span>
-                  </div>
-                  {lightW >= 40 ? (
-                    <div className={style.nextTip}> {val2} </div>
-                  ) : (
-                    ""
-                  )}
+                  <span>{lightW < 43 ? `${val1}~${val2}` : val1}</span>
                 </div>
-              ) : (
+                {lightW >= 43 ? (
+                  <div className={style.nextTip}> {val2} </div>
+                ) : (
+                  ""
+                )}
+              </div>
+              {/* ) : (
                 ""
-              )}
+              )} */}
             </div>
           );
         })}
