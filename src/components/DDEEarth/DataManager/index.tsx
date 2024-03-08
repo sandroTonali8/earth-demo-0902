@@ -5,6 +5,7 @@ import { doubleEarth } from "@/globals/earth";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { useDataSet } from "@/hooks/use-dataset";
 import { useLayer } from "@/hooks/use-layer";
+import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
@@ -17,6 +18,7 @@ export default function DataManager() {
   const t = useT("map.menu");
   const { allLayers, moveLayer, removeLayer, updateLayer, renderLayer } =
     useLayer();
+  const showDoubleEarth = useShowDoubleEarth();
   const { dataSet } = useDataSet();
 
   const defaultActiveKey = useMemo(() => {
@@ -25,7 +27,9 @@ export default function DataManager() {
 
   return (
     <div className={cn(styles.dataManager, "flex flex-col h-full")}>
-      <div className="p-4 text-white">{t("layerManager")}</div>
+      <div className="p-4 text-white">
+        {showDoubleEarth ? t("leftLayerManager") : t("layerManager")}
+      </div>
       <div className={cn(styles.managerTab, "")}>
         <Tabs defaultActiveKey={defaultActiveKey} type="button">
           <TabPane tab={`${t("dataSet")}(${dataSet.length})`} itemKey="dataSet">
@@ -49,6 +53,7 @@ export default function DataManager() {
 }
 
 export function DoubleEarthDataManager() {
+  const t = useT("map.menu");
   const { allLayers, moveLayer, removeLayer, updateLayer, renderLayer } =
     useLayer({
       earth: doubleEarth,
@@ -57,6 +62,7 @@ export function DoubleEarthDataManager() {
 
   return (
     <div className="flex flex-col h-full overflow-auto">
+      <div className="p-4 text-white">{t("rightLayerManger")}</div>
       <LayerManage
         {...{
           layers: allLayers,

@@ -145,7 +145,7 @@ export default function RightToolsAndPanels() {
   };
 
   const openRight = useMemo(() => {
-    if (activeMenu === "layer") {
+    if (activeMenu === "layer" || activeMenu === "doubleLayer") {
       openRightPanel();
       return true;
     } else {
@@ -247,7 +247,7 @@ export default function RightToolsAndPanels() {
       {Menus.map((item) => {
         const active = item.key === activeMenu;
         if (!item.component) return null;
-        if (item.key === "layer") {
+        if (item.key === "layer" || item.key === "doubleLayer") {
           return (
             <div
               className="h-full w-0 absolute top-0 right-0"
