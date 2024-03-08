@@ -16,7 +16,6 @@ export default function TopGeotime() {
     setGeotime(val);
     setVal1(val.start);
     setVal2(val.end);
-    console.log(23222, val.start, val.end);
   };
 
   const [val1, setVal1] = useState(0);
