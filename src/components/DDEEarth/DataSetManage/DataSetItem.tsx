@@ -1,5 +1,3 @@
-import { IconChevronDownStroked, IconPlayCircle } from "@douyinfe/semi-icons";
-import { Checkbox, CheckboxGroup, Tooltip } from "@douyinfe/semi-ui";
 import clsx from "clsx";
 import { useAtom } from "jotai";
 import { useCallback, useState } from "react";
@@ -17,7 +15,12 @@ import { TreeData } from ".";
 
 import type { Layer } from "@/typings/layer";
 
-const DataSetItem = ({ setItem, hideLayerPlayer }) => {
+interface DataSetItemPropsType {
+  setItem: API.DataSet;
+  hideLayerPlayer?: boolean;
+}
+
+const DataSetItem = ({ setItem, hideLayerPlayer }: DataSetItemPropsType) => {
   const [showRender, setShowRender] = useState(true);
   const [play, setPlay] = useState(false);
   const [checkingKeys, setCheckingKeys] = useState<string[]>([]);
@@ -91,7 +94,10 @@ const DataSetItem = ({ setItem, hideLayerPlayer }) => {
       >
         <div className="cursor-pointer flex items-center gap-2 text-white">
           {!hideLayerPlayer ? (
-            <div className={cn(iconStyle)}>
+            <div
+              className={cn(iconStyle)}
+              title={play ? t("stop_dataset") : t("play_dataset")}
+            >
               {play ? (
                 <Icons.Stop
                   onClick={(event) => {
@@ -105,7 +111,6 @@ const DataSetItem = ({ setItem, hideLayerPlayer }) => {
                 />
               ) : (
                 <Icons.Play
-                  title={t("play_dataset")}
                   onClick={(event) => {
                     startVideo(event, setItem.id);
                   }}
@@ -123,6 +128,7 @@ const DataSetItem = ({ setItem, hideLayerPlayer }) => {
               iconStyle,
               "child-container hidden group-hover:block duration-300",
             )}
+            title={t("remove_dataset")}
           >
             <Icons.DeleteBtn
               onClick={() => {

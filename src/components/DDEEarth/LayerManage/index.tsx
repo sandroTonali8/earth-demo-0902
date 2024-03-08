@@ -1,7 +1,5 @@
 import clsx from "clsx";
 
-import { useLayer } from "@/hooks/use-layer";
-
 import styles from "./index.module.scss";
 
 import DragableLayerItems from "./DragableLayerItems";

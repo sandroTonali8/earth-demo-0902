@@ -1,4 +1,5 @@
-import { Radio, RadioGroup, TabPane, Tabs } from "@douyinfe/semi-ui";
+import { TabPane, Tabs } from "@douyinfe/semi-ui";
+import { useMemo } from "react";
 
 import { doubleEarth } from "@/globals/earth";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
@@ -18,15 +19,19 @@ export default function DataManager() {
     useLayer();
   const { dataSet } = useDataSet();
 
+  const defaultActiveKey = useMemo(() => {
+    return dataSet.length ? "dataSet" : "layers";
+  }, [dataSet]);
+
   return (
     <div className={cn(styles.dataManager, "flex flex-col h-full")}>
       <div className="p-4 text-white">{t("layerManager")}</div>
       <div className={cn(styles.managerTab, "")}>
-        <Tabs type="button">
-          <TabPane tab={`DataSet(${dataSet.length})`} itemKey="1">
+        <Tabs defaultActiveKey={defaultActiveKey} type="button">
+          <TabPane tab={`${t("dataSet")}(${dataSet.length})`} itemKey="dataSet">
             <DataSetManage />
           </TabPane>
-          <TabPane tab={`Layers(${allLayers.length})`} itemKey="2">
+          <TabPane tab={`${t("layers")}(${allLayers.length})`} itemKey="layers">
             <LayerManage
               {...{
                 layers: allLayers,

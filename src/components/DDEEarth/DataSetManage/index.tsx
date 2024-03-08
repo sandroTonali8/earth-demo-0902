@@ -1,31 +1,13 @@
-import {
-  IconChevronDownStroked,
-  IconClose,
-  IconDeleteStroked,
-  IconPlayCircle,
-} from "@douyinfe/semi-icons";
-import {
-  Pagination,
-  Spin,
-  TabPane,
-  Tabs,
-  Tooltip,
-  Tree,
-} from "@douyinfe/semi-ui";
+import { Pagination, Spin, Tree } from "@douyinfe/semi-ui";
 import clsx from "clsx";
-import { useAtom } from "jotai";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-import { albumAtom } from "@/globals/album";
 import { useDataSet } from "@/hooks/use-dataset";
-import { useLayer } from "@/hooks/use-layer";
-import useT from "@/hooks/use-t";
 
 import styles from "./index.module.scss";
 
 import DataSetItem from "./DataSetItem";
 
-import type { Layer } from "@/typings/layer";
 import type { TreeNodeData } from "@douyinfe/semi-ui/lib/es/tree";
 
 type TreeDataProps = {
@@ -108,66 +90,9 @@ type DataSetManageProps = {
 };
 
 const DataSetManage = (props: DataSetManageProps) => {
-  const { hideLayerPlayer, disableRemove, loading, className } = props;
+  const { hideLayerPlayer, loading, className } = props;
 
-  const { dataSet, removeDataSetById } = useDataSet();
-  const { allLayers, removeLayerByIds } = useLayer();
-  const [activeDataSetKey, setActiveDataSetKey] = useState("");
-
-  const t = useT("dataSetManage");
-
-  const findDataSetLayersById = (id: string) => {
-    return dataSet.find((item) => item.id === id)?.layers ?? [];
-  };
-
-  const checkedKeys = useCallback(
-    (layers: Layer.Layer[] | undefined) => {
-      const keys: string[] = [];
-      if (!layers) return keys;
-      allLayers.map((layer) => {
-        if (layers.find((item) => item.id === layer.id)) {
-          keys.push(layer.id);
-        }
-      });
-      return keys;
-    },
-    [allLayers],
-  );
-
-  useEffect(() => {
-    if (dataSet.length) {
-      setActiveDataSetKey(dataSet[0].id);
-    } else {
-      setActiveDataSetKey("");
-    }
-  }, [dataSet.length]);
-
-  const RightMsg = () => {
-    if (!dataSet.length) return null;
-    const dataSetLayers = findDataSetLayersById(activeDataSetKey) as any;
-    const loadedKeys = checkedKeys(dataSetLayers) as string[];
-    if (!dataSetLayers.length) {
-      return <div className={styles.rightMsg}>{t("no_layer")}</div>;
-    }
-    return (
-      <div className={styles.rightMsg}>
-        {t("layer")} ({t("total", { num: dataSetLayers.length })},&nbsp;
-        {t("loaded", { num: loadedKeys.length })})
-        <div className={styles.tools}>
-          <Tooltip content={t("clear_layers")}>
-            <span
-              onClick={(e) => {
-                e.stopPropagation();
-                removeLayerByIds(loadedKeys);
-              }}
-            >
-              <IconDeleteStroked />
-            </span>
-          </Tooltip>
-        </div>
-      </div>
-    );
-  };
+  const { dataSet } = useDataSet();
 
   return (
     <div className={clsx(styles.dataSetManage, className)}>

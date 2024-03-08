@@ -86,7 +86,10 @@ export default function LayerItemControl({
         </div>
         <div className={styles.icons}>
           {!hideTools?.delete && (
-            <div className={cn(iconStyle, iconHoverStyle)}>
+            <div
+              title={t("removeLayer")}
+              className={cn(iconStyle, iconHoverStyle)}
+            >
               <Icons.DeleteBtn
                 onClick={() => {
                   removeLayer(layerItem.id);
