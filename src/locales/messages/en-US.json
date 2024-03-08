@@ -88,6 +88,8 @@
       "selfBuilt": "Self built"
     },
     "menu": {
+      "dataSet": "DataSet",
+      "layers": "Layers",
       "tool": "Tools",
       "layerManager": "Layer Manager",
       "leftLayerManager": "Left earth layer manager",
@@ -330,6 +332,7 @@
   "dataSetManage": {
     "dataset": "Dataset",
     "play_dataset": "Play Dataset",
+    "stop_dataset": "Stop Dataset",
     "remove_dataset": "Remove Dataset",
     "no_layer": "No layer",
     "layer": "Layer",

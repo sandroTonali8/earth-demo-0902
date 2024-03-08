@@ -87,6 +87,8 @@
       "tools": "量算工具"
     },
     "menu": {
+      "dataSet": "数据集",
+      "layers": "图层",
       "tool": "工具",
       "layerManager": "图层管理",
       "leftLayerManager": "左球图层管理",
@@ -328,6 +330,7 @@
   "dataSetManage": {
     "dataset": "数据集",
     "play_dataset": "播放数据集",
+    "stop_dataset": "停止播放数据集",
     "remove_dataset": "移除数据集",
     "no_layer": "无图层",
     "layer": "图层",
