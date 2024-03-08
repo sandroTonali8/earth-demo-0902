@@ -16,6 +16,7 @@ export default function TopGeotime() {
     setGeotime(val);
     setVal1(val.start);
     setVal2(val.end);
+    console.log(23222, val.start, val.end);
   };
 
   const [val1, setVal1] = useState(0);
@@ -78,19 +79,23 @@ export default function TopGeotime() {
           lightW = widthI * 100 + secendL + (100 - firstL);
         }
       }
+      if (val1 < 1.8) {
+        lightW = 2;
+        firstL = 101;
+      }
     });
     return (
       <div className={style.timeLine}>
         {lineList.map((item, index) => {
           const showTip1 =
             (!index && val1 > 3800) ||
-            (index && val1 >= item && val1 <= lineList[index - 1]);
+            (index && val1 >= item && val1 <= lineList[index - 1]) ||
+            (index == lineList.length - 1 && val1 < 1.8);
           return (
             <div className={style.linebox} key={item}>
               <div className={style.scale}></div>
               {!index ? <label className={style.number1}>4600</label> : ""}
               <span className={style.number}>{item}</span>
-              {/* {showTip1 ? ( */}
               <div
                 className={style.lightBlock}
                 style={{
@@ -114,9 +119,6 @@ export default function TopGeotime() {
                   ""
                 )}
               </div>
-              {/* ) : (
-                ""
-              )} */}
             </div>
           );
         })}
