@@ -1,5 +1,7 @@
 import { cn } from "@/utils/shadcn";
 
+import style from "./index.module.scss";
+
 import type { ReactNode } from "react";
 
 export type BigToolBtnProps = Omit<
@@ -31,7 +33,7 @@ export default function BigToolBtn({
       <div
         className={cn(
           "inline-flex cursor-pointer items-center justify-center text-sm font-medium focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent relative rounded-lg w-8 h-8 hover:!bg-primary",
-          active && "!bg-primary",
+          active && "!bg-primary " + style.svgBox,
         )}
       >
         {icon}

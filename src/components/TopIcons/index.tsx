@@ -7,6 +7,8 @@ import Tooltip from "@/components/Tooltip";
 import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 
+import style from "./index.module.scss";
+
 export default function TopIcons() {
   const t = useT("header");
   const [params, setParams] = useUrlState();
@@ -71,7 +73,7 @@ export default function TopIcons() {
             key={item.key}
             className={clsx(
               "w-8 h-8 rounded-lg text-white flex justify-center items-center cursor-pointer hover:bg-primary",
-              item.active && "!bg-primary",
+              item.active && "!bg-primary " + style.svgBox,
             )}
             onClick={item.onClick}
           >

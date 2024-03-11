@@ -43,6 +43,14 @@
   background: rgba(56, 74, 84, 1);
 }
 
+.svgBox {
+  path {
+    fill-opacity: 1;
+  }
+  g {
+    opacity: 1;
+  }
+}
 @keyframes test {
   0% {
     transform: translateY(5px);

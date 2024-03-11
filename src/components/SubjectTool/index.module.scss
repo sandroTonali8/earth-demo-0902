@@ -107,6 +107,17 @@
   }
 }
 
+.truncateSpan {
+  display: -webkit-box;
+  white-space: normal;
+  height: auto;
+  max-height: 42px;
+  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  padding: 2px 0;
+}
+
 // 滚动条样式
 ::-webkit-scrollbar {
   width: 6px;

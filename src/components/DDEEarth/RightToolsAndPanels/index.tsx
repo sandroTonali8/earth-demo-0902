@@ -214,8 +214,8 @@ export default function RightToolsAndPanels() {
                   <div
                     className={clsx(
                       "btn",
-                      activeMenu === item.key && "!bg-primary",
-                      active && "!bg-primary",
+                      activeMenu === item.key && "!bg-primary " + style.svgBox,
+                      active && "!bg-primary " + style.svgBox,
                     )}
                     onClick={() => {
                       if (item.key === "legend") {
@@ -238,7 +238,10 @@ export default function RightToolsAndPanels() {
               return (
                 <Tooltip key={item.key} content={item.name}>
                   <div
-                    className={clsx(btnBgClass, active && "!bg-primary")}
+                    className={clsx(
+                      btnBgClass,
+                      active && "!bg-primary " + style.svgBox,
+                    )}
                     onClick={() => onSwitchTool(item.key, !active)}
                   >
                     {item.icon}
