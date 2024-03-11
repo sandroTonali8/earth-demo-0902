@@ -178,8 +178,7 @@ const ActiveSubject = ({
       <div className="flex-1 flex flex-col overflow-hidden">
         <div className="w-full h-full flex-1 overflow-hidden text-white/[0.8] text-sm flex gap-2">
           <Tabs
-            type="line"
-            size="small"
+            type="button"
             className={style.tabs}
             activeKey={currentTab}
             onChange={(activeKey: string) => setCurrentTab(activeKey)}
