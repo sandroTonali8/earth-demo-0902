@@ -60,7 +60,7 @@ export default function LeftLand() {
     <div className={clsx(`h-full flex z-10`)}>
       <div
         className={cn(
-          "flex flex-col pt-4 h-full w-[3.75rem] z-10 bg-[#2D3E48] border-r border-[#384A54]",
+          "flex flex-col pt-5 h-full w-[3.75rem] z-10 bg-[#2D3E48] border-r border-[#384A54]",
         )}
       >
         <div className="pb-3">

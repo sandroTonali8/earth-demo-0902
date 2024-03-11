@@ -201,7 +201,7 @@ export default function RightToolsAndPanels() {
       <div
         className={cn(
           "absolute top-3.5 z-10 flex flex-col gap-3 items-end transition-all duration-75 ease-in-out",
-          openRight ? "right-80" : "right-5",
+          openRight ? "right-[19.625rem]" : "right-3.5",
           style.menus,
         )}
       >
