@@ -9,12 +9,21 @@
 }
 .tabs{
   width: 100%;
+  margin: 0.8rem 0;
   :global{
-    .semi-tabs-tab{
-      color: white
+    .semi-tabs-bar{
+      display: flex;
+      justify-content: center;
     }
-    .semi-tabs-tab:hover{
-      color: var(--semi-color-primary);
+    .semi-tabs-tab-button.semi-tabs-tab{
+      padding: 0.4rem 2.2rem;
+      background-color: #152127;
+      margin-right: 0 !important;
+      color: #ffffff7d;
+    }
+    .semi-tabs-tab-button.semi-tabs-tab-active{
+      background-color: #384A54;
+      color: #FFF;
     }
     .semi-tabs-content{
       height: calc(100% - 35px);
@@ -24,9 +33,6 @@
     }
     .semi-tabs-pane-motion-overlay{
       height: 100%;
-    }
-    .semi-tabs-tab-active{
-      color: var(--semi-color-primary);
     }
     .semi-tabs-bar-line.semi-tabs-bar-top{
       border-bottom: none;
