@@ -22,6 +22,12 @@
     "day": "天"
   },
   "user": {
+    "account": "账号",
+    "login": "登录",
+    "tipTitle": "未登录",
+    "tipText": "请登录以管理您的数据",
+    "exampleTitle": "推荐数据",
+    "search": "查找",
     "logOut": "退出"
   },
   "rectDrawer": {

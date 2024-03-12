@@ -13,6 +13,7 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
+import User from "../User";
 import ActiveCase from "./ActiveCase";
 import ActiveSubject from "./ActiveSubject";
 import Empty from "./Empty";
@@ -54,6 +55,15 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
   }, []);
   useEffect(() => {
     setCurrentSubject(null);
+  }, [tabKey]);
+
+  const panelWidth = useMemo(() => {
+    if (tabKey === "account") return "w-[20rem]";
+    return tabKey ? (currentSubject ? "w-[32.375rem]" : "w-[12.5rem]") : "w-0";
+  }, [tabKey, currentSubject]);
+
+  const leftWidth = useMemo(() => {
+    return tabKey === "account" ? "w-[20rem]" : "w-[12.5rem]";
   }, [tabKey]);
 
   const reserch = () => {
@@ -102,12 +112,13 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
     <div
       className={cn(
         "h-full flex overflow-hidden transition-all duration-200 ease-in-out",
-        tabKey ? (currentSubject ? "w-[32.375rem]" : "w-[12.5rem]") : "w-0",
+        panelWidth,
       )}
     >
       <div
         className={cn(
-          "h-full bg-[#23343D] pt-3.5 border-r border-[#384A54] w-[12.5rem]",
+          "h-full bg-[#23343D] pt-3.5 border-r border-[#384A54]",
+          leftWidth,
         )}
       >
         {tabKey === "discipline" ? (
@@ -188,6 +199,7 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
         ) : (
           ""
         )}
+        {tabKey === "account" && <User />}
       </div>
 
       <div
