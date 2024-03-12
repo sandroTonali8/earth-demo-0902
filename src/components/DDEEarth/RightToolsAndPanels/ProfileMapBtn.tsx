@@ -5,6 +5,8 @@ import Icons from "@/components/Icons";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
+import style from "./index.module.scss";
+
 import DrawLineBtn from "./drawLineBtn";
 
 export default function ProfileMapBtn() {
@@ -18,7 +20,7 @@ export default function ProfileMapBtn() {
       <div
         className={cn(
           "rounded-lg cursor-pointer flex items-center h-8 parent:hover",
-          extend && "bg-primary",
+          extend && "!bg-primary " + style.svgBox,
         )}
         onClick={() => {
           if (active) {

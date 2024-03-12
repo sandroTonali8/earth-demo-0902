@@ -201,7 +201,7 @@ export default function RightToolsAndPanels() {
       <div
         className={cn(
           "absolute top-3.5 z-10 flex flex-col gap-3 items-end transition-all duration-75 ease-in-out",
-          openRight ? "right-80" : "right-5",
+          openRight ? "right-[19.625rem]" : "right-3.5",
           style.menus,
         )}
       >
@@ -214,8 +214,8 @@ export default function RightToolsAndPanels() {
                   <div
                     className={clsx(
                       "btn",
-                      activeMenu === item.key && "!bg-primary",
-                      active && "!bg-primary",
+                      activeMenu === item.key && "!bg-primary " + style.svgBox,
+                      active && "!bg-primary " + style.svgBox,
                     )}
                     onClick={() => {
                       if (item.key === "legend") {
@@ -238,7 +238,10 @@ export default function RightToolsAndPanels() {
               return (
                 <Tooltip key={item.key} content={item.name}>
                   <div
-                    className={clsx(btnBgClass, active && "!bg-primary")}
+                    className={clsx(
+                      btnBgClass,
+                      active && "!bg-primary " + style.svgBox,
+                    )}
                     onClick={() => onSwitchTool(item.key, !active)}
                   >
                     {item.icon}

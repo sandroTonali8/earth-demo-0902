@@ -163,7 +163,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
       <div
         className={cn(
           "absolute bottom-[110px] z-10 transition-all duration-75 ease-in-out",
-          openRightPanel ? "right-80" : "right-5",
+          openRightPanel ? "right-[19.625rem]" : "right-3.5",
         )}
       >
         <div className="right-tools bg-tools-background rounded-lg w-[2.125rem] flex flex-col items-center gap-2 px-1 py-2 ">

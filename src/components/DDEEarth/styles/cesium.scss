@@ -36,6 +36,11 @@
   width: 24px;
   height: 24px;
   padding: 4px;
+  svg {
+    path {
+      fill-opacity: 0.8;
+    }
+  }
 }
 .cesium-widget-errorPanel {
   z-index: 1;

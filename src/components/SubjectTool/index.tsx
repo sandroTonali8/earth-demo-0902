@@ -92,6 +92,7 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
   };
 
   useEffect(() => {
+    console.log(222, initList);
     setList(initList);
   }, [initList]);
 
@@ -188,7 +189,7 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
               return (
                 <SubjectLi
                   data={item}
-                  noIcon={true}
+                  noIcon={false}
                   currentSubject={currentSubject}
                   liClick={liClick}
                   key={item.name}
