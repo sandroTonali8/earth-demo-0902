@@ -49,6 +49,8 @@ export default function RightToolsAndPanels() {
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const showDoubleEarth = useShowDoubleEarth();
   const [isOpenColl, setOpenColl] = useState(false);
+  const [showProfileMap, setShowProfileMap] = useState(false);
+
   useEffect(() => {
     eventEmitter.on("open_legend", () => {
       setQueryParams({ legend: "true" });
@@ -84,10 +86,28 @@ export default function RightToolsAndPanels() {
   }, [queryParams["lineChart"]]);
 
   useEffect(() => {
-    if (queryParams["profileMap"] === "true" && activeMenu === "layer") {
-      setActiveMenu("");
+    if (queryParams["profileMap"] === "true") {
+      setQueryParams({
+        deepTimeGeo: undefined,
+        lat: undefined,
+        lon: undefined,
+      });
+      if (activeMenu === "layer") {
+        setActiveMenu("");
+      }
     }
   }, [queryParams["profileMap"]]);
+
+  useEffect(() => {
+    console.log("222", queryParams);
+    if (queryParams["deepTimeGeo"] === "true") {
+      setShowProfileMap(true);
+      setQueryParams({
+        profileMap: undefined,
+        line: undefined,
+      });
+    }
+  }, [queryParams["deepTimeGeo"]]);
 
   const Menus = useMemo(() => {
     return [
@@ -371,7 +391,7 @@ export default function RightToolsAndPanels() {
           }}
           className="w-[calc(100%)]"
           position={"bottom"}
-          controlSwitch={queryParams.profileMap == "true" ? "off" : "on"}
+          controlSwitch={showProfileMap ? "off" : "on"}
           defaultOpen={true}
           showClose={true}
           // changeExpanded={panelChange}
