@@ -82,7 +82,6 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
   };
 
   useEffect(() => {
-    console.log(222, initList);
     setList(initList);
   }, [initList]);
 

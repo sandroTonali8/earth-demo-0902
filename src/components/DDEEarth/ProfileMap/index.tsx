@@ -144,7 +144,7 @@ const ProfileMap = () => {
     }
 
     const options = {
-      backgroundColor: "#414B4E",
+      backgroundColor: "#344650",
       tooltip: {
         trigger: "axis",
         // 设置浮层的 css 样式
@@ -187,7 +187,7 @@ const ProfileMap = () => {
       grid: {
         left: 2,
         right: 0,
-        top: 32,
+        top: 27,
         bottom: 20,
         containLabel: true, // 将标签算作图表的一部分
       },
@@ -220,6 +220,9 @@ const ProfileMap = () => {
       yAxis: {
         name: t("altitude") + `(${t("Meters")})`,
         type: "value",
+        nameTextStyle: {
+          padding: [0, 0, 0, 80], // 上右下左与原位置距离
+        },
         minorTick: {
           show: true,
         },
@@ -260,7 +263,7 @@ const ProfileMap = () => {
             width: 5,
           },
           areaStyle: {
-            color: "#414B4E",
+            color: "#344650",
             origin: "end",
             opacity: 1,
           },
@@ -300,7 +303,10 @@ const ProfileMap = () => {
 
   return (
     <div
-      className={cn("w-[67.5rem] rounded-md flex flex-col", style.profileMap)}
+      className={cn(
+        "w-full h-[310px] flex flex-col relative bg-[#1C2C35]/90 justify-between",
+        style.profileMap,
+      )}
     >
       <Button
         theme="solid"
@@ -309,60 +315,61 @@ const ProfileMap = () => {
         type="tertiary"
         icon={<IconsAll.Download />}
       >
-        {t("DownloadGraph")}
+        {t("Download")}
       </Button>
-      <label className="text-4 text-white font-medium mb-2.5 mt-[-1rem] pt-2 w-[12.5rem]">
+      <label className="text-4 text-white font-medium pt-2.5 pl-2.5">
         {t("Geoinfomation") + t2("ProfileMap")}
       </label>
-      <div className="w-full flex flex-row">
-        <Spin spinning={isValidating} tip={t("analysis")}>
-          <div
-            className="w-[46.25rem] h-full mr-2.5 bg-[#3F4B4E] p-2.5 relative pt-[3.25rem]"
-            id="ProfileMapBox"
-          >
-            {data && (
-              <>
-                <Legend
-                  LandformList={Object.entries(data?.legend.landform).map(
-                    (item) => ({ type: item[0], color: item[1] }),
-                  )}
-                  LithologyList={Object.entries(data?.legend.lithology).map(
-                    (item) => ({ type: item[0], color: item[1] }),
-                  )}
+      <Spin
+        spinning={isValidating}
+        style={{ width: "100%", height: "16.25rem" }}
+        tip={t("analysis")}
+      >
+        {data && (
+          <div className="w-full flex flex-col h-[16.25rem] justify-between">
+            <div
+              className="w-full flex h-[13.75rem] flex-row justify-around"
+              id="ProfileMapBox"
+            >
+              <div className="w-[41.66%] h-full rounded-md bg-[#344650] pl-8.5 py-2 pr-2 flex justify-end">
+                <ReactECharts
+                  option={ChartOptions}
+                  onEvents={mouseEvents}
+                  className="relative z-9"
+                  style={{
+                    width: "100%",
+                    height: 204,
+                  }}
                 />
-                <div className="w-full rounded pl-8.5 flex justify-end">
-                  <ReactECharts
-                    option={ChartOptions}
-                    onEvents={mouseEvents}
-                    className="mt-5 relative z-9"
-                    style={{
-                      width: "43.25rem",
-                      height: 338,
-                    }}
-                  />
-                </div>
-                <div className="">
-                  <PerformanceCharts data={data} />
-                </div>
-              </>
-            )}
+              </div>
+              <div className="w-[41.66%] h-full rounded-md bg-[#344650] py-[1.125rem] pl-1 pr-2.5">
+                <PerformanceCharts data={data} />
+              </div>
+              <div className="w-[13.88%] h-full rounded-md overflow-hidden">
+                <LineEarth
+                  positions={positions}
+                  heightLightPos={
+                    hoveredItem ? [hoveredItem.lon, hoveredItem.lat] : undefined
+                  }
+                />
+              </div>
+            </div>
+            {/* <div className="w-full h-[19.375rem] rounded">
+              <Cards />
+            </div> */}
+            <div className="w-full h-[1.875rem] relative">
+              <Legend
+                LandformList={Object.entries(data?.legend.landform).map(
+                  (item) => ({ type: item[0], color: item[1] }),
+                )}
+                LithologyList={Object.entries(data?.legend.lithology).map(
+                  (item) => ({ type: item[0], color: item[1] }),
+                )}
+              />
+            </div>
           </div>
-        </Spin>
-
-        <div className="w-[20.625rem] h-full flex flex-col">
-          <div className="w-full h-[18.75rem] mb-2.5 rounded">
-            <LineEarth
-              positions={positions}
-              heightLightPos={
-                hoveredItem ? [hoveredItem.lon, hoveredItem.lat] : undefined
-              }
-            />
-          </div>
-          <div className="w-full h-[19.375rem] rounded">
-            <Cards />
-          </div>
-        </div>
-      </div>
+        )}
+      </Spin>
     </div>
   );
 };
