@@ -13,9 +13,9 @@ export default function LeftLand() {
   const [tabKey, setTabKey] = useState<TabType>("");
 
   const onChangeTab = (key: string) => {
-    if (["language", "account"].includes(key)) {
-      return;
-    }
+    // if (["language", "account"].includes(key)) {
+    //   return;
+    // }
     if (tabKey === key) {
       setTabKey("");
       return;
@@ -43,9 +43,9 @@ export default function LeftLand() {
       icon: <Icons.Book className="text-lg colorSvg" />,
     },
     {
-      name: "",
+      name: "Account",
       key: "account",
-      icon: <User />,
+      icon: <Icons.User className="text-lg colorSvg" />,
     },
 
     {

@@ -5,6 +5,7 @@ import AreaMeasure from "./AreaMeasure.svg?react";
 import ArrowTop from "./ArrowTop.svg?react";
 import BallIcon from "./BallIcon.svg?react";
 import BaseMap from "./BaseMap.svg?react";
+import BigUser from "./BigUser.svg?react";
 import Book from "./Book.svg?react";
 import Case from "./Case.svg?react";
 import Cases from "./Cases.svg?react";
@@ -88,6 +89,7 @@ import User from "./User.svg?react";
 import ZoomToBtn from "./ZoomToBtn.svg?react";
 
 export default {
+  BigUser,
   NewDragBtn,
   EyeOpen,
   EyeClose,

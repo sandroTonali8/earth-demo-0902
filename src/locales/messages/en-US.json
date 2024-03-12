@@ -11,6 +11,11 @@
     "setting": "Setting"
   },
   "user": {
+    "account": "Account",
+    "login": "Login",
+    "tipTitle": "Not Logged In",
+    "tipText": "Please log in to manage your data",
+    "exampleTitle": "Recommended data",
     "logOut": "LogOut"
   },
   "theme": {
