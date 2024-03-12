@@ -18,6 +18,7 @@ export interface ScalablePanelProps {
   unExpandedStyle?: React.CSSProperties;
   needControlType?: string;
   changeExpanded?: (data: boolean | undefined) => void;
+  onClosePanel?: () => void;
   controlSwitch?: string; // "on" | "hode" | "off"
 }
 
@@ -33,6 +34,7 @@ export default function ScalablePanel({
   expandedStyle,
   unExpandedStyle,
   needControlType,
+  onClosePanel,
   changeExpanded,
   controlSwitch,
 }: PropsWithChildren<ScalablePanelProps>) {
@@ -60,6 +62,11 @@ export default function ScalablePanel({
   const togglePanel = () => {
     setIsExpanded(!isExpanded);
     changeExpanded?.(!isExpanded);
+  };
+
+  const closePanel = () => {
+    togglePanel();
+    onClosePanel?.();
   };
 
   const getPanelPositionClasses = () => {
@@ -115,8 +122,8 @@ export default function ScalablePanel({
       )}
       {showClose ? (
         <Icons.Close
-          className="text-xs text-white/70 absolute top-3 right-3 cursor-pointer hover:text-primary font-semibold"
-          onClick={togglePanel}
+          className="text-xs text-white/70 absolute top-3 right-3 cursor-pointer hover:text-primary font-semibold z-10"
+          onClick={closePanel}
         />
       ) : (
         ""

@@ -2,15 +2,19 @@
     :global {
         .downloadbtn {
             width: 100px;
-            height: 32px;
+            height: 30px;
             border-radius: 4px;
-            background: #3F4B4E;
+            background: #1C2B33;
+            border: 1px solid #384A54;
             font-size: 14px;
             color: #FFF;
             position: absolute;
-            right: 60px;
-            top: 14px;
+            right: 40px;
+            top: 6px;
             font-weight: 400;
+        }
+        .downloadbtn:hover {
+            background: #fc4c02;
         }
     }
 }

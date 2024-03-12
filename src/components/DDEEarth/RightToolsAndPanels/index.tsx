@@ -3,7 +3,6 @@ import { Collapsible, Popover } from "@douyinfe/semi-ui";
 import clsx from "clsx";
 import { useEffect, useMemo, useState } from "react";
 
-import CloseBtn from "@/components/CloseBtn";
 import { DragablePanel } from "@/components/DragablePanel";
 import Icons from "@/components/Icons";
 import Legend from "@/components/Legend";
@@ -50,6 +49,8 @@ export default function RightToolsAndPanels() {
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const showDoubleEarth = useShowDoubleEarth();
   const [isOpenColl, setOpenColl] = useState(false);
+  const [showProfileMap, setShowProfileMap] = useState(false);
+
   useEffect(() => {
     eventEmitter.on("open_legend", () => {
       setQueryParams({ legend: "true" });
@@ -83,6 +84,30 @@ export default function RightToolsAndPanels() {
       setQueryParams({ legend: undefined });
     }
   }, [queryParams["lineChart"]]);
+
+  useEffect(() => {
+    if (queryParams["profileMap"] === "true") {
+      setQueryParams({
+        deepTimeGeo: undefined,
+        lat: undefined,
+        lon: undefined,
+      });
+      if (activeMenu === "layer") {
+        setActiveMenu("");
+      }
+    }
+  }, [queryParams["profileMap"]]);
+
+  useEffect(() => {
+    console.log("222", queryParams);
+    if (queryParams["deepTimeGeo"] === "true") {
+      setShowProfileMap(true);
+      setQueryParams({
+        profileMap: undefined,
+        line: undefined,
+      });
+    }
+  }, [queryParams["deepTimeGeo"]]);
 
   const Menus = useMemo(() => {
     return [
@@ -356,19 +381,29 @@ export default function RightToolsAndPanels() {
       )}
       <div
         className={cn(
-          "absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 bg-component-background p-4 pt-8 z-20 rounded-lg animate-faster animate-fadeIn",
+          "absolute w-full h-0 left-0 ababab  bottom-0 bg-component-background z-20 rounded-lg animate-faster animate-fadeIn",
           queryParams.profileMap !== "true" && "hidden",
         )}
       >
-        <CloseBtn
-          onClick={() => {
+        <ScalablePanel
+          unExpandedStyle={{
+            transform: "translateY(-100%)",
+          }}
+          className="w-[calc(100%)]"
+          position={"bottom"}
+          controlSwitch={showProfileMap ? "off" : "on"}
+          defaultOpen={true}
+          showClose={true}
+          // changeExpanded={panelChange}
+          onClosePanel={() => {
             setQueryParams({
               profileMap: undefined,
               line: undefined,
             });
           }}
-        />
-        <ProfileMap />
+        >
+          <ProfileMap />
+        </ScalablePanel>
       </div>
     </>
   );
