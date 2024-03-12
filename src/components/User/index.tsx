@@ -51,7 +51,10 @@ const UserMoudle = () => {
       )}
       {currentUser.name ? (
         <>
-          <span title={currentUser.name} className="text-xs w-full truncate">
+          <span
+            title={currentUser.name}
+            className="text-xs text-center w-full truncate"
+          >
             {currentUser.name}
           </span>
           <Button
