@@ -1,5 +1,6 @@
-import { Avatar, Button, Dropdown, Modal } from "@douyinfe/semi-ui";
+import { Avatar, Button, Dropdown, Input, Modal } from "@douyinfe/semi-ui";
 import { useAtom } from "jotai";
+import { debounce } from "lodash";
 import { useCallback, useState } from "react";
 
 import Icons from "@/components/Icons";
@@ -30,13 +31,6 @@ const UserMoudle = () => {
     window.location.href = targeUrl;
   };
 
-  const logout = () => {
-    removeToken();
-    setCurrentUser({});
-    const logoutUrl = getLoginOutUrl();
-    window.location.href = logoutUrl;
-  };
-
   return (
     <div
       className={cn(
@@ -49,35 +43,15 @@ const UserMoudle = () => {
       ) : (
         <Icons.BigUser />
       )}
-      {currentUser.name ? (
-        <>
-          <span
-            title={currentUser.name}
-            className="text-xs text-center w-full truncate"
-          >
-            {currentUser.name}
-          </span>
-          <Button
-            type="primary"
-            onClick={logout}
-            style={{ marginTop: "0.8rem", marginBottom: "2rem" }}
-          >
-            {t("logOut")}
-          </Button>
-        </>
-      ) : (
-        <>
-          <span className="text-sm">{t("tipTitle")}</span>
-          <span className="text-xs opacity-50">{t("tipText")}</span>
-          <Button
-            type="primary"
-            onClick={login}
-            style={{ marginTop: "0.8rem", marginBottom: "2rem" }}
-          >
-            {t("login")}
-          </Button>
-        </>
-      )}
+      <span className="text-sm">{t("tipTitle")}</span>
+      <span className="text-xs opacity-50">{t("tipText")}</span>
+      <Button
+        type="primary"
+        onClick={login}
+        style={{ marginTop: "0.8rem", marginBottom: "2rem" }}
+      >
+        {t("login")}
+      </Button>
     </div>
   );
 };
@@ -85,8 +59,10 @@ const UserMoudle = () => {
 const User: React.FC<UserProps> = (props) => {
   const { className, icon, style } = props;
   const t = useT("user");
+  const [currentUser, setCurrentUser] = useAtom(userAtom);
   const [currentModelDetail, setCurrentModelDetail] = useState<any>({});
   const [isShowDetail, setShowDetail] = useState(false);
+  const [list, setList] = useState(exampleList);
 
   const toShowDetail = async (id: any, type: any) => {
     if (type === "dataSet") {
@@ -100,16 +76,78 @@ const User: React.FC<UserProps> = (props) => {
     }
   };
 
+  const inputChange = debounce((value: any) => {
+    setList(exampleList.filter((item) => item.title.includes(value)));
+  }, 400);
+
+  const logout = () => {
+    removeToken();
+    setCurrentUser({});
+    const logoutUrl = getLoginOutUrl();
+    window.location.href = logoutUrl;
+  };
+
   return (
-    <div className={cn(className, "text-white px-2")}>
-      <div className="text-sm">{t("account")}</div>
-      <div className="w-full h-[14rem] border-b border-gray-700">
-        <UserMoudle />
+    <div className={cn(className, "text-white px-2", styles.user)}>
+      <div className="flex w-full justify-between items-center">
+        <span className="text-sm">{t("account")}</span>
+        {currentUser.name && (
+          <Dropdown
+            showTick
+            render={
+              <Dropdown.Menu>
+                <Dropdown.Menu>
+                  <Dropdown.Item
+                    onClick={logout}
+                    className="flex items-center gap-1 "
+                  >
+                    <Icons.Logout /> <span>{t("logOut")}</span>{" "}
+                  </Dropdown.Item>
+                </Dropdown.Menu>
+              </Dropdown.Menu>
+            }
+            position="bottom"
+          >
+            <div
+              className={cn(className, "flex gap-1 items-center justify-end")}
+              role={"button"}
+              tabIndex={0}
+            >
+              {currentUser?.avatar ? (
+                <Avatar src={currentUser?.avatar} alt="avatar" />
+              ) : (
+                <Icons.UserLogin />
+              )}
+              <span title={currentUser.name} className="text-xs truncate">
+                {currentUser.name}
+              </span>
+              <Icons.ExpandBtn className="rotate-180" />
+            </div>
+          </Dropdown>
+        )}
       </div>
+
+      {!currentUser.name ? (
+        <div className="w-full h-[14rem] border-b border-gray-700">
+          <UserMoudle />
+        </div>
+      ) : (
+        <>
+          <Input
+            type="search"
+            placeholder={t("search")}
+            className="my-4 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
+            onChange={inputChange}
+          />
+        </>
+      )}
+
       <div>
-        <div className="opacity-60 py-4 text-sm">{t("exampleTitle")}</div>
+        {!currentUser.name && (
+          <div className="opacity-60 py-4 text-sm">{t("exampleTitle")}</div>
+        )}
         <div className="w-full flex flex-col gap-2">
-          {exampleList.map((item, index) => {
+          {list.map((item, index) => {
             return (
               <AtomLi
                 type="dataAtom"

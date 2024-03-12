@@ -16,6 +16,7 @@
     "tipTitle": "Not Logged In",
     "tipText": "Please log in to manage your data",
     "exampleTitle": "Recommended data",
+    "search": "Search",
     "logOut": "LogOut"
   },
   "theme": {

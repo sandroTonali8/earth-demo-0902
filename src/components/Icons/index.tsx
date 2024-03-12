@@ -42,6 +42,7 @@ import LinkMyDDE from "./LinkMyDDE.svg?react";
 import ListModeIcon from "./ListMode.svg?react";
 import Logo from "./Logo.svg?react";
 import Logo_s from "./Logo_s.svg?react";
+import Logout from "./Logout.svg?react";
 import Measure from "./Measure.svg?react";
 import NewDragBtn from "./NewDragBtn.svg?react";
 import Outcrop from "./Outcrop.svg?react";
@@ -86,9 +87,12 @@ import SurfaceDistanceMeasure from "./SurfaceDistanceMeasure.svg?react";
 import Swap from "./Swap.svg?react";
 import Tool from "./Tool.svg?react";
 import User from "./User.svg?react";
+import UserLogin from "./UserLogin.svg?react";
 import ZoomToBtn from "./ZoomToBtn.svg?react";
 
 export default {
+  Logout,
+  UserLogin,
   BigUser,
   NewDragBtn,
   EyeOpen,
