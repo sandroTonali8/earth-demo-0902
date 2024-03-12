@@ -10,6 +10,8 @@ import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
+import Icons from "../Icons";
+
 import type { Layer } from "@/typings/layer";
 
 export function BaseMapContent({
@@ -61,20 +63,23 @@ export function BaseMapContent({
   return (
     <div className="mt-2">
       {!!title && <div className="mb-2">{title}</div>}
-      <div className="gap-4 grid grid-cols-3">
+      <div className="w-56 gap-4 flex flex-col">
         {BaseMapList.map((item) => {
           const active = item.id === config.baseMap?.id;
           return (
             <div
               className={cn(
-                "cursor-pointer transition-all rounded box-border p-1 overflow-hidden shadow hover:shadow-lg",
-                active && "shadow-lg !shadow-primary/30",
+                "flex gap-2 relative w-full cursor-pointer bg-[var(--card-background)] border border-[var(--card-background)] rounded-lg p-2 overflow-hidden hover:bg-[#344650CC]",
+                active && "border-[#F05A28] border",
               )}
               key={item.id}
               onClick={() => changeBaseMap(item as Layer.Layer)}
               title={item.layerName}
             >
-              <div className="w-full h-24 overflow-hidden shadow-sm">
+              {active && (
+                <Icons.SelectedBaseMap className="absolute top-0 right-0" />
+              )}
+              <div className="w-20 h-16 overflow-hidden shadow-sm">
                 {!!item.image && (
                   <img
                     className="object-cover w-full h-full"
@@ -82,7 +87,7 @@ export function BaseMapContent({
                   />
                 )}
               </div>
-              <div className="text-center mt-1 overflow-hidden text-sm break-words line-clamp-3">
+              <div className="flex-1 mt-1 overflow-hidden text-sm break-words line-clamp-3">
                 {item.layerName}
               </div>
             </div>

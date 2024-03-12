@@ -50,6 +50,7 @@ import Play from "./Play.svg?react";
 import ProfileBtn from "./ProfileBtn.svg?react";
 import RightBtn from "./RightBtn.svg?react";
 import Search from "./Search.svg?react";
+import SelectedBaseMap from "./SelectedBaseMap.svg?react";
 import Setting from "./Setting.svg?react";
 import SpeedSelect from "./SpeedSelect.svg?react";
 import Stop from "./Stop.svg?react";
@@ -91,6 +92,7 @@ import UserLogin from "./UserLogin.svg?react";
 import ZoomToBtn from "./ZoomToBtn.svg?react";
 
 export default {
+  SelectedBaseMap,
   Logout,
   UserLogin,
   BigUser,
