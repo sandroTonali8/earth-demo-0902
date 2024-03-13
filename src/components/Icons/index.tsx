@@ -45,6 +45,7 @@ import Logo_s from "./Logo_s.svg?react";
 import Logout from "./Logout.svg?react";
 import Measure from "./Measure.svg?react";
 import NewDragBtn from "./NewDragBtn.svg?react";
+import NodataImg from "./NodataImg.svg?react";
 import Outcrop from "./Outcrop.svg?react";
 import Play from "./Play.svg?react";
 import ProfileBtn from "./ProfileBtn.svg?react";
@@ -92,6 +93,7 @@ import UserLogin from "./UserLogin.svg?react";
 import ZoomToBtn from "./ZoomToBtn.svg?react";
 
 export default {
+  NodataImg,
   SelectedBaseMap,
   Logout,
   UserLogin,

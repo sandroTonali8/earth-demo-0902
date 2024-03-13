@@ -2,6 +2,10 @@
   "site": {
     "title": "地球浏览器"
   },
+  "noData": {
+    "noData": "无数据",
+    "tipP": "请重置筛选条件"
+  },
   "header": {
     "gohome": "回到首页",
     "login": "登录",
