@@ -48,7 +48,9 @@ export default function RightToolsAndPanels() {
   const [activeMenu, setActiveMenu] = useState<string>();
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const showDoubleEarth = useShowDoubleEarth();
-  const [isOpenColl, setOpenColl] = useState(false);
+  const [isOpenColl, setOpenColl] = useState(
+    queryParams.profileMap === "true" || queryParams.deepTimeGeo === "true",
+  );
   const [showProfileMap, setShowProfileMap] = useState("hode");
 
   useEffect(() => {
@@ -384,7 +386,7 @@ export default function RightToolsAndPanels() {
       )}
       <div
         className={cn(
-          "absolute w-full h-0 left-0 ababab  bottom-0 bg-component-background z-20 rounded-lg animate-faster animate-fadeIn",
+          "absolute w-full h-0 left-0 bottom-0 bg-component-background z-20 rounded-lg animate-faster animate-fadeIn",
           queryParams.profileMap !== "true" && "hidden",
         )}
       >
