@@ -63,6 +63,7 @@ const User: React.FC<UserProps> = (props) => {
   const [currentModelDetail, setCurrentModelDetail] = useState<any>({});
   const [isShowDetail, setShowDetail] = useState(false);
   const [list, setList] = useState(exampleList);
+  const [expand, setExpand] = useState(false);
 
   const toShowDetail = async (id: any, type: any) => {
     if (type === "dataSet") {
@@ -94,6 +95,8 @@ const User: React.FC<UserProps> = (props) => {
         {currentUser.name && (
           <Dropdown
             showTick
+            trigger={"click"}
+            onVisibleChange={() => setExpand(!expand)}
             render={
               <Dropdown.Menu>
                 <Dropdown.Menu>
@@ -121,7 +124,12 @@ const User: React.FC<UserProps> = (props) => {
               <span title={currentUser.name} className="text-xs truncate">
                 {currentUser.name}
               </span>
-              <Icons.ExpandBtn className="rotate-180" />
+              <Icons.ExpandBtn
+                className={cn(
+                  "transition-all",
+                  expand ? styles.rotateIcon : styles.normalIcon,
+                )}
+              />
             </div>
           </Dropdown>
         )}
