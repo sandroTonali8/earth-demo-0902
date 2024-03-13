@@ -210,6 +210,7 @@ export default function RightToolsAndPanels() {
         )}
         key={"panel" + item.key}
         visible={active}
+        style={{ backdropFilter: "blur(10px)" }}
         onClose={() => {
           onSwitchTool(item.key, false);
         }}
@@ -349,7 +350,7 @@ export default function RightToolsAndPanels() {
               key={"panel" + item.key}
               open={active}
               onClose={() => setActiveMenu(undefined)}
-              className="absolute right-24 top-20 z-20"
+              className="absolute right-16 top-20 z-20"
               title={item.name}
             >
               {item.component}

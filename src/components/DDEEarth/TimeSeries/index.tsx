@@ -66,8 +66,10 @@ const TimeSeries = () => {
 
   return (
     <div className="semi-always-dark">
-      <div className="text-white flex flex-col gap-2 mb-2">
-        <span className="text-base">{t("Select_Dataset")}</span>
+      <div className="text-white flex flex-col mb-2">
+        <span className="text-xs text-white/50 mb-1.5">
+          {t("Select_Dataset")}
+        </span>
         <Select
           showArrow
           showClear
@@ -77,7 +79,11 @@ const TimeSeries = () => {
             });
           }}
           value={selectedDataSet?.id}
-          style={{ width: "90%" }}
+          style={{
+            width: "100%",
+            border: "1px solid #384A54",
+            borderRadius: "4px",
+          }}
           optionList={dataSet
             .filter((item) => item.method === "tiff")
             .map((item) => ({
@@ -85,32 +91,46 @@ const TimeSeries = () => {
               value: item.id,
             }))}
         />
-        <span className="text-base">{t("Select_points_map")}</span>
+        <span className="text-xs text-white/50 mt-3.5 mb-1.5">
+          {t("Select_points_map")}
+        </span>
         <div className="flex gap-2">
-          <span>
-            {t("longitude")}：
+          <span className="text-sm text-white/60">
+            {t("longitude")}
             <InputNumber
               value={+queryParams?.lon}
+              innerButtons={true}
               onChange={(val) =>
                 setQueryParams({
                   lon: val,
                 })
               }
-              style={{ width: 120 }}
+              style={{
+                width: 120,
+                marginLeft: "10px",
+                border: "1px solid #384A54",
+                borderRadius: "4px",
+              }}
               min={-180}
               max={180}
             />
           </span>
-          <span>
-            {t("latitude")}：
+          <span className="text-sm text-white/60">
+            {t("latitude")}
             <InputNumber
               value={+queryParams?.lat}
+              innerButtons={true}
               onChange={(val) =>
                 setQueryParams({
                   lat: val,
                 })
               }
-              style={{ width: 120 }}
+              style={{
+                width: 120,
+                marginLeft: "10px",
+                border: "1px solid #384A54",
+                borderRadius: "4px",
+              }}
               min={-90}
               max={90}
             />
