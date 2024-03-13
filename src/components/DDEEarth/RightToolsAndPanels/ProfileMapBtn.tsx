@@ -1,5 +1,5 @@
 import useUrlState from "@ahooksjs/use-url-state";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Icons from "@/components/Icons";
 import useT from "@/hooks/use-t";
@@ -42,8 +42,9 @@ export default function ProfileMapBtn() {
           <Icons.ProfileBtn className="text-lg" />
         </div>
       </div>
-      {extend && (
+      {(extend || active) && (
         <DrawLineBtn
+          initActive={active}
           finishDraw={(coors: number[][]) => {
             setQueryParams({
               line: coors.join(","),

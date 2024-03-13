@@ -12,14 +12,16 @@ import type { PropsWithChildren } from "react";
 
 export interface DrawLineBtnProps {
   finishDraw?: (coors: number[][]) => void;
+  initActive?: boolean;
 }
 
 export default function DrawLineBtn({
   finishDraw,
+  initActive = false,
 }: PropsWithChildren<DrawLineBtnProps>) {
   const t = useT("map.menu");
 
-  const [working, setWorking] = useState(true);
+  const [working, setWorking] = useState(!initActive);
   const DrawTool = useRef<Drawer>();
   const [viewer] = useAtom(viewerAtom);
 
