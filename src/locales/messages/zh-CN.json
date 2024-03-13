@@ -21,6 +21,10 @@
     "export": "输出",
     "day": "天"
   },
+  "legend": {
+    "expand": "展开",
+    "collapse": "收起"
+  },
   "user": {
     "account": "账号",
     "login": "登录",

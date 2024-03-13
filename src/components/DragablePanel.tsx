@@ -49,14 +49,14 @@ export const DragablePanel = (props: DragablePanelProps) => {
       <div
         style={userStyle}
         className={clsx(
-          "z-10 bg-component-background rounded broder-[0.5px] border-white/20 p-3 cursor-move",
+          "z-10 bg-tools-background rounded broder-[0.5px] border-white/20 cursor-move p-3",
           className,
           !visible && "hidden",
         )}
       >
         <div
           className={
-            "flex justify-between overflow-hidden items-center cursor-auto"
+            "flex justify-between overflow-hidden items-center cursor-auto pb-3"
           }
         >
           <div
@@ -72,7 +72,7 @@ export const DragablePanel = (props: DragablePanelProps) => {
               className={
                 "text-white/70 text-sm cursor-pointer hover:text-white/90 transition-all"
               }
-              title={t('close')}
+              title={t("close")}
               onClick={onClose}
             >
               <Icons.Close />

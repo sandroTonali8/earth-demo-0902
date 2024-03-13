@@ -3,10 +3,12 @@ import { useMemo, useState } from "react";
 
 import { useLayer } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
+import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
 import EditableLegendContent from "../EditableLegendContent";
+import Icons from "../Icons";
 import { MapColorChange } from "../VectorLegend/ColorChange";
 import GeoJsonLegend from "../VectorLegend/GeoJsonLegend";
 import PicLegend from "./PicLegend";
@@ -96,6 +98,7 @@ export const LegendContent = (props: {
 }) => {
   const { layer, contentStyle } = props;
   const [close, setClose] = useState(false);
+  const t = useT("legend");
 
   const content = useMemo(() => {
     return RenderLegendContent({ layerItem: layer, style: contentStyle });
@@ -104,23 +107,45 @@ export const LegendContent = (props: {
   const { layerName } = layer;
   const customLegend = layer.layer.LayerLegend;
 
+  const iconHoverStyle =
+    "cursor-pointer p-[2px] hover:bg-gray-700 hover:border-3 hover:border-semi-color-text-0 hover:rounded-md";
+
   if (layer.show && (content !== null || customLegend)) {
     return (
       <div className={style.legendItem} key={layerName}>
-        <h2
-          className={style.title}
+        <div
+          className={cn("cursor-pointer flex items-center")}
           title={layerName}
-          style={{ color: close ? "#bbb" : "#FFF" }}
-          onClick={() => setClose((val) => !val)}
+          style={{ color: "#FFF" }}
         >
-          {layerName}
-        </h2>
-        {close ? null : (
-          <div>
-            {content}
-            <EditableLegendContent layerItem={layer} />
+          <div
+            title={!close ? t("collapse") : t("expand")}
+            onClick={() => setClose((val) => !val)}
+            className={cn(iconHoverStyle, "transition-all")}
+          >
+            <Icons.ExpandBtn
+              className={cn(
+                "transition-all",
+                close ? style.rotateIcon : style.normalIcon,
+              )}
+            />
           </div>
-        )}
+          <span
+            className="truncate text-sm"
+            onClick={() => setClose((val) => !val)}
+          >
+            {layerName}
+          </span>
+        </div>
+
+        <div
+          className={classNames(style.legendItemExpand, {
+            [style.open]: !close,
+          })}
+        >
+          {content}
+          <EditableLegendContent layerItem={layer} />
+        </div>
       </div>
     );
   }
