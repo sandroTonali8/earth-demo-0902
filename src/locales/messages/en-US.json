@@ -10,6 +10,10 @@
     "doubleEarth": "Switch double earth mode",
     "setting": "Setting"
   },
+  "noData": {
+    "noData": "No Data",
+    "tipP": "Please reset the filtering criteria"
+  },
   "user": {
     "account": "Account",
     "login": "Login",

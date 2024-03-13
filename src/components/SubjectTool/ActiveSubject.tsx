@@ -21,6 +21,7 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
+import NoData from "../NoData";
 import AtomLi from "./AtomLi";
 import GeoTime from "./GeoTime";
 // import CloseBtn from "@/components/CloseBtn";
@@ -189,7 +190,7 @@ const ActiveSubject = ({
               >
                 {dataSetLoading ? (
                   <TemplateSkeleton />
-                ) : (
+                ) : dataSetData?.data.rows.length > 0 ? (
                   dataSetData?.data.rows?.map((item: any, index: number) => (
                     <AtomLi
                       showDetail={toShowDetail}
@@ -198,6 +199,8 @@ const ActiveSubject = ({
                       key={`${item.title}-${index}`}
                     />
                   ))
+                ) : (
+                  <NoData />
                 )}
               </div>
             </TabPane>
@@ -207,7 +210,7 @@ const ActiveSubject = ({
               >
                 {atomLoading ? (
                   <TemplateSkeleton />
-                ) : (
+                ) : atomData?.data?.rows.length > 0 ? (
                   atomData?.data?.rows?.map((item: any, index: number) => (
                     <AtomLi
                       type="dataAtom"
@@ -216,6 +219,8 @@ const ActiveSubject = ({
                       key={`${item.title}-${index}`}
                     />
                   ))
+                ) : (
+                  <NoData />
                 )}
               </div>
             </TabPane>

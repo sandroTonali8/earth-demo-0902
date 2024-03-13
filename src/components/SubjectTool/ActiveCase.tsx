@@ -27,6 +27,7 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
+import NoData from "../NoData";
 import AtomLi from "./AtomLi";
 import GeoTime from "./GeoTime";
 
@@ -201,7 +202,7 @@ const ActiveCase = ({
                 >
                   {caseDatasetLoading ? (
                     <TemplateSkeleton />
-                  ) : (
+                  ) : (caseDatasetData?.data?.rows.length ?? 0) > 0 ? (
                     caseDatasetData?.data?.rows.map(
                       (item: any, index: number) => (
                         <AtomLi
@@ -213,6 +214,8 @@ const ActiveCase = ({
                         />
                       ),
                     )
+                  ) : (
+                    <NoData />
                   )}
                 </div>
               </div>
@@ -223,7 +226,7 @@ const ActiveCase = ({
               >
                 {caseLoading ? (
                   <TemplateSkeleton />
-                ) : (
+                ) : caseData?.data?.rows.length ?? 0 ? (
                   caseData?.data?.rows.map((item: any, index: number) => (
                     <AtomLi
                       type="dataAtom"
@@ -233,6 +236,8 @@ const ActiveCase = ({
                       key={`${item.title}-${index}`}
                     />
                   ))
+                ) : (
+                  <NoData />
                 )}
               </div>
             </TabPane>
