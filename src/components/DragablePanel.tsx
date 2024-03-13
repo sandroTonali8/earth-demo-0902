@@ -56,7 +56,7 @@ export const DragablePanel = (props: DragablePanelProps) => {
       >
         <div
           className={
-            "flex justify-between overflow-hidden items-center cursor-auto  border-b border-[#384A54]"
+            "flex justify-between overflow-hidden items-center cursor-move border-b border-[#384A54]"
           }
         >
           <div
