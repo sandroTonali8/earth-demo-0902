@@ -49,19 +49,19 @@ export const DragablePanel = (props: DragablePanelProps) => {
       <div
         style={userStyle}
         className={clsx(
-          "z-10 bg-tools-background rounded broder-[0.5px] border-white/20 cursor-move p-3",
+          "z-10 bg-[#24353E]/80 rounded broder-[0.5px] border-white/20 cursor-move",
           className,
           !visible && "hidden",
         )}
       >
         <div
           className={
-            "flex justify-between overflow-hidden items-center cursor-auto pb-3"
+            "flex justify-between overflow-hidden items-center cursor-auto  border-b border-[#384A54]"
           }
         >
           <div
             {...noMove}
-            className={"text-base text-white"}
+            className={"text-base text-white font-semibold my-3.5 ml-3.5"}
             title={typeof title === "string" ? title : ""}
           >
             {title}
@@ -70,7 +70,7 @@ export const DragablePanel = (props: DragablePanelProps) => {
             <span
               {...noMove}
               className={
-                "text-white/70 text-sm cursor-pointer hover:text-white/90 transition-all"
+                "text-white/70 text-sm cursor-pointer hover:text-white/90 transition-all mr-3.5"
               }
               title={t("close")}
               onClick={onClose}
@@ -79,7 +79,7 @@ export const DragablePanel = (props: DragablePanelProps) => {
             </span>
           )}
         </div>
-        <div className="cursor-auto" {...noMove}>
+        <div className="cursor-auto p-3.5" {...noMove}>
           {children}
         </div>
       </div>
