@@ -49,7 +49,7 @@ export default function RightToolsAndPanels() {
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const showDoubleEarth = useShowDoubleEarth();
   const [isOpenColl, setOpenColl] = useState(false);
-  const [showProfileMap, setShowProfileMap] = useState(false);
+  const [showProfileMap, setShowProfileMap] = useState("hode");
 
   useEffect(() => {
     eventEmitter.on("open_legend", () => {
@@ -92,6 +92,10 @@ export default function RightToolsAndPanels() {
         lat: undefined,
         lon: undefined,
       });
+      setShowProfileMap("on");
+      setTimeout(() => {
+        setShowProfileMap("off");
+      }, 0);
       if (activeMenu === "layer") {
         setActiveMenu("");
       }
@@ -99,9 +103,8 @@ export default function RightToolsAndPanels() {
   }, [queryParams["profileMap"]]);
 
   useEffect(() => {
-    console.log("222", queryParams);
     if (queryParams["deepTimeGeo"] === "true") {
-      setShowProfileMap(true);
+      setShowProfileMap("hode");
       setQueryParams({
         profileMap: undefined,
         line: undefined,
@@ -391,7 +394,7 @@ export default function RightToolsAndPanels() {
           }}
           className="w-[calc(100%)]"
           position={"bottom"}
-          controlSwitch={showProfileMap ? "off" : "on"}
+          controlSwitch={showProfileMap}
           defaultOpen={true}
           showClose={true}
           // changeExpanded={panelChange}
