@@ -41,6 +41,7 @@ export type PanelItem<T = string> = {
   extend?: React.ReactNode | null;
   onClick?: () => void;
   positionStyle?: string;
+  dragDisabled?: boolean;
 };
 
 export default function RightToolsAndPanels() {
@@ -153,6 +154,8 @@ export default function RightToolsAndPanels() {
       icon: <Icons.LineChartN className="text-lg" />,
       component: <TimeSeries />,
       relates: ["dataset"],
+      positionStyle: "top-32",
+      dragDisabled: true,
     },
     // {
     //   name: t("app"),
@@ -201,14 +204,12 @@ export default function RightToolsAndPanels() {
   };
 
   const getDragable = (item: any, active: boolean) => {
+    console.log("getDragable", 666, item);
     return (
       <DragablePanel
-        className={clsx(
-          "absolute",
-          "right-[16rem] bottom-5",
-          item?.positionStyle,
-        )}
+        className={clsx("absolute", "right-[16rem]", item?.positionStyle)}
         key={"panel" + item.key}
+        initDisabled={!!item.dragDisabled}
         visible={active}
         style={{ backdropFilter: "blur(10px)" }}
         onClose={() => {

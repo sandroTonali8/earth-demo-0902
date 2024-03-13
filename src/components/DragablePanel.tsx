@@ -4,6 +4,7 @@ import Draggable from "react-draggable";
 
 import Icons from "@/components/Icons";
 import useT from "@/hooks/use-t";
+import { cn } from "@/utils/shadcn";
 
 import type { ControlPosition, DraggableBounds } from "react-draggable";
 
@@ -16,6 +17,7 @@ type DragablePanelProps = {
   className?: string;
   onClose?: () => void;
   children: React.ReactNode;
+  initDisabled?: boolean;
 };
 
 export const DragablePanel = (props: DragablePanelProps) => {
@@ -27,6 +29,7 @@ export const DragablePanel = (props: DragablePanelProps) => {
     style: userStyle,
     className,
     onClose,
+    initDisabled = false,
     children,
   } = props;
 
@@ -44,7 +47,7 @@ export const DragablePanel = (props: DragablePanelProps) => {
     <Draggable
       bounds={bounds}
       defaultPosition={defaultPosition}
-      disabled={disable}
+      disabled={initDisabled || disable}
     >
       <div
         style={userStyle}
@@ -55,9 +58,10 @@ export const DragablePanel = (props: DragablePanelProps) => {
         )}
       >
         <div
-          className={
-            "flex justify-between overflow-hidden items-center cursor-move border-b border-[#384A54]"
-          }
+          className={cn(
+            "flex justify-between overflow-hidden items-center  border-b border-[#384A54]",
+            initDisabled ? "cursor-auto" : "cursor-move",
+          )}
         >
           <div
             {...noMove}
