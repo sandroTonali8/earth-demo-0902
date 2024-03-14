@@ -83,7 +83,7 @@ export const DragablePanel = (props: DragablePanelProps) => {
             </span>
           )}
         </div>
-        <div className="cursor-auto p-3.5" {...noMove}>
+        <div className="cursor-auto" {...noMove}>
           {children}
         </div>
       </div>
