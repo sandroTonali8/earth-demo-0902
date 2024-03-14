@@ -190,7 +190,7 @@ const ActiveSubject = ({
               >
                 {dataSetLoading ? (
                   <TemplateSkeleton />
-                ) : (dataSetData?.data.rows.length ?? 0) > 0 ? (
+                ) : (dataSetData?.data.rows?.length ?? 0) > 0 ? (
                   dataSetData?.data.rows?.map((item: any, index: number) => (
                     <AtomLi
                       showDetail={toShowDetail}
@@ -210,7 +210,7 @@ const ActiveSubject = ({
               >
                 {atomLoading ? (
                   <TemplateSkeleton />
-                ) : (atomData?.data?.rows.length ?? 0) > 0 ? (
+                ) : (atomData?.data?.rows?.length ?? 0) > 0 ? (
                   atomData?.data?.rows?.map((item: any, index: number) => (
                     <AtomLi
                       type="dataAtom"
