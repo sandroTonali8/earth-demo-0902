@@ -94,8 +94,8 @@ const TimeSeries = () => {
         <span className="text-xs text-white/50 mt-3.5 mb-1.5">
           {t("Select_points_map")}
         </span>
-        <div className="flex gap-2">
-          <span className="text-sm text-white/60">
+        <div className="flex gap-3">
+          <span className="text-sm text-white/60 flex items-center">
             {t("longitude")}
             <InputNumber
               value={+queryParams?.lon}
@@ -115,7 +115,7 @@ const TimeSeries = () => {
               max={180}
             />
           </span>
-          <span className="text-sm text-white/60">
+          <span className="text-sm text-white/60 flex items-center">
             {t("latitude")}
             <InputNumber
               value={+queryParams?.lat}

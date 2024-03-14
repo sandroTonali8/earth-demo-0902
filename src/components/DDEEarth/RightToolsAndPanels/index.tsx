@@ -157,11 +157,12 @@ export default function RightToolsAndPanels() {
         component: <TimeSeries />,
         position: "left",
         relates: ["dataset"],
-        positionStyle: "absolute right-16 top-[8.5rem] z-20",
+        positionStyle: "absolute right-[3rem] top-[8.5rem] z-20",
       },
     ].filter((item) => !!item) as PanelItem[];
   }, [showDoubleEarth, t]);
 
+  // 控制legend的显隐
   const onSwitchTool = (tool: string, open = true) => {
     const params: any = {
       [tool]: open ? "true" : undefined,
@@ -171,20 +172,29 @@ export default function RightToolsAndPanels() {
       Menus.find((item) => item.key === tool)?.relates?.map((k) => {
         params[k] = undefined;
       });
-      setActiveMenu("");
+    } else {
+      if (activeMenu === "lineChart" || activeMenu === "baseMap") {
+        setActiveMenu(undefined);
+      }
     }
     setQueryParams(params);
   };
 
+  // 控制非legend的显示
   const openRight = useMemo(() => {
     if (activeMenu === "layer" || activeMenu === "doubleLayer") {
       openRightPanel();
       return true;
     } else {
+      if (activeMenu === "lineChart" || activeMenu === "baseMap") {
+        onSwitchTool("legend", false);
+      }
       closeRightPanel();
       return false;
     }
   }, [activeMenu]);
+
+  // 控制非legend的关闭
   const panelChange = () => {
     setActiveMenu("");
   };
@@ -202,6 +212,7 @@ export default function RightToolsAndPanels() {
         style={{ backdropFilter: "blur(10px)" }}
         onClose={() => {
           onSwitchTool(item.key, false);
+          panelChange();
         }}
         title={!item.noTitle ? item.name : null}
       >
