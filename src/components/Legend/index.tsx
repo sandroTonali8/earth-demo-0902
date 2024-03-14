@@ -157,7 +157,7 @@ const Legend = (props: { layers?: Layer.layerManageItem[] }) => {
   const layers = props.layers ?? allLayers;
 
   return (
-    <div className={style.legendItemContainer}>
+    <div className={cn(style.legendItemContainer, "border-t border-[#384A54]")}>
       {layers.map((layer) => (
         <LegendContent key={layer.id} layer={layer} />
       ))}
