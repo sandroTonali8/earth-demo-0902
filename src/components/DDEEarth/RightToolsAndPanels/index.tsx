@@ -1,9 +1,10 @@
 import useUrlState from "@ahooksjs/use-url-state";
 import { Collapsible, Popover } from "@douyinfe/semi-ui";
 import clsx from "clsx";
-import { useEffect, useMemo, useState } from "react";
+import { Children, useEffect, useMemo, useState } from "react";
 
 import { DragablePanel } from "@/components/DragablePanel";
+import { FixedPanel } from "@/components/FixedPanel";
 import Icons from "@/components/Icons";
 import Legend from "@/components/Legend";
 import ScalablePanel from "@/components/ScalablePanel";
@@ -41,7 +42,7 @@ export type PanelItem<T = string> = {
   extend?: React.ReactNode | null;
   onClick?: () => void;
   positionStyle?: string;
-  dragDisabled?: boolean;
+  position?: "left" | "right";
 };
 
 export default function RightToolsAndPanels() {
@@ -121,6 +122,7 @@ export default function RightToolsAndPanels() {
         name: showDoubleEarth ? t("leftLayerManager") : t("layerManager"),
         key: "layer",
         icon: <Icons.Layer className="text-lg" />,
+        position: "right",
         component: <DataManager />,
       },
       showDoubleEarth
@@ -128,6 +130,7 @@ export default function RightToolsAndPanels() {
             name: t("rightLayerManger"),
             key: "doubleLayer",
             icon: <Icons.LayerManager2 className="text-lg" />,
+            position: "right",
             component: <DoubleEarthDataManager />,
           }
         : undefined,
@@ -136,52 +139,39 @@ export default function RightToolsAndPanels() {
         key: "legend",
         icon: <Icons.LegendIconN className="text-lg" />,
         component: <Legend />,
-        positionStyle: "bottom-16",
+        position: "left",
+        positionStyle: "relative w-[300px] top-10 right-2",
       },
       {
         name: t("baseMap"),
         key: "baseMap",
+        position: "left",
         icon: <Icons.BaseMap className="text-lg" />,
         component: <BaseMap />,
+        positionStyle: "absolute right-[3rem] top-20",
+      },
+      {
+        name: t("lineChart"),
+        key: "lineChart",
+        icon: <Icons.LineChartN className="text-lg" />,
+        component: <TimeSeries />,
+        position: "left",
+        relates: ["dataset"],
+        positionStyle: "absolute right-16 top-[8.5rem] z-20",
       },
     ].filter((item) => !!item) as PanelItem[];
   }, [showDoubleEarth, t]);
-
-  const Tools: PanelItem[] = [
-    {
-      name: t("lineChart"),
-      key: "lineChart",
-      icon: <Icons.LineChartN className="text-lg" />,
-      component: <TimeSeries />,
-      relates: ["dataset"],
-      positionStyle: "top-32",
-      dragDisabled: true,
-    },
-    // {
-    //   name: t("app"),
-    //   key: "app",
-    //   icon: <Icons.App className="text-lg" />,
-    // },
-  ];
 
   const onSwitchTool = (tool: string, open = true) => {
     const params: any = {
       [tool]: open ? "true" : undefined,
     };
     /** 移除关联url参数 */
-    if (tool === "legend") {
-      Tools.forEach((k) => {
-        params[k.key] = undefined;
-      });
-    }
     if (!open) {
-      Tools.find((item) => item.key === tool)?.relates?.map((k) => {
-        params[k] = undefined;
-      });
       Menus.find((item) => item.key === tool)?.relates?.map((k) => {
         params[k] = undefined;
-        setActiveMenu("");
       });
+      setActiveMenu("");
     }
     setQueryParams(params);
   };
@@ -204,12 +194,10 @@ export default function RightToolsAndPanels() {
   };
 
   const getDragable = (item: any, active: boolean) => {
-    console.log("getDragable", 666, item);
     return (
-      <DragablePanel
-        className={clsx("absolute", "right-[16rem]", item?.positionStyle)}
+      <FixedPanel
+        className={clsx(item?.positionStyle)}
         key={"panel" + item.key}
-        initDisabled={!!item.dragDisabled}
         visible={active}
         style={{ backdropFilter: "blur(10px)" }}
         onClose={() => {
@@ -218,15 +206,22 @@ export default function RightToolsAndPanels() {
         title={!item.noTitle ? item.name : null}
       >
         {active && item.component}
-      </DragablePanel>
+      </FixedPanel>
     );
   };
 
   const bgClass =
     "bg-tools-background w-10 rounded-lg flex flex-col gap-1 items-center";
 
-  const btnBgClass =
-    "cursor-pointer rounded-lg w-8 h-8 items-center justify-center  flex hover:!bg-primary";
+  const SegmentBox = ({ children }: { children: React.ReactNode }) => {
+    return (
+      <>
+        <div className={style.d_line} />
+        {children}
+        <div className={style.d_line} />
+      </>
+    );
+  };
 
   return (
     <>
@@ -237,88 +232,88 @@ export default function RightToolsAndPanels() {
           style.menus,
         )}
       >
-        <div className="flex flex-col gap-2 items-center w-fit">
-          <div className={clsx(bgClass, "py-2")}>
-            {Menus.map((item) => {
-              const active = queryParams[item.key] === "true";
-              return (
-                <Tooltip key={item.key} content={item.name}>
-                  <div
-                    className={clsx(
-                      "btn",
-                      activeMenu === item.key && "!bg-primary " + style.svgBox,
-                      active && "!bg-primary " + style.svgBox,
-                    )}
-                    onClick={() => {
-                      if (item.key === "legend") {
-                        onSwitchTool(item.key, !active);
-                      } else {
-                        setActiveMenu((old) =>
-                          old === item.key ? undefined : item.key,
-                        );
-                      }
-                    }}
-                  >
-                    {item.icon}
-                  </div>
-                </Tooltip>
-              );
-            })}
-            <div className={style.d_line}></div>
-            {Tools.map((item) => {
-              const active = queryParams[item.key] === "true";
-              return (
-                <Tooltip key={item.key} content={item.name}>
-                  <div
-                    className={clsx(
-                      btnBgClass,
-                      active && "!bg-primary " + style.svgBox,
-                    )}
-                    onClick={() => onSwitchTool(item.key, !active)}
-                  >
-                    {item.icon}
-                  </div>
-                </Tooltip>
-              );
-            })}
-            <div className={style.d_line}></div>
-            <TopIcons />
-          </div>
+        <div className="flex">
+          {Menus.map((item) => {
+            if (item.position === "left") {
+              const active_l =
+                queryParams[item.key] === "true" || activeMenu === item.key;
+              return getDragable(item, active_l);
+            } else {
+              return null;
+            }
+          })}
 
-          <Tooltip content={t("app")}>
-            <div className="flex flex-col bg-tools-background rounded-lg w-10 p-1 items-center">
-              <div
-                className={cn(
-                  "cursor-pointer rounded-lg z-20 w-8 h-8 flex justify-center items-center overflow-hidden hover:bg-primary",
-                  isOpenColl && "bg-[#384A54]",
-                )}
-                onClick={() => toggleOpenColl()}
-              >
-                {isOpenColl ? (
-                  <Icons.ArrowTop className="text-lg" />
+          <div className="flex flex-col gap-2 items-center w-fit">
+            <div className={clsx(bgClass, "py-2")}>
+              {Menus.map((item) => {
+                const active = queryParams[item.key] === "true";
+                const Component = (
+                  <Tooltip key={item.key} content={item.name}>
+                    <div
+                      className={clsx(
+                        "btn",
+                        activeMenu === item.key &&
+                          "!bg-primary " + style.svgBox,
+                        active && "!bg-primary " + style.svgBox,
+                      )}
+                      onClick={() => {
+                        if (item.key === "legend") {
+                          onSwitchTool(item.key, !active);
+                        } else {
+                          setActiveMenu((old) =>
+                            old === item.key ? undefined : item.key,
+                          );
+                        }
+                      }}
+                    >
+                      {item.icon}
+                    </div>
+                  </Tooltip>
+                );
+                return item.key === "lineChart" ? (
+                  <SegmentBox>{Component}</SegmentBox>
                 ) : (
-                  <Icons.App className="text-lg" />
-                )}
-              </div>
+                  Component
+                );
+              })}
 
-              <Collapsible isOpen={isOpenColl}>
-                {
-                  <div className="flex flex-col items-center gap-1 mt-1">
-                    <DeeptimeGeoBtn />
-                    <ProfileMapBtn />
-                    <DigitalOutcropBtn />
-                    <ShowCase />
-                  </div>
-                }
-              </Collapsible>
+              <TopIcons />
             </div>
-          </Tooltip>
+            <Tooltip content={t("app")}>
+              <div className="flex flex-col bg-tools-background rounded-lg w-10 p-1 items-center">
+                <div
+                  className={cn(
+                    "cursor-pointer rounded-lg z-20 w-8 h-8 flex justify-center items-center overflow-hidden hover:bg-primary",
+                    isOpenColl && "bg-[#384A54]",
+                  )}
+                  onClick={() => toggleOpenColl()}
+                >
+                  {isOpenColl ? (
+                    <Icons.ArrowTop className="text-lg" />
+                  ) : (
+                    <Icons.App className="text-lg" />
+                  )}
+                </div>
+
+                <Collapsible isOpen={isOpenColl}>
+                  {
+                    <div className="flex flex-col items-center gap-1 mt-1">
+                      <DeeptimeGeoBtn />
+                      <ProfileMapBtn />
+                      <DigitalOutcropBtn />
+                      <ShowCase />
+                    </div>
+                  }
+                </Collapsible>
+              </div>
+            </Tooltip>
+          </div>
         </div>
       </div>
 
       {Menus.map((item) => {
         const active = item.key === activeMenu;
-        if (!item.component) return null;
+        if (!item.component || item.position === "left") return null;
         if (item.key === "layer" || item.key === "doubleLayer") {
           return (
             <div
@@ -342,28 +337,19 @@ export default function RightToolsAndPanels() {
               </ScalablePanel>
             </div>
           );
-        } else if (item.key === "legend") {
-          const active_l = queryParams[item.key] === "true";
-          return getDragable(item, active_l);
         } else {
           return (
             <Panel
               key={"panel" + item.key}
               open={active}
               onClose={() => setActiveMenu(undefined)}
-              className="absolute right-16 top-20 z-20"
+              className={item.positionStyle}
               title={item.name}
             >
               {item.component}
             </Panel>
           );
         }
-      })}
-
-      {Tools.map((item) => {
-        const active = queryParams[item.key] === "true";
-        if (!item.component) return null;
-        else return getDragable(item, active);
       })}
 
       {queryParams.deepTimeGeo === "true" && (
@@ -388,7 +374,7 @@ export default function RightToolsAndPanels() {
       )}
       <div
         className={cn(
-          "absolute w-full h-0 left-0 bottom-0 bg-component-background z-20 rounded-lg animate-faster animate-fadeIn",
+          "absolute w-full h-0 left-0 bottom-0 bg-tools-background z-20 rounded-lg animate-faster animate-fadeIn",
           queryParams.profileMap !== "true" && "hidden",
         )}
       >

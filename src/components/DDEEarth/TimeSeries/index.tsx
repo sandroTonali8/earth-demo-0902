@@ -65,7 +65,7 @@ const TimeSeries = () => {
   }, [selectedDataSet, NumPos]);
 
   return (
-    <div className="semi-always-dark">
+    <div className="semi-always-dark p-3.5 border-t border-[#384A54]">
       <div className="text-white flex flex-col mb-2">
         <span className="text-xs text-white/50 mb-1.5">
           {t("Select_Dataset")}

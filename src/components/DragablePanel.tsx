@@ -4,7 +4,6 @@ import Draggable from "react-draggable";
 
 import Icons from "@/components/Icons";
 import useT from "@/hooks/use-t";
-import { cn } from "@/utils/shadcn";
 
 import type { ControlPosition, DraggableBounds } from "react-draggable";
 
@@ -17,7 +16,6 @@ type DragablePanelProps = {
   className?: string;
   onClose?: () => void;
   children: React.ReactNode;
-  initDisabled?: boolean;
 };
 
 export const DragablePanel = (props: DragablePanelProps) => {
@@ -29,7 +27,6 @@ export const DragablePanel = (props: DragablePanelProps) => {
     style: userStyle,
     className,
     onClose,
-    initDisabled = false,
     children,
   } = props;
 
@@ -47,27 +44,24 @@ export const DragablePanel = (props: DragablePanelProps) => {
     <Draggable
       bounds={bounds}
       defaultPosition={defaultPosition}
-      disabled={initDisabled || disable}
+      disabled={disable}
     >
       <div
         style={userStyle}
         className={clsx(
-          "z-10 bg-[#24353E]/80 rounded broder-[0.5px] border-white/20 p-3.5 pt-[3.125rem]",
+          "z-10 bg-component-background rounded broder-[0.5px] border-white/20 p-3 cursor-move",
           className,
-          initDisabled ? "cursor-auto" : "cursor-move",
           !visible && "hidden",
-          ``,
         )}
       >
         <div
-          className={cn(
-            "flex justify-between overflow-hidden items-center border-b w-full border-[#384A54] h-[3.125rem] absolute top-0 left-0",
-            initDisabled ? "cursor-auto" : "cursor-move",
-          )}
+          className={
+            "flex justify-between overflow-hidden items-center cursor-auto"
+          }
         >
           <div
             {...noMove}
-            className={"text-base text-white font-semibold ml-3.5"}
+            className={"text-base text-white"}
             title={typeof title === "string" ? title : ""}
           >
             {title}
@@ -76,7 +70,7 @@ export const DragablePanel = (props: DragablePanelProps) => {
             <span
               {...noMove}
               className={
-                "text-white/70 text-sm cursor-pointer hover:text-white/90 transition-all mr-3.5"
+                "text-white/70 text-sm cursor-pointer hover:text-white/90 transition-all"
               }
               title={t("close")}
               onClick={onClose}
@@ -85,7 +79,7 @@ export const DragablePanel = (props: DragablePanelProps) => {
             </span>
           )}
         </div>
-        <div className="cursor-auto pt-3.5" {...noMove}>
+        <div className="cursor-auto" {...noMove}>
           {children}
         </div>
       </div>

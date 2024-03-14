@@ -61,7 +61,7 @@ export function BaseMapContent({
   }, [config, t]);
 
   return (
-    <div className="mt-2">
+    <div className="flex justify-center text-white p-3.5 pt-0">
       {!!title && <div className="mb-2">{title}</div>}
       <div className="w-56 gap-4 flex flex-col">
         {BaseMapList.map((item) => {
