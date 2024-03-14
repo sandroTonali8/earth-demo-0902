@@ -52,20 +52,22 @@ export const DragablePanel = (props: DragablePanelProps) => {
       <div
         style={userStyle}
         className={clsx(
-          "z-10 bg-[#24353E]/80 rounded broder-[0.5px] border-white/20 cursor-move",
+          "z-10 bg-[#24353E]/80 rounded broder-[0.5px] border-white/20 pt-[3.125rem]",
           className,
+          initDisabled ? "cursor-auto" : "cursor-move",
           !visible && "hidden",
+          ``,
         )}
       >
         <div
           className={cn(
-            "flex justify-between overflow-hidden items-center  border-b border-[#384A54]",
+            "flex justify-between overflow-hidden items-center border-b w-full border-[#384A54] h-[3.125rem] absolute top-0 left-0",
             initDisabled ? "cursor-auto" : "cursor-move",
           )}
         >
           <div
             {...noMove}
-            className={"text-base text-white font-semibold my-3.5 ml-3.5"}
+            className={"text-base text-white font-semibold ml-3.5"}
             title={typeof title === "string" ? title : ""}
           >
             {title}
