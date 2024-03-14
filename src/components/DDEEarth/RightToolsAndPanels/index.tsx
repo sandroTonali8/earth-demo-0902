@@ -170,8 +170,8 @@ export default function RightToolsAndPanels() {
     if (!open) {
       Menus.find((item) => item.key === tool)?.relates?.map((k) => {
         params[k] = undefined;
-        setActiveMenu("");
       });
+      setActiveMenu("");
     }
     setQueryParams(params);
   };

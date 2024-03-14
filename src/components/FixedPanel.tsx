@@ -1,12 +1,11 @@
 import clsx from "clsx";
-import { useState } from "react";
 
 import Icons from "@/components/Icons";
 import useT from "@/hooks/use-t";
 
 import type { ControlPosition, DraggableBounds } from "react-draggable";
 
-type DragablePanelProps = {
+type FixedPanelProps = {
   visible?: boolean;
   title?: React.ReactNode;
   bounds?: DraggableBounds;
@@ -17,7 +16,7 @@ type DragablePanelProps = {
   children: React.ReactNode;
 };
 
-export const FixedPanel = (props: DragablePanelProps) => {
+export const FixedPanel = (props: FixedPanelProps) => {
   const {
     visible = true,
     title,
