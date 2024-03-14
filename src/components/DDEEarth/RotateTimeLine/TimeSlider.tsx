@@ -179,10 +179,7 @@ const TimeSlider = (props: TimeSliderProps) => {
 
   return (
     <>
-      <div
-        id="scale_panel"
-        className="w-[calc(100%-5rem)] h-9 absolute left-[4.5rem] bottom-[5px]"
-      >
+      <div id="scale_panel" className="w-full h-9 relative">
         <div>
           <div
             id="title"
@@ -218,7 +215,7 @@ const TimeSlider = (props: TimeSliderProps) => {
         </div>
         <div
           id="scale"
-          className="bg-[#23383D]/80 top-0 w-[100%] h-[6px] rounded-lg absolute cursor-pointer"
+          className="bg-[#384A54] top-0 w-[100%] h-[6px] rounded-lg absolute cursor-pointer"
           ref={scale}
           onClick={onMouseClick}
           onMouseDown={onMouseDown}
