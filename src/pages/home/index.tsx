@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import DDEEarth from "@/components/DDEEarth";
 import RightToolsAndPanels from "@/components/DDEEarth/RightToolsAndPanels";
 import LeftLand from "@/components/LeftLand";
+import Reporter from "@/components/Reporter";
 import ScalablePanel from "@/components/ScalablePanel";
 import TopGeotime from "@/components/TopGeotime";
 import { userAtom } from "@/globals/user";
@@ -34,6 +35,7 @@ export default function Home() {
 
   return (
     <div className="w-screen h-screen overflow-hidden flex flex-col">
+      <Reporter />
       <ScalablePanel
         unExpandedStyle={{ height: 0 }}
         position={"top"}

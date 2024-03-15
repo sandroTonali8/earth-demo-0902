@@ -109,7 +109,7 @@ const User: React.FC<UserProps> = (props) => {
                 </Dropdown.Menu>
               </Dropdown.Menu>
             }
-            position="bottom"
+            position="bottomLeft"
           >
             <div
               className={cn(className, "flex gap-1 items-center justify-end")}
