@@ -3,6 +3,7 @@ import Analysis from "./Analysis.svg?react";
 import App from "./App.svg?react";
 import AreaMeasure from "./AreaMeasure.svg?react";
 import ArrowTop from "./ArrowTop.svg?react";
+import Backward from "./Backward.svg?react";
 import BallIcon from "./BallIcon.svg?react";
 import BaseMap from "./BaseMap.svg?react";
 import BigUser from "./BigUser.svg?react";
@@ -25,6 +26,7 @@ import Expand from "./Expand.svg?react";
 import ExpandBtn from "./ExpandBtn.svg?react";
 import EyeClose from "./EyeClose.svg?react";
 import EyeOpen from "./EyeOpen.svg?react";
+import FastForward from "./FastForward.svg?react";
 import FoldBtn from "./FoldBtn.svg?react";
 import Geology from "./Geology.svg?react";
 import Globe from "./Globe.svg?react";
@@ -186,4 +188,6 @@ export default {
   LegendIconN,
   LineChartN,
   ArrowTop,
+  Backward,
+  FastForward,
 };

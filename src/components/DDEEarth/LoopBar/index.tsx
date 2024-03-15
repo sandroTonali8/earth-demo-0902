@@ -145,7 +145,10 @@ const LoopBar = () => {
     // 轮播条
     <DragablePanel
       visible={visiable}
-      className={clsx(styles.dragableLoopbar, "semi-always-dark")}
+      className={clsx(
+        styles.dragableLoopbar,
+        "semi-always-dark bg-[#1C2C35]/90",
+      )}
       bounds={{ bottom: 20 }}
     >
       <div className={`${styles.loopBar}`}>
@@ -153,6 +156,7 @@ const LoopBar = () => {
           <Steps
             type="basic"
             size="small"
+            className={styles.mySteps}
             current={current}
             onChange={(val) => setCurrent(val)}
           >
@@ -164,43 +168,70 @@ const LoopBar = () => {
 
         <div className={styles.controlBar}>
           <div className={styles.configBtns}>
-            <div>
+            <div className="gap-1.5">
+              <Switch
+                style={{ background: retain ? "#F05A28" : "#5F6B70" }}
+                checked={retain}
+                onChange={setRetain}
+                size="small"
+              />
               <Text style={{ marginRight: 10 }}>{t("DelayedDeletion")} </Text>
-              <Switch checked={retain} onChange={setRetain} size="small" />
             </div>
-            <div className="ml-3">
+            <div className="ml-3 gap-1.5">
+              <Switch
+                style={{ background: reverse ? "#F05A28" : "#5F6B70" }}
+                checked={reverse}
+                onChange={setReverse}
+                size="small"
+              />
               <Text style={{ marginRight: 10 }}>{t("ReversePlayback")} </Text>
-              <Switch checked={reverse} onChange={setReverse} size="small" />
             </div>
+            <Text
+              className={styles.timetip}
+              title={t("current_speed") + ` ${speed / 1000} ` + t("second")}
+            >
+              {speed / 1000}&apos;&apos;
+            </Text>
           </div>
 
-          <Button
-            size="large"
-            title={t("moderate")}
-            type="primary"
-            icon={<IconBackward />}
-            onClick={() => slowDown()}
-          />
-          <Button
-            size="large"
-            title={playing ? t("suspend") : t("play")}
-            type="primary"
-            onClick={() => setPlaying((origin) => !origin)}
-            icon={playing ? <IconPause /> : <IconPlay />}
-          />
-          <Button
-            size="large"
-            title={t("accelerate")}
-            type="primary"
-            icon={<IconFastForward />}
-            onClick={() => speedUp()}
-          />
-          <Text
-            className={styles.timetip}
-            title={t("current_speed") + ` ${speed / 1000} ` + t("second")}
-          >
-            {speed / 1000}&apos;&apos;
-          </Text>
+          <div className="h-[1.875rem] flex gap-2.5 ml-14">
+            {/* <Button
+              size="large"
+              title={t("moderate")}
+              type="primary"
+              icon={<IconBackward />}
+              onClick={() => slowDown()}
+            /> */}
+            <Icons.Backward
+              className="cursor-pointer"
+              onClick={() => slowDown()}
+            />
+            {/* <Button
+              size="large"
+              title={playing ? t("suspend") : t("play")}
+              type="primary"
+              onClick={() => setPlaying((origin) => !origin)}
+              icon={playing ? <IconPause /> : <IconPlay />}
+            /> */}
+            <div
+              className="bg-[#F05A28] cursor-pointer text-white h-[30px] w-[30px] rounded-[15px] flex justify-center items-center"
+              onClick={() => setPlaying((origin) => !origin)}
+            >
+              {playing ? <IconPause /> : <IconPlay />}
+            </div>
+
+            <Icons.FastForward
+              className="cursor-pointer"
+              onClick={() => speedUp()}
+            />
+            {/* <Button
+              size="large"
+              title={t("accelerate")}
+              type="primary"
+              icon={<IconFastForward />}
+              onClick={() => speedUp()}
+            /> */}
+          </div>
         </div>
 
         <Text
