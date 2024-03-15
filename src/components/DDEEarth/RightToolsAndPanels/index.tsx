@@ -109,12 +109,25 @@ export default function RightToolsAndPanels() {
   useEffect(() => {
     if (queryParams["deepTimeGeo"] === "true") {
       setShowProfileMap("hode");
+      if (activeMenu === "layer") {
+        setActiveMenu("");
+      }
       setQueryParams({
         profileMap: undefined,
         line: undefined,
       });
     }
   }, [queryParams["deepTimeGeo"]]);
+
+  const setParamsClose = () => {
+    setQueryParams({
+      profileMap: undefined,
+      line: undefined,
+      deepTimeGeo: undefined,
+      lat: undefined,
+      lon: undefined,
+    });
+  };
 
   const Menus = useMemo(() => {
     return [
@@ -184,6 +197,7 @@ export default function RightToolsAndPanels() {
   const openRight = useMemo(() => {
     if (activeMenu === "layer" || activeMenu === "doubleLayer") {
       openRightPanel();
+      setParamsClose();
       return true;
     } else {
       if (activeMenu === "lineChart" || activeMenu === "baseMap") {
@@ -377,7 +391,7 @@ export default function RightToolsAndPanels() {
             />
             <DeepTimeGeo />
           </div> */}
-          <div className="fixed bottom-3.5 left-[10%] w-[calc(100%-15rem)] h-[6.625rem] z-20">
+          <div className="fixed bottom-3.5 right-[12.625rem] w-[calc(100%-15rem)] max-w-[68.75rem] h-[6.625rem] z-20">
             <RotateTimeLine />
           </div>
           <GeoReconstructor />
