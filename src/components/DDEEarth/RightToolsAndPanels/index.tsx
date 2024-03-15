@@ -296,7 +296,7 @@ export default function RightToolsAndPanels() {
                   </Tooltip>
                 );
                 return item.key === "lineChart" ? (
-                  <SegmentBox>{Component}</SegmentBox>
+                  <SegmentBox key={item.key}>{Component}</SegmentBox>
                 ) : (
                   Component
                 );

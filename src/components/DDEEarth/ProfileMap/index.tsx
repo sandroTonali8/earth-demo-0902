@@ -77,6 +77,7 @@ const ProfileMap = () => {
 
   const mapData = useMemo(() => {
     if (!data) return undefined;
+
     const newData = data.list.map((item) => {
       return {
         value: item.altitude,
@@ -84,14 +85,16 @@ const ProfileMap = () => {
           landform: {
             name: t("landforms"),
             val: item.landform,
-            color: data.legend.landform[item.landform] || "#000",
+            color:
+              data.legend.landform.find((i) => i.type === item.landform)
+                ?.color || "#000",
           },
           lithology: {
             name: t("Age"),
             val: item.lithology,
-            color: item.lithology
-              ? data.legend.lithology[item.lithology] || "#000"
-              : "#000",
+            color:
+              data.legend.lithology.find((i) => i.type === item.lithology)
+                ?.color ?? "#000",
           },
           magnetism: {
             name: t("magnetism"),
@@ -359,12 +362,8 @@ const ProfileMap = () => {
             </div> */}
             <div className="w-full h-[1.875rem] relative">
               <Legend
-                LandformList={Object.entries(data?.legend.landform).map(
-                  (item) => ({ type: item[0], color: item[1] }),
-                )}
-                LithologyList={Object.entries(data?.legend.lithology).map(
-                  (item) => ({ type: item[0], color: item[1] }),
-                )}
+                LandformList={data?.legend.landform}
+                LithologyList={data?.legend.lithology}
               />
             </div>
           </div>
