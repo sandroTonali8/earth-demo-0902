@@ -22,11 +22,10 @@ interface DataSetItemPropsType {
 
 const DataSetItem = ({ setItem, hideLayerPlayer }: DataSetItemPropsType) => {
   const [showRender, setShowRender] = useState(true);
-  const [play, setPlay] = useState(false);
   const [checkingKeys, setCheckingKeys] = useState<string[]>([]);
   const { dataSet, removeDataSetById } = useDataSet();
   const { allLayers, addLayer, removeLayer, removeLayerByIds } = useLayer();
-  const [, setAlbum] = useAtom(albumAtom);
+  const [album, setAlbum] = useAtom(albumAtom);
 
   const t = useT("dataSetManage");
 
@@ -78,7 +77,6 @@ const DataSetItem = ({ setItem, hideLayerPlayer }: DataSetItemPropsType) => {
       id: dataSetId,
       layers: dataSetLayers,
     });
-    setPlay(!play);
   };
 
   return (
@@ -96,9 +94,9 @@ const DataSetItem = ({ setItem, hideLayerPlayer }: DataSetItemPropsType) => {
           {!hideLayerPlayer ? (
             <div
               className={cn(iconStyle)}
-              title={play ? t("stop_dataset") : t("play_dataset")}
+              title={album.id ? t("stop_dataset") : t("play_dataset")}
             >
-              {play ? (
+              {album.id ? (
                 <Icons.Stop
                   onClick={(event) => {
                     event.stopPropagation();
@@ -106,7 +104,6 @@ const DataSetItem = ({ setItem, hideLayerPlayer }: DataSetItemPropsType) => {
                       id: "",
                       layers: [],
                     });
-                    setPlay(!play);
                   }}
                 />
               ) : (
