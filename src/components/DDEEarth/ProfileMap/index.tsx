@@ -323,52 +323,49 @@ const ProfileMap = () => {
       <label className="text-4 text-white font-medium pt-2.5 pl-2.5">
         {t("Geoinfomation") + t2("ProfileMap")}
       </label>
-      <Spin
-        spinning={isValidating}
-        style={{ width: "100%", height: "16.25rem" }}
-        tip={t("analysis")}
-      >
-        {data && (
-          <div className="w-full flex flex-col h-[16.25rem] justify-between">
-            <div
-              className="w-full flex h-[13.75rem] flex-row justify-around"
-              id="ProfileMapBox"
+      <div className="w-full flex flex-col h-[16.25rem] justify-between">
+        <div className="w-full flex h-[13.75rem] gap-2 px-2" id="ProfileMapBox">
+          <div className="h-full w-full flex-1">
+            <Spin
+              spinning={isValidating}
+              tip={t("analysis")}
+              style={{ width: "100%", height: "100%" }}
+              childStyle={{ width: "100%", height: "100%" }}
             >
-              <div className="w-[41.66%] h-full rounded-md bg-[#344650] pl-8.5 py-2 pr-2 flex justify-end">
-                <ReactECharts
-                  option={ChartOptions}
-                  onEvents={mouseEvents}
-                  className="relative z-9"
-                  style={{
-                    width: "100%",
-                    height: 204,
-                  }}
-                />
-              </div>
-              <div className="w-[41.66%] h-full rounded-md bg-[#344650] py-[1.125rem] pl-1 pr-2.5">
-                <PerformanceCharts data={data} />
-              </div>
-              <div className="w-[13.88%] h-full rounded-md overflow-hidden">
-                <LineEarth
-                  positions={positions}
-                  heightLightPos={
-                    hoveredItem ? [hoveredItem.lon, hoveredItem.lat] : undefined
-                  }
-                />
-              </div>
-            </div>
-            {/* <div className="w-full h-[19.375rem] rounded">
-              <Cards />
-            </div> */}
-            <div className="w-full h-[1.875rem] relative">
-              <Legend
-                LandformList={data?.legend.landform}
-                LithologyList={data?.legend.lithology}
-              />
-            </div>
+              {data && (
+                <div className="h-full w-full grid grid-cols-2 gap-2">
+                  <ReactECharts
+                    option={ChartOptions}
+                    onEvents={mouseEvents}
+                    className="h-full relative z-9 rounded-md bg-[#344650] p-1"
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                    }}
+                  />
+                  <div className="h-full rounded-md bg-[#344650] p-1">
+                    <PerformanceCharts data={data} />
+                  </div>
+                </div>
+              )}
+            </Spin>
           </div>
-        )}
-      </Spin>
+          <div className="w-[13rem] h-full rounded-md overflow-hidden">
+            <LineEarth
+              positions={positions}
+              heightLightPos={
+                hoveredItem ? [hoveredItem.lon, hoveredItem.lat] : undefined
+              }
+            />
+          </div>
+        </div>
+        <div className="w-full h-[1.875rem]">
+          <Legend
+            LandformList={data?.legend.landform ?? []}
+            LithologyList={data?.legend.lithology ?? []}
+          />
+        </div>
+      </div>
     </div>
   );
 };

@@ -68,7 +68,7 @@ const PerformanceCharts = ({ data }: { data: API.ProfileMapResult }) => {
     <ReactECharts
       option={ChartOptions}
       style={{
-        height: 200,
+        height: "100%",
       }}
       onEvents={chartEvents}
     />
