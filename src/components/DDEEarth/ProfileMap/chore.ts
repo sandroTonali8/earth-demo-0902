@@ -42,7 +42,10 @@ export function generataData(data: API.ProfileMapResult) {
         } else if (val === null || val === "") {
           color = "black";
         } else {
-          color = (data.legend as any)[type][val];
+          color =
+            data.legend[type as "landform" | "lithology"].find(
+              (d) => d.type === val,
+            )?.color ?? "black";
         }
         return {
           value: 1,
@@ -54,7 +57,6 @@ export function generataData(data: API.ProfileMapResult) {
         };
       }),
     );
-
     return {
       type: "bar",
       stack: "total",
