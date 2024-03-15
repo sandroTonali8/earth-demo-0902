@@ -23,7 +23,7 @@ const Reporter = () => {
 
   useEffect(() => {
     if (reporter) {
-      reporter.updateUser(currentUser.id ?? "guest");
+      reporter.updateUser("" + currentUser.id ?? "guest");
     }
   }, [currentUser]);
 
