@@ -17,9 +17,10 @@ const Reporter = () => {
       import.meta.env.VITE_AUTH_URL,
       "" + currentUser.id ?? "guest",
     );
-    autoReport.init();
-    const preUrl = document.referrer ? document.referrer : "直接访问";
-    autoReport.sendPageOpenEvent(preUrl);
+    autoReport.init(() => {
+      const preUrl = document.referrer ? document.referrer : "直接访问";
+      autoReport.sendPageOpenEvent(preUrl);
+    });
     setReporter(autoReport);
   }, []);
 
