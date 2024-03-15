@@ -18,6 +18,8 @@ const Reporter = () => {
       "" + currentUser.id ?? "guest",
     );
     autoReport.init();
+    const preUrl = document.referrer ? document.referrer : "直接访问";
+    autoReport.sendPageOpenEvent(preUrl);
     setReporter(autoReport);
   }, []);
 
