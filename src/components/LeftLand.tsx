@@ -1,21 +1,20 @@
 import clsx from "clsx";
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 
 import { LangSwitcher } from "@/components/LangSwitcher";
 import SubjectTool from "@/components/SubjectTool";
 import { cn } from "@/utils/shadcn";
 
 import Icons from "./Icons";
-import User from "./User";
 
 export default function LeftLand() {
   type TabType = "discipline" | "cases" | "account" | "";
   const [tabKey, setTabKey] = useState<TabType>("");
 
   const onChangeTab = (key: string) => {
-    // if (["language", "account"].includes(key)) {
-    //   return;
-    // }
+    if (["language"].includes(key)) {
+      return;
+    }
     if (tabKey === key) {
       setTabKey("");
       return;
