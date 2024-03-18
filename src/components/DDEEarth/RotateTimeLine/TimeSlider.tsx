@@ -98,7 +98,7 @@ const TimeSlider = (props: TimeSliderProps) => {
   };
   const onMouseUp = (e: any) => {
     //隐藏title
-    showTitle(false);
+    // showTitle(false);
     //拖动结束
     setMDown(false);
     document.removeEventListener("mousemove", onMouseMove);
@@ -119,6 +119,7 @@ const TimeSlider = (props: TimeSliderProps) => {
       }
     }
   };
+  showTitle(true);
 
   //移动到指定年份的函数
   const moveToYear = (year: number) => {
@@ -179,7 +180,10 @@ const TimeSlider = (props: TimeSliderProps) => {
 
   return (
     <>
-      <div id="scale_panel" className="w-full h-9 relative">
+      <div
+        id="scale_panel"
+        className="w-[calc(100%-5rem)] h-9 absolute left-[4.5rem] bottom-[5px]"
+      >
         <div>
           <div
             id="title"
@@ -190,7 +194,7 @@ const TimeSlider = (props: TimeSliderProps) => {
               showTitle(true);
             }}
             onMouseLeave={() => {
-              showTitle(false);
+              // showTitle(false);
             }}
           >
             <svg
@@ -215,7 +219,7 @@ const TimeSlider = (props: TimeSliderProps) => {
         </div>
         <div
           id="scale"
-          className="bg-[#384A54] top-0 w-[100%] h-[6px] rounded-lg absolute cursor-pointer"
+          className="bg-[#23383D]/80 top-0 w-[100%] h-[6px] rounded-lg absolute cursor-pointer"
           ref={scale}
           onClick={onMouseClick}
           onMouseDown={onMouseDown}
@@ -223,7 +227,7 @@ const TimeSlider = (props: TimeSliderProps) => {
             showTitle(true);
           }}
           onMouseLeave={() => {
-            showTitle(false);
+            // showTitle(false);
           }}
         >
           <div
