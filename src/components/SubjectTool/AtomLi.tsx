@@ -261,7 +261,7 @@ const AtomLi = ({
     <>
       <div
         className={cn(
-          "text-white px-2 w-full rounded-md bg-[#344650] flex items-center justify-between cursor-auto transition-colors duration-75 hover:bg-[#344650]/80 ",
+          "text-white px-2 w-full rounded-md bg-[var(--card-background)] flex items-center justify-between cursor-auto transition-colors duration-75 hover:bg-[#344650]/80 ",
           style.atomli,
         )}
       >

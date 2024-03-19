@@ -2,6 +2,7 @@ import {
   Modal,
   Pagination,
   Popover,
+  Skeleton,
   Spin,
   TabPane,
   Tabs,
@@ -200,23 +201,26 @@ const ActiveCase = ({
                     "h-full overflow-y-auto flex flex-col gap-2 p-2",
                   )}
                 >
-                  {caseDatasetLoading ? (
-                    <TemplateSkeleton />
-                  ) : (caseDatasetData?.data?.rows.length ?? 0) > 0 ? (
-                    caseDatasetData?.data?.rows.map(
-                      (item: any, index: number) => (
-                        <AtomLi
-                          type="dataSet"
-                          showPanel={showPanel}
-                          data={item}
-                          showDetail={toShowDetail}
-                          key={`${item.title}-${index}`}
-                        />
-                      ),
-                    )
-                  ) : (
-                    <NoData />
-                  )}
+                  <Skeleton
+                    placeholder={<TemplateSkeleton />}
+                    loading={caseDatasetLoading}
+                  >
+                    {(caseDatasetData?.data?.rows.length ?? 0) > 0 ? (
+                      caseDatasetData?.data?.rows.map(
+                        (item: any, index: number) => (
+                          <AtomLi
+                            type="dataSet"
+                            showPanel={showPanel}
+                            data={item}
+                            showDetail={toShowDetail}
+                            key={`${item.title}-${index}`}
+                          />
+                        ),
+                      )
+                    ) : (
+                      <NoData />
+                    )}
+                  </Skeleton>
                 </div>
               </div>
             </TabPane>
@@ -224,21 +228,24 @@ const ActiveCase = ({
               <div
                 className={cn("h-full overflow-y-auto flex flex-col gap-2 p-2")}
               >
-                {caseLoading ? (
-                  <TemplateSkeleton />
-                ) : caseData?.data?.rows.length ?? 0 ? (
-                  caseData?.data?.rows.map((item: any, index: number) => (
-                    <AtomLi
-                      type="dataAtom"
-                      showPanel={showPanel}
-                      data={item}
-                      showDetail={toShowDetail}
-                      key={`${item.title}-${index}`}
-                    />
-                  ))
-                ) : (
-                  <NoData />
-                )}
+                <Skeleton
+                  placeholder={<TemplateSkeleton />}
+                  loading={caseLoading}
+                >
+                  {caseData?.data?.rows.length ?? 0 ? (
+                    caseData?.data?.rows.map((item: any, index: number) => (
+                      <AtomLi
+                        type="dataAtom"
+                        showPanel={showPanel}
+                        data={item}
+                        showDetail={toShowDetail}
+                        key={`${item.title}-${index}`}
+                      />
+                    ))
+                  ) : (
+                    <NoData />
+                  )}
+                </Skeleton>
               </div>
             </TabPane>
           </Tabs>
@@ -246,7 +253,11 @@ const ActiveCase = ({
         <div className={style.pagination}>
           <Pagination
             currentPage={params.page}
-            total={currentTab === "dataSet" ? 0 : caseData?.data?.total}
+            total={
+              currentTab === "dataSet"
+                ? caseDatasetData?.data.total
+                : caseData?.data?.total
+            }
             pageSize={10}
             onPageChange={(page: number) => {
               setParams((old) => ({ ...old, page }));
