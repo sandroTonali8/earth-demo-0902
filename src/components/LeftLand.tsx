@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { LangSwitcher } from "@/components/LangSwitcher";
 import SubjectTool from "@/components/SubjectTool";
+import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
 import Icons from "./Icons";
@@ -10,6 +11,8 @@ import Icons from "./Icons";
 export default function LeftLand() {
   type TabType = "discipline" | "cases" | "account" | "";
   const [tabKey, setTabKey] = useState<TabType>("");
+
+  const t = useT("leftTabs");
 
   const onChangeTab = (key: string) => {
     if (["language"].includes(key)) {
@@ -32,23 +35,23 @@ export default function LeftLand() {
   };
   const Tabs = [
     {
-      name: "Cases",
+      name: t("cases"),
       key: "cases",
       icon: <Icons.Cases className="text-lg colorSvg" />,
     },
     {
-      name: "Discipline",
+      name: t("discipline"),
       key: "discipline",
       icon: <Icons.Book className="text-lg colorSvg" />,
     },
     {
-      name: "Account",
+      name: t("account"),
       key: "account",
       icon: <Icons.User className="text-lg colorSvg" />,
     },
 
     {
-      name: "Language",
+      name: t("language"),
       key: "language",
       icon: <LangSwitcher className="p-2" />,
       position: "bottom",

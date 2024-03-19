@@ -14,6 +14,12 @@
     "doubleEarth": "切换双球模式",
     "setting": "设置"
   },
+  "leftTabs": {
+    "cases": "实例",
+    "discipline": "学科",
+    "account": "账号",
+    "language": "语言"
+  },
   "theme": {
     "light": "亮色",
     "dark": "暗色",

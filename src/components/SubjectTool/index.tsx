@@ -111,13 +111,13 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
   return (
     <div
       className={cn(
-        "h-full flex overflow-hidden transition-all duration-200 ease-in-out",
+        "h-full flex overflow-hidden transition-all duration-200 ease-in-out relative",
         panelWidth,
       )}
     >
       <div
         className={cn(
-          "h-full bg-[#23343D] pt-3.5 border-r border-[#384A54]",
+          "h-full z-20 bg-[#23343D] pt-3.5 border-r border-[#384A54]",
           leftWidth,
         )}
       >
@@ -204,8 +204,10 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
 
       <div
         className={cn(
-          "w-[318px] overflow-hidden h-full flex flex-col border-r border-[#384A54] p-3 bg-[#1C2B34] transition-width duration-200 ease-in-out",
-          currentSubject ? "flex" : "w-0 p-0 border-0",
+          "w-80 overflow-hidden h-full flex flex-col border-r border-[#384A54] p-3 bg-[#1C2B34] transition-width duration-200 ease-in-out z-10 absolute right-0",
+          currentSubject
+            ? "translate-x-[0%]"
+            : "translate-x-[100%] p-0 border-0",
         )}
       >
         {showPanel === "discipline" ? (

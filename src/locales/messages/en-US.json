@@ -10,6 +10,12 @@
     "doubleEarth": "Switch double earth mode",
     "setting": "Setting"
   },
+  "leftTabs": {
+    "cases": "Cases",
+    "discipline": "Discipline",
+    "account": "Account",
+    "language": "Language"
+  },
   "noData": {
     "noData": "No Data",
     "tipP": "Please reset the filtering criteria"
