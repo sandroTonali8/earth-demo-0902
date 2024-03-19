@@ -246,7 +246,11 @@ const ActiveCase = ({
         <div className={style.pagination}>
           <Pagination
             currentPage={params.page}
-            total={currentTab === "dataSet" ? 0 : caseData?.data?.total}
+            total={
+              currentTab === "dataSet"
+                ? caseDatasetData?.data.total
+                : caseData?.data?.total
+            }
             pageSize={10}
             onPageChange={(page: number) => {
               setParams((old) => ({ ...old, page }));
