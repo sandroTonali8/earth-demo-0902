@@ -2,6 +2,7 @@ import {
   Modal,
   Pagination,
   Popover,
+  Skeleton,
   Spin,
   TabPane,
   Tabs,
@@ -188,40 +189,46 @@ const ActiveSubject = ({
               <div
                 className={cn("h-full overflow-y-auto flex flex-col gap-2 p-2")}
               >
-                {dataSetLoading ? (
-                  <TemplateSkeleton />
-                ) : (dataSetData?.data.rows?.length ?? 0) > 0 ? (
-                  dataSetData?.data.rows?.map((item: any, index: number) => (
-                    <AtomLi
-                      showDetail={toShowDetail}
-                      type="dataSet"
-                      data={item}
-                      key={`${item.title}-${index}`}
-                    />
-                  ))
-                ) : (
-                  <NoData />
-                )}
+                <Skeleton
+                  placeholder={<TemplateSkeleton />}
+                  loading={dataSetLoading}
+                >
+                  {(dataSetData?.data.rows?.length ?? 0) > 0 ? (
+                    dataSetData?.data.rows?.map((item: any, index: number) => (
+                      <AtomLi
+                        showDetail={toShowDetail}
+                        type="dataSet"
+                        data={item}
+                        key={`${item.title}-${index}`}
+                      />
+                    ))
+                  ) : (
+                    <NoData />
+                  )}
+                </Skeleton>
               </div>
             </TabPane>
             <TabPane tab="DataAtom" itemKey="dataAtom">
               <div
                 className={cn("h-full overflow-y-auto flex flex-col gap-2 p-2")}
               >
-                {atomLoading ? (
-                  <TemplateSkeleton />
-                ) : (atomData?.data?.rows?.length ?? 0) > 0 ? (
-                  atomData?.data?.rows?.map((item: any, index: number) => (
-                    <AtomLi
-                      type="dataAtom"
-                      data={item}
-                      showDetail={toShowDetail}
-                      key={`${item.title}-${index}`}
-                    />
-                  ))
-                ) : (
-                  <NoData />
-                )}
+                <Skeleton
+                  placeholder={<TemplateSkeleton />}
+                  loading={atomLoading}
+                >
+                  {(atomData?.data?.rows?.length ?? 0) > 0 ? (
+                    atomData?.data?.rows?.map((item: any, index: number) => (
+                      <AtomLi
+                        type="dataAtom"
+                        data={item}
+                        showDetail={toShowDetail}
+                        key={`${item.title}-${index}`}
+                      />
+                    ))
+                  ) : (
+                    <NoData />
+                  )}
+                </Skeleton>
               </div>
             </TabPane>
           </Tabs>
