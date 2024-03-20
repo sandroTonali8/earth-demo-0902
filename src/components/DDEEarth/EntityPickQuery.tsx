@@ -33,6 +33,7 @@ export default function EntityPickQuery() {
   const [position, setPosition] = useState<number[]>();
   const PopupObj = useRef<Popup>();
   const { Text } = Typography;
+  const [newLeft, setNewLeft] = useState<number[]>();
 
   useEffect(() => {
     if (!viewer || viewer.isDestroyed() || !earth) return;
@@ -47,6 +48,9 @@ export default function EntityPickQuery() {
       const { properties, position } = result;
       setProperties(properties);
       setPosition(position);
+      setTimeout(() => {
+        setTranslate();
+      }, 0);
     };
 
     const onClickMap = (move: Subscriber.EventArgs, result: MoveResult) => {
@@ -84,6 +88,22 @@ export default function EntityPickQuery() {
     };
   }, [viewer]);
 
+  const setTranslate = () => {
+    const _element = document.getElementById("entityPickResult");
+    const screenWidth = document.documentElement.clientWidth;
+    const left = Number(_element?.style.left.replace("px", ""));
+    const width = _element?.offsetWidth;
+    const _num = screenWidth - 354 - (left + width / 2) >= 0 ? 354 : 300;
+    const difference = left - (screenWidth - _num - width);
+    if (difference > 0) {
+      setNewLeft((difference / width) * 100);
+      _element.style.transform = `translateX(-${(difference / width) * 100}%)`;
+    } else {
+      _element.style.transform = `translateX(0)`;
+      setNewLeft(0);
+    }
+  };
+
   useEffect(() => {
     if (PopupObj.current) PopupObj.current.position = position;
   }, [properties, position]);
@@ -91,7 +111,7 @@ export default function EntityPickQuery() {
   return (
     <div
       className={cn(
-        "absolute z-10 min-w-[2rem] min-h-[2rem] p-2 break-words bg-component-background shadow rounded text-white",
+        "absolute z-20 min-w-[2rem] min-h-[2rem] p-2 break-words bg-component-background shadow rounded text-white",
         !properties && "hidden",
       )}
       id="entityPickResult"
@@ -114,7 +134,10 @@ export default function EntityPickQuery() {
       <div className="min-w-[12rem] max-w-[25rem] max-h-[20rem] p-1 overflow-auto rounded">
         {properties ? <JSONCard json={properties} /> : "No Properties"}
       </div>
-      <div className="absolute -bottom-[5px] left-1/2 -translate-x-1/2">
+      <div
+        className="absolute -bottom-[5px] left-1/2 -translate-x-1/2"
+        style={{ left: `${50 + newLeft > 98 ? 98 : 50 + newLeft}%` }}
+      >
         <svg
           className="fill-component-background"
           width="10"
