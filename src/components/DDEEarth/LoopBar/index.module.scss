@@ -114,7 +114,11 @@
       }
       .semi-steps-item-description {
         transform: translateX(-55%);
-        line-height: 12px;
+      }
+      .semi-steps-basic.semi-steps-horizontal .semi-steps-item:first-child {
+        .semi-steps-item-description {
+          transform: translateX(-25%);
+        }
       }
     }
   }

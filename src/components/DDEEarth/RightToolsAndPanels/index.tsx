@@ -175,6 +175,31 @@ export default function RightToolsAndPanels() {
     ].filter((item) => !!item) as PanelItem[];
   }, [showDoubleEarth, t]);
 
+  const Apps = useMemo(() => {
+    return [
+      {
+        name: t("deepTimeGeo"),
+        key: "deepTimeGeo",
+        component: <DeeptimeGeoBtn />,
+      },
+      {
+        name: t("ProfileMap"),
+        key: "ProfileMap",
+        component: <ProfileMapBtn />,
+      },
+      {
+        name: t("digitalOutcrop"),
+        key: "digitalOutcrop",
+        component: <DigitalOutcropBtn />,
+      },
+      {
+        name: t("showCase"),
+        key: "showCase",
+        component: <ShowCase />,
+      },
+    ];
+  }, [t]);
+
   // 控制legend的显隐
   const onSwitchTool = (tool: string, open = true) => {
     const params: any = {
@@ -304,8 +329,9 @@ export default function RightToolsAndPanels() {
 
               <TopIcons />
             </div>
-            <Tooltip content={t("app")}>
-              <div className="flex flex-col bg-tools-background rounded-lg w-10 p-1 items-center">
+
+            <div className="flex flex-col bg-tools-background rounded-lg w-10 p-1 items-center">
+              <Tooltip content={t("app")}>
                 <div
                   className={cn(
                     "cursor-pointer rounded-lg z-20 w-8 h-8 flex justify-center items-center overflow-hidden hover:bg-primary",
@@ -319,19 +345,21 @@ export default function RightToolsAndPanels() {
                     <Icons.App className="text-lg" />
                   )}
                 </div>
-
-                <Collapsible isOpen={isOpenColl}>
-                  {
-                    <div className="flex flex-col items-center gap-1 mt-1">
-                      <DeeptimeGeoBtn />
-                      <ProfileMapBtn />
-                      <DigitalOutcropBtn />
-                      <ShowCase />
-                    </div>
-                  }
-                </Collapsible>
-              </div>
-            </Tooltip>
+              </Tooltip>
+              <Collapsible isOpen={isOpenColl}>
+                <div className="flex flex-col items-center gap-1 mt-1">
+                  {Apps.map((item) => {
+                    return item.key === "ProfileMap" ? (
+                      item.component
+                    ) : (
+                      <Tooltip key={item.key} content={item.name}>
+                        <span>{item.component}</span>
+                      </Tooltip>
+                    );
+                  })}
+                </div>
+              </Collapsible>
+            </div>
           </div>
         </div>
       </div>
