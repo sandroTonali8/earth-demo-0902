@@ -397,5 +397,13 @@
     "Removal_failed_num": "剩余{num}个图层移除失败",
     "layer_notfound": "未能找到该图层",
     "Rendering_failed": "渲染失败  "
+  },
+  "saveData": {
+    "save": "保存",
+    "title": "标题",
+    "description": "描述",
+    "changeImage": "更换图片",
+    "cancel": "取消保存",
+    "saveData": "保存数据"
   }
 }

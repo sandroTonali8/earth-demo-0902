@@ -399,5 +399,13 @@
     "Removal_failed_num": "Removal failed for remaining {num} layers",
     "layer_notfound": "The layer could not be found",
     "Rendering_failed": "Rendering failed  "
+  },
+  "saveData": {
+    "save": "Save",
+    "title": "Title",
+    "description": "Description",
+    "changeImage": "Change image",
+    "cancel": "Cancel",
+    "saveData": "Save Data"
   }
 }
