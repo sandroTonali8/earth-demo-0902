@@ -10,6 +10,7 @@ import { Popup } from "cesium-extends";
 import { useAtom } from "jotai";
 import { useEffect, useRef, useState } from "react";
 
+import { eventEmitter } from "@/event";
 import { earth } from "@/globals/earth";
 import { viewerAtom } from "@/globals/viewer";
 import { cn } from "@/utils/shadcn";
@@ -33,7 +34,22 @@ export default function EntityPickQuery() {
   const [position, setPosition] = useState<number[]>();
   const PopupObj = useRef<Popup>();
   const { Text } = Typography;
-  const [newLeft, setNewLeft] = useState<number[]>();
+  const [newLeft, setNewLeft] = useState(0);
+  // const [openRightPanel, setRightPanel] = useState<boolean>(false);
+  const openRightPanel = useRef(false);
+
+  useEffect(() => {
+    eventEmitter.on("open_RightPanel", () => {
+      openRightPanel.current = true;
+    });
+    eventEmitter.on("close_RightPanel", () => {
+      openRightPanel.current = false;
+    });
+    return () => {
+      eventEmitter.off("open_RightPanel");
+      eventEmitter.off("close_RightPanel");
+    };
+  }, []);
 
   useEffect(() => {
     if (!viewer || viewer.isDestroyed() || !earth) return;
@@ -48,9 +64,15 @@ export default function EntityPickQuery() {
       const { properties, position } = result;
       setProperties(properties);
       setPosition(position);
-      setTimeout(() => {
-        setTranslate();
-      }, 0);
+
+      if (openRightPanel.current) {
+        setTimeout(() => {
+          setTranslate();
+        }, 0);
+      } else {
+        element.style.transform = `translateX(0)`;
+        setNewLeft(0);
+      }
     };
 
     const onClickMap = (move: Subscriber.EventArgs, result: MoveResult) => {
@@ -88,15 +110,17 @@ export default function EntityPickQuery() {
     };
   }, [viewer]);
 
+  // 当右侧弹框出现时，将位置进行处理
   const setTranslate = () => {
     const _element = document.getElementById("entityPickResult");
     const screenWidth = document.documentElement.clientWidth;
     const left = Number(_element?.style.left.replace("px", ""));
-    const width = _element?.offsetWidth;
+    const width = Number(_element?.offsetWidth);
     const _num = screenWidth - 354 - (left + width / 2) >= 0 ? 354 : 300;
     const difference = left - (screenWidth - _num - width);
     if (difference > 0) {
-      setNewLeft((difference / width) * 100);
+      const result = (difference / width) * 100;
+      setNewLeft(result);
       _element.style.transform = `translateX(-${(difference / width) * 100}%)`;
     } else {
       _element.style.transform = `translateX(0)`;
