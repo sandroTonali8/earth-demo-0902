@@ -13,6 +13,28 @@ export async function getProfileMap(points: number[][]) {
     },
   );
 
+  const res1 = await request<API.Template<API.ProfileMap>>(
+    "/platform-open/dataAtom/section/staticStat",
+    {
+      method: "POST",
+      data: {
+        points,
+        divideNum: 99,
+      },
+    },
+  );
+
+  const res2 = await request<API.Template<API.ProfileMap>>(
+    "/platform-open/dataAtom/section/dynamicStat",
+    {
+      method: "POST",
+      data: {
+        points,
+        divideNum: 99,
+      },
+    },
+  );
+
   if (!res.data) return undefined;
 
   const { altitude, isostatic_gravity, crustal, magnetism } = res.data.source;

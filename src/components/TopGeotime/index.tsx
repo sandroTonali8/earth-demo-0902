@@ -51,7 +51,7 @@ export default function TopGeotime() {
     };
   }, []);
 
-  const lineList = [505, 404, 410, 360, 325, 286, 245, 208, 146, 50, 1.8]; // 注意要把时间轴第一个数放lineStart
+  const lineList = [505, 404, 410, 360, 325, 286, 245, 208, 146, 50, 1.8]; // 注意要把时间轴第一个数拿出来放lineStart
   const lineStart = 543; // 这是时间轴第一个数
   const TimeLine = useMemo(() => {
     let firstI = 0;
@@ -85,7 +85,7 @@ export default function TopGeotime() {
           lightW = widthI * 100 + secendL + (100 - firstL);
         }
       }
-      if (val1 < 1.8) {
+      if (val1 < lineList[lineList.length - 1]) {
         lightW = 2;
         firstL = 101;
       }
@@ -96,7 +96,9 @@ export default function TopGeotime() {
           const showTip1 =
             (!index && val1 > lineList[0]) ||
             (index && val1 >= item && val1 <= lineList[index - 1]) ||
-            (index == lineList.length - 1 && val1 < 1.8 && val1 + val2);
+            (index == lineList.length - 1 &&
+              val1 < lineList[lineList.length - 1] &&
+              val1 + val2);
           return (
             <div className={style.linebox} key={item}>
               <div className={style.scale}></div>
