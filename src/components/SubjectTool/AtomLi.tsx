@@ -3,7 +3,7 @@ import { Image, Toast, Tooltip } from "@douyinfe/semi-ui";
 import { useMemo, useState } from "react";
 
 import Icons from "@/components/Icons";
-import { openDoubleLayerManage, openLayerManage } from "@/event";
+import { changeTime, openDoubleLayerManage, openLayerManage } from "@/event";
 import { doubleEarth } from "@/globals/earth";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { useDataSet } from "@/hooks/use-dataset";
@@ -117,6 +117,10 @@ const AtomLi = ({
         }));
       });
       if (atomDetail) {
+        changeTime({
+          start: Number(atomDetail.data.data.payload.baseInfo.geologicalBase),
+          end: Number(atomDetail.data.data.payload.baseInfo.geologicalTop),
+        });
         const { data: detailData } = atomDetail.data;
         return preHandleAtom(detailData);
       }

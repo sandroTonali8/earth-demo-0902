@@ -3,6 +3,7 @@ import { useAtom } from "jotai";
 import { uniqueId } from "lodash";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { eventEmitter } from "@/event";
 import { geotimeAtom } from "@/globals/geotime";
 import { getGeoTimeScale } from "@/services/geoTime";
 import { cn } from "@/utils/shadcn";
@@ -31,6 +32,11 @@ export default function TopGeotime() {
 
     const timeScale = getGeoTimeScale();
 
+    eventEmitter.on("change_Time", (res: object) => {
+      if (res.start + res.end > 0) {
+        setTime(res);
+      }
+    });
     geotimeLine.current = new GeoTimeScale(element, timeScale, {
       intervalSum: (d) => (d.leaf ? 1 : 0),
       onChange: (val) => {
@@ -40,12 +46,13 @@ export default function TopGeotime() {
       tickLength: 10,
       neighborWidth: 80,
     });
+    return () => {
+      eventEmitter.off("change_Time");
+    };
   }, []);
 
-  const lineList = [
-    3800, 3500, 570, 543, 505, 404, 410, 360, 325, 286, 245, 208, 146, 50, 1.8,
-  ];
-
+  const lineList = [505, 404, 410, 360, 325, 286, 245, 208, 146, 50, 1.8]; // 注意要把时间轴第一个数放lineStart
+  const lineStart = 543; // 这是时间轴第一个数
   const TimeLine = useMemo(() => {
     let firstI = 0;
     let widthI = 0;
@@ -54,12 +61,12 @@ export default function TopGeotime() {
     let lightW = 0;
     lineList.map((item, index) => {
       const showTip1 =
-        (!index && val1 > 3800) ||
+        (!index && val1 > lineList[0]) ||
         (index && val1 >= item && val1 <= lineList[index - 1]);
       const showTip2 =
-        (!index && val2 > 3800) ||
+        (!index && val2 > lineList[0]) ||
         (index && val2 >= item && val2 <= lineList[index - 1]);
-      const left = !index ? 4600 : lineList[index - 1];
+      const left = !index ? lineStart : lineList[index - 1];
       const right = !index ? lineList[0] : item;
       if (showTip1) {
         firstI = index;
@@ -87,13 +94,17 @@ export default function TopGeotime() {
       <div className={style.timeLine}>
         {lineList.map((item, index) => {
           const showTip1 =
-            (!index && val1 > 3800) ||
+            (!index && val1 > lineList[0]) ||
             (index && val1 >= item && val1 <= lineList[index - 1]) ||
             (index == lineList.length - 1 && val1 < 1.8 && val1 + val2);
           return (
             <div className={style.linebox} key={item}>
               <div className={style.scale}></div>
-              {!index ? <label className={style.number1}>4600</label> : ""}
+              {!index ? (
+                <label className={style.number1}>{lineStart}</label>
+              ) : (
+                ""
+              )}
               <span className={style.number}>{item}</span>
               <div
                 className={style.lightBlock}

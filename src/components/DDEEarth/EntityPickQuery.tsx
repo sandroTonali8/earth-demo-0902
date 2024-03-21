@@ -35,7 +35,6 @@ export default function EntityPickQuery() {
   const PopupObj = useRef<Popup>();
   const { Text } = Typography;
   const [newLeft, setNewLeft] = useState(0);
-  // const [openRightPanel, setRightPanel] = useState<boolean>(false);
   const openRightPanel = useRef(false);
 
   useEffect(() => {
