@@ -350,10 +350,10 @@ export default function RightToolsAndPanels() {
                 <div className="flex flex-col items-center gap-1 mt-1">
                   {Apps.map((item) => {
                     return item.key === "ProfileMap" ? (
-                      item.component
+                      <div key={item.key}>{item.component}</div>
                     ) : (
                       <Tooltip key={item.key} content={item.name}>
-                        <span>{item.component}</span>
+                        <div>{item.component}</div>
                       </Tooltip>
                     );
                   })}

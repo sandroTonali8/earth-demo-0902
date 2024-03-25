@@ -7,7 +7,7 @@ import useSWR from "swr";
 
 import IconsAll from "@/components/Icons";
 import useT from "@/hooks/use-t";
-import { getProfileMap } from "@/services/profileMap";
+import { getProfileMap, getStaticStat } from "@/services/profileMap";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
@@ -38,9 +38,18 @@ const ProfileMap = () => {
     return result;
   }, [queryParams.line]);
 
+  // const { data, isValidating } = useSWR(
+  //   ["/api/profile", positions],
+  //   () => (positions ? getProfileMap(positions) : undefined),
+  //   {
+  //     revalidateOnFocus: false,
+  //     revalidateIfStale: false,
+  //   },
+  // );
+
   const { data, isValidating } = useSWR(
     ["/api/profile", positions],
-    () => (positions ? getProfileMap(positions) : undefined),
+    () => (positions ? getStaticStat(positions) : undefined),
     {
       revalidateOnFocus: false,
       revalidateIfStale: false,
@@ -343,7 +352,7 @@ const ProfileMap = () => {
                       height: "100%",
                     }}
                   />
-                  <div className="h-full rounded-md bg-[#344650] p-1">
+                  <div className="h-full rounded-md bg-[#344650] p-1 aabbaab">
                     <PerformanceCharts data={data} />
                   </div>
                 </div>
