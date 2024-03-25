@@ -57,7 +57,7 @@ export async function getProfileMap(points: number[][]) {
 
 // 新接口，请求两次
 export async function getStaticStat(points: number[][]) {
-  const res = await request<API.Template<API.ProfileMap>>(
+  const p1 = request<API.Template<API.ProfileMap>>(
     "/platform-open/dataAtom/section/staticStat",
     {
       method: "POST",
@@ -67,14 +67,7 @@ export async function getStaticStat(points: number[][]) {
       },
     },
   );
-  if (!res.data) return undefined;
-
-  const { altitude, isostatic_gravity, crustal, magnetism } = res.data.source; // 1
-  const urls = [altitude, isostatic_gravity, crustal, magnetism];
-  const positions = res.data.points; // 1
-  const result = await getTifValueByPos({ urls, positions });
-
-  const res2 = await request<API.Template<API.ProfileMap>>(
+  const p2 = request<API.Template<API.ProfileMap>>(
     "/platform-open/dataAtom/section/dynamicStat",
     {
       method: "POST",
@@ -85,9 +78,18 @@ export async function getStaticStat(points: number[][]) {
     },
   );
 
-  if (!res2.data) return undefined;
+  const res = await p1;
+  if (!res.data) return undefined;
 
-  const list = res2.data.list;
+  const { altitude, isostatic_gravity, crustal, magnetism } = res.data.source; // 1
+  const urls = [altitude, isostatic_gravity, crustal, magnetism];
+  const positions = res.data.points; // 1
+  const result = await getTifValueByPos({ urls, positions });
+
+  const dynamicRes = await p2;
+  if (!dynamicRes.data) return undefined;
+
+  const list = dynamicRes.data.list;
   const newResult: API.ProfileMapResult = {
     total: 100,
     list: list.map((item, index) => ({
@@ -98,8 +100,8 @@ export async function getStaticStat(points: number[][]) {
       ...item,
     })),
     legend: {
-      landform: res2.data.legend.landform ?? [],
-      lithology: res2.data.legend.lithology ?? [],
+      landform: dynamicRes.data.legend.landform ?? [],
+      lithology: dynamicRes.data.legend.lithology ?? [],
     },
   };
 
