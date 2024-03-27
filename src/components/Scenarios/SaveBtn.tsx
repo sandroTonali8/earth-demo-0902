@@ -1,4 +1,4 @@
-import { Modal } from "@douyinfe/semi-ui";
+import { Form, Modal } from "@douyinfe/semi-ui";
 import { useState } from "react";
 
 import Icon from "@/components/Icons";
@@ -50,7 +50,37 @@ const SaveBtn = () => {
         height={434}
         className={styles.sceSaveModal}
       >
-        <div>hello</div>
+        <Form
+          layout="horizontal"
+          onValueChange={(values) => console.log(values)}
+        >
+          {({ formState, values, formApi }) => (
+            <div>
+              <div className="flex">
+                <div>
+                  <div className="flex justify-end">
+                    <Form.Input
+                      field="title"
+                      label={t("title")}
+                      labelPosition={"left"}
+                      style={{ width: 346 }}
+                    />
+                  </div>
+                  <div className="flex justify-end mt-[20px]">
+                    <Form.Input
+                      field="description"
+                      label={t("description")}
+                      labelPosition={"left"}
+                      style={{ width: 346 }}
+                    />
+                  </div>
+                </div>
+                <div>123</div>
+              </div>
+              <code style={{ marginTop: 24 }}>{JSON.stringify(formState)}</code>
+            </div>
+          )}
+        </Form>
       </Modal>
     </span>
   );
