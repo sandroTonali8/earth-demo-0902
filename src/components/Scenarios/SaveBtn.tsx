@@ -1,4 +1,4 @@
-import { Form, Modal } from "@douyinfe/semi-ui";
+import { Button, Form, Image, Modal } from "@douyinfe/semi-ui";
 import { useState } from "react";
 
 import Icon from "@/components/Icons";
@@ -53,31 +53,114 @@ const SaveBtn = () => {
         <Form
           layout="horizontal"
           onValueChange={(values) => console.log(values)}
+          style={{
+            fontSize: "14px",
+            lineHeight: "19.6px",
+            fontWeight: 400,
+            color: "rgba(255, 255, 255, 1)",
+          }}
         >
           {({ formState, values, formApi }) => (
             <div>
-              <div className="flex">
-                <div>
+              <div className="flex mt-[30px]">
+                {/* title与description输入框 */}
+                <div className="w-[480px]">
                   <div className="flex justify-end">
                     <Form.Input
                       field="title"
-                      label={t("title")}
+                      label={
+                        <span className=" font-[400] text-[14px] text-white text-opacity-[60%]">
+                          {t("title")}
+                        </span>
+                      }
                       labelPosition={"left"}
-                      style={{ width: 346 }}
+                      placeholder={t("enterTitle")}
+                      style={{
+                        width: 346,
+                        height: 32,
+                        backgroundColor: "#23343D",
+                        border: "1px solid #4A5F6A",
+                        borderRadius: 4,
+                      }}
                     />
                   </div>
                   <div className="flex justify-end mt-[20px]">
                     <Form.Input
                       field="description"
-                      label={t("description")}
+                      label={
+                        <span className=" font-[400] text-[14px] text-white text-opacity-[60%]">
+                          {t("description")}
+                        </span>
+                      }
                       labelPosition={"left"}
-                      style={{ width: 346 }}
+                      placeholder={t("enterDescription")}
+                      style={{
+                        width: 346,
+                        height: 240,
+                        backgroundColor: "#23343D",
+                        border: "1px solid #4A5F6A",
+                        borderRadius: 4,
+                      }}
                     />
                   </div>
                 </div>
-                <div>123</div>
+                {/* 图像与changeimage按钮 */}
+                <div className="w-[200px]">
+                  <Image width={200} height={130} />
+                  <div className="flex justify-center">
+                    <Button
+                      style={{
+                        marginTop: 10,
+                        width: 134,
+                        height: 32,
+                        fontSize: "14px",
+                        lineHeight: "19.6px",
+                        fontWeight: 400,
+                        color: "rgba(255, 255, 255, 1)",
+                        backgroundColor: "rgba(52, 70, 80, 1)",
+                        border: "1px solid rgba(74, 95, 106, 1)",
+                      }}
+                    >
+                      {t("changeImage")}
+                    </Button>
+                  </div>
+                </div>
               </div>
-              <code style={{ marginTop: 24 }}>{JSON.stringify(formState)}</code>
+              {/* save与cancel按钮 */}
+              <div className="flex ml-[100px] mt-[18px]">
+                <Button
+                  htmlType="submit"
+                  style={{
+                    width: 100,
+                    height: 32,
+                    fontSize: "14px",
+                    lineHeight: "19.6px",
+                    fontWeight: 400,
+                    color: "rgba(255, 255, 255, 1)",
+                    backgroundColor: "rgba(242, 91, 40, 1)",
+                  }}
+                >
+                  {t("save")}
+                </Button>
+                <Button
+                  style={{
+                    marginLeft: 10,
+                    width: 100,
+                    height: 32,
+                    fontSize: "14px",
+                    lineHeight: "19.6px",
+                    fontWeight: 400,
+                    color: "rgba(255, 255, 255, 1)",
+                    backgroundColor: "rgba(52, 70, 80, 1)",
+                    border: "1px solid rgba(74, 95, 106, 1)",
+                  }}
+                  onClick={() => {
+                    setSceSaveOpen(false);
+                  }}
+                >
+                  {t("cancel")}
+                </Button>
+              </div>
             </div>
           )}
         </Form>
