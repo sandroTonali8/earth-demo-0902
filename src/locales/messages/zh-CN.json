@@ -15,6 +15,7 @@
     "setting": "设置"
   },
   "leftTabs": {
+    "scenarios":"场景",
     "cases": "实例",
     "discipline": "学科",
     "account": "账号",
@@ -43,6 +44,11 @@
     "exampleTitle": "推荐数据",
     "search": "查找",
     "logOut": "退出"
+  },
+  "scenarios":{
+    "scenarios": "场景",
+    "exampleTitle": "推荐场景",
+    "search": "查找"
   },
   "rectDrawer": {
     "addRect": "选择范围",

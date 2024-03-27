@@ -11,6 +11,7 @@
     "setting": "Setting"
   },
   "leftTabs": {
+    "scenarios":"Scenarios",
     "cases": "Cases",
     "discipline": "Discipline",
     "account": "Account",
@@ -28,6 +29,11 @@
     "exampleTitle": "Recommended data",
     "search": "Search",
     "logOut": "LogOut"
+  },
+  "scenarios":{
+    "scenarios": "Scenarios",
+    "exampleTitle": "Recommended scenarios",
+    "search": "Search"
   },
   "theme": {
     "light": "Light",
