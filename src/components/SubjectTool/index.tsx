@@ -13,6 +13,7 @@ import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
+import Scenarios from "../Scenarios";
 import User from "../User";
 import ActiveCase from "./ActiveCase";
 import ActiveSubject from "./ActiveSubject";
@@ -58,12 +59,14 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
   }, [tabKey]);
 
   const panelWidth = useMemo(() => {
-    if (tabKey === "account") return "w-[20rem]";
+    if (tabKey === "account" || tabKey === "scenarios") return "w-[20rem]";
     return tabKey ? (currentSubject ? "w-[32.375rem]" : "w-[12.5rem]") : "w-0";
   }, [tabKey, currentSubject]);
 
   const leftWidth = useMemo(() => {
-    return tabKey === "account" ? "w-[20rem]" : "w-[12.5rem]";
+    return tabKey === "account" || tabKey === "scenarios"
+      ? "w-[20rem]"
+      : "w-[12.5rem]";
   }, [tabKey]);
 
   const reserch = () => {
@@ -200,6 +203,7 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
           ""
         )}
         {tabKey === "account" && <User />}
+        {tabKey === "scenarios" && <Scenarios />}
       </div>
 
       <div

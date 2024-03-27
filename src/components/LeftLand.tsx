@@ -35,6 +35,11 @@ export default function LeftLand() {
   };
   const Tabs = [
     {
+      name: t("scenarios"),
+      key: "scenarios",
+      icon: <Icons.Cases className="text-lg colorSvg" />,
+    },
+    {
       name: t("cases"),
       key: "cases",
       icon: <Icons.Cases className="text-lg colorSvg" />,
