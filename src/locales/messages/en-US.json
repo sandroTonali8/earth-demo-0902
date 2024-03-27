@@ -418,6 +418,8 @@
     "description": "Description",
     "changeImage": "Change image",
     "cancel": "Cancel",
-    "saveData": "Save Data"
+    "saveData": "Save Data",
+    "enterTitle": "Provide a title for your scenario.",
+    "enterDescription": "Provide a brief description for your Scenario"
   }
 }

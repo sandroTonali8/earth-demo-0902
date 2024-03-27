@@ -416,6 +416,8 @@
     "description": "描述",
     "changeImage": "更换图片",
     "cancel": "取消保存",
-    "saveData": "保存数据"
+    "saveData": "保存数据",
+    "enterTitle": "请为您的场景提供一个标题",
+    "enterDescription": "请为您的场景提供一个简短的描述"
   }
 }
