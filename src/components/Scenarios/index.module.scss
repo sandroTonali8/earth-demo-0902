@@ -1,0 +1,51 @@
+.scenarios{
+  :global{
+    .semi-input-wrapper-focus {
+      border-color: rgba(229, 231, 235, 0.11);
+    }
+  }
+  .scenariosDetailModel{
+    h1{
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    :global{
+      .semi-modal-header {
+        margin: 0;
+      }
+      .semi-button-tertiary.semi-button-borderless{
+        color: #fff;
+      }
+      .semi-modal-content{
+        background: rgba(20, 36, 40, 0.9);
+        border: none;
+        color: #fff;
+      }
+    }
+  } 
+  .scenariosLi{
+    :global{
+      .semi-image{
+        img{
+          width: 80px;
+          height: 65px;
+        }
+      }
+    }
+  }
+
+}
+.sceSaveModal{
+  :global{
+    .semi-modal-content{
+      padding:0;
+      background-color: #344650;
+      border:1px solid #40515A;
+      border-radius: 6px;
+      
+
+    }
+    
+  }
+}

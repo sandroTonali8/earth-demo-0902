@@ -52,6 +52,7 @@ import Outcrop from "./Outcrop.svg?react";
 import Play from "./Play.svg?react";
 import ProfileBtn from "./ProfileBtn.svg?react";
 import RightBtn from "./RightBtn.svg?react";
+import ScenariosSaveBtn from "./ScenariosSaveBtn.svg?react";
 import Search from "./Search.svg?react";
 import SelectedBaseMap from "./SelectedBaseMap.svg?react";
 import Setting from "./Setting.svg?react";
@@ -113,6 +114,7 @@ export default {
   Digital,
   LegendIcon,
   LinkMyDDE,
+  ScenariosSaveBtn,
   SubjectPlanetaryGeology,
   SubjectPhotogrammetry,
   SubjectApplied,

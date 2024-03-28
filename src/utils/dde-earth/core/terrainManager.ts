@@ -5,8 +5,7 @@ import type { Earth } from "./earth";
 export class TerrainManager {
   private _data: any;
   private _loaders: Record<string, TerrainManager.Loader> = {
-    cesium: (data) => new CesiumTerrainProvider(data),
-    custom: (data) => CesiumTerrainProvider.fromIonAssetId(1, data),
+    cesium: (data) => CesiumTerrainProvider.fromIonAssetId(1, data),
   };
 
   get terrain() {
@@ -49,9 +48,7 @@ export class TerrainManager {
     return this._loaders[method];
   }
 
-  async setTerrain<
-    Method extends TerrainManager.LoaderMethods = TerrainManager.LoaderMethods,
-  >(
+  async setTerrain<Method extends TerrainManager.LoaderMethods>(
     data?: TerrainManager.LoaderTypes[Method]["data"],
   ): Promise<
     | Awaited<TerrainManager.LoaderTypes[Method]["instance"]>
@@ -72,6 +69,7 @@ export class TerrainManager {
         );
       }
       provider = await loader(data);
+      console.log(provider);
     }
 
     if (provider) {
@@ -90,7 +88,10 @@ export namespace TerrainManager {
     terrain?: [T] extends [never] ? undefined : LoaderTypes[T]["data"];
   }
 
-  type DataWithMethod<T extends string, U extends Record<string, any>> = {
+  export type DataWithMethod<
+    T extends string,
+    U extends Record<string, any>,
+  > = {
     type: T;
   } & U;
 
@@ -109,9 +110,6 @@ export namespace TerrainManager {
     cesium: (
       data: DataWithMethod<"cesium", CesiumTerrainProvider.ConstructorOptions>,
     ) => CesiumTerrainProvider;
-    custom: (
-      data: DataWithMethod<"custom", CesiumTerrainProvider.ConstructorOptions>,
-    ) => Promise<CesiumTerrainProvider>;
   }
 
   export type LoaderTypes = ExtractLoaderTypes<Loaders>;
