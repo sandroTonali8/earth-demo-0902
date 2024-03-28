@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { eventEmitter } from "@/event";
 import { geotimeAtom } from "@/globals/geotime";
+import { useLayer } from "@/hooks/use-layer";
 import { getGeoTimeScale } from "@/services/geoTime";
 import { cn } from "@/utils/shadcn";
 
@@ -12,6 +13,7 @@ import style from "./index.module.scss";
 
 export default function TopGeotime() {
   const [Geotime, setGeotime] = useAtom(geotimeAtom);
+  const { allLayers } = useLayer();
 
   const setTime = (val: { start: number; end: number }) => {
     setGeotime(val);
@@ -32,11 +34,6 @@ export default function TopGeotime() {
 
     const timeScale = getGeoTimeScale();
 
-    eventEmitter.on("change_Time", (res: object) => {
-      if (res.start + res.end > 0) {
-        setTime(res);
-      }
-    });
     geotimeLine.current = new GeoTimeScale(element, timeScale, {
       intervalSum: (d) => (d.leaf ? 1 : 0),
       onChange: (val) => {
@@ -46,13 +43,21 @@ export default function TopGeotime() {
       tickLength: 10,
       neighborWidth: 80,
     });
-    return () => {
-      eventEmitter.off("change_Time");
-    };
   }, []);
 
+  useEffect(() => {
+    // console.log(123456,allLayers)
+    // let times = [] as any[];
+    // allLayers.forEach((item)=> {
+    //   if(item.layer && item.layer.position) {
+    //     times.push(item.layer.position.end,item.layer.position.start)
+    //   }
+    // })
+    // console.log(1222,times)
+  }, [allLayers]);
+
   const lineList = [505, 404, 410, 360, 325, 286, 245, 208, 146, 50, 1.8]; // 注意要把时间轴第一个数拿出来放lineStart
-  const lineStart = 543; // 这是时间轴第一个数
+  const lineStart = 541; // 这是时间轴第一个数
   const TimeLine = useMemo(() => {
     let firstI = 0;
     let widthI = 0;

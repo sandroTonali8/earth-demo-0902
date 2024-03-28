@@ -132,7 +132,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
           openRightPanel ? "onRightPanel" : "",
         )}
       >
-        <div id="mainEarth" className="relative w-full h-full">
+        <div id="mainEarth" className="relative w-full h-full z-0">
           <div className="absolute right-5 bottom-[110px] z-10"></div>
           {viewer && <SelectionIndicator viewer={viewer} earth={earth} />}
           {viewer && (

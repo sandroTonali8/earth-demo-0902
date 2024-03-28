@@ -134,7 +134,7 @@ export default function EntityPickQuery() {
   return (
     <div
       className={cn(
-        "absolute z-20 min-w-[2rem] min-h-[2rem] p-2 break-words bg-component-background shadow rounded text-white",
+        "absolute min-w-[2rem] min-h-[2rem] p-2 break-words bg-component-background shadow rounded text-white",
         !properties && "hidden",
       )}
       id="entityPickResult"
