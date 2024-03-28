@@ -5,8 +5,10 @@ import { isEqual } from "lodash";
 import { useEffect, useMemo, useState } from "react";
 
 import { DragablePanel } from "@/components/DragablePanel";
+import { eventEmitter } from "@/event";
 import useT from "@/hooks/use-t";
 import { clearHeighLightGeo, getLevel, heighLightGeojson } from "@/utils/map";
+import { cn } from "@/utils/shadcn";
 
 import QueryResultCard from "./QueryResultCard";
 
@@ -44,6 +46,7 @@ export default function LayerGetFeaturesInfo({
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
   const [imageLayerIds, setImageLayerIds] = useState<string[]>([]);
+  const [openRightPanel, setRightPanel] = useState<boolean>(false);
 
   useEffect(() => {
     const result: string[] = [];
@@ -60,6 +63,19 @@ export default function LayerGetFeaturesInfo({
       setImageLayerIds(result);
     }
   }, [layers]);
+
+  useEffect(() => {
+    eventEmitter.on("open_RightPanel", () => {
+      setRightPanel(true);
+    });
+    eventEmitter.on("close_RightPanel", () => {
+      setRightPanel(false);
+    });
+    return () => {
+      eventEmitter.off("open_RightPanel");
+      eventEmitter.off("close_RightPanel");
+    };
+  }, []);
 
   useEffect(() => {
     const ImageLayer = layers.filter((item) => imageLayerIds.includes(item.id));
@@ -126,7 +142,10 @@ export default function LayerGetFeaturesInfo({
   return (
     <DragablePanel
       visible={visible}
-      className="semi-always-dark absolute top-14 right-28 z-10 w-80 p-2 bg-component-background shadow-lg rounded-lg"
+      className={cn(
+        "semi-always-dark absolute top-14 z-10 w-80 p-2 bg-component-background shadow-lg rounded-lg",
+        openRightPanel ? "right-[22.125rem]" : "right-28",
+      )}
       bounds={{ top: -30, right: 90 }}
       onClose={() => {
         setVisible(false);
