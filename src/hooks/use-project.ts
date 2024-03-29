@@ -138,7 +138,10 @@ export const useProject = () => {
     const { search, layers, datasets, splitLayer, album, config, camera } =
       content;
     resetAllContent();
-    setQueryParams(search);
+    setQueryParams({
+      double: undefined,
+      ...search,
+    });
     await Promise.all(
       layers[0].map(
         async (layer) =>
@@ -231,7 +234,6 @@ export const useProject = () => {
         resetAllContent();
         setActiveProject(undefined);
       }
-      setQueryParams({ projectId: proj });
     } catch (e: any) {
       Toast.error(e);
       setLoadingId(undefined);
