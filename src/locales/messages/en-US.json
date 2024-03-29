@@ -10,6 +10,31 @@
     "doubleEarth": "Switch double earth mode",
     "setting": "Setting"
   },
+  "leftTabs": {
+    "scenarios": "Scenarios",
+    "cases": "Cases",
+    "discipline": "Discipline",
+    "account": "Account",
+    "language": "Language"
+  },
+  "noData": {
+    "noData": "No Data",
+    "tipP": "Please reset the filtering criteria"
+  },
+  "user": {
+    "account": "Account",
+    "login": "Login",
+    "tipTitle": "Not Logged In",
+    "tipText": "Please log in to manage your data",
+    "exampleTitle": "Recommended data",
+    "search": "Search",
+    "logOut": "LogOut"
+  },
+  "scenarios": {
+    "scenarios": "Scenarios",
+    "exampleTitle": "Recommended scenarios",
+    "search": "Search"
+  },
   "theme": {
     "light": "Light",
     "dark": "Dark",
@@ -20,6 +45,10 @@
     "datasize": "Datasize",
     "export": "Export",
     "day": "Day"
+  },
+  "legend": {
+    "expand": "Expand",
+    "collapse": "Collapse"
   },
   "rectDrawer": {
     "addRect": "Bound",
@@ -88,6 +117,8 @@
       "selfBuilt": "Self built"
     },
     "menu": {
+      "dataSet": "DataSet",
+      "layers": "Layers",
       "tool": "Tools",
       "layerManager": "Layer Manager",
       "leftLayerManager": "Left earth layer manager",
@@ -274,7 +305,7 @@
       "All": "All",
       "retract": "Retract",
       "geologicmMap": "Geologicm Map",
-      "DownloadGraph": "Download Graph",
+      "Download": "Download",
       "Age": "Age",
       "analysis": "Analyzing..."
     },
@@ -330,6 +361,7 @@
   "dataSetManage": {
     "dataset": "Dataset",
     "play_dataset": "Play Dataset",
+    "stop_dataset": "Stop Dataset",
     "remove_dataset": "Remove Dataset",
     "no_layer": "No layer",
     "layer": "Layer",
@@ -379,5 +411,22 @@
     "Removal_failed_num": "Removal failed for remaining {num} layers",
     "layer_notfound": "The layer could not be found",
     "Rendering_failed": "Rendering failed  "
+  },
+  "saveData": {
+    "save": "Save",
+    "title": "Title",
+    "description": "Description",
+    "changeImage": "Change image",
+    "cancel": "Cancel",
+    "saveData": "Save Data",
+    "enterTitle": "Provide a title for your scenario.",
+    "enterDescription": "Provide a brief description for your Scenario",
+    "private": "Private",
+    "switch": "Switch to Scenario",
+    "reset": "Reset Scenario",
+    "switchSuccess": "Successfully switch to scenario {name}",
+    "loading": "Scenario loading...",
+    "delete": "Delete Scenario",
+    "confirm": "Confirm delete?"
   }
 }

@@ -1,0 +1,153 @@
+.pagination{
+  display: flex;
+  justify-content: center;
+  :global {
+    .semi-page-item{
+      color: white
+    }
+  }
+}
+.tabs{
+  width: 100%;
+  margin: 0.8rem 0;
+  :global{
+    .semi-tabs-bar{
+      display: flex;
+      justify-content: center;
+    }
+    .semi-tabs-tab-button.semi-tabs-tab{
+      padding: 0.4rem 2.2rem;
+      background-color: #152127;
+      margin-right: 0 !important;
+      color: #ffffff7d;
+    }
+    .semi-tabs-tab-button.semi-tabs-tab-active{
+      background-color: #384A54;
+      color: #FFF;
+    }
+    .semi-tabs-content{
+      height: calc(100% - 35px);
+    }
+    .semi-tabs-pane{
+      height: 100%;
+    }
+    .semi-tabs-pane-motion-overlay{
+      height: 100%;
+    }
+    .semi-tabs-bar-line.semi-tabs-bar-top{
+      border-bottom: none;
+    }
+  }
+}
+.atomli{
+  :global{
+    .semi-image{
+      img{
+        width: 80px;
+        height: 65px;
+      }
+    }
+  }
+  
+}
+.selfBuilt {
+  :global{
+    button {
+      text-align:left;
+    }
+  }
+
+}
+
+.emptyBox {
+  :global{
+    .semi-empty-description {
+      color: #fff;
+    }
+  }
+}
+.caseDetailModel{
+  h1{
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  :global{
+    .semi-modal-header {
+      margin: 0;
+    }
+    .semi-button-tertiary.semi-button-borderless{
+      color: #fff;
+    }
+    .semi-modal-content{
+      background: rgba(20, 36, 40, 0.9);
+      border: none;
+      color: #fff;
+    }
+  }
+}
+
+.detailModel {
+  :global{
+    .semi-modal-footer {
+      display: none !important;
+    }
+    .semi-button.semi-button-with-icon-only.semi-button-size-small {
+      position: absolute;
+      right: 10px;
+      top: 14px;
+      color: #fff;
+    }
+    .semi-modal-content {
+      border: 0;
+      padding: 0;
+      border-radius: 1rem;
+      background: transparent;
+    }
+    .semi-modal-body-wrapper {
+      margin: 0;
+    }
+    .semi-modal-mask {
+      background-color: #16161a4d;
+    }
+  }
+}
+
+.truncateSpan {
+  display: -webkit-box;
+  white-space: normal;
+  height: auto;
+  max-height: 42px;
+  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  padding: 2px 0;
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 6px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--semi-color-text-3);
+  border-radius: 6x;
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-track-piece {
+  background: transparent;
+}
+::-webkit-scrollbar-corner {
+  background: var(--semi-color-text-2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--semi-color-text-2);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--semi-color-bg-1);
+  border-radius: 6px;
+}

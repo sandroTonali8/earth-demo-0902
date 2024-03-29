@@ -72,7 +72,7 @@ export const DragablePanel = (props: DragablePanelProps) => {
               className={
                 "text-white/70 text-sm cursor-pointer hover:text-white/90 transition-all"
               }
-              title={t('close')}
+              title={t("close")}
               onClick={onClose}
             >
               <Icons.Close />

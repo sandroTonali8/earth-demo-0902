@@ -246,7 +246,15 @@
   dependencies:
     "@cesium-extends/common" "^1.0.1"
 
-"@cesium-extends/drawer@1.3.1", "@cesium-extends/drawer@^1.2.2":
+"@cesium-extends/drawer@1.3.2":
+  version "1.3.2"
+  resolved "https://registry.npmmirror.com/@cesium-extends/drawer/-/drawer-1.3.2.tgz#c61d6fa0ae6c29faa5a74664bd4c037c8d3503ef"
+  integrity sha512-sb0kaNsOFozXRUwPWyO7tvTkyWdq9T7+WzEOvdkjgSk7b6O0ovnqga0j6eOEGLTAgaL+pQhHyjM9d1rz//6ZoQ==
+  dependencies:
+    "@cesium-extends/subscriber" "^1.0.1"
+    "@cesium-extends/tooltip" "^1.2.1"
+
+"@cesium-extends/drawer@^1.2.2":
   version "1.3.1"
   resolved "https://registry.npmmirror.com/@cesium-extends/drawer/-/drawer-1.3.1.tgz#d5875e6ad06cd929f4d005ebd10bf8f13383aced"
   integrity sha512-wpz5kuCm9UyEKFjCZGpJYjH+FUWCpYQGTPuaAHJAl+dBVwBLPf9khGNUXV5eGzM64/U5uhq5Z/Lfgd828G/J1g==
@@ -254,20 +262,20 @@
     "@cesium-extends/subscriber" "^1.0.1"
     "@cesium-extends/tooltip" "^1.2.1"
 
-"@cesium-extends/geojson-render@1.0.3":
-  version "1.0.3"
-  resolved "https://registry.npmmirror.com/@cesium-extends/geojson-render/-/geojson-render-1.0.3.tgz#b044f2685bc58e603c4401ff2a116615319a1f0b"
-  integrity sha512-xKvYW5fh3jc18SysFWFpWB8pr0DTMjYjx2OMwbLRp1IKwoXMubYM0X/AOICkX61wH4K303Qw5uXTFpVSmDRRYg==
+"@cesium-extends/geojson-render@1.0.4":
+  version "1.0.4"
+  resolved "https://registry.npmmirror.com/@cesium-extends/geojson-render/-/geojson-render-1.0.4.tgz#587ec20f7c7451b8bef39d9c70fd0242fb9319d5"
+  integrity sha512-o4sdxdqyofhySD63F1F6TyhSU0ZUnY2AkqUmFk7njkkWbJylZ7NgcRPitzI1BfQYKjME2Plpv0+oBYGW/qFTWQ==
   dependencies:
     "@cesium-extends/primitive-geojson" "^1.0.1"
     "@turf/turf" "^6.5.0"
 
-"@cesium-extends/heat@1.0.2":
-  version "1.0.2"
-  resolved "https://registry.npmmirror.com/@cesium-extends/heat/-/heat-1.0.2.tgz#43513d0269c4d5598bb36de08152684430128517"
-  integrity sha512-v9Djn1Vb0q+5ogyeGsupT5lnMHW6V/uO8yQZTGi12scfyF0bJc/3hCl+Du25EMBDNHy14gDTGEdq1H9mvxiHsg==
+"@cesium-extends/heat@1.0.3":
+  version "1.0.3"
+  resolved "https://registry.npmmirror.com/@cesium-extends/heat/-/heat-1.0.3.tgz#7eaf83b72f10ca951cc81bea8afabb60f3ad7e73"
+  integrity sha512-NCjlaXyP6CST4J+m23GkLWXZC7me+/6EvZQ3WD/4aUZyZyCX0wQFHiODRWjOp503WRIdCOkBGl4GXO3T4AXndA==
   dependencies:
-    heatmap.js "^2.0.5"
+    "@mars3d/heatmap.js" "^2.0.7"
 
 "@cesium-extends/measure@1.1.2":
   version "1.1.2"
@@ -288,10 +296,10 @@
   resolved "https://registry.npmmirror.com/@cesium-extends/popup/-/popup-1.0.0.tgz#206d6d717a1fb55d847c1cfa845194c5c05772d8"
   integrity sha512-7B8Yhqc4qPwi1I6VL540PCpLKFoMosOa7FbX4pvakrokr1pGCQk4h+8xO8dFP1RBRIOAdYFJ43THPm6iuRMyPA==
 
-"@cesium-extends/primitive-geojson@1.0.5":
-  version "1.0.5"
-  resolved "https://registry.npmjs.org/@cesium-extends/primitive-geojson/-/primitive-geojson-1.0.5.tgz#dcd0b21326c8e73e0b97cef72e85cdb2b50560ef"
-  integrity sha512-yct++BAG530gdIFdRyCoKvRG74UesWVmpgQv+OSQaDfhYiFXzJIF8uYOjyIvgktdQq7fwWLEbxy3vfpA2ClLrQ==
+"@cesium-extends/primitive-geojson@1.0.7":
+  version "1.0.7"
+  resolved "https://registry.npmmirror.com/@cesium-extends/primitive-geojson/-/primitive-geojson-1.0.7.tgz#114af027b1409f662fd6459ecfe57a2f9ec93f10"
+  integrity sha512-v9CZ1Eru9M1TV3Dt0lSpiDohWdIAR+202nlrpMEryJeWGm60QlxjpV04udBNsvYWLeVlI3d7nyzPwZhW4GbynQ==
   dependencies:
     "@turf/centroid" "^6.5.0"
     "@turf/helpers" "^6.5.0"
@@ -633,6 +641,13 @@
   resolved "https://registry.npmmirror.com/@eslint/js/-/js-8.55.0.tgz#b721d52060f369aa259cf97392403cb9ce892ec6"
   integrity sha512-qQfo2mxH5yVom1kacMtZZJFVdW+E70mqHMJvVg6WTLo+VBuQJ4TojZlfWBjK0ve5BdEeNAVxOsl/nvNMpJOaJA==
 
+"@fingerprintjs/fingerprintjs@^4.0.1":
+  version "4.2.2"
+  resolved "https://registry.npmjs.org/@fingerprintjs/fingerprintjs/-/fingerprintjs-4.2.2.tgz#e507a0f0d6304458e79154000fb4d68601ea4bae"
+  integrity sha512-scD+pDgNZW78LuFAr7ms2yxmDx2NWC4+K5iiOjPT2ZlTlHFbLsORUzLJI2rcKicxxLtHbvf3A7BU1drVr4iHGg==
+  dependencies:
+    tslib "^2.4.1"
+
 "@floating-ui/core@^1.4.2":
   version "1.5.2"
   resolved "https://registry.npmmirror.com/@floating-ui/core/-/core-1.5.2.tgz#53a0f7a98c550e63134d504f26804f6b83dbc071"
@@ -715,6 +730,11 @@
   dependencies:
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
+
+"@mars3d/heatmap.js@^2.0.7":
+  version "2.0.7"
+  resolved "https://registry.npmmirror.com/@mars3d/heatmap.js/-/heatmap.js-2.0.7.tgz#d1d5a131d4537b1a5c2f203526e566835536c6ae"
+  integrity sha512-cIXF6XF761d0ZS0XB43UlNvvXZrHj9VIJv4H6da2AiGS/R1gUs7KvSeu0XEEztiG4FdoeLrwIjIV0yZYDwIDZg==
 
 "@nodelib/fs.scandir@2.1.5":
   version "2.1.5"
@@ -2706,6 +2726,13 @@
   resolved "https://registry.npmmirror.com/@zip.js/zip.js/-/zip.js-2.4.26.tgz#b79bb2055dc6e185890ee01cdb710caba505d5b2"
   integrity sha512-I9HBO3BHIxEMQmltmHM3iqUW6IHqi3gsL9wTSXvHTRpOrA6q2OxtR58EDSaOGjHhDVJ+wIOAxZyKq2x00AVmqw==
 
+"@zjugis/cesium-martini@^1.2.0":
+  version "1.2.0"
+  resolved "https://registry.npmmirror.com/@zjugis/cesium-martini/-/cesium-martini-1.2.0.tgz#ad3402c4717183ed245427223c0366b36621216e"
+  integrity sha512-yYdJ+C4Kb0YiswIfD3lcxQLSoq9zURzmqbuwjSOyeSnah6f0g7/me31vXJTu5GRC2AmA7Ux3suCMeTxF38a02A==
+  dependencies:
+    ndarray "^1.0.19"
+
 "@zjugis/geo-timeline@^1.5.10":
   version "1.5.10"
   resolved "https://registry.npmmirror.com/@zjugis/geo-timeline/-/geo-timeline-1.5.10.tgz#e22c35233e6369e2b71b56a5ff093fa025ddc45f"
@@ -2871,6 +2898,11 @@ balanced-match@^1.0.0:
   resolved "https://registry.npmmirror.com/balanced-match/-/balanced-match-1.0.2.tgz#e83e3a7e3f300b34cb9d87f615fa0cbf357690ee"
   integrity sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==
 
+base64-arraybuffer@^1.0.2:
+  version "1.0.2"
+  resolved "https://registry.npmmirror.com/base64-arraybuffer/-/base64-arraybuffer-1.0.2.tgz#1c37589a7c4b0746e34bd1feb951da2df01c1bdc"
+  integrity sha512-I3yl4r9QB5ZRY3XuJVEPfc2XhZO6YweFPI+UovAzn+8/hb3oJ6lnysaFcjVpkCPfVWFUDvoZ8kmVDP7WyRtYtQ==
+
 bezier-easing@^2.1.0:
   version "2.1.0"
   resolved "https://registry.npmmirror.com/bezier-easing/-/bezier-easing-2.1.0.tgz#c04dfe8b926d6ecaca1813d69ff179b7c2025d86"
@@ -2964,18 +2996,18 @@ caniuse-lite@^1.0.30001538, caniuse-lite@^1.0.30001565:
   resolved "https://registry.npmmirror.com/caniuse-lite/-/caniuse-lite-1.0.30001566.tgz#61a8e17caf3752e3e426d4239c549ebbb37fef0d"
   integrity sha512-ggIhCsTxmITBAMmK8yZjEhCO5/47jKXPu6Dha/wuCS4JePVL+3uiDEBuhu2aIoT+bqTOR8L76Ip1ARL9xYsEJA==
 
-cesium-extends@1.8.8:
-  version "1.8.8"
-  resolved "https://registry.npmjs.org/cesium-extends/-/cesium-extends-1.8.8.tgz#6196b4c0fc2f3cf9e187d5c87afc77e84dc9a066"
-  integrity sha512-AuNQ43rnZrCK05/8QF1s87U2UfJpCZXQLA9W5bE8MlHi21xlJ85akRQK9yk0SCEmT8hRzoZnz7ZKr9VOQwg9tw==
+cesium-extends@^1.8.12:
+  version "1.8.12"
+  resolved "https://registry.npmmirror.com/cesium-extends/-/cesium-extends-1.8.12.tgz#67a04a23bf8588aec24599a68944141e77ab7610"
+  integrity sha512-jiF2on39tx/UU3pVEgbiHuohSn9Q+Ta+MD2V0rPD4KBvmB0nF3O0bRhEaLJsLv3OtFapX753CWeeTkiFOZ4jRA==
   dependencies:
     "@cesium-extends/compass" "1.1.1"
-    "@cesium-extends/drawer" "1.3.1"
-    "@cesium-extends/geojson-render" "1.0.3"
-    "@cesium-extends/heat" "1.0.2"
+    "@cesium-extends/drawer" "1.3.2"
+    "@cesium-extends/geojson-render" "1.0.4"
+    "@cesium-extends/heat" "1.0.3"
     "@cesium-extends/measure" "1.1.2"
     "@cesium-extends/popup" "1.0.0"
-    "@cesium-extends/primitive-geojson" "1.0.5"
+    "@cesium-extends/primitive-geojson" "1.0.7"
     "@cesium-extends/subscriber" "1.1.0"
     "@cesium-extends/sync-viewer" "1.0.0"
     "@cesium-extends/tooltip" "1.2.2"
@@ -3182,6 +3214,13 @@ css-color-keywords@^1.0.0:
   version "1.0.0"
   resolved "https://registry.npmmirror.com/css-color-keywords/-/css-color-keywords-1.0.0.tgz#fea2616dc676b2962686b3af8dbdbe180b244e05"
   integrity sha512-FyyrDHZKEjXDpNJYvVsV960FiqQyXc/LlYmsxl2BcdMb2WPx0OGRVgTg55rPSyLSNMqP52R9r8geSp7apN3Ofg==
+
+css-line-break@^2.1.0:
+  version "2.1.0"
+  resolved "https://registry.npmmirror.com/css-line-break/-/css-line-break-2.1.0.tgz#bfef660dfa6f5397ea54116bb3cb4873edbc4fa0"
+  integrity sha512-FHcKFCZcAha3LwfVBhCQbW2nCNbkZXn7KVUJcsT5/P8YmfsVja0FMPJr0B903j/E69HUphKiV9iQArX8SDYA4w==
+  dependencies:
+    utrie "^1.0.2"
 
 css-to-react-native@^3.2.0:
   version "3.2.0"
@@ -3479,6 +3518,15 @@ dayjs@^1.9.1:
   version "1.11.10"
   resolved "https://registry.npmmirror.com/dayjs/-/dayjs-1.11.10.tgz#68acea85317a6e164457d6d6947564029a6a16a0"
   integrity sha512-vjAczensTgRcqDERK0SR2XMwsF/tSvnvlv6VcF2GIhg6Sx4yOIt/irsr1RDJsKiIyBzJDpCoXiWWq28MqH2cnQ==
+
+dde-log-reporter@^1.0.16:
+  version "1.0.16"
+  resolved "https://registry.npmjs.org/dde-log-reporter/-/dde-log-reporter-1.0.16.tgz#e6920344676b0105df920d32064d243e66c10888"
+  integrity sha512-gGf1yYuF0U7vW9tvsE9HN6FgJiuzELQ22XHM+vCQypX0XI5BgirV8+urSMRpp2DtHsAgKJ930xOyrbk9/TQ4aQ==
+  dependencies:
+    "@fingerprintjs/fingerprintjs" "^4.0.1"
+    js-cookie "^3.0.5"
+    moment "^2.29.4"
 
 debug@2.6.9:
   version "2.6.9"
@@ -4190,10 +4238,13 @@ hasown@^2.0.0:
   dependencies:
     function-bind "^1.1.2"
 
-heatmap.js@^2.0.5:
-  version "2.0.5"
-  resolved "https://registry.npmmirror.com/heatmap.js/-/heatmap.js-2.0.5.tgz#466d3b86513f5d49112a49d25700ab2730149153"
-  integrity sha512-CG2gYFP5Cv9IQCXEg3ZRxnJDyAilhWnQlAuHYGuWVzv6mFtQelS1bR9iN80IyDmFECbFPbg6I0LR5uAFHgCthw==
+html2canvas@^1.4.1:
+  version "1.4.1"
+  resolved "https://registry.npmmirror.com/html2canvas/-/html2canvas-1.4.1.tgz#7cef1888311b5011d507794a066041b14669a543"
+  integrity sha512-fPU6BHNpsyIhr8yyMpTLLxAbkaK8ArIBcmZIRiBLiDhjeqvXolaEmDGmELFuX9I4xDcaKKcJl+TKZLqruBbmWA==
+  dependencies:
+    css-line-break "^2.1.0"
+    text-segmentation "^1.0.3"
 
 http-errors@2.0.0:
   version "2.0.0"
@@ -4281,6 +4332,11 @@ invariant@^2.2.4:
   dependencies:
     loose-envify "^1.0.0"
 
+iota-array@^1.0.0:
+  version "1.0.0"
+  resolved "https://registry.npmmirror.com/iota-array/-/iota-array-1.0.0.tgz#81ef57fe5d05814cd58c2483632a99c30a0e8087"
+  integrity sha512-pZ2xT+LOHckCatGQ3DcG/a+QuEqvoxqkiL7tvE8nn3uuu+f6i1TtpB5/FtWFbxUuVr5PZCx8KskuGatbJDXOWA==
+
 is-arguments@^1.1.1:
   version "1.1.1"
   resolved "https://registry.npmmirror.com/is-arguments/-/is-arguments-1.1.1.tgz#15b3f88fda01f2a97fec84ca761a560f123efa9b"
@@ -4300,6 +4356,11 @@ is-binary-path@~2.1.0:
   integrity sha512-ZMERYes6pDydyuGidse7OsHxtbI7WVeUEozgR/g7rd0xUimYNlvZRE/K2MgZTjWy725IfelLeVcEM97mmtRGXw==
   dependencies:
     binary-extensions "^2.0.0"
+
+is-buffer@^1.0.2:
+  version "1.1.6"
+  resolved "https://registry.npmmirror.com/is-buffer/-/is-buffer-1.1.6.tgz#efaa2ea9daa0d7ab2ea13a97b2b8ad51fefbe8be"
+  integrity sha512-NcdALwpXkTm5Zvvbk7owOUSvVvBKDgKP5/ewfXEznmQFfs4ZRmanOeKBTjRVjka3QFoN6XJ+9F3USqfHqTaU5w==
 
 is-core-module@^2.13.0:
   version "2.13.1"
@@ -4411,10 +4472,20 @@ jotai@^2.5.0:
   resolved "https://registry.npmmirror.com/jotai/-/jotai-2.6.0.tgz#68b5d634f78a9ea55adfb8d92206ef59304b5dd5"
   integrity sha512-Vt6hsc04Km4j03l+Ax+Sc+FVft5cRJhqgxt6GTz6GM2eM3DyX3CdBdzcG0z2FrlZToL1/0OAkqDghIyARWnSuQ==
 
+js-base64@^3.7.7:
+  version "3.7.7"
+  resolved "https://registry.npmjs.org/js-base64/-/js-base64-3.7.7.tgz#e51b84bf78fbf5702b9541e2cb7bfcb893b43e79"
+  integrity sha512-7rCnleh0z2CkXhH67J8K1Ytz0b2Y+yxTPL+/KOJoa20hfnVQ/3/T6W/KflYI4bRHRagNeXeU2bkNGI3v1oS/lw==
+
 js-cookie@^2.x.x:
   version "2.2.1"
   resolved "https://registry.npmmirror.com/js-cookie/-/js-cookie-2.2.1.tgz#69e106dc5d5806894562902aa5baec3744e9b2b8"
   integrity sha512-HvdH2LzI/EAZcUwA8+0nKNtWHqS+ZmijLA30RwZA0bo7ToCckjK5MkGhjED9KoRcXO6BaGI3I9UIzSA1FKFPOQ==
+
+js-cookie@^3.0.5:
+  version "3.0.5"
+  resolved "https://registry.npmjs.org/js-cookie/-/js-cookie-3.0.5.tgz#0b7e2fd0c01552c58ba86e0841f94dc2557dcdbc"
+  integrity sha512-cEiJEAEoIbWfCZYKWhVwFuvPX1gETRYPw6LlaTKoxD3s2AkXzkCjnp6h0V77ozyqj0jakteJ4YqDJT830+lVGw==
 
 "js-tokens@^3.0.0 || ^4.0.0", js-tokens@^4.0.0:
   version "4.0.0"
@@ -4763,6 +4834,14 @@ natural-compare@^1.4.0:
   version "1.4.0"
   resolved "https://registry.npmmirror.com/natural-compare/-/natural-compare-1.4.0.tgz#4abebfeed7541f2c27acfb29bdbbd15c8d5ba4f7"
   integrity sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==
+
+ndarray@^1.0.19:
+  version "1.0.19"
+  resolved "https://registry.npmmirror.com/ndarray/-/ndarray-1.0.19.tgz#6785b5f5dfa58b83e31ae5b2a058cfd1ab3f694e"
+  integrity sha512-B4JHA4vdyZU30ELBw3g7/p9bZupyew5a7tX1Y/gGeF2hafrPaQZhgrGQfsvgfYbgdFZjYwuEcnaobeM/WMW+HQ==
+  dependencies:
+    iota-array "^1.0.0"
+    is-buffer "^1.0.2"
 
 no-case@^3.0.4:
   version "3.0.4"
@@ -5737,6 +5816,13 @@ tailwindcss@^3.3.3:
     resolve "^1.22.2"
     sucrase "^3.32.0"
 
+text-segmentation@^1.0.3:
+  version "1.0.3"
+  resolved "https://registry.npmmirror.com/text-segmentation/-/text-segmentation-1.0.3.tgz#52a388159efffe746b24a63ba311b6ac9f2d7943"
+  integrity sha512-iOiPUo/BGnZ6+54OsWxZidGCsdU8YbE4PSpdPinp7DeMtUJNJBoJ/ouUSTJjHkh1KntHaltHl/gDs2FC4i5+Nw==
+  dependencies:
+    utrie "^1.0.2"
+
 text-table@^0.2.0:
   version "0.2.0"
   resolved "https://registry.npmmirror.com/text-table/-/text-table-0.2.0.tgz#7f5ee823ae805207c00af2df4a84ec3fcfa570b4"
@@ -5756,10 +5842,17 @@ thenify-all@^1.0.0:
   dependencies:
     any-promise "^1.0.0"
 
+<<<<<<< HEAD
 tiff-imagery-provider@2.10.2:
   version "2.10.2"
   resolved "https://registry.npmjs.org/tiff-imagery-provider/-/tiff-imagery-provider-2.10.2.tgz#cc45ee6d7e0feec54104d14250e9ee84c39218a8"
   integrity sha512-7tbG/9myRXJgsND8ra2YRKBfpbYrkvny5FwO91UfBAIotay5NY/lk0D/2xORu7xBQI9k4w7uosokUOCovI2x4A==
+=======
+tiff-imagery-provider@2.10.4:
+  version "2.10.4"
+  resolved "https://registry.npmjs.org/tiff-imagery-provider/-/tiff-imagery-provider-2.10.4.tgz#d87dd2a12f73c137f1601a22a03d2fc852755dc1"
+  integrity sha512-eeDJdhd/nuc20IIyeXmpOIvN+ILKDDqdpU9Crw7JhrPiV7ETUIJTcjwBF5ML6X2KUmzGIixkqWrnI0KpM2i3wg==
+>>>>>>> c615e46984e4d2524d704107413cd2bd92f18ec0
   dependencies:
     geotiff "^2.0.7"
 
@@ -5910,6 +6003,13 @@ utility-types@^3.10.0:
   version "3.10.0"
   resolved "https://registry.npmmirror.com/utility-types/-/utility-types-3.10.0.tgz#ea4148f9a741015f05ed74fd615e1d20e6bed82b"
   integrity sha512-O11mqxmi7wMKCo6HKFt5AhO4BwY3VV68YU07tgxfz8zJTIxr4BpsezN49Ffwy9j3ZpwwJp4fkRwjRzq3uWE6Rg==
+
+utrie@^1.0.2:
+  version "1.0.2"
+  resolved "https://registry.npmmirror.com/utrie/-/utrie-1.0.2.tgz#d42fe44de9bc0119c25de7f564a6ed1b2c87a645"
+  integrity sha512-1MLa5ouZiOmQzUbjbu9VmjLzn1QLXBhwpUa7kdLUQK+KQ5KA9I1vk5U4YHe/X2Ch7PYnJfWuWT+VbuxbGwljhw==
+  dependencies:
+    base64-arraybuffer "^1.0.2"
 
 uuid@^9.0.1:
   version "9.0.1"

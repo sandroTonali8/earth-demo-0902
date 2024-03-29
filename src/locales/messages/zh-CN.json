@@ -2,6 +2,10 @@
   "site": {
     "title": "地球浏览器"
   },
+  "noData": {
+    "noData": "无数据",
+    "tipP": "请重置筛选条件"
+  },
   "header": {
     "gohome": "回到首页",
     "login": "登录",
@@ -9,6 +13,13 @@
     "graticule": "切换经纬网",
     "doubleEarth": "切换双球模式",
     "setting": "设置"
+  },
+  "leftTabs": {
+    "scenarios": "场景",
+    "cases": "实例",
+    "discipline": "学科",
+    "account": "账号",
+    "language": "语言"
   },
   "theme": {
     "light": "亮色",
@@ -20,6 +31,24 @@
     "datasize": "数据大小",
     "export": "输出",
     "day": "天"
+  },
+  "legend": {
+    "expand": "展开",
+    "collapse": "收起"
+  },
+  "user": {
+    "account": "账号",
+    "login": "登录",
+    "tipTitle": "未登录",
+    "tipText": "请登录以管理您的数据",
+    "exampleTitle": "推荐数据",
+    "search": "查找",
+    "logOut": "退出"
+  },
+  "scenarios": {
+    "scenarios": "场景",
+    "exampleTitle": "推荐场景",
+    "search": "查找"
   },
   "rectDrawer": {
     "addRect": "选择范围",
@@ -87,6 +116,8 @@
       "tools": "量算工具"
     },
     "menu": {
+      "dataSet": "数据集",
+      "layers": "图层",
       "tool": "工具",
       "layerManager": "图层管理",
       "leftLayerManager": "左球图层管理",
@@ -272,7 +303,7 @@
       "All": "全部",
       "retract": "收起",
       "geologicmMap": "地质图",
-      "DownloadGraph": "下载图谱",
+      "Download": "下载",
       "Age": "年代",
       "analysis": "分析中..."
     },
@@ -328,6 +359,7 @@
   "dataSetManage": {
     "dataset": "数据集",
     "play_dataset": "播放数据集",
+    "stop_dataset": "停止播放数据集",
     "remove_dataset": "移除数据集",
     "no_layer": "无图层",
     "layer": "图层",
@@ -377,5 +409,22 @@
     "Removal_failed_num": "剩余{num}个图层移除失败",
     "layer_notfound": "未能找到该图层",
     "Rendering_failed": "渲染失败  "
+  },
+  "saveData": {
+    "save": "保存",
+    "title": "标题",
+    "description": "描述",
+    "changeImage": "更换图片",
+    "cancel": "取消保存",
+    "saveData": "保存数据",
+    "enterTitle": "请为您的场景提供一个标题",
+    "enterDescription": "请为您的场景提供一个简短的描述",
+    "private": "私有",
+    "switch": "切换场景",
+    "reset": "还原场景",
+    "switchSuccess": "成功切换到场景{name}",
+    "loading": "加载场景中...",
+    "delete": "删除场景",
+    "confirm": "确认删除？"
   }
 }

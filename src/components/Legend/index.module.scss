@@ -36,21 +36,33 @@ $lengdHeight: 8px;
 
 }
 .legendItemContainer {
-  width: 220px;
-  max-height: 400px;
+  width: 300px;
+  height: 400px;
   overflow: auto;
   cursor: auto;
 }
 
 .legendItem {
+  padding: 0.5rem 0.8rem;
   color: #fff !important;
-  h2 {
-    padding-left: 4px;
-    font-weight: 700;
-    font-size: 16px;
+  border-bottom: 1px solid var(--semi-color-border);
+
+  .legendItemExpand{
+    max-height: 0;
     overflow: hidden;
-    word-wrap: break-word;
-    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0, 0, 0.2, 1);
+      &.open {
+        max-height: 1800px;
+        transition-timing-function: ease-in;
+    }
+  }
+  .rotateIcon {
+    transition: all ease 0.2s;
+    transform: rotate(180deg);
+  }
+  .normalIcon{
+    transition: all ease 0.2s;
+    transform: rotate(0deg);
   }
 }
 .legendContent {

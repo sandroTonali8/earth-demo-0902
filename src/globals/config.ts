@@ -1,3 +1,4 @@
+import { Resource } from "cesium";
 import { atom } from "jotai";
 
 import { doubleEarth, earth as leftEarth } from "./earth";
@@ -9,6 +10,7 @@ export interface EarthConfig {
   /** 古地理地图 */
   geoMap?: Layer.Layer;
   baseMap?: Layer.Layer | null;
+  terrain?: Layer.Terrain;
 }
 
 const earthConfig = atom<EarthConfig>({});
@@ -34,6 +36,26 @@ function handleConfig(
   if (baseMap && baseMap?.id !== oldConfig.baseMap?.id) {
     earth?.layerManager.changeBaseLayer(baseMap as any);
   }
+
+  if (earth?.viewer) {
+    earth.viewer.scene.globe.terrainExaggeration = 30;
+  }
+
+  /*  earth?.terrainManager.setTerrain({
+    type: "martini",
+    url: new Resource({
+      url: "https://alpha.deep-time.org/v1.0/api/map/cog/tile/{x}/{y}/{z}",
+      queryParameters: {
+        index: 1,
+        layerName: "Map1_Holocene_0",
+        LayerType: "Raster",
+        owner: "ADMIN",
+        terrainRender: true,
+        url: "fuxi://0DDE/paleogeographyDEM/0.tif",
+      },
+    }),
+    requestVertexNormals: true,
+  } as any); */
   const config = {
     ...oldConfig,
     ...newConfig,

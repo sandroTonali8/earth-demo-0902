@@ -227,11 +227,12 @@ export const useLayer = (
     const temp: string[] = [];
     Toast.destroyAll();
     if (ids.length === 0) {
-      if (showMessage)
+      if (showMessage) {
         Toast.create({
           type: "warning",
           content: t("No_layers_removed"),
         });
+      }
       return temp;
     }
     let i = 0;

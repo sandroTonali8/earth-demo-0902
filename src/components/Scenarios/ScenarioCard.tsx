@@ -1,0 +1,90 @@
+import useUrlState from "@ahooksjs/use-url-state";
+import { IconDelete, IconSpin, IconTickCircle } from "@douyinfe/semi-icons";
+import { Image, Popconfirm } from "@douyinfe/semi-ui";
+import { useAtom } from "jotai";
+import moment from "moment";
+
+import { eventEmitter } from "@/event";
+import { userAtom } from "@/globals/user";
+import { useProject } from "@/hooks/use-project";
+import useT from "@/hooks/use-t";
+import { deleteProject } from "@/services/project";
+import { cn } from "@/utils/shadcn";
+
+import Icons from "../Icons";
+import Tooltip from "../Tooltip";
+
+export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
+  const t = useT("saveData");
+  const [queryParams, setQueryParams] = useUrlState();
+  const added = queryParams?.projectId === String(data.id);
+  const { loadingId } = useProject();
+  const loading = String(loadingId) === String(data.id);
+  const [currentUser] = useAtom(userAtom);
+
+  const onConfirm = async () => {
+    if (data.id) {
+      await deleteProject(data.id);
+      eventEmitter.emit("refresh_projectList");
+    }
+  };
+
+  return (
+    <div className="text-white p-2 gap-2 w-full rounded-md bg-[var(--card-background)] cursor-auto transition-colors duration-75 hover:bg-[#344650]/80">
+      <div style={{ gridTemplateColumns: "1fr auto" }} className="grid gap-2">
+        <div className="flex flex-1 gap-2 mb-2 items-center justify-between ">
+          <div className="w-full rounded">
+            <Image
+              className="w-full min-h-[6rem] items-center flex !rounded shadow"
+              src={data.thumbnail ? data.thumbnail : "/default.jpg"}
+            />
+          </div>
+        </div>
+        <div className="h-full flex flex-col justify-center gap-2 pb-3.5">
+          <Tooltip content={added ? t("reset") : t("switch")}>
+            <div
+              className={cn(
+                "h-[28px] w-[28px] flex justify-center items-center rounded-md hover:bg-white/[0.3] cursor-pointer",
+              )}
+              onClick={() =>
+                setQueryParams({ projectId: added ? undefined : data.id })
+              }
+            >
+              {loading ? (
+                <IconSpin spin size="large" />
+              ) : added ? (
+                // <IconCheckboxIndeterminate className="text-rose-600" />
+                <IconTickCircle size="large" />
+              ) : (
+                <Icons.Switch className="w-[24px] h-[24px] font-bold" />
+              )}
+            </div>
+          </Tooltip>
+          {currentUser.id === data.userId && (
+            <Popconfirm title={t("confirm")} onConfirm={onConfirm}>
+              <div
+                className={cn(
+                  "h-[28px] w-[28px] flex justify-center items-center rounded-md hover:bg-white/[0.3] cursor-pointer",
+                )}
+              >
+                <IconDelete size="large" />
+              </div>
+            </Popconfirm>
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <h2 className="line-clamp-1" title={data.name}>
+          {data.name}
+        </h2>
+        <div className="line-clamp-3 text-xs mx-1" title={data.desc}>
+          {data.desc}
+        </div>
+        <div className="text-xs mx-1">
+          CreateDate: {moment(data.createDate).format("YYYY-MM-DD")}
+        </div>
+      </div>
+    </div>
+  );
+}

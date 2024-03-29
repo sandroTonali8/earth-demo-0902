@@ -29,6 +29,9 @@ module.exports = withAnimations({
         component: {
           background: "var(--component-background)",
         },
+        tools: {
+          background: "var(--tools-background)",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

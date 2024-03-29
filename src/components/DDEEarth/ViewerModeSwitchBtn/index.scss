@@ -1,0 +1,36 @@
+.modeSwitchBtn {
+  line-height: 30px;
+  text-align: center;
+  z-index: 1;
+  position: relative;
+  width: 30px;
+  height: 24px;
+  span.cesium-sceneModePicker-wrapper {
+    display: flex;
+    align-items: center;
+    width: auto;
+    margin: 0;
+    direction: rtl;
+    position: absolute;
+    right: 0;
+  }
+  .cesium-sceneModePicker-hidden {
+    width: 0;
+    height: 0;
+    border: none;
+  }
+  .cesium-sceneModePicker-wrapper .cesium-sceneModePicker-button2D,
+  .cesium-sceneModePicker-wrapper .cesium-sceneModePicker-button3D,
+  .cesium-sceneModePicker-wrapper .cesium-sceneModePicker-buttonColumbusView {
+    margin: 0;
+    margin-left: 3px;
+  }
+  .cesium-sceneModePicker-wrapper .cesium-sceneModePicker-dropDown-icon {
+    margin: 0 3px;
+  }
+  .cesium-sceneModePicker-wrapper .cesium-sceneModePicker-selected {
+    box-shadow: none;
+    background: #48b;
+    border-color: #aef;
+  }
+}

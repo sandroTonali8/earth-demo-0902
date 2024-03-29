@@ -6,6 +6,8 @@
   :root {
     --background: 0 0% 100%;
     --component-background: #142428BF;
+    --tools-background: #23343D;
+    --card-background: #344650;
     --foreground: 20 14.3% 4.1%;
     --card: 0 0% 100%;
     --card-foreground: 20 14.3% 4.1%;
@@ -29,6 +31,8 @@
  
   .dark {
     --component-background: #142428BF;
+    --tools-background: #23343D;
+    --card-background: #344650;
     --foreground: 60 9.1% 97.8%;
     --card: 20 14.3% 4.1%;
     --card-foreground: 60 9.1% 97.8%;
@@ -60,5 +64,5 @@
 }
 
 .btn {
-  @apply inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md bg-transparent text-sm font-medium hover:bg-primary/80 focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent
+  @apply inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md bg-transparent text-sm font-medium hover:bg-primary focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent
 }

@@ -7,7 +7,11 @@ export type IEventType =
   | "open_legend"
   | "close_legend"
   | "open_layerManage"
-  | "open_doubleLayerManage";
+  | "open_doubleLayerManage"
+  | "open_RightPanel"
+  | "close_RightPanel"
+  | "change_Time"
+  | "refresh_projectList";
 
 export type CheckReadyEvents = "check_form";
 
@@ -34,4 +38,19 @@ export const openLayerManage = () => {
 /** 打开双球图层管理面板 */
 export const openDoubleLayerManage = () => {
   eventEmitter.emit("open_doubleLayerManage");
+};
+
+/** 打开屏幕右侧Panel */
+export const openRightPanel = () => {
+  eventEmitter.emit("open_RightPanel");
+};
+
+/** 关闭屏幕右侧Panel */
+export const closeRightPanel = () => {
+  eventEmitter.emit("close_RightPanel");
+};
+
+/** 学科添加至layer时获取时间数据 */
+export const changeTime = (res: object) => {
+  eventEmitter.emit("change_Time", res);
 };
