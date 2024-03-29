@@ -15,7 +15,7 @@
     "setting": "设置"
   },
   "leftTabs": {
-    "scenarios":"场景",
+    "scenarios": "场景",
     "cases": "实例",
     "discipline": "学科",
     "account": "账号",
@@ -45,7 +45,7 @@
     "search": "查找",
     "logOut": "退出"
   },
-  "scenarios":{
+  "scenarios": {
     "scenarios": "场景",
     "exampleTitle": "推荐场景",
     "search": "查找"
@@ -418,6 +418,13 @@
     "cancel": "取消保存",
     "saveData": "保存数据",
     "enterTitle": "请为您的场景提供一个标题",
-    "enterDescription": "请为您的场景提供一个简短的描述"
+    "enterDescription": "请为您的场景提供一个简短的描述",
+    "private": "私有",
+    "switch": "切换场景",
+    "reset": "还原场景",
+    "switchSuccess": "成功切换到场景{name}",
+    "loading": "加载场景中...",
+    "delete": "删除场景",
+    "confirm": "确认删除？"
   }
 }

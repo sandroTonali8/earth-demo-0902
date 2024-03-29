@@ -37,7 +37,8 @@ export function getLoginOutUrl() {
  * 获取token
  */
 export const getToken = () => {
-  const token = Cookies.get("portal-token");
+  const token =
+    Cookies.get("portal-token") || localStorage.getItem("portal-token");
   return token;
 };
 
@@ -52,4 +53,5 @@ export const removeToken = () => {
     domain: mainDomain,
     path: "/",
   });
+  localStorage.removeItem("portal-token");
 };

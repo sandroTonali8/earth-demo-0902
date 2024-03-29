@@ -7,11 +7,11 @@ export const TMSPaleogeographyLayers: Layer.Layer[] = [
     tags: "Scotese&Wright Map",
     desc: "paleogeographic map in Present-day  (Holocene, 0 Ma)",
     geologicAge: 0,
-    url: "https://alpha.deep-time.org/tms/Scotese2018/04326/{z}/{x}/{reverseY}.png",
+    url: "https://alpha.deep-time.org/tms/Scotese2018/00001/{z}/{x}/{y}.png",
     method: "tms",
     image: null,
     subjects: ["Paleogeography"],
-    srs: "EPSG:4326",
+    srs: "EPSG:3857",
     maximumLevel: 3,
   },
   {
@@ -1197,7 +1197,7 @@ export const TMSPaleogeographyLayers: Layer.Layer[] = [
     ({
       ...item,
       layerName: item.layerName,
-      srs: "EPSG:4326",
+      srs: item.srs ?? "EPSG:4326",
       maximumLevel: 3,
     }) as Layer.Layer,
 );

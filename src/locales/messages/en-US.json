@@ -11,7 +11,7 @@
     "setting": "Setting"
   },
   "leftTabs": {
-    "scenarios":"Scenarios",
+    "scenarios": "Scenarios",
     "cases": "Cases",
     "discipline": "Discipline",
     "account": "Account",
@@ -30,7 +30,7 @@
     "search": "Search",
     "logOut": "LogOut"
   },
-  "scenarios":{
+  "scenarios": {
     "scenarios": "Scenarios",
     "exampleTitle": "Recommended scenarios",
     "search": "Search"
@@ -420,6 +420,13 @@
     "cancel": "Cancel",
     "saveData": "Save Data",
     "enterTitle": "Provide a title for your scenario.",
-    "enterDescription": "Provide a brief description for your Scenario"
+    "enterDescription": "Provide a brief description for your Scenario",
+    "private": "Private",
+    "switch": "Switch to Scenario",
+    "reset": "Reset Scenario",
+    "switchSuccess": "Successfully switch to scenario {name}",
+    "loading": "Scenario loading...",
+    "delete": "Delete Scenario",
+    "confirm": "Confirm delete?"
   }
 }

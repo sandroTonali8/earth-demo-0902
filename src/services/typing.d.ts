@@ -280,4 +280,41 @@ declare namespace API {
       lithology: string;
     }[];
   }
+
+  type BuildProjectParams = {
+    id?: string;
+    name: string;
+    desc: string;
+    thumbnail?: string;
+    content?: string;
+    privilege: boolean;
+    tags: string[];
+  };
+
+  type ProjectConfig = BuildProjectParams & {
+    id: number;
+    userId: number;
+    username: string;
+    tagNames: string;
+    createDate: string;
+  };
+
+  type QueryProjectParams = {
+    pageNum?: number;
+    pageSize?: number;
+  };
+
+  type QueryProjectBody = {
+    keyword?: any;
+    tagNames?: any[];
+    allUserFlag?: boolean;
+    allPublicFlag?: boolean;
+  };
+
+  type QueryProjectResult = {
+    total: number;
+    rows: ProjectConfig[];
+    code: number;
+    msg: string;
+  };
 }

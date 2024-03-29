@@ -1,18 +1,29 @@
-import { Avatar, Button, Dropdown, Input, Modal } from "@douyinfe/semi-ui";
+import {
+  Avatar,
+  Button,
+  Dropdown,
+  Input,
+  Modal,
+  Pagination,
+} from "@douyinfe/semi-ui";
 import { useAtom } from "jotai";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import useSWR from "swr";
 
 import Icons from "@/components/Icons";
+import { eventEmitter } from "@/event";
 import { userAtom } from "@/globals/user";
 import useT from "@/hooks/use-t";
-import { getCaseDatasetDetail, getCaseDetail } from "@/services/search";
+import { queryProject } from "@/services/project";
 import { cn } from "@/utils/shadcn";
 
 import styles from "./index.module.scss";
 
+import NoData from "../NoData";
+import TemplateSkeleton from "../TemplateSkeleton";
 import SaveBtn from "./SaveBtn";
-import ScenariosLi from "./ScenariosLi";
-import { exampleList } from "./chore";
+import ScenarioCard from "./ScenarioCard";
+import { Projects } from "./projects";
 
 interface UserProps {
   className?: string;
@@ -23,79 +34,92 @@ interface UserProps {
 const Scenarios: React.FC<UserProps> = (props) => {
   const { className, icon, style } = props;
   const t = useT("scenarios");
-  /* 场景保存需要登陆后使用，故需要引入登录状态 */
-  const [currentUser, setCurrentUser] = useAtom(userAtom);
-  const [currentModelDetail, setCurrentModelDetail] = useState<any>({});
-  const [isShowDetail, setShowDetail] = useState(false);
-  const [list, setList] = useState(exampleList);
+  const [currentUser] = useAtom(userAtom);
+  // const currentUser = {};
+  const [params, setParams] = useState({
+    pageNum: 0,
+    pageSize: 10,
+  });
+  const [queryBody, setQueryBody] = useState<API.QueryProjectBody>({
+    keyword: "",
+    allPublicFlag: true,
+  });
 
-  const toShowDetail = async (id: any, type: any) => {
-    if (type === "dataSet") {
-      const setDetail = await getCaseDatasetDetail(id);
-      setCurrentModelDetail(setDetail);
-      setShowDetail(true);
-    } else {
-      const atomDetail = await getCaseDetail(id);
-      setCurrentModelDetail(atomDetail);
-      setShowDetail(true);
-    }
-  };
+  const { data, error, isLoading, isValidating, mutate } = useSWR(
+    ["/api/project", params, queryBody],
+    () => queryProject(params, queryBody),
+    {
+      revalidateOnFocus: false,
+      revalidateIfStale: false,
+    },
+  );
+
+  useEffect(() => {
+    eventEmitter.on("refresh_projectList", mutate);
+    return () => {
+      eventEmitter.off("refresh_projectList");
+    };
+  }, []);
 
   return (
-    <div className={cn(className, "text-white px-2", styles.scenarios)}>
+    <div
+      className={cn(
+        className,
+        "text-white px-4 py-2 flex flex-col h-full",
+        styles.scenarios,
+      )}
+    >
       <div className="flex w-full justify-between items-center">
         <span className="text-sm">{t("scenarios")}</span>
         {/* 用户登陆后使用的场景相关功能，目前直接设置为开启 */}
-        {(currentUser.name || true) && <SaveBtn />}
+        {currentUser.name && <SaveBtn />}
       </div>
-      {!currentUser.name && false ? (
-        <div className="w-full h-[14rem] border-b border-gray-700"></div>
-      ) : (
+      {currentUser.name && (
         <>
           <Input
             type="search"
             placeholder={t("search")}
             className="my-4 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
-            onChange={() => {}}
+            onChange={(val) =>
+              setQueryBody((old) => ({
+                ...old,
+                keyword: val,
+              }))
+            }
           />
         </>
       )}
 
       {/* 推荐的场景（官方提供） */}
-      <div>
-        {!currentUser.name && false && (
+      <div className="flex-1 overflow-auto pr-2">
+        {!currentUser.name && (
           <div className="opacity-60 py-4 text-sm">{t("exampleTitle")}</div>
         )}
         <div className="w-full flex flex-col gap-2">
-          {list.map((item, index) => {
-            return (
-              <ScenariosLi
-                type="dataAtom"
-                /* showPanel={"cases"} */
-                data={item as unknown as API.DataListLiType}
-                showDetail={toShowDetail}
-                key={`${item.id}-${item.title}-${index}`}
-              />
-            );
-          })}
+          {isValidating ? (
+            new Array(6)
+              .fill(0)
+              .map((i, index) => <TemplateSkeleton key={index} />)
+          ) : !data || data.total === 0 ? (
+            <NoData />
+          ) : (
+            data.rows.map((item, index) => {
+              return <ScenarioCard data={item} key={item.id} />;
+            })
+          )}
         </div>
       </div>
 
-      {/* 点击后弹出提示 */}
-      <Modal
-        footer={null}
-        onCancel={() => setShowDetail(false)}
-        hasCancel={false}
-        visible={isShowDetail}
-        className={styles.scenariosDetailModel}
-      >
-        <h1>{currentModelDetail?.layerName ?? currentModelDetail?.title}</h1>
-        <div className="flex items-center text-base font-medium">
-          <div className="inline-block w-1 h-4 bg-[rgba(252,76,2,0.8)]" />
-          &nbsp;&nbsp;Description
-        </div>
-        <p className="">{currentModelDetail?.desc}</p>
-      </Modal>
+      <Pagination
+        currentPage={params.pageNum + 1}
+        pageSize={params.pageSize}
+        size="small"
+        className="mx-auto"
+        total={data?.total}
+        showSizeChanger={false}
+        onChange={(pageNum, pageSize) => setParams({ pageNum, pageSize })}
+        // hideOnSinglePage
+      />
     </div>
   );
 };

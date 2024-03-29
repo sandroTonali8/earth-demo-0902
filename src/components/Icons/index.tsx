@@ -90,6 +90,7 @@ import SubjectTect from "./SubjectTect.svg?react";
 import SurfaceAreaMeasure from "./SurfaceAreaMeasure.svg?react";
 import SurfaceDistanceMeasure from "./SurfaceDistanceMeasure.svg?react";
 import Swap from "./Swap.svg?react";
+import Switch from "./Switch.svg?react";
 import Tool from "./Tool.svg?react";
 import User from "./User.svg?react";
 import UserLogin from "./UserLogin.svg?react";
@@ -192,4 +193,5 @@ export default {
   ArrowTop,
   Backward,
   FastForward,
+  Switch,
 };

@@ -45,7 +45,10 @@ export default function Home() {
       </ScalablePanel>
 
       <div className="flex-1 overflow-hidden relative">
-        <div className="absolute left-0 top-0 h-full w-0 z-10">
+        <div
+          className="absolute left-0 top-0 h-full w-0 z-10"
+          data-html2canvas-ignore
+        >
           <ScalablePanel
             unExpandedStyle={{
               transform: "translateX(-100%)",
