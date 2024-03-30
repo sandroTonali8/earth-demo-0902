@@ -314,7 +314,9 @@
       "leftBaseMap": "Left earth settings",
       "rightBaseMap": "Right earth settings",
       "noMap": "None",
-      "amap": "Gaode street map"
+      "amap": "Gaode street map",
+      "baseMap": "Base map",
+      "baseTerrain": "Base Terrain"
     },
     "reconstruct": {
       "tip": "Reconstruction in progress..."
