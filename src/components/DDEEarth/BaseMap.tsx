@@ -61,38 +61,44 @@ export function BaseMapContent({
   }, [config, t]);
 
   return (
-    <div className="flex justify-center text-white p-3.5 pt-0">
-      {!!title && <div className="mb-2">{title}</div>}
-      <div className="w-56 gap-4 flex flex-col">
-        {BaseMapList.map((item) => {
-          const active = item.id === config.baseMap?.id;
-          return (
-            <div
-              className={cn(
-                "flex gap-2 relative w-full cursor-pointer bg-[var(--card-background)] border border-[var(--card-background)] rounded-lg p-2 overflow-hidden hover:bg-[#344650CC]",
-                active && "border-[#F05A28] border",
-              )}
-              key={item.id}
-              onClick={() => changeBaseMap(item as Layer.Layer)}
-              title={item.layerName}
-            >
-              {active && (
-                <Icons.SelectedBaseMap className="absolute top-0 right-0" />
-              )}
-              <div className="w-20 h-16 overflow-hidden shadow-sm">
-                {!!item.image && (
-                  <img
-                    className="object-cover w-full h-full"
-                    src={item.image}
-                  />
+    <div className="flex justify-center text-white px-3.5 pb-2.5 pt-0">
+      <div>
+        {!!title && (
+          <div className="mb-2 text-[rgba(255,255,255,0.6)] text-[14px]">
+            {title}
+          </div>
+        )}
+        <div className="h-[8.5rem] gap-4 flex">
+          {BaseMapList.map((item) => {
+            const active = item.id === config.baseMap?.id;
+            return (
+              <div
+                className={cn(
+                  "flex flex-col text-center items-center gap-2 relative w-[7rem] cursor-pointer bg-[var(--card-background)] border border-[var(--card-background)] rounded-lg p-2 overflow-hidden hover:bg-[#344650CC]",
+                  active && "border-[#F05A28] border",
                 )}
+                key={item.id}
+                onClick={() => changeBaseMap(item as Layer.Layer)}
+                title={item.layerName}
+              >
+                {active && (
+                  <Icons.SelectedBaseMap className="absolute top-0 right-0" />
+                )}
+                <div className="w-20 h-16 overflow-hidden shadow-sm rounded-md">
+                  {!!item.image && (
+                    <img
+                      className="object-cover w-full h-full"
+                      src={item.image}
+                    />
+                  )}
+                </div>
+                <div className="flex-1 mt-1 overflow-hidden text-sm break-words line-clamp-3">
+                  {item.layerName}
+                </div>
               </div>
-              <div className="flex-1 mt-1 overflow-hidden text-sm break-words line-clamp-3">
-                {item.layerName}
-              </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );
@@ -105,7 +111,21 @@ export default function BaseMap() {
   const [rightEarthConfig, setRightEarthConfig] = useAtom(rightEarthConfigAtom);
 
   return (
-    <div>
+    <div className=" max-h-[400px] overflow-y-auto border-t-[1px] border-t-[rgba(255,255,255,0.1)]">
+      <div className="px-3.5 py-1 text-16px text-white">{t("baseMap")}</div>
+      <BaseMapContent
+        config={earthConfig}
+        title={showDoubleEarth ? t("leftBaseMap") : undefined}
+        changeBaseMap={(baseMap) => setEarthConfig({ baseMap })}
+      />
+      {showDoubleEarth && (
+        <BaseMapContent
+          config={rightEarthConfig}
+          title={t("rightBaseMap")}
+          changeBaseMap={(baseMap) => setRightEarthConfig({ baseMap })}
+        />
+      )}
+      <div className="px-3.5 pb-1 text-16px text-white">{t("baseTerrain")}</div>
       <BaseMapContent
         config={earthConfig}
         title={showDoubleEarth ? t("leftBaseMap") : undefined}
