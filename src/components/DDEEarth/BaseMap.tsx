@@ -46,6 +46,16 @@ export function BaseMapContent({
       layerName: t("noMap"),
       image: "./baseMap-none.png",
     },
+    {
+      id: "testMap1",
+      layerName: "testMap1(None)",
+      image: "./default.jpg",
+    },
+    {
+      id: "testMap2",
+      layerName: "testMap2(None)",
+      image: "./default.jpg",
+    },
   ];
 
   const BaseMapList = useMemo(() => {
@@ -62,19 +72,19 @@ export function BaseMapContent({
 
   return (
     <div className="flex justify-center text-white px-3.5 pb-2.5 pt-0">
-      <div>
+      <div className="">
         {!!title && (
           <div className="mb-2 text-[rgba(255,255,255,0.6)] text-[14px]">
             {title}
           </div>
         )}
-        <div className="h-[8.5rem] gap-4 flex">
+        <div className="gap-4 flex flex-wrap w-[23rem]">
           {BaseMapList.map((item) => {
             const active = item.id === config.baseMap?.id;
             return (
               <div
                 className={cn(
-                  "flex flex-col text-center items-center gap-2 relative w-[7rem] cursor-pointer bg-[var(--card-background)] border border-[var(--card-background)] rounded-lg p-2 overflow-hidden hover:bg-[#344650CC]",
+                  "flex flex-col text-center items-center gap-2 relative w-[7rem] h-[8.5rem] cursor-pointer bg-[var(--card-background)] border border-[var(--card-background)] rounded-lg p-2 overflow-hidden hover:bg-[#344650CC]",
                   active && "border-[#F05A28] border",
                 )}
                 key={item.id}
