@@ -51,6 +51,7 @@ export const useDataSet = () => {
       const item = {
         ...dataset,
         layers: newLayers,
+        originLayers: dataset.layers,
       };
       setDatasetItems((old) => [...old, item]);
       if (addTopLayer)

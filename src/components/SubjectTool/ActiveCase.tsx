@@ -263,6 +263,7 @@ const ActiveCase = ({
               setParams((old) => ({ ...old, page }));
             }}
             size="small"
+            hoverShowPageSelect
           ></Pagination>
         </div>
       </div>

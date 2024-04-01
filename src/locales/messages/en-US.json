@@ -33,7 +33,13 @@
   "scenarios": {
     "scenarios": "Scenarios",
     "exampleTitle": "Recommended scenarios",
-    "search": "Search"
+    "saveData": "Save Data",
+    "search": "Search",
+    "switch2Private": "Switch to private scenarios",
+    "switch2Public": "Switch to public scenarios",
+    "privateList": "Private data list",
+    "publicList": "Data List",
+    "data": "{num} items"
   },
   "theme": {
     "light": "Light",
@@ -203,7 +209,7 @@
       "custom-valueMax": "The number of values has reached the upper limit of 1000",
       "dashLength": "Dash length",
       "false": "false",
-      "field": "Select field",
+      "field": "Selected field",
       "fill": "Fill",
       "fill-multi": "Multi",
       "fill-single": "Single",
@@ -240,13 +246,13 @@
       "lineWidth": "Line width",
       "natural": "Natural",
       "opacity": "Opacity",
-      "outlineColor": "Outline color",
+      "outlineColor": "Color of outline",
       "outlineWidth": "Outline width",
       "pattern": "Texture",
       "section": "Section",
       "sectionNum": "Number of segments",
       "sectionRender": "Segmented",
-      "sectionType": "Segmentation type",
+      "sectionType": "Segment type",
       "singleRender": "Single color",
       "strokeColor": "Stroke color",
       "strokeWidth": "Stroke width",
@@ -414,6 +420,7 @@
   },
   "saveData": {
     "save": "Save",
+    "update": "Update",
     "title": "Title",
     "description": "Description",
     "changeImage": "Change image",
@@ -422,11 +429,14 @@
     "enterTitle": "Provide a title for your scenario.",
     "enterDescription": "Provide a brief description for your Scenario",
     "private": "Private",
+    "public": "Public",
     "switch": "Switch to Scenario",
     "reset": "Reset Scenario",
     "switchSuccess": "Successfully switch to scenario {name}",
     "loading": "Scenario loading...",
     "delete": "Delete Scenario",
-    "confirm": "Confirm delete?"
+    "confirm": "Confirm delete?",
+    "refreshImage": "Refresh image",
+    "createDate": "Create Date"
   }
 }

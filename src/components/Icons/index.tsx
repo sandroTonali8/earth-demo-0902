@@ -50,6 +50,7 @@ import NewDragBtn from "./NewDragBtn.svg?react";
 import NodataImg from "./NodataImg.svg?react";
 import Outcrop from "./Outcrop.svg?react";
 import Play from "./Play.svg?react";
+import Private from "./Private.svg?react";
 import ProfileBtn from "./ProfileBtn.svg?react";
 import RightBtn from "./RightBtn.svg?react";
 import ScenariosSaveBtn from "./ScenariosSaveBtn.svg?react";
@@ -194,4 +195,5 @@ export default {
   Backward,
   FastForward,
   Switch,
+  Private,
 };
