@@ -48,7 +48,13 @@
   "scenarios": {
     "scenarios": "场景",
     "exampleTitle": "推荐场景",
-    "search": "查找"
+    "saveData": "保存数据",
+    "search": "查找",
+    "switch2Private": "切换至私有",
+    "switch2Public": "切换至公有",
+    "privateList": "私有数据列表",
+    "publicList": "数据列表",
+    "data": "{num} 条"
   },
   "rectDrawer": {
     "addRect": "选择范围",
@@ -414,6 +420,7 @@
   },
   "saveData": {
     "save": "保存",
+    "update": "更新",
     "title": "标题",
     "description": "描述",
     "changeImage": "更换图片",
@@ -422,11 +429,14 @@
     "enterTitle": "请为您的场景提供一个标题",
     "enterDescription": "请为您的场景提供一个简短的描述",
     "private": "私有",
+    "public": "公有",
     "switch": "切换场景",
     "reset": "还原场景",
     "switchSuccess": "成功切换到场景{name}",
     "loading": "加载场景中...",
     "delete": "删除场景",
-    "confirm": "确认删除？"
+    "confirm": "确认删除？",
+    "refreshImage": "刷新截图",
+    "createDate": "创建日期"
   }
 }
