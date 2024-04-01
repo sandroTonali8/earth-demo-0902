@@ -10,7 +10,8 @@ export type IEventType =
   | "open_doubleLayerManage"
   | "open_RightPanel"
   | "close_RightPanel"
-  | "change_Time";
+  | "change_Time"
+  | "refresh_projectList";
 
 export type CheckReadyEvents = "check_form";
 

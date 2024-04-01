@@ -50,6 +50,7 @@ import NewDragBtn from "./NewDragBtn.svg?react";
 import NodataImg from "./NodataImg.svg?react";
 import Outcrop from "./Outcrop.svg?react";
 import Play from "./Play.svg?react";
+import Private from "./Private.svg?react";
 import ProfileBtn from "./ProfileBtn.svg?react";
 import RightBtn from "./RightBtn.svg?react";
 import ScenariosSaveBtn from "./ScenariosSaveBtn.svg?react";
@@ -90,6 +91,7 @@ import SubjectTect from "./SubjectTect.svg?react";
 import SurfaceAreaMeasure from "./SurfaceAreaMeasure.svg?react";
 import SurfaceDistanceMeasure from "./SurfaceDistanceMeasure.svg?react";
 import Swap from "./Swap.svg?react";
+import Switch from "./Switch.svg?react";
 import Tool from "./Tool.svg?react";
 import User from "./User.svg?react";
 import UserLogin from "./UserLogin.svg?react";
@@ -192,4 +194,6 @@ export default {
   ArrowTop,
   Backward,
   FastForward,
+  Switch,
+  Private,
 };

@@ -56,7 +56,7 @@ export default function LayerItemControl({
   const t = useT("control");
   const ref = useRef(null);
 
-  const iconStyle = "child-container hidden group-hover:block duration-300";
+  const iconStyle = "child-container ";
   const iconHoverStyle =
     "cursor-pointer p-[2px] hover:bg-gray-700 hover:border-3 hover:border-semi-color-text-0 hover:rounded-md";
 
@@ -73,7 +73,7 @@ export default function LayerItemControl({
       ref={ref}
       className={classNames(styles.layerItemControl, "bg-tools-background")}
     >
-      <div className={cn(styles.header, "group")}>
+      <div className={cn(styles.header)}>
         <div className="flex">
           <div className={styles.dragHandle}>{dragHandle}</div>
           <div
@@ -86,10 +86,7 @@ export default function LayerItemControl({
         </div>
         <div className={styles.icons}>
           {!hideTools?.delete && (
-            <div
-              title={t("removeLayer")}
-              className={cn(iconStyle, iconHoverStyle)}
-            >
+            <div title={t("removeLayer")} className={cn(iconHoverStyle)}>
               <Icons.DeleteBtn
                 onClick={() => {
                   removeLayer(layerItem.id);
@@ -98,7 +95,7 @@ export default function LayerItemControl({
             </div>
           )}
           {!hideTools?.zoom && (
-            <div title={t("zoomTo")} className={cn(iconStyle, iconHoverStyle)}>
+            <div title={t("zoomTo")} className={cn(iconHoverStyle)}>
               <Icons.ZoomToBtn
                 onClick={() => {
                   layerItem.layerObj.zoomTo();
@@ -109,7 +106,7 @@ export default function LayerItemControl({
           {!hideTools?.visible && (
             <div
               title={layerItem.show ? t("hide") : t("show")}
-              className={cn(iconStyle, iconHoverStyle)}
+              className={cn(iconHoverStyle)}
               onClick={() => {
                 onChangeShow(!layerItem.show);
               }}

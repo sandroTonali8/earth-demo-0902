@@ -4,9 +4,9 @@ import { useMemo } from "react";
 export default function useShowDoubleEarth() {
   const [queryParams] = useUrlState<Record<string, any>>({});
 
-  const showDoubleBaseMap = useMemo(() => {
+  const showDoubleEarth = useMemo(() => {
     return queryParams.double === "true";
   }, [queryParams.double]);
 
-  return showDoubleBaseMap;
+  return showDoubleEarth;
 }

@@ -38,15 +38,6 @@ const ProfileMap = () => {
     return result;
   }, [queryParams.line]);
 
-  // const { data, isValidating } = useSWR(
-  //   ["/api/profile", positions],
-  //   () => (positions ? getProfileMap(positions) : undefined),
-  //   {
-  //     revalidateOnFocus: false,
-  //     revalidateIfStale: false,
-  //   },
-  // );
-
   const { data, isValidating } = useSWR(
     ["/api/profile", positions],
     () => (positions ? getStaticStat(positions) : undefined),

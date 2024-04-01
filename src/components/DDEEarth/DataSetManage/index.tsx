@@ -72,6 +72,7 @@ export const TreeData = (props: TreeDataProps) => {
           showSizeChanger={false}
           onChange={setPage}
           hideOnSinglePage
+          hoverShowPageSelect
         />
       </div>
     </Spin>
@@ -102,7 +103,11 @@ const DataSetManage = (props: DataSetManageProps) => {
         dataSet.length > 0 &&
         dataSet.map((item) => {
           return (
-            <DataSetItem setItem={item} hideLayerPlayer={hideLayerPlayer} />
+            <DataSetItem
+              key={item.id}
+              setItem={item}
+              hideLayerPlayer={hideLayerPlayer}
+            />
           );
         })
       )}

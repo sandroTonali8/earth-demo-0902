@@ -1,17 +1,12 @@
-import {
-  Image,
-  Radio,
-  RadioGroup,
-  Table,
-  Tag,
-  Tooltip,
-} from "@douyinfe/semi-ui";
+import { Image, Radio, RadioGroup, Table, Tag } from "@douyinfe/semi-ui";
 import { useEffect, useMemo, useState } from "react";
 
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
 import style from "./detailContent.module.scss";
+
+import Tooltip from "../Tooltip";
 
 type TemporalType = {
   geologicTime?: string;

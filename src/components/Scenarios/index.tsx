@@ -1,18 +1,22 @@
-import { Avatar, Button, Dropdown, Input, Modal } from "@douyinfe/semi-ui";
+import { Button, Input, Pagination, Tooltip } from "@douyinfe/semi-ui";
+import { useRequest } from "ahooks";
 import { useAtom } from "jotai";
-import { useCallback, useState } from "react";
+import { useEffect, useState } from "react";
+import useSWR from "swr";
 
-import Icons from "@/components/Icons";
+import { eventEmitter } from "@/event";
 import { userAtom } from "@/globals/user";
 import useT from "@/hooks/use-t";
-import { getCaseDatasetDetail, getCaseDetail } from "@/services/search";
+import { queryProject } from "@/services/project";
 import { cn } from "@/utils/shadcn";
 
 import styles from "./index.module.scss";
 
-import SaveBtn from "./SaveBtn";
-import ScenariosLi from "./ScenariosLi";
-import { exampleList } from "./chore";
+import Icons from "../Icons";
+import NoData from "../NoData";
+import TemplateSkeleton from "../TemplateSkeleton";
+import SaveOrUpdateModal from "./SaveOrUpdateModal";
+import ScenarioCard from "./ScenarioCard";
 
 interface UserProps {
   className?: string;
@@ -23,79 +27,132 @@ interface UserProps {
 const Scenarios: React.FC<UserProps> = (props) => {
   const { className, icon, style } = props;
   const t = useT("scenarios");
-  /* 场景保存需要登陆后使用，故需要引入登录状态 */
-  const [currentUser, setCurrentUser] = useAtom(userAtom);
-  const [currentModelDetail, setCurrentModelDetail] = useState<any>({});
-  const [isShowDetail, setShowDetail] = useState(false);
-  const [list, setList] = useState(exampleList);
+  const [currentUser] = useAtom(userAtom);
+  const [params, setParams] = useState({
+    pageNum: 0,
+    pageSize: 10,
+  });
+  const [queryBody, setQueryBody] = useState<API.QueryProjectBody>({
+    keyword: "",
+    allPublicFlag: false,
+    allUserFlag: true,
+  });
+  const [isSceSaveOpen, setSceSaveOpen] = useState(false);
 
-  const toShowDetail = async (id: any, type: any) => {
-    if (type === "dataSet") {
-      const setDetail = await getCaseDatasetDetail(id);
-      setCurrentModelDetail(setDetail);
-      setShowDetail(true);
-    } else {
-      const atomDetail = await getCaseDetail(id);
-      setCurrentModelDetail(atomDetail);
-      setShowDetail(true);
-    }
-  };
+  const { data, error, loading, run } = useRequest(
+    () => queryProject(params, queryBody),
+    {
+      refreshDeps: [params, queryBody],
+    },
+  );
+
+  useEffect(() => {
+    eventEmitter.on("refresh_projectList", run);
+    return () => {
+      eventEmitter.off("refresh_projectList");
+    };
+  }, []);
 
   return (
-    <div className={cn(className, "text-white px-2", styles.scenarios)}>
+    <div
+      className={cn(
+        className,
+        "text-white px-4 py-2 flex flex-col h-full",
+        styles.scenarios,
+      )}
+    >
       <div className="flex w-full justify-between items-center">
         <span className="text-sm">{t("scenarios")}</span>
-        {/* 用户登陆后使用的场景相关功能，目前直接设置为开启 */}
-        {(currentUser.name || true) && <SaveBtn />}
+        {currentUser.name && (
+          <Button
+            theme="solid"
+            type="primary"
+            className="flex justify-center items-center rounded-[4px] shadow-sm"
+            onClick={() => {
+              setSceSaveOpen(true);
+            }}
+            icon={<Icons.ScenariosSaveBtn />}
+          >
+            <span className=" ml-[4px] text-[12px] font-[400]">
+              {t("saveData")}
+            </span>
+          </Button>
+        )}
       </div>
-      {!currentUser.name && false ? (
-        <div className="w-full h-[14rem] border-b border-gray-700"></div>
-      ) : (
-        <>
+      <div>
+        <div className="flex gap-2 items-center">
           <Input
             type="search"
             placeholder={t("search")}
-            className="my-4 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
-            onChange={() => {}}
+            className="my-2 bg-[#142428BF] border border-gray-200 border-opacity-25"
+            onChange={(val) =>
+              setQueryBody((old) => ({
+                ...old,
+                keyword: val,
+              }))
+            }
+            showClear
           />
-        </>
-      )}
-
-      {/* 推荐的场景（官方提供） */}
-      <div>
-        {!currentUser.name && false && (
-          <div className="opacity-60 py-4 text-sm">{t("exampleTitle")}</div>
-        )}
-        <div className="w-full flex flex-col gap-2">
-          {list.map((item, index) => {
-            return (
-              <ScenariosLi
-                type="dataAtom"
-                /* showPanel={"cases"} */
-                data={item as unknown as API.DataListLiType}
-                showDetail={toShowDetail}
-                key={`${item.id}-${item.title}-${index}`}
+          {currentUser.name && (
+            <Tooltip
+              content={
+                queryBody.allUserFlag ? t("switch2Private") : t("switch2Public")
+              }
+            >
+              <Button
+                type="primary"
+                icon={<Icons.Private />}
+                theme={queryBody.allUserFlag ? "light" : "solid"}
+                onClick={() =>
+                  setQueryBody((old) => ({
+                    ...old,
+                    allUserFlag: !old.allUserFlag,
+                  }))
+                }
               />
-            );
-          })}
+            </Tooltip>
+          )}
+        </div>
+        <div className="text-xs flex px-2 justify-between items-center">
+          <div className="flex gap-2 items-center">
+            <span>
+              {t(queryBody.allUserFlag ? "publicList" : "privateList")}
+            </span>
+          </div>
+          <div>{t("data", { num: data?.total ?? 0 })}</div>
         </div>
       </div>
 
-      {/* 点击后弹出提示 */}
-      <Modal
-        footer={null}
-        onCancel={() => setShowDetail(false)}
-        hasCancel={false}
-        visible={isShowDetail}
-        className={styles.scenariosDetailModel}
-      >
-        <h1>{currentModelDetail?.layerName ?? currentModelDetail?.title}</h1>
-        <div className="flex items-center text-base font-medium">
-          <div className="inline-block w-1 h-4 bg-[rgba(252,76,2,0.8)]" />
-          &nbsp;&nbsp;Description
+      <div className="flex-1 overflow-auto pr-2 mt-2">
+        {!currentUser.name && (
+          <div className="opacity-60 pb-2 text-sm">{t("exampleTitle")}</div>
+        )}
+        <div className="w-full flex flex-col gap-2">
+          {loading ? (
+            new Array(6)
+              .fill(0)
+              .map((i, index) => <TemplateSkeleton key={index} />)
+          ) : !data || data.total === 0 ? (
+            <NoData />
+          ) : (
+            data.rows.map((item, index) => {
+              return <ScenarioCard data={item} key={item.id} />;
+            })
+          )}
         </div>
-        <p className="">{currentModelDetail?.desc}</p>
-      </Modal>
+      </div>
+
+      <Pagination
+        currentPage={params.pageNum + 1}
+        pageSize={params.pageSize}
+        size="small"
+        className="mx-auto"
+        total={data?.total}
+        showSizeChanger={false}
+        onChange={(pageNum, pageSize) => setParams({ pageNum, pageSize })}
+        hoverShowPageSelect
+      />
+      <SaveOrUpdateModal open={isSceSaveOpen} onOpenChange={setSceSaveOpen} />
     </div>
   );
 };

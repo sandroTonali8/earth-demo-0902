@@ -9,7 +9,6 @@ import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
 import { useLayer } from "@/hooks/use-layer";
 import { getGeoTimeLayer } from "@/services/geoTime";
-import { TMSPaleogeographyLayers } from "@/services/mock/layers";
 import SyncViewer from "@/utils/EarthPlugins/SyncViewer";
 import { Navigator } from "@/utils/EarthPlugins/plugin-navigator";
 import { createEarth } from "@/utils/createEarth";

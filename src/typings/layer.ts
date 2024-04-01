@@ -8,7 +8,6 @@ import type {
   WMTSLayerItem,
 } from "@/utils/EarthPlugins/recommend-plugins/index";
 import type { LayerItem } from "@/utils/dde-earth";
-import type { EntityStyle } from "cesium-extends";
 
 export namespace Layer {
   export type LayerObj = LayerItem;
@@ -66,6 +65,7 @@ export namespace Layer {
     /** 是否开启点击查询，默认为否 */
     enableQuery?: boolean;
     split?: boolean;
+    originLayer?: any;
   };
 
   export type LegendImage = string;

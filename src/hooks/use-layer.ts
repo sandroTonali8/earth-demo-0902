@@ -129,7 +129,7 @@ export const useLayer = (
     }
 
     try {
-      const layerPro = await preHandleLayer(layer);
+      const layerPro = await preHandleLayer({ ...layer });
       if (!layerPro) return null;
 
       // 添加到地图
@@ -141,6 +141,7 @@ export const useLayer = (
           id: lay.id,
           layer: layerPro,
           layerObj: lay,
+          originLayer: layer,
           show,
         };
         lay.show = show;
@@ -227,11 +228,12 @@ export const useLayer = (
     const temp: string[] = [];
     Toast.destroyAll();
     if (ids.length === 0) {
-      if (showMessage)
+      if (showMessage) {
         Toast.create({
           type: "warning",
           content: t("No_layers_removed"),
         });
+      }
       return temp;
     }
     let i = 0;

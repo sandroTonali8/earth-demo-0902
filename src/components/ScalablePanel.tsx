@@ -88,7 +88,7 @@ export default function ScalablePanel({
     left: 0,
     right: 180,
     top: 90,
-    bottom: 270,
+    bottom: 90,
   };
 
   const deg = useMemo(() => {

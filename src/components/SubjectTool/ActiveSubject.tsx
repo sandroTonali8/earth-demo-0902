@@ -246,6 +246,7 @@ const ActiveSubject = ({
               setParams((old) => ({ ...old, page }));
             }}
             size="small"
+            hoverShowPageSelect
           ></Pagination>
         </div>
       </div>
