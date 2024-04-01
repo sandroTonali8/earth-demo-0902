@@ -214,11 +214,7 @@ export const useProject = () => {
   };
 
   const update = async (data: Partial<API.BuildProjectParams>) => {
-    if (!activeProject) return;
-    return buildOrUpdateProject({
-      ...activeProject,
-      ...data,
-    } as any).then(() => {
+    return buildOrUpdateProject(data as any).then(() => {
       eventEmitter.emit("refresh_projectList");
     });
   };

@@ -34,6 +34,7 @@ const QueryResultCard: React.FC<QueryResultCardProps> = ({ features }) => {
         onChange={setCurrent}
         total={features.length}
         hideOnSinglePage
+        hoverShowPageSelect
       />
       <div className="w-full max-h-80 overflow-auto">
         {features[current - 1]?.data.properties ? (

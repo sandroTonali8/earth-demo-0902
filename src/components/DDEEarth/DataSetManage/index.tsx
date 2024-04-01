@@ -72,6 +72,7 @@ export const TreeData = (props: TreeDataProps) => {
           showSizeChanger={false}
           onChange={setPage}
           hideOnSinglePage
+          hoverShowPageSelect
         />
       </div>
     </Spin>
