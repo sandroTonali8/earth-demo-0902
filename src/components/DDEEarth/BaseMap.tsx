@@ -114,6 +114,92 @@ export function BaseMapContent({
   );
 }
 
+/* 现存的问题：terrain的类型未定义，目前会变成any类型。具体可见config.ts的入参 */
+export function BaseTerrainContent({
+  title,
+  config,
+  setTerrain,
+}: {
+  title: ReactNode;
+  config: EarthConfig;
+  setTerrain: (terrain: Layer.Terrain | null) => void;
+}) {
+  const t = useT("map.baseMap");
+
+  /* 列举静态的地形 */
+  /* 尚存问题： */
+  const List: (
+    | Layer.Terrain
+    | {
+        id: string;
+        type?: string;
+        url?: string;
+        layerName: string;
+        image: string;
+      }
+  )[] = [
+    {
+      id: "wgs84",
+      layerName: "WGS84 Ellipsoid",
+      image: "./default.jpg",
+    },
+    {
+      id: "cesium",
+      layerName: "Cesium World Terrain",
+      type: "cesium",
+      image: "./default.jpg",
+    },
+  ];
+
+  /* 处理动态的古地理地形（目前暂无，直接返回静态地形列表） */
+  const BaseTerrainList = useMemo(() => {
+    return List;
+  }, [config, t]);
+
+  return (
+    <div className="flex justify-center text-white px-3.5 pb-2.5 pt-0">
+      <div className="">
+        {!!title && (
+          <div className="mb-2 text-[rgba(255,255,255,0.6)] text-[14px]">
+            {title}
+          </div>
+        )}
+        <div className="gap-4 flex flex-wrap w-[23rem]">
+          {BaseTerrainList.map((item) => {
+            const active = item.id === config.terrain?.id;
+            return (
+              <div
+                className={cn(
+                  "flex flex-col text-center items-center gap-2 relative w-[7rem] h-[8.5rem] cursor-pointer bg-[var(--card-background)] border border-[var(--card-background)] rounded-lg p-2 overflow-hidden hover:bg-[#344650CC]",
+                  active && "border-[#F05A28] border",
+                )}
+                key={item.id}
+                onClick={() => setTerrain(item as Layer.Terrain)}
+                title={item.layerName}
+              >
+                {active && (
+                  <Icons.SelectedBaseMap className="absolute top-0 right-0" />
+                )}
+                <div className="w-20 h-16 overflow-hidden shadow-sm rounded-md">
+                  {!!item.image && (
+                    <img
+                      className="object-cover w-full h-full"
+                      src={item.image}
+                    />
+                  )}
+                </div>
+                <div className="flex-1 mt-1 overflow-hidden text-sm break-words line-clamp-3">
+                  {item.layerName}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function BaseMap() {
   const t = useT("map.baseMap");
   const showDoubleEarth = useShowDoubleEarth();
@@ -136,16 +222,16 @@ export default function BaseMap() {
         />
       )}
       <div className="px-3.5 pb-1 text-16px text-white">{t("baseTerrain")}</div>
-      <BaseMapContent
+      <BaseTerrainContent
         config={earthConfig}
         title={showDoubleEarth ? t("leftBaseMap") : undefined}
-        changeBaseMap={(baseMap) => setEarthConfig({ baseMap })}
+        setTerrain={(terrain) => setEarthConfig({ terrain })}
       />
       {showDoubleEarth && (
-        <BaseMapContent
+        <BaseTerrainContent
           config={rightEarthConfig}
           title={t("rightBaseMap")}
-          changeBaseMap={(baseMap) => setRightEarthConfig({ baseMap })}
+          setTerrain={(terrain) => setRightEarthConfig({ terrain })}
         />
       )}
     </div>
