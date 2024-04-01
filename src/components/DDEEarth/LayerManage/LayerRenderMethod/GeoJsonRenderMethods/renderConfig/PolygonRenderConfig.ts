@@ -193,7 +193,8 @@ const PolygonRenderConfig: RenderConfigType[] = [
   {
     key: "single",
     title: "singleRender",
-    pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-polygon-single.png",
+    //pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-polygon-single.png",
+    pic: "../../../../../../../public/pbf-polygon-single.png",
     option: PolygonSingleOption,
   },
   {
