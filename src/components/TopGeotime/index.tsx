@@ -16,7 +16,7 @@ export default function TopGeotime() {
   const { allLayers } = useLayer();
 
   const setTime = (val: { start: number; end: number }) => {
-    // setGeotime(val);
+    setGeotime(val);
     setVal1(val.start);
     setVal2(val.end);
   };
@@ -37,7 +37,7 @@ export default function TopGeotime() {
     geotimeLine.current = new GeoTimeScale(element, timeScale, {
       intervalSum: (d) => (d.leaf ? 1 : 0),
       onChange: (val) => {
-        setTime({ start: val.data.start, end: val.data.end });
+        // setTime({ start: val.data.start, end: val.data.end });
       },
       height: 140,
       tickLength: 10,
@@ -48,7 +48,7 @@ export default function TopGeotime() {
   useEffect(() => {
     const _times = [] as any[];
     allLayers.forEach((item) => {
-      if (item.layer && item.layer.geologicAge) {
+      if (item.layer) {
         _times.push(item.layer.geologicAge || 0);
       }
     });
@@ -60,7 +60,7 @@ export default function TopGeotime() {
     if (unique.length > 1) {
       const max = Math.max(...unique);
       const min = Math.min(...unique);
-      setGeotime({ start: max, end: min });
+      setTime({ start: max, end: min });
     }
   };
 
@@ -68,7 +68,6 @@ export default function TopGeotime() {
     return (
       <Tooltip
         key={""}
-        visible={true}
         content={
           <div>
             {list.map((item) => {
