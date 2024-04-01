@@ -1,16 +1,8 @@
-import {
-  Avatar,
-  Button,
-  Dropdown,
-  Input,
-  Modal,
-  Pagination,
-} from "@douyinfe/semi-ui";
+import { Input, Pagination } from "@douyinfe/semi-ui";
 import { useAtom } from "jotai";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import useSWR from "swr";
 
-import Icons from "@/components/Icons";
 import { eventEmitter } from "@/event";
 import { userAtom } from "@/globals/user";
 import useT from "@/hooks/use-t";
@@ -23,7 +15,6 @@ import NoData from "../NoData";
 import TemplateSkeleton from "../TemplateSkeleton";
 import SaveBtn from "./SaveBtn";
 import ScenarioCard from "./ScenarioCard";
-import { Projects } from "./projects";
 
 interface UserProps {
   className?: string;

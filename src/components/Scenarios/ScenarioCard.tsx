@@ -16,9 +16,9 @@ import Tooltip from "../Tooltip";
 
 export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
   const t = useT("saveData");
-  const [queryParams, setQueryParams] = useUrlState();
-  const added = queryParams?.projectId === String(data.id);
-  const { loadingId } = useProject();
+  const [, setQueryParams] = useUrlState();
+  const { project, loadingId } = useProject();
+  const added = String(project?.id) === String(data.id);
   const loading = String(loadingId) === String(data.id);
   const [currentUser] = useAtom(userAtom);
 

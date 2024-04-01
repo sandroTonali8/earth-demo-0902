@@ -10,6 +10,7 @@ import { albumAtom } from "@/globals/album";
 import { earthConfigAtom, rightEarthConfigAtom } from "@/globals/config";
 import { doubleEarth, earth } from "@/globals/earth";
 import { doubleLayerItemsAtom, layerItemsAtom } from "@/globals/layerItems";
+import { loadingProjectId, projectAtom } from "@/globals/project";
 import { splitLayersAtom } from "@/globals/splitLayers";
 import {
   buildOrUpdateProject,
@@ -27,7 +28,7 @@ import type { Earth } from "@/utils/dde-earth";
 
 export const useProject = () => {
   const [queryParams, setQueryParams] = useUrlState();
-  const [activeProject, setActiveProject] = useState<API.ProjectConfig>();
+  const [activeProject, setActiveProject] = useAtom(projectAtom);
   const { allLayers, addLayer, removeLayerByIds } = useLayer();
   const {
     allLayers: allDoubleLayers,
@@ -42,7 +43,7 @@ export const useProject = () => {
   const [album, setAlbum] = useAtom(albumAtom);
   const [earthConfig, setEarthConfig] = useAtom(earthConfigAtom);
   const [rightEarthConfig, setRigthEarthConfig] = useAtom(rightEarthConfigAtom);
-  const [loadingId, setLoadingId] = useState<string>();
+  const [loadingId, setLoadingId] = useAtom(loadingProjectId);
   const t = useT("saveData");
 
   function getCesiumEnv(ee?: Earth) {
@@ -97,27 +98,44 @@ export const useProject = () => {
   }
 
   function getContent() {
+    const datasets = [...dataSet];
+    datasets.forEach((item) => {
+      item.layers = item.originLayers ?? [];
+      delete item.originLayers;
+    });
     const content = {
       search: { ...queryParams, projectId: undefined },
       layers: [allLayers, allDoubleLayers].map((layers) =>
         layers
           .map((layer) => ({
-            layer: layer.layer,
+            layer: layer.originLayer,
             show: layer.show,
           }))
           .reverse(),
       ),
-      datasets: dataSet,
+      datasets: datasets,
       splitLayer: splitLayers.map((layer) => layer.id),
       album: album,
       config: [earthConfig, rightEarthConfig],
       camera: getCesiumEnv(earth),
     };
-    console.log(content);
     return content;
   }
 
-  function resetAllContent() {
+  function resetAllContent(search?: any) {
+    const newSearch = {
+      double: undefined,
+      deepTimeGeo: undefined,
+      reconstructType: undefined,
+      legend: undefined,
+      lon: undefined,
+      lat: undefined,
+      profileMap: undefined,
+      line: undefined,
+      dataset: undefined,
+      ...search,
+    };
+    setQueryParams(newSearch);
     removeLayerByIds(
       allLayers.map((layer) => layer.id),
       { showMessage: false },
@@ -137,11 +155,7 @@ export const useProject = () => {
   async function applyContent(content: ReturnType<typeof getContent>) {
     const { search, layers, datasets, splitLayer, album, config, camera } =
       content;
-    resetAllContent();
-    setQueryParams({
-      double: undefined,
-      ...search,
-    });
+    resetAllContent(search);
     await Promise.all(
       layers[0].map(
         async (layer) =>

@@ -256,6 +256,7 @@ const RenderForm = <T,>(props: RenderformProps<T>) => {
         }
         return (
           <RenderFormItem
+            key={item.field as string}
             values={values}
             value={values?.[item.field]}
             onChange={(
