@@ -61,6 +61,8 @@ export default function TopGeotime() {
       const max = Math.max(...unique);
       const min = Math.min(...unique);
       setTime({ start: max, end: min });
+    } else {
+      setTime({ start: 0, end: 0 });
     }
   };
 
