@@ -140,12 +140,12 @@ export function BaseTerrainContent({
   )[] = [
     {
       id: "wgs84",
-      layerName: "WGS84 Ellipsoid",
+      layerName: t("wgs84Terrain"),
       image: "./default.jpg",
     },
     {
       id: "cesium",
-      layerName: "Cesium World Terrain",
+      layerName: t("cesiumTerrain"),
       type: "cesium",
       image: "./default.jpg",
     },

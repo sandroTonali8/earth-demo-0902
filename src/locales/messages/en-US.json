@@ -322,7 +322,9 @@
       "noMap": "None",
       "amap": "Gaode street map",
       "baseMap": "Base map",
-      "baseTerrain": "Base Terrain"
+      "baseTerrain": "Base Terrain",
+      "wgs84Terrain":"WGS84 Ellipsoid",
+      "cesiumTerrain":"Cesium World Terrain"
     },
     "reconstruct": {
       "tip": "Reconstruction in progress..."

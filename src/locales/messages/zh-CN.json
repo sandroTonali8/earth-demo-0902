@@ -320,7 +320,9 @@
       "noMap": "纯色底图",
       "amap": "高德街道底图",
       "baseMap": "切换底图",
-      "baseTerrain": "切换地形"
+      "baseTerrain": "切换地形",
+      "wgs84Terrain":"WGS84椭球体",
+      "cesiumTerrain":"Cesium世界地形"
     },
     "reconstruct": {
       "tip": "古地理重建中..."
