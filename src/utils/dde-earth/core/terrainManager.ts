@@ -106,11 +106,15 @@ export namespace TerrainManager {
     };
   };
 
-  export interface Loaders {
+  export interface Loaders {}
+
+  interface DefaultLoader {
     cesium: (
       data: DataWithMethod<"cesium", CesiumTerrainProvider.ConstructorOptions>,
     ) => CesiumTerrainProvider;
   }
+
+  export interface Loaders extends DefaultLoader {}
 
   export type LoaderTypes = ExtractLoaderTypes<Loaders>;
 
