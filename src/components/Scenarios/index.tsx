@@ -22,10 +22,12 @@ interface UserProps {
   className?: string;
   icon?: React.ReactNode;
   style?: React.CSSProperties;
+  hideHeader?: boolean;
+  defaultQuery?: API.QueryProjectBody;
 }
 
 const Scenarios: React.FC<UserProps> = (props) => {
-  const { className, icon, style } = props;
+  const { className, icon, style, hideHeader, defaultQuery } = props;
   const t = useT("scenarios");
   const [currentUser] = useAtom(userAtom);
   const [params, setParams] = useState({
@@ -36,6 +38,7 @@ const Scenarios: React.FC<UserProps> = (props) => {
     keyword: "",
     allPublicFlag: false,
     allUserFlag: true,
+    ...defaultQuery,
   });
   const [isSceSaveOpen, setSceSaveOpen] = useState(false);
 
@@ -56,29 +59,31 @@ const Scenarios: React.FC<UserProps> = (props) => {
   return (
     <div
       className={cn(
+        "text-white p-2 flex flex-col h-full",
         className,
-        "text-white px-4 py-2 flex flex-col h-full",
         styles.scenarios,
       )}
     >
-      <div className="flex w-full justify-between items-center">
-        <span className="text-sm">{t("scenarios")}</span>
-        {currentUser.name && (
-          <Button
-            theme="solid"
-            type="primary"
-            className="flex justify-center items-center rounded-[4px] shadow-sm"
-            onClick={() => {
-              setSceSaveOpen(true);
-            }}
-            icon={<Icons.ScenariosSaveBtn />}
-          >
-            <span className=" ml-[4px] text-[12px] font-[400]">
-              {t("saveData")}
-            </span>
-          </Button>
-        )}
-      </div>
+      {!hideHeader && (
+        <div className="flex w-full justify-between items-center">
+          <span className="text-sm">{t("scenarios")}</span>
+          {currentUser.name && (
+            <Button
+              theme="solid"
+              type="primary"
+              className="flex justify-center items-center rounded-[4px] shadow-sm"
+              onClick={() => {
+                setSceSaveOpen(true);
+              }}
+              icon={<Icons.ScenariosSaveBtn />}
+            >
+              <span className=" ml-[4px] text-[12px] font-[400]">
+                {t("saveData")}
+              </span>
+            </Button>
+          )}
+        </div>
+      )}
       <div>
         <div className="flex gap-2 items-center">
           <Input
@@ -113,7 +118,7 @@ const Scenarios: React.FC<UserProps> = (props) => {
             </Tooltip>
           )}
         </div>
-        <div className="text-xs flex px-2 justify-between items-center">
+        <div className="text-xs flex px-1 justify-between items-center">
           <div className="flex gap-2 items-center">
             <span>
               {t(queryBody.allUserFlag ? "publicList" : "privateList")}

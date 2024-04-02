@@ -104,7 +104,7 @@ export const useProject = () => {
       delete item.originLayers;
     });
     const content = {
-      search: { ...queryParams, projectId: undefined },
+      search: { ...queryParams, projectId: undefined } as any,
       layers: [allLayers, allDoubleLayers].map((layers) =>
         layers
           .map((layer) => ({
@@ -115,7 +115,7 @@ export const useProject = () => {
       ),
       datasets: datasets,
       splitLayer: splitLayers.map((layer) => layer.id),
-      album: album,
+      album: album.id,
       config: [earthConfig, rightEarthConfig],
       camera: getCesiumEnv(earth),
     };
@@ -156,41 +156,42 @@ export const useProject = () => {
     const { search, layers, datasets, splitLayer, album, config, camera } =
       content;
     resetAllContent(search);
-    await Promise.all(
-      layers[0].map(
-        async (layer) =>
-          await addLayer(layer.layer, {
-            show: layer.show,
-            showMessage: false,
-            zoom: false,
-          }),
-      ),
-    ).then((layerManageItems) => {
-      setSplitLayers(
-        splitLayer
-          .map((id) => layerManageItems.find((item) => item?.id === id))
-          .filter((item) => item) as Layer.layerManageItem[],
-      );
-      resetCesiumEvn(earth, camera);
-    });
-    await Promise.all(
-      layers[1].map(
-        async (layer) =>
-          await addDoubleLayer(layer.layer, {
-            show: layer.show,
-            showMessage: false,
-            zoom: false,
-          }),
-      ),
-    );
+    for (const layer of layers[0]) {
+      const layerItem = await addLayer(layer.layer, {
+        show: layer.show,
+        showMessage: false,
+        zoom: false,
+        autoOpenLegend: false,
+      });
+      if (layerItem && splitLayer.includes(layerItem.id)) {
+        setSplitLayers((old) => [...old, layerItem]);
+      }
+    }
+
+    for (const layer of layers[1]) {
+      await addDoubleLayer(layer.layer, {
+        show: layer.show,
+        showMessage: false,
+        zoom: false,
+        autoOpenLegend: false,
+      });
+    }
+
     await Promise.all(
       datasets.map((dataset) =>
         addDataSet(dataset, { showMessage: false, addTopLayer: false }),
       ),
     );
-    setAlbum(album);
+    const alb = datasets.find((dataset) => dataset.id === album);
+    if (alb) setAlbum({ id: album, layers: alb.layers });
     setEarthConfig(config[0]);
     setRigthEarthConfig(config[1]);
+    setTimeout(
+      () => {
+        resetCesiumEvn(earth, camera);
+      },
+      search.double === "true" ? 1000 : 0,
+    );
   }
 
   const create = async (data: Partial<API.BuildProjectParams>) => {
@@ -205,17 +206,18 @@ export const useProject = () => {
       content,
     }).then((res) => {
       eventEmitter.emit("refresh_projectList");
-      if (res.data.projectId) {
-        setQueryParams({
-          projectId: res.data.projectId,
-        });
+      if (res.code === 200) {
+        Toast.success(t("saveSuccess"));
       }
     });
   };
 
   const update = async (data: Partial<API.BuildProjectParams>) => {
-    return buildOrUpdateProject(data as any).then(() => {
+    return buildOrUpdateProject(data as any).then((res) => {
       eventEmitter.emit("refresh_projectList");
+      if (res.code === 200) {
+        Toast.success(t("updateSuccess"));
+      }
     });
   };
 

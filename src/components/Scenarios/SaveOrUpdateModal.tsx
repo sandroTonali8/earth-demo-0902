@@ -29,7 +29,7 @@ const SaveOrUpdateModal = ({
     createDate: undefined,
     userId: undefined,
     username: undefined,
-    tagNames: safeJSONParse(data?.tagNames) as any,
+    tagNames: [],
   });
   const [loading, setLoading] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
