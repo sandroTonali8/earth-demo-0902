@@ -86,6 +86,33 @@ export default function TopGeotime() {
     );
   };
 
+  const beyondArrows = (list: any[]) => {
+    return (
+      <Tooltip
+        key={""}
+        className={"arrwTool"}
+        content={
+          <div>
+            {list.map((item) => {
+              const text = `${item.layer.layerName}: ${
+                item.layer.geologicAge || 0
+              }`;
+              return <div>{text}</div>;
+            })}
+          </div>
+        }
+      >
+        <div
+          className={style.arrow}
+          style={{
+            left: `${102}%`,
+            cursor: "pointer",
+          }}
+        ></div>
+      </Tooltip>
+    );
+  };
+
   const lineList = [505, 410, 404, 360, 325, 286, 245, 208, 146, 50, 1.8]; // 注意要把时间轴第一个数拿出来放lineStart
   const lineStart = 541; // 这是时间轴第一个数
   const TimeLine = useMemo(() => {
@@ -136,6 +163,7 @@ export default function TopGeotime() {
               val1 + val2);
           const bigN = lineList[index - 1] || lineStart;
           const arrowList: any[] = [];
+          const beyondList: any[] = [];
           return (
             <div className={style.linebox} key={item}>
               <div className={style.scale}></div>
@@ -166,6 +194,9 @@ export default function TopGeotime() {
                       }}
                     ></div>
                   );
+                } else if (_time < 1.8 && index === lineList.length - 1) {
+                  beyondList.push(layer);
+                  return beyondArrows(beyondList);
                 } else {
                   return "";
                 }
