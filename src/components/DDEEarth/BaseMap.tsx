@@ -46,16 +46,6 @@ export function BaseMapContent({
       layerName: t("noMap"),
       image: "./baseMap-none.png",
     },
-    {
-      id: "testMap1",
-      layerName: "testMap1(None)",
-      image: "./default.jpg",
-    },
-    {
-      id: "testMap2",
-      layerName: "testMap2(None)",
-      image: "./default.jpg",
-    },
   ];
 
   const BaseMapList = useMemo(() => {
@@ -140,7 +130,7 @@ export function BaseTerrainContent({
   )[] = [
     {
       id: "wgs84",
-      layerName: t("wgs84Terrain"),
+      layerName: t("noTerrain"),
       image: "./default.jpg",
     },
     {
