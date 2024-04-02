@@ -1,11 +1,13 @@
 import { IconLoading, IconSpin, IconTickCircle } from "@douyinfe/semi-icons";
 import { Image, Toast } from "@douyinfe/semi-ui";
+import { useAtom } from "jotai";
 import { useMemo, useState } from "react";
 
 import Icons from "@/components/Icons";
 import { openDoubleLayerManage, openLayerManage } from "@/event";
 import { doubleEarth } from "@/globals/earth";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
+import { reporterAtom } from "@/globals/reporter";
 import { useDataSet } from "@/hooks/use-dataset";
 import { useLayer } from "@/hooks/use-layer";
 import useShowDoubleEarth from "@/hooks/use-show-double-earth";
@@ -35,7 +37,7 @@ const AtomLi = ({
   | {
       data: API.DataListLiType;
       type: "dataAtom";
-      showPanel?: "discipline" | "cases";
+      showPanel?: "discipline" | "cases" | "user";
       showDetail?: (id: number, type: string) => void;
     }
   | {
@@ -57,6 +59,8 @@ const AtomLi = ({
   });
 
   const { addDataSet, dataSet, removeDataSetById } = useDataSet();
+  const [reporter] = useAtom(reporterAtom);
+
   const [iconLoading, setIconLoading] = useState({
     first: false,
     double: false,
@@ -253,9 +257,24 @@ const AtomLi = ({
         }));
       }
     }
+    const functionId = isAdded
+      ? "EarthExplorer_secondaryTree_remooveData"
+      : showPanel === "user"
+        ? "EarthExplorer_user_add"
+        : "EarthExplorer_secondaryTree_addData";
+
+    reporter?.sendClkEvent("clk", functionId, {
+      currentType: type,
+      currentBall: ballIndex,
+      data,
+    });
   };
 
   const toShowDetail = (id: number) => {
+    reporter?.sendClkEvent("clk", "EarthExplorer_secondaryTree_detail", {
+      id,
+      type,
+    });
     showDetail?.(id, type);
   };
 
@@ -270,25 +289,32 @@ const AtomLi = ({
         <div className="flex items-center justify-between">
           <Image className="min-w-[80px]" src={thumbnail} />
           <div className="flex flex-col h-full min-h-[6rem] gap-2 py-3 justify-between mx-2">
-            <div
-              title={type === "dataAtom" ? data.title : data.title}
-              className={cn(
-                "text-sm line-clamp-3 cursor-pointer ",
-                isRepository && "text-primary " + style.selfBuilt,
-              )}
-              style={{ wordBreak: "break-word" }}
-              onClick={() => {
-                toShowDetail(data.id);
-              }}
-            >
-              {isRepository ? (
-                <Tooltip content={<div>{t("selfBuilt")}</div>}>
+            {isRepository ? (
+              <Tooltip content={<div>{t("selfBuilt")}</div>}>
+                <div
+                  title={data.title}
+                  className={cn(
+                    "text-sm line-clamp-3 cursor-pointer break-word text-primary",
+                  )}
+                  onClick={() => {
+                    toShowDetail(data.id);
+                  }}
+                >
                   {data.title}
-                </Tooltip>
-              ) : (
-                data.title
-              )}
-            </div>
+                </div>
+              </Tooltip>
+            ) : (
+              <div
+                title={data.title}
+                className={cn("text-sm line-clamp-3 cursor-pointer break-word")}
+                onClick={() => {
+                  toShowDetail(data.id);
+                }}
+              >
+                {data.title}
+              </div>
+            )}
+
             <div className="flex flex-wrap">
               {data?.tagNameList?.map((item: string) => {
                 return item !== "LinkData" ? (
@@ -304,7 +330,7 @@ const AtomLi = ({
                 );
               })}
             </div>
-            {showPanel === "cases" && (
+            {["cases", "user"].includes(showPanel) && (
               <div className="w-7">
                 <Tooltip content={t("goMydde")}>
                   <div
@@ -313,6 +339,13 @@ const AtomLi = ({
                     )}
                     onClick={() => {
                       if (data?.myddeUrl) {
+                        reporter?.sendClkEvent(
+                          "clk",
+                          "EarthExplorer_secondaryTree_relate",
+                          {
+                            data,
+                          },
+                        );
                         window.open(data?.myddeUrl);
                       } else {
                         Toast.info("Waiting for publication");

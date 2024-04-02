@@ -4,6 +4,7 @@ import { debounce } from "lodash";
 import { useCallback, useState } from "react";
 
 import Icons from "@/components/Icons";
+import { reporterAtom } from "@/globals/reporter";
 import { userAtom } from "@/globals/user";
 import useT from "@/hooks/use-t";
 import { getCaseDatasetDetail, getCaseDetail } from "@/services/search";
@@ -13,7 +14,6 @@ import { cn } from "@/utils/shadcn";
 import styles from "./index.module.scss";
 
 import Scenarios from "../Scenarios";
-import AtomLi from "../SubjectTool/AtomLi";
 import { exampleList } from "./chore";
 
 interface UserProps {
@@ -26,9 +26,11 @@ const UserMoudle = () => {
   const t = useT("user");
 
   const [currentUser, setCurrentUser] = useAtom(userAtom);
+  const [reporter] = useAtom(reporterAtom);
 
   const login = () => {
     const targeUrl = getLoginUrl();
+    reporter?.sendClkEvent("clk", "EarthExplorer_user_login");
     window.location.href = targeUrl;
   };
 
@@ -65,6 +67,7 @@ const User: React.FC<UserProps> = (props) => {
   const [isShowDetail, setShowDetail] = useState(false);
   const [list, setList] = useState(exampleList);
   const [expand, setExpand] = useState(false);
+  const [reporter] = useAtom(reporterAtom);
 
   const toShowDetail = async (id: any, type: any) => {
     if (type === "dataSet") {
@@ -85,6 +88,7 @@ const User: React.FC<UserProps> = (props) => {
   const logout = () => {
     removeToken();
     setCurrentUser({});
+    reporter?.sendClkEvent("clk", "EarthExplorer_user_logout");
     const logoutUrl = getLoginOutUrl();
     window.location.href = logoutUrl;
   };
