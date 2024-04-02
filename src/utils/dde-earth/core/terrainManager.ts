@@ -132,4 +132,6 @@ export namespace TerrainManager {
   export type LoaderTypes = ExtractLoaderTypes<Loaders>;
 
   export type LoaderMethods = keyof LoaderTypes;
+
+  export type LoaderDatas = ExtractLoaderTypes<Loaders>[LoaderMethods]["data"];
 }

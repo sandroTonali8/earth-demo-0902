@@ -10,7 +10,7 @@ export interface EarthConfig {
   /** 古地理地图 */
   geoMap?: Layer.Layer;
   baseMap?: Layer.Layer | null;
-  terrain?: Layer.Terrain;
+  terrain?: Layer.Terrain | null;
 }
 
 const earthConfig = atom<EarthConfig>({});

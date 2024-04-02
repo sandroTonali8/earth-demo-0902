@@ -131,13 +131,15 @@ export function BaseTerrainContent({
     {
       id: "wgs84",
       layerName: t("noTerrain"),
-      image: "./default.jpg",
+      image:
+        "https://resource.deep-time.org/resource/mapViewPic/terrain-none.png",
     },
     {
       id: "cesium",
       layerName: t("cesiumTerrain"),
       type: "cesium",
-      image: "./default.jpg",
+      image:
+        "https://resource.deep-time.org/resource/mapViewPic/terrain-cesium.png",
     },
   ];
 
