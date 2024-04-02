@@ -151,8 +151,8 @@ const LoopBar = () => {
       )}
       bounds={{ bottom: 20 }}
     >
-      <div className={`${styles.loopBar}`}>
-        <div style={{ marginLeft: offset }} className="px-2">
+      <div className={`${styles.loopBar} mx-2`}>
+        <div style={{ marginLeft: offset }}>
           <Steps
             type="basic"
             size="small"

@@ -57,6 +57,13 @@ export class TerrainManager {
   > {
     let provider = new EllipsoidTerrainProvider({});
 
+    /* 如果不定义data.type,则直接返回椭球体地形 */
+    if (!data || !(data as any).type) {
+      this._data = undefined;
+      this.earth.viewer.scene.terrainProvider = provider;
+      return provider;
+    }
+
     if (!data) {
       this._data = undefined;
     } else {
@@ -106,11 +113,21 @@ export namespace TerrainManager {
     };
   };
 
-  export interface Loaders {
+  export interface Loaders {}
+  /* 
+  interface WGS84EllipsoidLoader {
+    wgs84: (
+      data: DataWithMethod<"wgs84", CesiumTerrainProvider.ConstructorOptions>,
+    ) => CesiumTerrainProvider;
+  } */
+
+  interface CesiumWorldTerrainLoader {
     cesium: (
       data: DataWithMethod<"cesium", CesiumTerrainProvider.ConstructorOptions>,
     ) => CesiumTerrainProvider;
   }
+
+  export interface Loaders extends CesiumWorldTerrainLoader {}
 
   export type LoaderTypes = ExtractLoaderTypes<Loaders>;
 

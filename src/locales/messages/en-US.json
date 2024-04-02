@@ -320,7 +320,11 @@
       "leftBaseMap": "Left earth settings",
       "rightBaseMap": "Right earth settings",
       "noMap": "None",
-      "amap": "Gaode street map"
+      "amap": "Gaode street map",
+      "baseMap": "Base map",
+      "baseTerrain": "Terrain",
+      "noTerrain":"None",
+      "cesiumTerrain":"Cesium World Terrain"
     },
     "reconstruct": {
       "tip": "Reconstruction in progress..."

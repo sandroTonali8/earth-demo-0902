@@ -99,3 +99,21 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
     </div>
   );
 }
+
+export const ScenarioCardPlaceHolder = () => {
+  return (
+    <div className="flex flex-col gap-2 p-2 rounded-md   animate-twPulse animate-infinite m-1 bg-[#344650]/90">
+      <div className="flex gap-2">
+        <div className="rounded-md h-[6rem] bg-slate-200/20 flex-1"></div>
+        <div className="rounded-md bg-slate-200/20 h-5 w-5 my-3"></div>
+      </div>
+      <div className="basis-3/5 flex flex-col gap-2">
+        <div className="rounded-md bg-slate-200/20 h-4 w-4/5"></div>
+        <div className="rounded-md bg-slate-200/20 h-2"></div>
+        <div className="rounded-md bg-slate-200/20 h-2"></div>
+        <div className="rounded-md bg-slate-200/20 h-2 w-4/5"></div>
+        <div className="rounded-md w-[70%] bg-slate-200/20 h-3"></div>
+      </div>
+    </div>
+  );
+};

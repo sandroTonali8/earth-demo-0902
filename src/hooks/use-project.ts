@@ -3,6 +3,7 @@ import { Toast } from "@douyinfe/semi-ui";
 import { Cartesian2, Cartesian3, Matrix4, SceneMode } from "cesium";
 import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { useSWRConfig } from "swr";
 
 import { eventEmitter } from "@/event";
@@ -18,6 +19,7 @@ import {
   getProject,
 } from "@/services/project";
 import { safeJSONParse } from "@/utils/json";
+import { preHandleUrlAtom } from "@/utils/preHandleLayer";
 
 import { useDataSet } from "./use-dataset";
 import { useLayer } from "./use-layer";
@@ -113,7 +115,9 @@ export const useProject = () => {
           }))
           .reverse(),
       ),
-      datasets: datasets,
+      datasets: datasets.map((item) =>
+        judgeLayerTemporary(item.layers[0]) ? item.id : item,
+      ),
       splitLayer: splitLayers.map((layer) => layer.id),
       album: album.id,
       config: [earthConfig, rightEarthConfig],
@@ -122,7 +126,7 @@ export const useProject = () => {
     return content;
   }
 
-  function resetAllContent(search?: any) {
+  async function resetAllContent(search?: any) {
     const newSearch = {
       double: undefined,
       deepTimeGeo: undefined,
@@ -136,15 +140,15 @@ export const useProject = () => {
       ...search,
     };
     setQueryParams(newSearch);
-    removeLayerByIds(
+    await removeLayerByIds(
       allLayers.map((layer) => layer.id),
       { showMessage: false },
     );
-    removeDoubleLayerByIds(
+    await removeDoubleLayerByIds(
       allDoubleLayers.map((layer) => layer.id),
       { showMessage: false },
     );
-    removeAllDataSet({ showMessage: false });
+    await removeAllDataSet({ showMessage: false });
     setSplitLayers([]);
     setAlbum({
       id: "",
@@ -152,14 +156,40 @@ export const useProject = () => {
     });
   }
 
+  // 判断图层是否是临时oss文件
+  function judgeLayerTemporary(layer: Layer.Layer) {
+    if (!layer) return false;
+    if (
+      ["tiff", "geojson"].includes(layer.method) &&
+      (layer.url as string).toLocaleLowerCase().includes("expires") &&
+      !isNaN(+layer.id)
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  async function handleLayer(layer: Layer.Layer) {
+    if (judgeLayerTemporary(layer)) {
+      const newLayer = (await preHandleUrlAtom({
+        id: layer.id,
+        type: "dataAtom",
+      })) as Layer.Layer;
+      layer.url = newLayer.url;
+    }
+  }
+
   async function applyContent(content: ReturnType<typeof getContent>) {
     const { search, layers, datasets, splitLayer, album, config, camera } =
       content;
-    resetAllContent(search);
+    await flushSync(async () => {
+      await resetAllContent(search);
+    });
     for (const layer of layers[0]) {
+      await handleLayer(layer.layer);
       const layerItem = await addLayer(layer.layer, {
         show: layer.show,
-        showMessage: false,
+        showMessage: true,
         zoom: false,
         autoOpenLegend: false,
       });
@@ -178,12 +208,19 @@ export const useProject = () => {
     }
 
     await Promise.all(
-      datasets.map((dataset) =>
-        addDataSet(dataset, { showMessage: false, addTopLayer: false }),
-      ),
+      datasets.map(async (item) => {
+        const dataset =
+          typeof item === "object"
+            ? item
+            : ((await preHandleUrlAtom({
+                type: "dataSet",
+                id: item,
+              })) as API.DataSet);
+        await addDataSet(dataset, { showMessage: false, addTopLayer: false });
+        if (dataset.id === album)
+          setAlbum({ id: album, layers: dataset.layers });
+      }),
     );
-    const alb = datasets.find((dataset) => dataset.id === album);
-    if (alb) setAlbum({ id: album, layers: alb.layers });
     setEarthConfig(config[0]);
     setRigthEarthConfig(config[1]);
     setTimeout(

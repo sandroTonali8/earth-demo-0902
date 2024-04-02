@@ -242,7 +242,7 @@ export default function RightToolsAndPanels() {
         className={clsx(item?.positionStyle)}
         key={"panel" + item.key}
         visible={active}
-        style={{ backdropFilter: "blur(10px)" }}
+        style={{ backdropFilter: "blur(10px)", paddingBottom: 6 }}
         onClose={() => {
           onSwitchTool(item.key, false);
           panelChange();
