@@ -128,7 +128,7 @@ export const useDataSet = () => {
   /**
    * 清除所有数据集
    */
-  const removeAllDataSet = (options?: { showMessage?: boolean }) => {
+  const removeAllDataSet = async (options?: { showMessage?: boolean }) => {
     const { showMessage = true } = options ?? {};
     Toast.destroyAll();
     if (datasetItems.length === 0) {
@@ -142,13 +142,15 @@ export const useDataSet = () => {
     }
     const temp: API.DataSet[] = [];
     let i = 0;
-    datasetItems.forEach((item) => {
-      if (!removeDataSetById(item.id)) {
-        temp.push(item);
-      } else {
-        i += 1;
-      }
-    });
+    await Promise.all(
+      datasetItems.map((item) => {
+        if (!removeDataSetById(item.id)) {
+          temp.push(item);
+        } else {
+          i += 1;
+        }
+      }),
+    );
 
     setDatasetItems(temp);
     if (showMessage) {

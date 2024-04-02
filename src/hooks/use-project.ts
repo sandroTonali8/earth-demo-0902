@@ -3,6 +3,7 @@ import { Toast } from "@douyinfe/semi-ui";
 import { Cartesian2, Cartesian3, Matrix4, SceneMode } from "cesium";
 import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { useSWRConfig } from "swr";
 
 import { eventEmitter } from "@/event";
@@ -23,7 +24,6 @@ import { useDataSet } from "./use-dataset";
 import { useLayer } from "./use-layer";
 import useT from "./use-t";
 
-import type { Layer } from "@/typings/layer";
 import type { Earth } from "@/utils/dde-earth";
 
 export const useProject = () => {
@@ -122,7 +122,7 @@ export const useProject = () => {
     return content;
   }
 
-  function resetAllContent(search?: any) {
+  async function resetAllContent(search?: any) {
     const newSearch = {
       double: undefined,
       deepTimeGeo: undefined,
@@ -136,15 +136,15 @@ export const useProject = () => {
       ...search,
     };
     setQueryParams(newSearch);
-    removeLayerByIds(
+    await removeLayerByIds(
       allLayers.map((layer) => layer.id),
       { showMessage: false },
     );
-    removeDoubleLayerByIds(
+    await removeDoubleLayerByIds(
       allDoubleLayers.map((layer) => layer.id),
       { showMessage: false },
     );
-    removeAllDataSet({ showMessage: false });
+    await removeAllDataSet({ showMessage: false });
     setSplitLayers([]);
     setAlbum({
       id: "",
@@ -155,11 +155,13 @@ export const useProject = () => {
   async function applyContent(content: ReturnType<typeof getContent>) {
     const { search, layers, datasets, splitLayer, album, config, camera } =
       content;
-    resetAllContent(search);
+    await flushSync(async () => {
+      await resetAllContent(search);
+    });
     for (const layer of layers[0]) {
       const layerItem = await addLayer(layer.layer, {
         show: layer.show,
-        showMessage: false,
+        showMessage: true,
         zoom: false,
         autoOpenLegend: false,
       });

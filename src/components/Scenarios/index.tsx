@@ -1,8 +1,7 @@
 import { Button, Input, Pagination, Tooltip } from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
 import { useAtom } from "jotai";
-import { useEffect, useState } from "react";
-import useSWR from "swr";
+import { useEffect, useRef, useState } from "react";
 
 import { eventEmitter } from "@/event";
 import { userAtom } from "@/globals/user";
@@ -14,25 +13,22 @@ import styles from "./index.module.scss";
 
 import Icons from "../Icons";
 import NoData from "../NoData";
-import TemplateSkeleton from "../TemplateSkeleton";
 import SaveOrUpdateModal from "./SaveOrUpdateModal";
-import ScenarioCard from "./ScenarioCard";
+import ScenarioCard, { ScenarioCardPlaceHolder } from "./ScenarioCard";
 
 interface UserProps {
   className?: string;
-  icon?: React.ReactNode;
-  style?: React.CSSProperties;
   hideHeader?: boolean;
   defaultQuery?: API.QueryProjectBody;
 }
 
 const Scenarios: React.FC<UserProps> = (props) => {
-  const { className, icon, style, hideHeader, defaultQuery } = props;
+  const { className, hideHeader, defaultQuery } = props;
   const t = useT("scenarios");
   const [currentUser] = useAtom(userAtom);
   const [params, setParams] = useState({
-    pageNum: 0,
-    pageSize: 10,
+    pageNum: 1,
+    pageSize: 6,
   });
   const [queryBody, setQueryBody] = useState<API.QueryProjectBody>({
     keyword: "",
@@ -41,6 +37,7 @@ const Scenarios: React.FC<UserProps> = (props) => {
     ...defaultQuery,
   });
   const [isSceSaveOpen, setSceSaveOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
 
   const { data, error, loading, run } = useRequest(
     () => queryProject(params, queryBody),
@@ -128,15 +125,15 @@ const Scenarios: React.FC<UserProps> = (props) => {
         </div>
       </div>
 
-      <div className="flex-1 overflow-auto pr-2 mt-2">
+      <div ref={ref} className="flex-1 overflow-auto pr-2 mt-2">
         {!currentUser.name && (
           <div className="opacity-60 pb-2 text-sm">{t("exampleTitle")}</div>
         )}
         <div className="w-full flex flex-col gap-2">
           {loading ? (
-            new Array(6)
+            new Array(params.pageSize)
               .fill(0)
-              .map((i, index) => <TemplateSkeleton key={index} />)
+              .map((i, index) => <ScenarioCardPlaceHolder key={index} />)
           ) : !data || data.total === 0 ? (
             <NoData />
           ) : (
@@ -148,13 +145,16 @@ const Scenarios: React.FC<UserProps> = (props) => {
       </div>
 
       <Pagination
-        currentPage={params.pageNum + 1}
+        currentPage={params.pageNum}
         pageSize={params.pageSize}
         size="small"
         className="mx-auto"
         total={data?.total}
         showSizeChanger={false}
-        onChange={(pageNum, pageSize) => setParams({ pageNum, pageSize })}
+        onChange={(pageNum, pageSize) => {
+          setParams({ pageNum, pageSize });
+          if (ref.current) ref.current.scrollTop = 0;
+        }}
         hoverShowPageSelect
       />
       <SaveOrUpdateModal open={isSceSaveOpen} onOpenChange={setSceSaveOpen} />
