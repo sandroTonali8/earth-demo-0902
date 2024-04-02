@@ -15,6 +15,7 @@ declare namespace API {
     layers: Layer[];
     thumbnailUrl?: string;
     method: string;
+    originLayers?: Layer[];
   }
 
   type StatisticParams = {
@@ -295,7 +296,7 @@ declare namespace API {
     id: number;
     userId: number;
     username: string;
-    tagNames: string;
+    tagNames: string[];
     createDate: string;
   };
 

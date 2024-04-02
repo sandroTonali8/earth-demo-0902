@@ -1,5 +1,5 @@
 import { IconLoading, IconSpin, IconTickCircle } from "@douyinfe/semi-icons";
-import { Image, Toast, Tooltip } from "@douyinfe/semi-ui";
+import { Image, Toast } from "@douyinfe/semi-ui";
 import { useAtom } from "jotai";
 import { useMemo, useState } from "react";
 
@@ -23,6 +23,8 @@ import { preHandleAtom, preHandleDataSet } from "@/utils/preHandleLayer";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
+
+import Tooltip from "../Tooltip";
 
 import type { Layer } from "@/typings/layer";
 
