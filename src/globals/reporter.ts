@@ -1,3 +1,16 @@
 import { atom } from "jotai";
 
-export const reporterAtom = atom<any>(null);
+interface ReproterType {
+  updateUser: (userId: string) => void;
+  init: (initOkEvent?: () => void) => void;
+  sendClkEvent: (
+    type: "clk" | "search" | "download",
+    functionId: string,
+    utlogMap?: { [key: string]: any },
+    sendOkEvent?: () => void,
+  ) => void;
+  sendPageOpenEvent: (preUrl: string, sendOkEvent: () => void) => void;
+  destroy: () => void;
+}
+
+export const reporterAtom = atom<ReproterType | null>(null);

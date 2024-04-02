@@ -6,13 +6,10 @@ import request from "@/utils/request";
  * 创建或更新项目
  */
 export async function buildOrUpdateProject(body: API.BuildProjectParams) {
-  const res = await request<API.Template<{ projectId: string }>>(
-    "/platform-open/project/save",
-    {
-      method: "POST",
-      data: body,
-    },
-  );
+  const res = await request("/platform-open/project/save", {
+    method: "POST",
+    data: body,
+  });
   if (res.data.code !== 200) {
     Toast.error(res.data.msg);
     throw new Error(res.data.msg);

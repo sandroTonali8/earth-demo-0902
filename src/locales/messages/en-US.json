@@ -441,6 +441,8 @@
     "delete": "Delete Scenario",
     "confirm": "Confirm delete?",
     "refreshImage": "Refresh image",
-    "createDate": "Create Date"
+    "createDate": "Create Date",
+    "saveSuccess": "Save Success",
+    "updateSuccess": "Update Success"
   }
 }
