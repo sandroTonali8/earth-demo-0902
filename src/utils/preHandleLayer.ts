@@ -115,7 +115,9 @@ export function preHandleAtom(detailData: API.DataAtomDetailType): Layer.Layer {
     const arr = Object.keys(otherParameters.requestList[1]).map(
       (item) => otherParameters.requestList[1][item].request,
     );
-    const result: any = {};
+    const result: any = {
+      style: "default",
+    };
     for (const item of arr) {
       if (item) {
         const [key, value] = item.split("=");
