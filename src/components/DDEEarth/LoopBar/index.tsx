@@ -26,8 +26,8 @@ let layerStack: Layer.Layer[] = [];
 let timer: any;
 const LoopBar = () => {
   const [album, setAlbum] = useAtom(albumAtom);
-  const albumLayers = album.layers;
-  const visiable = useMemo(() => album.layers.length > 0, [album]);
+  const albumLayers = album.layers ?? [];
+  const visiable = useMemo(() => album.layers?.length > 0, [album]);
 
   const [current, setCurrent] = useState<number>(-1);
   const [playing, setPlaying] = useState(false);
