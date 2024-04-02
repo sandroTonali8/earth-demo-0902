@@ -39,8 +39,8 @@ export default defineConfig(() => {
           },
           rewrite: (path) => path.replace(/^\/platform-open/, ""),
         },
-        "/cog": {
-          target: "https://alpha.deep-time.org/v1.0/api/map/cog/tile/",
+        "/alpha": {
+          target: "https://alpha.deep-time.org/v1.0/api",
           changeOrigin: true,
           secure: true,
           bypass(req, res, options: any) {
@@ -48,7 +48,7 @@ export default defineConfig(() => {
             req.headers["x-real"] = proxyURL; //设置未生效
             res.setHeader("x-real", proxyURL); //设置响应头可以看到
           },
-          rewrite: (path) => path.replace(/^\/cog/, ""),
+          rewrite: (path) => path.replace(/^\/alpha/, ""),
         },
       },
     },

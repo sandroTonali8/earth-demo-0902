@@ -318,7 +318,12 @@
       "leftBaseMap": "左球设置",
       "rightBaseMap": "右球设置",
       "noMap": "纯色底图",
-      "amap": "高德街道底图"
+      "amap": "高德街道底图",
+      "baseMap": "切换底图",
+      "baseTerrain": "切换地形",
+      "noTerrain": "无地形",
+      "cesiumTerrain": "世界地形",
+      "terrainExaggeration": "地形夸张系数"
     },
     "reconstruct": {
       "tip": "古地理重建中..."

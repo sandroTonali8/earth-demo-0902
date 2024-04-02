@@ -19,11 +19,13 @@ import {
   getProject,
 } from "@/services/project";
 import { safeJSONParse } from "@/utils/json";
+import { preHandleUrlAtom } from "@/utils/preHandleLayer";
 
 import { useDataSet } from "./use-dataset";
 import { useLayer } from "./use-layer";
 import useT from "./use-t";
 
+import type { Layer } from "@/typings/layer";
 import type { Earth } from "@/utils/dde-earth";
 
 export const useProject = () => {
@@ -113,7 +115,9 @@ export const useProject = () => {
           }))
           .reverse(),
       ),
-      datasets: datasets,
+      datasets: datasets.map((item) =>
+        judgeLayerTemporary(item.layers[0]) ? item.id : item,
+      ),
       splitLayer: splitLayers.map((layer) => layer.id),
       album: album.id,
       config: [earthConfig, rightEarthConfig],
@@ -152,6 +156,29 @@ export const useProject = () => {
     });
   }
 
+  // 判断图层是否是临时oss文件
+  function judgeLayerTemporary(layer: Layer.Layer) {
+    if (!layer) return false;
+    if (
+      ["tiff", "geojson"].includes(layer.method) &&
+      (layer.url as string).toLocaleLowerCase().includes("expires") &&
+      !isNaN(+layer.id)
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  async function handleLayer(layer: Layer.Layer) {
+    if (judgeLayerTemporary(layer)) {
+      const newLayer = (await preHandleUrlAtom({
+        id: layer.id,
+        type: "dataAtom",
+      })) as Layer.Layer;
+      layer.url = newLayer.url;
+    }
+  }
+
   async function applyContent(content: ReturnType<typeof getContent>) {
     const { search, layers, datasets, splitLayer, album, config, camera } =
       content;
@@ -159,6 +186,7 @@ export const useProject = () => {
       await resetAllContent(search);
     });
     for (const layer of layers[0]) {
+      await handleLayer(layer.layer);
       const layerItem = await addLayer(layer.layer, {
         show: layer.show,
         showMessage: true,
@@ -180,12 +208,19 @@ export const useProject = () => {
     }
 
     await Promise.all(
-      datasets.map((dataset) =>
-        addDataSet(dataset, { showMessage: false, addTopLayer: false }),
-      ),
+      datasets.map(async (item) => {
+        const dataset =
+          typeof item === "object"
+            ? item
+            : ((await preHandleUrlAtom({
+                type: "dataSet",
+                id: item,
+              })) as API.DataSet);
+        await addDataSet(dataset, { showMessage: false, addTopLayer: false });
+        if (dataset.id === album)
+          setAlbum({ id: album, layers: dataset.layers });
+      }),
     );
-    const alb = datasets.find((dataset) => dataset.id === album);
-    if (alb) setAlbum({ id: album, layers: alb.layers });
     setEarthConfig(config[0]);
     setRigthEarthConfig(config[1]);
     setTimeout(

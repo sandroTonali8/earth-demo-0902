@@ -301,7 +301,7 @@ export default function RightToolsAndPanels() {
                         active && "!bg-primary " + style.svgBox,
                       )}
                       onClick={() => {
-                        if (item.key === "legend") {
+                        if (item.key === "legend" || item.key === "baseMap") {
                           onSwitchTool(item.key, !active);
                         } else {
                           setActiveMenu((old) =>

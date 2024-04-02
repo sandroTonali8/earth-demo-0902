@@ -1,3 +1,5 @@
+import { Slider } from "@douyinfe/semi-ui";
+import { Viewer } from "cesium";
 import { useAtom } from "jotai";
 import { type ReactNode, useMemo } from "react";
 
@@ -61,25 +63,131 @@ export function BaseMapContent({
   }, [config, t]);
 
   return (
-    <div className="flex justify-center text-white p-3.5 pt-0">
-      {!!title && <div className="mb-2">{title}</div>}
-      <div className="w-56 gap-4 flex flex-col">
-        {BaseMapList.map((item) => {
-          const active = item.id === config.baseMap?.id;
+    <div className="flex justify-center text-white px-3.5 pb-2.5 pt-0">
+      <div className="">
+        {!!title && (
+          <div className="mb-2 text-[rgba(255,255,255,0.6)] text-[14px]">
+            {title}
+          </div>
+        )}
+        <div className="gap-4 flex flex-wrap w-[23rem]">
+          {BaseMapList.map((item) => {
+            const active = item.id === config.baseMap?.id;
+            return (
+              <div
+                className={cn(
+                  "flex flex-col text-center items-center gap-2 relative w-[7rem] h-[8.5rem] cursor-pointer bg-[var(--card-background)] border border-[var(--card-background)] rounded-lg p-2 overflow-hidden hover:bg-[#344650CC]",
+                  active && "border-[#F05A28] border",
+                )}
+                key={item.id}
+                onClick={() => changeBaseMap(item as Layer.Layer)}
+                title={item.layerName}
+              >
+                {active && (
+                  <Icons.SelectedBaseMap className="absolute top-0 right-0" />
+                )}
+                <div className="w-20 h-16 overflow-hidden shadow-sm rounded-md">
+                  {!!item.image && (
+                    <img
+                      className="object-cover w-full h-full"
+                      src={item.image}
+                    />
+                  )}
+                </div>
+                <div className="flex-1 mt-1 overflow-hidden text-sm break-words line-clamp-3">
+                  {item.layerName}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function BaseTerrainContent({
+  title,
+  config,
+  changeTerrainExaggeration,
+  setTerrain,
+}: {
+  title: ReactNode;
+  config: EarthConfig;
+  changeTerrainExaggeration: (val: number) => void;
+  setTerrain: (terrain: Layer.Terrain | null) => void;
+}) {
+  const t = useT("map.baseMap");
+
+  /* 列举静态的地形 */
+  /* 尚存问题： */
+  const List: (
+    | Layer.Terrain
+    | {
+        id: string;
+        type?: string;
+        url?: string;
+        layerName: string;
+        image: string;
+      }
+  )[] = [
+    {
+      id: "none",
+      layerName: t("noTerrain"),
+      image:
+        "https://resource.deep-time.org/resource/mapViewPic/terrain-none.png",
+    },
+    {
+      id: "cesium",
+      layerName: t("cesiumTerrain"),
+      type: "cesium",
+      image:
+        "https://resource.deep-time.org/resource/mapViewPic/terrain-cesium.png",
+    },
+  ];
+
+  /* 处理动态的古地理地形（目前暂无，直接返回静态地形列表） */
+  const BaseTerrainList = useMemo(() => {
+    if (config.geoTerrain) {
+      return [...List, config.geoTerrain];
+    } else return List;
+  }, [config, t]);
+
+  return (
+    <div className="text-white px-3.5 pb-2.5 pt-0">
+      <div className="flex gap-2 items-center mb-2">
+        {!!title && (
+          <div className="mb-2 text-[rgba(255,255,255,0.6)] text-[14px]">
+            {title}
+          </div>
+        )}
+        <div className="flex-1">
+          <Slider
+            tipFormatter={(v) => `${t("terrainExaggeration")}: ${v}`}
+            min={0}
+            max={50}
+            value={config.terrainExaggeration ?? 1}
+            onChange={(val) => val && changeTerrainExaggeration(val as number)}
+          />
+        </div>
+      </div>
+      <div className="gap-4 flex flex-wrap w-[23rem]">
+        {BaseTerrainList.map((item) => {
+          const active = item.id === config.terrain?.id;
           return (
             <div
               className={cn(
-                "flex gap-2 relative w-full cursor-pointer bg-[var(--card-background)] border border-[var(--card-background)] rounded-lg p-2 overflow-hidden hover:bg-[#344650CC]",
+                "flex flex-col text-center items-center gap-2 relative w-[7rem] h-[8.5rem] cursor-pointer bg-[var(--card-background)] border border-[var(--card-background)] rounded-lg p-2 overflow-hidden hover:bg-[#344650CC]",
                 active && "border-[#F05A28] border",
               )}
               key={item.id}
-              onClick={() => changeBaseMap(item as Layer.Layer)}
+              onClick={() => setTerrain(item as Layer.Terrain)}
               title={item.layerName}
             >
               {active && (
                 <Icons.SelectedBaseMap className="absolute top-0 right-0" />
               )}
-              <div className="w-20 h-16 overflow-hidden shadow-sm">
+              <div className="w-20 h-16 overflow-hidden shadow-sm rounded-md">
                 {!!item.image && (
                   <img
                     className="object-cover w-full h-full"
@@ -87,7 +195,7 @@ export function BaseMapContent({
                   />
                 )}
               </div>
-              <div className="flex-1 mt-1 overflow-hidden text-sm break-words line-clamp-3">
+              <div className="w-full flex-1 mt-1 overflow-hidden text-sm break-words line-clamp-3">
                 {item.layerName}
               </div>
             </div>
@@ -105,7 +213,8 @@ export default function BaseMap() {
   const [rightEarthConfig, setRightEarthConfig] = useAtom(rightEarthConfigAtom);
 
   return (
-    <div>
+    <div className=" max-h-[400px] overflow-y-auto border-t-[1px] border-t-[rgba(255,255,255,0.1)]">
+      <div className="px-3.5 py-1 text-16px text-white">{t("baseMap")}</div>
       <BaseMapContent
         config={earthConfig}
         title={showDoubleEarth ? t("leftBaseMap") : undefined}
@@ -116,6 +225,25 @@ export default function BaseMap() {
           config={rightEarthConfig}
           title={t("rightBaseMap")}
           changeBaseMap={(baseMap) => setRightEarthConfig({ baseMap })}
+        />
+      )}
+      <div className="px-3.5 pb-1 text-16px text-white">{t("baseTerrain")}</div>
+      <BaseTerrainContent
+        config={earthConfig}
+        title={showDoubleEarth ? t("leftBaseMap") : undefined}
+        changeTerrainExaggeration={(val) =>
+          setEarthConfig({ terrainExaggeration: val })
+        }
+        setTerrain={(terrain) => setEarthConfig({ terrain })}
+      />
+      {showDoubleEarth && (
+        <BaseTerrainContent
+          config={rightEarthConfig}
+          title={t("rightBaseMap")}
+          changeTerrainExaggeration={(val) =>
+            setRightEarthConfig({ terrainExaggeration: val })
+          }
+          setTerrain={(terrain) => setRightEarthConfig({ terrain })}
         />
       )}
     </div>

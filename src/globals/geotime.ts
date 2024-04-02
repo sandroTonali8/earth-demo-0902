@@ -8,6 +8,8 @@ const timeScale = getGeoTimeScale();
 const name = new URLSearchParams(location.href).get("stage");
 const interval = timeScale.find((item) => item.name === name);
 
-export const geotimeAtom = atom<IntervalItem | undefined>(interval);
+export const geotimeAtom = atom<{ start: number; end: number } | undefined>(
+  interval,
+);
 
 export const geoAgeAtom = atom(interval?.end ?? 0);

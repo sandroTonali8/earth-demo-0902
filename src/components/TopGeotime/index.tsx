@@ -37,7 +37,7 @@ export default function TopGeotime() {
     geotimeLine.current = new GeoTimeScale(element, timeScale, {
       intervalSum: (d) => (d.leaf ? 1 : 0),
       onChange: (val) => {
-        // setTime({ start: val.data.start, end: val.data.end });
+        setGeotime({ start: val.data.start, end: val.data.end });
       },
       height: 140,
       tickLength: 10,
@@ -69,7 +69,6 @@ export default function TopGeotime() {
   const setTooltip = (list: any[]) => {
     return (
       <Tooltip
-        key={""}
         content={
           <div>
             {list.map((item) => {
@@ -82,6 +81,33 @@ export default function TopGeotime() {
         }
       >
         <div className={style.lineboxBg}></div>
+      </Tooltip>
+    );
+  };
+
+  const beyondArrows = (list: any[]) => {
+    return (
+      <Tooltip
+        key={""}
+        className={"arrwTool"}
+        content={
+          <div>
+            {list.map((item) => {
+              const text = `${item.layer.layerName}: ${
+                item.layer.geologicAge || 0
+              }`;
+              return <div>{text}</div>;
+            })}
+          </div>
+        }
+      >
+        <div
+          className={style.arrow}
+          style={{
+            left: `${102}%`,
+            cursor: "pointer",
+          }}
+        ></div>
       </Tooltip>
     );
   };
@@ -136,6 +162,7 @@ export default function TopGeotime() {
               val1 + val2);
           const bigN = lineList[index - 1] || lineStart;
           const arrowList: any[] = [];
+          const beyondList: any[] = [];
           return (
             <div className={style.linebox} key={item}>
               <div className={style.scale}></div>
@@ -166,6 +193,9 @@ export default function TopGeotime() {
                       }}
                     ></div>
                   );
+                } else if (_time < 1.8 && index === lineList.length - 1) {
+                  beyondList.push(layer);
+                  return beyondArrows(beyondList);
                 } else {
                   return "";
                 }
