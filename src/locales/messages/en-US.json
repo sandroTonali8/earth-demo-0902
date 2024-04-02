@@ -323,8 +323,9 @@
       "amap": "Gaode street map",
       "baseMap": "Base map",
       "baseTerrain": "Terrain",
-      "noTerrain":"None",
-      "cesiumTerrain":"Cesium World Terrain"
+      "noTerrain": "None",
+      "cesiumTerrain": "World Terrain",
+      "terrainExaggeration": "Terrain Exaggeration Coefficient"
     },
     "reconstruct": {
       "tip": "Reconstruction in progress..."

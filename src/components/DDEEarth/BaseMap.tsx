@@ -1,3 +1,5 @@
+import { Slider } from "@douyinfe/semi-ui";
+import { Viewer } from "cesium";
 import { useAtom } from "jotai";
 import { type ReactNode, useMemo } from "react";
 
@@ -104,14 +106,15 @@ export function BaseMapContent({
   );
 }
 
-/* 现存的问题：terrain的类型未定义，目前会变成any类型。具体可见config.ts的入参 */
 export function BaseTerrainContent({
   title,
   config,
+  changeTerrainExaggeration,
   setTerrain,
 }: {
   title: ReactNode;
   config: EarthConfig;
+  changeTerrainExaggeration: (val: number) => void;
   setTerrain: (terrain: Layer.Terrain | null) => void;
 }) {
   const t = useT("map.baseMap");
@@ -129,7 +132,7 @@ export function BaseTerrainContent({
       }
   )[] = [
     {
-      id: "wgs84",
+      id: "none",
       layerName: t("noTerrain"),
       image:
         "https://resource.deep-time.org/resource/mapViewPic/terrain-none.png",
@@ -145,48 +148,59 @@ export function BaseTerrainContent({
 
   /* 处理动态的古地理地形（目前暂无，直接返回静态地形列表） */
   const BaseTerrainList = useMemo(() => {
-    return List;
+    if (config.geoTerrain) {
+      return [...List, config.geoTerrain];
+    } else return List;
   }, [config, t]);
 
   return (
-    <div className="flex justify-center text-white px-3.5 pb-2.5 pt-0">
-      <div className="">
+    <div className="text-white px-3.5 pb-2.5 pt-0">
+      <div className="flex gap-2 items-center mb-2">
         {!!title && (
           <div className="mb-2 text-[rgba(255,255,255,0.6)] text-[14px]">
             {title}
           </div>
         )}
-        <div className="gap-4 flex flex-wrap w-[23rem]">
-          {BaseTerrainList.map((item) => {
-            const active = item.id === config.terrain?.id;
-            return (
-              <div
-                className={cn(
-                  "flex flex-col text-center items-center gap-2 relative w-[7rem] h-[8.5rem] cursor-pointer bg-[var(--card-background)] border border-[var(--card-background)] rounded-lg p-2 overflow-hidden hover:bg-[#344650CC]",
-                  active && "border-[#F05A28] border",
-                )}
-                key={item.id}
-                onClick={() => setTerrain(item as Layer.Terrain)}
-                title={item.layerName}
-              >
-                {active && (
-                  <Icons.SelectedBaseMap className="absolute top-0 right-0" />
-                )}
-                <div className="w-20 h-16 overflow-hidden shadow-sm rounded-md">
-                  {!!item.image && (
-                    <img
-                      className="object-cover w-full h-full"
-                      src={item.image}
-                    />
-                  )}
-                </div>
-                <div className="flex-1 mt-1 overflow-hidden text-sm break-words line-clamp-3">
-                  {item.layerName}
-                </div>
-              </div>
-            );
-          })}
+        <div className="flex-1">
+          <Slider
+            tipFormatter={(v) => `${t("terrainExaggeration")}: ${v}`}
+            min={0}
+            max={50}
+            value={config.terrainExaggeration ?? 1}
+            onChange={(val) => val && changeTerrainExaggeration(val as number)}
+          />
         </div>
+      </div>
+      <div className="gap-4 flex flex-wrap w-[23rem]">
+        {BaseTerrainList.map((item) => {
+          const active = item.id === config.terrain?.id;
+          return (
+            <div
+              className={cn(
+                "flex flex-col text-center items-center gap-2 relative w-[7rem] h-[8.5rem] cursor-pointer bg-[var(--card-background)] border border-[var(--card-background)] rounded-lg p-2 overflow-hidden hover:bg-[#344650CC]",
+                active && "border-[#F05A28] border",
+              )}
+              key={item.id}
+              onClick={() => setTerrain(item as Layer.Terrain)}
+              title={item.layerName}
+            >
+              {active && (
+                <Icons.SelectedBaseMap className="absolute top-0 right-0" />
+              )}
+              <div className="w-20 h-16 overflow-hidden shadow-sm rounded-md">
+                {!!item.image && (
+                  <img
+                    className="object-cover w-full h-full"
+                    src={item.image}
+                  />
+                )}
+              </div>
+              <div className="w-full flex-1 mt-1 overflow-hidden text-sm break-words line-clamp-3">
+                {item.layerName}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -217,12 +231,18 @@ export default function BaseMap() {
       <BaseTerrainContent
         config={earthConfig}
         title={showDoubleEarth ? t("leftBaseMap") : undefined}
+        changeTerrainExaggeration={(val) =>
+          setEarthConfig({ terrainExaggeration: val })
+        }
         setTerrain={(terrain) => setEarthConfig({ terrain })}
       />
       {showDoubleEarth && (
         <BaseTerrainContent
           config={rightEarthConfig}
           title={t("rightBaseMap")}
+          changeTerrainExaggeration={(val) =>
+            setRightEarthConfig({ terrainExaggeration: val })
+          }
           setTerrain={(terrain) => setRightEarthConfig({ terrain })}
         />
       )}

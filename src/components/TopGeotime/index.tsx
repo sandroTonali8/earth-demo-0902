@@ -37,7 +37,7 @@ export default function TopGeotime() {
     geotimeLine.current = new GeoTimeScale(element, timeScale, {
       intervalSum: (d) => (d.leaf ? 1 : 0),
       onChange: (val) => {
-        // setTime({ start: val.data.start, end: val.data.end });
+        setGeotime({ start: val.data.start, end: val.data.end });
       },
       height: 140,
       tickLength: 10,
@@ -69,7 +69,6 @@ export default function TopGeotime() {
   const setTooltip = (list: any[]) => {
     return (
       <Tooltip
-        key={""}
         content={
           <div>
             {list.map((item) => {
