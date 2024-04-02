@@ -321,7 +321,7 @@
       "amap": "高德街道底图",
       "baseMap": "切换底图",
       "baseTerrain": "切换地形",
-      "wgs84Terrain":"WGS84椭球体",
+      "noTerrain":"无地形",
       "cesiumTerrain":"Cesium世界地形"
     },
     "reconstruct": {
