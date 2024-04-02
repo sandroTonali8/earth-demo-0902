@@ -15,7 +15,7 @@ const Reporter = () => {
       import.meta.env.VITE_CHANNEL,
       import.meta.env.VITE_TARGET_URL,
       import.meta.env.VITE_AUTH_URL,
-      "" + currentUser.id ?? "guest",
+      currentUser.id ? "" + currentUser.id : "guest",
     );
     autoReport.init(() => {
       const preUrl = document.referrer ? document.referrer : "直接访问";
@@ -26,7 +26,7 @@ const Reporter = () => {
 
   useEffect(() => {
     if (reporter) {
-      reporter.updateUser("" + currentUser.id ?? "guest");
+      reporter.updateUser(currentUser.id ? "" + currentUser.id : "guest");
     }
   }, [currentUser]);
 

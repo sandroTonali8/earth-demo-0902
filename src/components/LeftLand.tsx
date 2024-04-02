@@ -1,8 +1,10 @@
 import clsx from "clsx";
+import { useAtom } from "jotai";
 import { useState } from "react";
 
 import { LangSwitcher } from "@/components/LangSwitcher";
 import SubjectTool from "@/components/SubjectTool";
+import { reporterAtom } from "@/globals/reporter";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
@@ -11,6 +13,7 @@ import Icons from "./Icons";
 export default function LeftLand() {
   type TabType = "discipline" | "cases" | "account" | "";
   const [tabKey, setTabKey] = useState<TabType>("");
+  const [reporter] = useAtom(reporterAtom);
 
   const t = useT("leftTabs");
 
@@ -23,15 +26,20 @@ export default function LeftLand() {
       return;
     }
     setTabKey(key);
+    reporter?.sendClkEvent("clk", "EarthExplorer_subjectTree_tab", {
+      tab: key,
+    });
   };
 
   const goDdeIndex = () => {
     const hostName = window.location.hostname;
-    window.open(
-      hostName.includes("us")
-        ? "https://us.deep-time.org/"
-        : "https://deep-time.org/",
-    );
+    const url = hostName.includes("us")
+      ? "https://us.deep-time.org/"
+      : "https://deep-time.org/";
+    reporter?.sendClkEvent("clk", "EarthExplorer_subjectTree_logo", {
+      targetUrl: url,
+    });
+    window.open(url);
   };
   const Tabs = [
     {

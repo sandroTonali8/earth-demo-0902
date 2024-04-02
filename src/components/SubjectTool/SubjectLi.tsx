@@ -1,3 +1,6 @@
+import { useAtom } from "jotai";
+
+import { reporterAtom } from "@/globals/reporter";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
@@ -17,8 +20,11 @@ const SubjectLi = ({
   currentSubject,
   noIcon = false,
 }: LiProps) => {
+  const [reporter] = useAtom(reporterAtom);
+
   const clickLi = () => {
     liClick(data.number ? data : null);
+    reporter?.sendClkEvent("clk", "EarthExplorer_user_login", { data });
   };
 
   return (
