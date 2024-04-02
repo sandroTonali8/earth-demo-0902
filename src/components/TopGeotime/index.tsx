@@ -1,9 +1,9 @@
+import { Tooltip } from "@douyinfe/semi-ui";
 import { GeoTimeScale } from "@zjugis/geo-timeline";
 import { useAtom } from "jotai";
-import { uniqueId } from "lodash";
+import { divide, uniqueId } from "lodash";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { eventEmitter } from "@/event";
 import { geotimeAtom } from "@/globals/geotime";
 import { useLayer } from "@/hooks/use-layer";
 import { getGeoTimeScale } from "@/services/geoTime";
@@ -37,7 +37,7 @@ export default function TopGeotime() {
     geotimeLine.current = new GeoTimeScale(element, timeScale, {
       intervalSum: (d) => (d.leaf ? 1 : 0),
       onChange: (val) => {
-        setTime({ start: val.data.start, end: val.data.end });
+        // setTime({ start: val.data.start, end: val.data.end });
       },
       height: 140,
       tickLength: 10,
@@ -46,17 +46,47 @@ export default function TopGeotime() {
   }, []);
 
   useEffect(() => {
-    // console.log(123456,allLayers)
-    // let times = [] as any[];
-    // allLayers.forEach((item)=> {
-    //   if(item.layer && item.layer.position) {
-    //     times.push(item.layer.position.end,item.layer.position.start)
-    //   }
-    // })
-    // console.log(1222,times)
+    const _times = [] as any[];
+    allLayers.forEach((item) => {
+      if (item.layer) {
+        _times.push(item.layer.geologicAge || 0);
+      }
+    });
+    setGeo(_times);
   }, [allLayers]);
 
-  const lineList = [505, 404, 410, 360, 325, 286, 245, 208, 146, 50, 1.8]; // 注意要把时间轴第一个数拿出来放lineStart
+  const setGeo = (list: any[]) => {
+    const unique = Array.from(new Set(list));
+    if (unique.length > 1) {
+      const max = Math.max(...unique);
+      const min = Math.min(...unique);
+      setTime({ start: max, end: min });
+    } else {
+      setTime({ start: 0, end: 0 });
+    }
+  };
+
+  const setTooltip = (list: any[]) => {
+    return (
+      <Tooltip
+        key={""}
+        content={
+          <div>
+            {list.map((item) => {
+              const text = `${item.layer.layerName}: ${
+                item.layer.geologicAge || 0
+              }`;
+              return <div>{text}</div>;
+            })}
+          </div>
+        }
+      >
+        <div className={style.lineboxBg}></div>
+      </Tooltip>
+    );
+  };
+
+  const lineList = [505, 410, 404, 360, 325, 286, 245, 208, 146, 50, 1.8]; // 注意要把时间轴第一个数拿出来放lineStart
   const lineStart = 541; // 这是时间轴第一个数
   const TimeLine = useMemo(() => {
     let firstI = 0;
@@ -104,6 +134,8 @@ export default function TopGeotime() {
             (index == lineList.length - 1 &&
               val1 < lineList[lineList.length - 1] &&
               val1 + val2);
+          const bigN = lineList[index - 1] || lineStart;
+          const arrowList: any[] = [];
           return (
             <div className={style.linebox} key={item}>
               <div className={style.scale}></div>
@@ -112,6 +144,33 @@ export default function TopGeotime() {
               ) : (
                 ""
               )}
+              {allLayers.map((layer) => {
+                const _time = layer.layer.geologicAge || 0;
+                if (
+                  (_time > item && _time < bigN) ||
+                  _time === item ||
+                  _time === bigN
+                ) {
+                  const _left =
+                    _time === item
+                      ? 0
+                      : bigN === _time
+                        ? 100
+                        : ((_time - item) / (bigN - item)) * 100;
+                  arrowList.push(layer);
+                  return (
+                    <div
+                      className={style.arrow}
+                      style={{
+                        left: `${100 - _left}%`,
+                      }}
+                    ></div>
+                  );
+                } else {
+                  return "";
+                }
+              })}
+              {arrowList.length ? setTooltip(arrowList) : ""}
               <span className={style.number}>{item}</span>
               <div
                 className={style.lightBlock}
@@ -141,7 +200,7 @@ export default function TopGeotime() {
         })}
       </div>
     );
-  }, [Geotime]);
+  }, [Geotime, allLayers]);
 
   return (
     <div className="w-full h-full overflow-hidden">

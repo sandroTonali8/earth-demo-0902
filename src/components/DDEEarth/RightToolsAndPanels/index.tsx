@@ -50,9 +50,7 @@ export default function RightToolsAndPanels() {
   const [activeMenu, setActiveMenu] = useState<string>();
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const showDoubleEarth = useShowDoubleEarth();
-  const [isOpenColl, setOpenColl] = useState(
-    queryParams.profileMap === "true" || queryParams.deepTimeGeo === "true",
-  );
+
   const [showProfileMap, setShowProfileMap] = useState("hode");
 
   useEffect(() => {
@@ -192,11 +190,11 @@ export default function RightToolsAndPanels() {
         key: "digitalOutcrop",
         component: <DigitalOutcropBtn />,
       },
-      {
-        name: t("showCase"),
-        key: "showCase",
-        component: <ShowCase />,
-      },
+      // {
+      //   name: t("showCase"),
+      //   key: "showCase",
+      //   component: <ShowCase />,
+      // },
     ];
   }, [t]);
 
@@ -238,17 +236,13 @@ export default function RightToolsAndPanels() {
     setActiveMenu("");
   };
 
-  const toggleOpenColl = () => {
-    setOpenColl(!isOpenColl);
-  };
-
   const getDragable = (item: any, active: boolean) => {
     return (
       <FixedPanel
         className={clsx(item?.positionStyle)}
         key={"panel" + item.key}
         visible={active}
-        style={{ backdropFilter: "blur(10px)" }}
+        style={{ backdropFilter: "blur(10px)", paddingBottom: 6 }}
         onClose={() => {
           onSwitchTool(item.key, false);
           panelChange();
@@ -331,34 +325,17 @@ export default function RightToolsAndPanels() {
             </div>
 
             <div className="flex flex-col bg-tools-background rounded-lg w-10 p-1 items-center">
-              <Tooltip content={t("app")}>
-                <div
-                  className={cn(
-                    "cursor-pointer rounded-lg z-20 w-8 h-8 flex justify-center items-center overflow-hidden hover:bg-primary",
-                    isOpenColl && "bg-[#384A54]",
-                  )}
-                  onClick={() => toggleOpenColl()}
-                >
-                  {isOpenColl ? (
-                    <Icons.ArrowTop className="text-lg" />
+              <div className="flex flex-col items-center gap-1 mt-1">
+                {Apps.map((item) => {
+                  return item.key === "ProfileMap" ? (
+                    <div key={item.key}>{item.component}</div>
                   ) : (
-                    <Icons.App className="text-lg" />
-                  )}
-                </div>
-              </Tooltip>
-              <Collapsible isOpen={isOpenColl}>
-                <div className="flex flex-col items-center gap-1 mt-1">
-                  {Apps.map((item) => {
-                    return item.key === "ProfileMap" ? (
-                      <div key={item.key}>{item.component}</div>
-                    ) : (
-                      <Tooltip key={item.key} content={item.name}>
-                        <div>{item.component}</div>
-                      </Tooltip>
-                    );
-                  })}
-                </div>
-              </Collapsible>
+                    <Tooltip key={item.key} content={item.name}>
+                      <div>{item.component}</div>
+                    </Tooltip>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
