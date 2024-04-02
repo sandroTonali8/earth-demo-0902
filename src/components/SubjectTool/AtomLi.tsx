@@ -81,12 +81,6 @@ const AtomLi = ({
   }, [allDoubleLayers, data]);
 
   const thumbnail = useMemo(() => {
-    // if (type === "dataAtom") {
-    //   return data?.image ? data?.image : "/default.jpg";
-    // }
-    // if (type === "dataSet") {
-    //   return data?.thumbnailUrl ? data?.thumbnailUrl : "/default.jpg";
-    // }
     return data.cover ?? "/default.jpg";
   }, [data]);
 
