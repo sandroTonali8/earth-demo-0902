@@ -81,12 +81,12 @@ const ActiveCase = ({
   const [currentModelDetail, setCurrentModelDetail] = useState<any>({});
   const [currentTab, setCurrentTab] = useState("dataAtom");
   useEffect(() => {
-    if (currentSubject && showPanel === "cases") {
+    const searchDedounce = debounce(() => {
       const top = !params.top && !params.base ? "" : params.top;
       const base = !params.top && !params.base ? "" : params.base;
       const paramData = {
         keywords: params.keyword,
-        subjectId: currentSubject.id,
+        subjectId: currentSubject?.id,
         spatial: params.spatialWkt,
         top,
         base,
@@ -101,7 +101,15 @@ const ActiveCase = ({
       if (currentTab === "dataSet") {
         runDataset(param, paramData);
       }
+    }, 300);
+
+    if (currentSubject && showPanel === "cases") {
+      searchDedounce();
     }
+
+    return () => {
+      searchDedounce.cancel();
+    };
   }, [currentSubject, showPanel, currentTab, params]);
 
   useEffect(() => {
@@ -114,9 +122,9 @@ const ActiveCase = ({
     setParams((old) => ({ ...old, top: val.top, base: val.base }));
   };
 
-  const inputChange = debounce((e: any) => {
+  const inputChange = (e: any) => {
     setParams((old) => ({ ...old, keyword: e.target.value }));
-  }, 400);
+  };
 
   if (!currentSubject) {
     return <></>;
@@ -141,6 +149,7 @@ const ActiveCase = ({
         placeholder={t("searchData")}
         className="my-2 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
         onChange={inputChange}
+        value={params.keyword}
       />
       <div className="flex justify-between items-center">
         <div className="flex justify-center items-center">

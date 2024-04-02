@@ -74,13 +74,13 @@ const ActiveSubject = ({
   const [isShowDetail, setShowDetail] = useState(false);
   const [currentTab, setCurrentTab] = useState("dataAtom");
   useEffect(() => {
-    if (currentSubject && showPanel === "discipline") {
+    const searchDebounce = debounce(() => {
       const top = !params.top && !params.base ? "" : params.top;
       const base = !params.top && !params.base ? "" : params.base;
 
       const paramData = {
         keywords: params.keyword,
-        subjectId: currentSubject.id,
+        subjectId: currentSubject?.id,
         spatial: params.spatialWkt,
         top,
         base,
@@ -94,7 +94,14 @@ const ActiveSubject = ({
       } else {
         runDataSet(param, paramData);
       }
+    }, 300);
+
+    if (currentSubject && showPanel === "discipline") {
+      searchDebounce();
     }
+    return () => {
+      searchDebounce.cancel();
+    };
   }, [currentSubject, showPanel, currentTab, params]);
 
   useEffect(() => {
@@ -107,9 +114,9 @@ const ActiveSubject = ({
     setParams((old) => ({ ...old, top: val.top, base: val.base }));
   };
 
-  const inputChange = debounce((e: any) => {
+  const inputChange = (e: any) => {
     setParams((old) => ({ ...old, keyword: e.target.value }));
-  }, 400);
+  };
 
   if (!currentSubject) {
     return <></>;
@@ -133,6 +140,7 @@ const ActiveSubject = ({
         type="search"
         placeholder={t("searchData")}
         className="my-2 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
+        value={params.keyword}
         onChange={inputChange}
       />
       <div className="flex justify-between items-center">
