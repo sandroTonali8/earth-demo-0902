@@ -38,11 +38,12 @@ export namespace MartiniTerrainLoader {
     requestWaterMask?: boolean;
   }
 
+  type DataWithMethod<T extends string, U extends Record<string, any>> = {
+    type: T;
+  } & U;
   export interface Loaders {
     martini: (
-      data: MartiniTerrainOpts & {
-        type: "martini";
-      },
+      data: DataWithMethod<"martini", MartiniTerrainOpts>,
     ) => MartiniTerrainProvider;
   }
 }

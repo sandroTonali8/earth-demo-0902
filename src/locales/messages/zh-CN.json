@@ -318,7 +318,11 @@
       "leftBaseMap": "左球设置",
       "rightBaseMap": "右球设置",
       "noMap": "纯色底图",
-      "amap": "高德街道底图"
+      "amap": "高德街道底图",
+      "baseMap": "切换底图",
+      "baseTerrain": "切换地形",
+      "noTerrain":"无地形",
+      "cesiumTerrain":"Cesium世界地形"
     },
     "reconstruct": {
       "tip": "古地理重建中..."
@@ -435,6 +439,8 @@
     "delete": "删除场景",
     "confirm": "确认删除？",
     "refreshImage": "刷新截图",
-    "createDate": "创建日期"
+    "createDate": "创建日期",
+    "saveSuccess": "保存成功",
+    "updateSuccess": "更新成功"
   }
 }

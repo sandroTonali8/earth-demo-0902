@@ -24,6 +24,7 @@ export type PropOptions = {
   topLayerId?: string;
   /** 是否对图层进行后处理, 默认为true */
   preHandle?: boolean;
+  autoOpenLegend?: boolean;
 };
 
 export const useLayer = (
@@ -117,6 +118,7 @@ export const useLayer = (
       zoom = true,
       topLayerId,
       show = true,
+      autoOpenLegend = true,
     } = { ...options };
     if (getLayerById(layer.id)) {
       if (showMessage) {
@@ -154,7 +156,7 @@ export const useLayer = (
           const topLayer = getLayerById(topLayerId);
           if (topLayer?.raw) moveLayerItem(layerItem, topLayer.raw);
         }
-        if (layer.LayerLegend) {
+        if (autoOpenLegend && layer.LayerLegend) {
           openLegend();
         }
         return layerItem;

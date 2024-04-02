@@ -4,6 +4,7 @@ import { debounce } from "lodash";
 import { useCallback, useState } from "react";
 
 import Icons from "@/components/Icons";
+import { reporterAtom } from "@/globals/reporter";
 import { userAtom } from "@/globals/user";
 import useT from "@/hooks/use-t";
 import { getCaseDatasetDetail, getCaseDetail } from "@/services/search";
@@ -12,7 +13,7 @@ import { cn } from "@/utils/shadcn";
 
 import styles from "./index.module.scss";
 
-import AtomLi from "../SubjectTool/AtomLi";
+import Scenarios from "../Scenarios";
 import { exampleList } from "./chore";
 
 interface UserProps {
@@ -25,9 +26,11 @@ const UserMoudle = () => {
   const t = useT("user");
 
   const [currentUser, setCurrentUser] = useAtom(userAtom);
+  const [reporter] = useAtom(reporterAtom);
 
   const login = () => {
     const targeUrl = getLoginUrl();
+    reporter?.sendClkEvent("clk", "EarthExplorer_user_login");
     window.location.href = targeUrl;
   };
 
@@ -64,6 +67,7 @@ const User: React.FC<UserProps> = (props) => {
   const [isShowDetail, setShowDetail] = useState(false);
   const [list, setList] = useState(exampleList);
   const [expand, setExpand] = useState(false);
+  const [reporter] = useAtom(reporterAtom);
 
   const toShowDetail = async (id: any, type: any) => {
     if (type === "dataSet") {
@@ -84,12 +88,19 @@ const User: React.FC<UserProps> = (props) => {
   const logout = () => {
     removeToken();
     setCurrentUser({});
+    reporter?.sendClkEvent("clk", "EarthExplorer_user_logout");
     const logoutUrl = getLoginOutUrl();
     window.location.href = logoutUrl;
   };
 
   return (
-    <div className={cn(className, "text-white px-2", styles.user)}>
+    <div
+      className={cn(
+        "text-white p-2 h-full overflow-hidden flex flex-col",
+        className,
+        styles.user,
+      )}
+    >
       <div className="flex w-full justify-between items-center">
         <span className="text-sm">{t("account")}</span>
         {currentUser.name && (
@@ -135,54 +146,13 @@ const User: React.FC<UserProps> = (props) => {
         )}
       </div>
 
-      {!currentUser.name ? (
+      {!currentUser.name && (
         <div className="w-full h-[14rem] border-b border-gray-700">
           <UserMoudle />
         </div>
-      ) : (
-        <>
-          <Input
-            type="search"
-            placeholder={t("search")}
-            className="my-4 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
-            onChange={inputChange}
-          />
-        </>
       )}
 
-      <div>
-        {!currentUser.name && (
-          <div className="opacity-60 py-4 text-sm">{t("exampleTitle")}</div>
-        )}
-        <div className="w-full flex flex-col gap-2">
-          {list.map((item, index) => {
-            return (
-              <AtomLi
-                type="dataAtom"
-                showPanel={"cases"}
-                data={item as unknown as API.DataListLiType}
-                showDetail={toShowDetail}
-                key={`${item.id}-${item.title}-${index}`}
-              />
-            );
-          })}
-        </div>
-      </div>
-
-      <Modal
-        footer={null}
-        onCancel={() => setShowDetail(false)}
-        hasCancel={false}
-        visible={isShowDetail}
-        className={styles.caseDetailModel}
-      >
-        <h1>{currentModelDetail?.layerName ?? currentModelDetail?.title}</h1>
-        <div className="flex items-center text-base font-medium">
-          <div className="inline-block w-1 h-4 bg-[rgba(252,76,2,0.8)]" />
-          &nbsp;&nbsp;Description
-        </div>
-        <p className="">{currentModelDetail?.desc}</p>
-      </Modal>
+      <Scenarios hideHeader className="p-0 flex-1 overflow-hidden" />
     </div>
   );
 };

@@ -42,7 +42,7 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
   );
 
   return (
-    <div className="text-white p-2 gap-2 w-full rounded-md bg-[var(--card-background)] cursor-auto transition-colors duration-75 hover:bg-[#344650]/80">
+    <div className="group text-white p-2 gap-2 w-full rounded-md bg-[var(--card-background)] cursor-auto transition-colors duration-75 hover:bg-[#344650]/80">
       <div style={{ gridTemplateColumns: "1fr auto" }} className="grid gap-2">
         <div className="flex flex-1 gap-2 mb-2 items-center justify-between ">
           <div className="w-full rounded">
@@ -52,7 +52,7 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
             />
           </div>
         </div>
-        <div className="h-full flex flex-col justify-center gap-2 pb-3.5">
+        <div className="h-full flex flex-col gap-2 py-3">
           <Tooltip content={added ? t("reset") : t("switch")}>
             <div
               className={btnClass}
@@ -63,7 +63,6 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
               {loading ? (
                 <IconSpin spin size="large" />
               ) : added ? (
-                // <IconCheckboxIndeterminate className="text-rose-600" />
                 <IconTickCircle size="large" />
               ) : (
                 <Icons.Switch className="w-[24px] h-[24px] font-bold" />
@@ -71,15 +70,15 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
             </div>
           </Tooltip>
           {currentUser.id === data.userId && (
-            <div>
+            <div className="group-hover:block hidden animate-fadeIn animate-duration-300">
+              <div className={btnClass} onClick={() => setOpen(true)}>
+                <IconEdit size="large" />
+              </div>
               <Popconfirm title={t("confirm")} onConfirm={onConfirm}>
                 <div className={btnClass}>
                   <IconDelete size="large" />
                 </div>
               </Popconfirm>
-              <div className={btnClass} onClick={() => setOpen(true)}>
-                <IconEdit size="large" />
-              </div>
             </div>
           )}
         </div>
@@ -100,3 +99,21 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
     </div>
   );
 }
+
+export const ScenarioCardPlaceHolder = () => {
+  return (
+    <div className="flex flex-col gap-2 p-2 rounded-md   animate-twPulse animate-infinite m-1 bg-[#344650]/90">
+      <div className="flex gap-2">
+        <div className="rounded-md h-[6rem] bg-slate-200/20 flex-1"></div>
+        <div className="rounded-md bg-slate-200/20 h-5 w-5 my-3"></div>
+      </div>
+      <div className="basis-3/5 flex flex-col gap-2">
+        <div className="rounded-md bg-slate-200/20 h-4 w-4/5"></div>
+        <div className="rounded-md bg-slate-200/20 h-2"></div>
+        <div className="rounded-md bg-slate-200/20 h-2"></div>
+        <div className="rounded-md bg-slate-200/20 h-2 w-4/5"></div>
+        <div className="rounded-md w-[70%] bg-slate-200/20 h-3"></div>
+      </div>
+    </div>
+  );
+};

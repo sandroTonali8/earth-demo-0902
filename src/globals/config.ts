@@ -10,7 +10,7 @@ export interface EarthConfig {
   /** 古地理地图 */
   geoMap?: Layer.Layer;
   baseMap?: Layer.Layer | null;
-  terrain?: Layer.Terrain;
+  terrain?: Layer.Terrain | null;
 }
 
 const earthConfig = atom<EarthConfig>({});
@@ -32,9 +32,21 @@ function handleConfig(
     newConfig.baseMap = newConfig.geoMap;
   }
 
-  const { baseMap } = newConfig;
+  /* 如果是初始状态，则设置默认为WGS84椭球体 */
+  if (!oldConfig.terrain) {
+    newConfig.terrain = {
+      id: "wgs84",
+      layerName: "WGS84 Ellipsoid",
+      image: "./default.jpg",
+    };
+  }
+
+  const { baseMap, terrain } = newConfig;
   if (baseMap && baseMap?.id !== oldConfig.baseMap?.id) {
     earth?.layerManager.changeBaseLayer(baseMap as any);
+  }
+  if (terrain && terrain?.id !== oldConfig.terrain?.id) {
+    earth?.terrainManager.setTerrain(terrain as any);
   }
 
   if (earth?.viewer) {
@@ -56,6 +68,7 @@ function handleConfig(
     }),
     requestVertexNormals: true,
   } as any); */
+
   const config = {
     ...oldConfig,
     ...newConfig,
