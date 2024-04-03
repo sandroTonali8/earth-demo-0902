@@ -319,6 +319,11 @@ export default function RightToolsAndPanels() {
                           item.key === "lineChart"
                         ) {
                           onSwitchTool(item.key, !active);
+                          reporter?.sendClkEvent(
+                            "clk",
+                            `EarthExplorer_tools_${item.key}`,
+                            { open: !active },
+                          );
                         } else {
                           setActiveMenu((old) =>
                             old === item.key ? undefined : item.key,
