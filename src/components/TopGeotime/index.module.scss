@@ -71,13 +71,40 @@
   }
 
   .arrow {
-    width: 4px;
+    width: 5.5px;
     height: 10px;
     position: absolute;
     background: #fc4c02;
     bottom: 5px;
     z-index: 10;
     transform: translateX(-1px);
+
+    .arrowTip {
+      position: absolute;
+      height: 12px;
+      line-height: 12px;
+      padding: 0 4px;
+      border-radius: 4px;
+      background: #fc4c02;
+      bottom: -21px;
+      left: 50%;
+      font-size: 10px;
+      text-align: center;
+      color: #fff;
+      transform: translateX(-50%);
+    }
+    .arrowTip::after {
+      content: '';
+      width: 0;
+      height: 0;
+      position: absolute;
+      left: 50%;
+      top: -3px;
+      border-left: 3px solid transparent;
+      border-right: 3px solid transparent;
+      border-bottom: 4px solid #fc4c02;
+      transform: translateX(-50%);
+    }
   }
   .arrow::after {
     content: '';
@@ -85,8 +112,8 @@
     height: 0;
     position: absolute;
     bottom: -4px;
-    border-left: 2px solid transparent;
-    border-right: 2px solid transparent;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
     border-top: 4px solid #fc4c02;
   }
 
@@ -98,7 +125,7 @@
   color: #D2D5D7;
   position: absolute;
   top: -15px;
-  right: -10px;
+  right: -8px;
   font-size: 11px;
 }
 .number1 {
