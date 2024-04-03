@@ -442,6 +442,7 @@
     "refreshImage": "刷新截图",
     "createDate": "创建日期",
     "saveSuccess": "保存成功",
-    "updateSuccess": "更新成功"
+    "updateSuccess": "更新成功",
+    "overwrite": "覆盖内容"
   }
 }
