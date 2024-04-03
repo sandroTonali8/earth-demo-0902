@@ -55,8 +55,8 @@ export default function TopGeotime() {
         _times.push(item.layer.geologicAge || 0);
       }
     });
-    setSame(_times.every((element) => element === _times[0]));
     setGeo(_times);
+    setSame(_times.every((element) => element === _times[0]));
   }, [allLayers.length]);
 
   // const setnewA = () => {
@@ -138,7 +138,7 @@ export default function TopGeotime() {
     let firstL = 0;
     let secendL = 0;
     let lightW = 0;
-    const arrowList: any[] = [];
+    // const arrowList: any[] = [];
     lineList.map((item, index) => {
       const showTip1 =
         (!index && val1 > lineList[0]) ||
@@ -292,7 +292,7 @@ export default function TopGeotime() {
         })}
       </div>
     );
-  }, [Geotime, allLayers]);
+  }, [allLayers.length, val1, val2]);
 
   return (
     <div className="w-full h-full overflow-hidden">
