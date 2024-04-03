@@ -156,7 +156,9 @@ export const useLayer = (
           const topLayer = getLayerById(topLayerId);
           if (topLayer?.raw) moveLayerItem(layerItem, topLayer.raw);
         }
-        if (autoOpenLegend && layer.LayerLegend) {
+        const whetherOpen =
+          (autoOpenLegend && layer.LayerLegend) || layer.method === "tiff";
+        if (whetherOpen) {
           openLegend();
         }
         return layerItem;

@@ -13,7 +13,7 @@ import clsx from "clsx";
 import { useAtom } from "jotai";
 
 import { eventEmitter } from "@/event";
-import { earthConfigAtom } from "@/globals/config";
+import { earthConfigAtom, rightEarthConfigAtom } from "@/globals/config";
 import { addEarth, doubleEarth, earth, removeEarth } from "@/globals/earth";
 import { geotimeAtom } from "@/globals/geotime";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
@@ -26,6 +26,7 @@ import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 import { getGeoTimeLayer } from "@/services/geoTime";
 import { getProject } from "@/services/project";
+import { getTerrainLayer } from "@/services/terrain";
 import { Navigator } from "@/utils/EarthPlugins/plugin-navigator";
 import { getUrlShowData } from "@/utils/chore";
 import { createEarth } from "@/utils/createEarth";
@@ -57,6 +58,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   });
   const [splitLayers] = useAtom(splitLayersAtom);
   const [earthConfig, setEarthConfig] = useAtom(earthConfigAtom);
+  const [, setDoubleEarthConfig] = useAtom(rightEarthConfigAtom);
   const [openRightPanel, setRightPanel] = useState<boolean>(false);
   const [queryParams] = useUrlState();
   const { setProject, loadingId, project } = useProject();
@@ -129,9 +131,16 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   }, [showDoubleEarth, doubleViewer]);
 
   useEffect(() => {
+    if (!geotime) return;
+
     const geoLayer = getGeoTimeLayer(geotime);
     setEarthConfig({ geoMap: geoLayer });
-  }, [geotime, setEarthConfig]);
+    setDoubleEarthConfig({ geoMap: geoLayer });
+    getTerrainLayer(geotime).then((geoTerrain) => {
+      setEarthConfig({ geoTerrain });
+      setDoubleEarthConfig({ geoTerrain });
+    });
+  }, [geotime]);
 
   useEffect(() => {
     const id = queryParams.projectId;

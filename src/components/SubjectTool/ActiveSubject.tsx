@@ -110,6 +110,12 @@ const ActiveSubject = ({
     }
   }, [currentSubject, currentTab]);
 
+  useEffect(() => {
+    if (currentSubject) {
+      setCurrentTab(currentSubject?.showSetTab ? "dataSet" : "dataAtom");
+    }
+  }, [currentSubject]);
+
   const setTime = (val: { top: number; base: number }) => {
     setParams((old) => ({ ...old, top: val.top, base: val.base }));
   };

@@ -8,6 +8,7 @@ import type {
   WMTSLayerItem,
 } from "@/utils/EarthPlugins/recommend-plugins/index";
 import type { LayerItem, TerrainManager } from "@/utils/dde-earth";
+import type { Resource } from "cesium";
 
 export namespace Layer {
   export type LayerObj = LayerItem;
@@ -158,10 +159,10 @@ export namespace Layer {
   };
 
   export type Terrain = (TerrainManager.LoaderDatas | {}) & {
-    id: string;
+    id: number | string;
     type?: string;
-    url?: string;
-    layerName: string;
-    image: string;
+    url?: string | Resource;
+    layerName?: string;
+    image?: string;
   };
 }

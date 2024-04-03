@@ -35,9 +35,9 @@ export default function TopGeotime() {
     const timeScale = getGeoTimeScale();
 
     geotimeLine.current = new GeoTimeScale(element, timeScale, {
-      intervalSum: (d) => (d.leaf ? 1 : 0),
+      // intervalSum: (d) => (d.leaf ? 1 : 0),
       onChange: (val) => {
-        // setTime({ start: val.data.start, end: val.data.end });
+        setGeotime({ start: val.data.start, end: val.data.end });
       },
       height: 140,
       tickLength: 10,

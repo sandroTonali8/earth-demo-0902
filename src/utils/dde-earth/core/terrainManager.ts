@@ -76,7 +76,6 @@ export class TerrainManager {
         );
       }
       provider = await loader(data);
-      console.log(provider);
     }
 
     if (provider) {
