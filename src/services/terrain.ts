@@ -44,6 +44,7 @@ export async function getTerrainLayer(params?: {
         LayerType: "Raster",
         owner: layer.userId,
         terrainRender: true,
+        url: layer.layerServiceInfo.url.split("url=")[1],
       },
     }),
     requestVertexNormals: true,
