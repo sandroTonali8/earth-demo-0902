@@ -17,7 +17,7 @@ const AutoLegend: React.FC<GeoJsonLegendProps> = (props) => {
   const imageryProvider = layerItem.layerObj.instance
     .imageryProvider as TIFFImageryProvider;
 
-  if (!imageryProvider) {
+  if (!imageryProvider?.plot || imageryProvider.renderOptions.multi) {
     return null;
   }
 
