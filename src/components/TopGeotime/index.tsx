@@ -16,7 +16,6 @@ export default function TopGeotime() {
   const { allLayers } = useLayer();
 
   const setTime = (val: { start: number; end: number }) => {
-    setGeotime(val);
     setVal1(val.start);
     setVal2(val.end);
   };
@@ -39,12 +38,14 @@ export default function TopGeotime() {
     geotimeLine.current = new GeoTimeScale(element, timeScale, {
       // intervalSum: (d) => (d.leaf ? 1 : 0),
       onChange: (val) => {
-        setTime({ start: val.data.start, end: val.data.end });
+        setGeotime({ start: val.data.start, end: val.data.end });
       },
       height: 140,
       tickLength: 10,
       neighborWidth: 80,
     });
+    setGeotime({ start: 0, end: 0 });
+    // setnewA()
   }, []);
 
   useEffect(() => {
@@ -56,7 +57,7 @@ export default function TopGeotime() {
     });
     setSame(_times.every((element) => element === _times[0]));
     setGeo(_times);
-  }, [allLayers]);
+  }, [allLayers.length]);
 
   // const setnewA = () => {
   //   let aab = [3,0];
