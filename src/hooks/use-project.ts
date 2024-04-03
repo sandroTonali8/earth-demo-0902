@@ -189,7 +189,7 @@ export const useProject = () => {
       await handleLayer(layer.layer);
       const layerItem = await addLayer(layer.layer, {
         show: layer.show,
-        showMessage: true,
+        showMessage: false,
         zoom: false,
         autoOpenLegend: false,
       });

@@ -10,6 +10,7 @@ import { useAtom } from "jotai";
 import moment from "moment";
 import { useState } from "react";
 
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { eventEmitter } from "@/event";
 import { userAtom } from "@/globals/user";
 import { useProject } from "@/hooks/use-project";
@@ -85,12 +86,10 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
       </div>
 
       <div className="flex flex-col gap-2">
-        <h2 className="line-clamp-1" title={data.name}>
+        <h2 className="" title={data.name}>
           {data.name}
         </h2>
-        <div className="line-clamp-3 text-xs mx-1" title={data.desc}>
-          {data.desc}
-        </div>
+        <ScrollArea className="h-[150px] text-xs mx-1">{data.desc}</ScrollArea>
         <div className="text-xs mx-1">
           {t("createDate")}: {moment(data.createDate).format("YYYY-MM-DD")}
         </div>
@@ -108,7 +107,10 @@ export const ScenarioCardPlaceHolder = () => {
         <div className="rounded-md bg-slate-200/20 h-5 w-5 my-3"></div>
       </div>
       <div className="basis-3/5 flex flex-col gap-2">
+        <div className="rounded-md bg-slate-200/20 h-4"></div>
         <div className="rounded-md bg-slate-200/20 h-4 w-4/5"></div>
+        <div className="rounded-md bg-slate-200/20 h-2"></div>
+        <div className="rounded-md bg-slate-200/20 h-2"></div>
         <div className="rounded-md bg-slate-200/20 h-2"></div>
         <div className="rounded-md bg-slate-200/20 h-2"></div>
         <div className="rounded-md bg-slate-200/20 h-2 w-4/5"></div>

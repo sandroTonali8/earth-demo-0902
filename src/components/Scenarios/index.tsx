@@ -126,9 +126,6 @@ const Scenarios: React.FC<UserProps> = (props) => {
       </div>
 
       <div ref={ref} className="flex-1 overflow-auto pr-2 mt-2">
-        {!currentUser.name && (
-          <div className="opacity-60 pb-2 text-sm">{t("exampleTitle")}</div>
-        )}
         <div className="w-full flex flex-col gap-2">
           {loading ? (
             new Array(params.pageSize)
