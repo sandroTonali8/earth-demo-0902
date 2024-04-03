@@ -23,6 +23,7 @@ export default function DeeptimeGeoBtn() {
           setQueryParams({
             deepTimeGeo: undefined,
             reconstructType: undefined,
+            reconstructModel: undefined,
           });
         } else {
           setQueryParams({
