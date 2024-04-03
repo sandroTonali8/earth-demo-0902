@@ -23,6 +23,7 @@ export default function TopGeotime() {
 
   const [val1, setVal1] = useState(0);
   const [val2, setVal2] = useState(0);
+  const [newLL, setnewLL] = useState([]);
 
   const geotimeLine = useRef<GeoTimeScale>();
   const id = uniqueId();
@@ -43,6 +44,7 @@ export default function TopGeotime() {
       tickLength: 10,
       neighborWidth: 80,
     });
+    // setnewA()
   }, []);
 
   useEffect(() => {
@@ -54,6 +56,19 @@ export default function TopGeotime() {
     });
     setGeo(_times);
   }, [allLayers]);
+
+  // const setnewA = () => {
+  //   let aab = [150,140,130,120,110];
+  //   let newA = []
+  //   aab.forEach((item) => {
+  //       newA.push({
+  //         layer: {
+  //           geologicAge: item
+  //         }
+  //       })
+  //   })
+  //   setnewLL(newA)
+  // };
 
   const setGeo = (list: any[]) => {
     const unique = Array.from(new Set(list));
@@ -157,11 +172,12 @@ export default function TopGeotime() {
       <div className={style.timeLine}>
         {lineList.map((item, index) => {
           const showTip1 =
-            !!(val1 + val2) &&
-            ((!index && val1 > lineList[0]) ||
-              (index && val1 >= item && val1 <= lineList[index - 1]) ||
-              (index == lineList.length - 1 &&
-                val1 < lineList[lineList.length - 1]));
+            (!index && val1 > lineList[0]) ||
+            (index && val1 > item && val1 <= lineList[index - 1]) ||
+            (index == lineList.length - 1 &&
+              val1 < lineList[lineList.length - 1] &&
+              !!(val1 + val2));
+          // console.log(index,val1,item,lineList[index - 1], index && val1 >= item, val1 <= lineList[index - 1]);
           const bigN = lineList[index - 1] || lineStart;
           const beyondList: any[] = [];
           return (
@@ -177,6 +193,7 @@ export default function TopGeotime() {
                 if (allLayers.length == 2) {
                   return "";
                 }
+                // console.log(222,_time,(_time > item && _time < bigN),_time === item)
                 if ((_time > item && _time < bigN) || _time === item) {
                   arrowList.push(layer);
                   if (allLayers.length > 2 && [val1, val2].includes(_time)) {
@@ -195,7 +212,14 @@ export default function TopGeotime() {
                         left: `${100 - _left}%`,
                       }}
                     >
-                      <div className={style.arrowTip}>{_time}</div>
+                      <div
+                        className={style.arrowTip}
+                        style={{
+                          opacity: allLayers.length > 3 ? 0 : 1,
+                        }}
+                      >
+                        {_time}
+                      </div>
                     </div>
                   );
                 } else if (_time < 0 && index === lineList.length - 1) {

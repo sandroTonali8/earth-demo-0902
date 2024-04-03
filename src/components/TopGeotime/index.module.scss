@@ -78,6 +78,7 @@
     bottom: 5px;
     z-index: 10;
     transform: translateX(-1px);
+    cursor: pointer;
 
     .arrowTip {
       position: absolute;
@@ -106,6 +107,11 @@
       transform: translateX(-50%);
     }
   }
+    .arrow:hover{
+      .arrowTip {
+        opacity: 1 !important;
+      }
+    }
   .arrow::after {
     content: '';
     width: 0;
