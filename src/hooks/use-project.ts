@@ -249,7 +249,13 @@ export const useProject = () => {
     });
   };
 
-  const update = async (data: Partial<API.BuildProjectParams>) => {
+  const update = async (
+    data: Partial<API.BuildProjectParams>,
+    overlapContent = false,
+  ) => {
+    if (overlapContent) {
+      data.content = JSON.stringify(getContent());
+    }
     return buildOrUpdateProject(data as any).then((res) => {
       eventEmitter.emit("refresh_projectList");
       if (res.code === 200) {
