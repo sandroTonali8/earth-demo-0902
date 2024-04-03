@@ -184,7 +184,13 @@ const MultiColorInput: React.FC<MultiColorInputProps> = ({
                             reverseColorBar(index);
                           }}
                           theme="borderless"
-                          icon={index ? <Icons.Swap /> : <IconRedoStroked />}
+                          icon={
+                            index ? (
+                              <Icons.Swap className="colorSvg" />
+                            ) : (
+                              <IconRedoStroked />
+                            )
+                          }
                           size="small"
                         />
                       </Tooltip>
