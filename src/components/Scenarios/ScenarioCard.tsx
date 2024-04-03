@@ -86,12 +86,10 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
       </div>
 
       <div className="flex flex-col gap-2">
-        <h2 className="" title={data.name}>
+        <h2 className="text-sm" title={data.name}>
           {data.name}
         </h2>
-        <ScrollArea
-          className={`h-[${data.desc.length > 200 ? 150 : 100}px] text-xs mx-1`}
-        >
+        <ScrollArea className={`h-[100px] text-xs mx-1`}>
           {data.desc}
         </ScrollArea>
         <div className="text-xs mx-1">

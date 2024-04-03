@@ -3,6 +3,7 @@ import { useAtom } from "jotai";
 import React from "react";
 
 import { localeAtom } from "@/globals/locale";
+import { reporterAtom } from "@/globals/reporter";
 import { allLocales } from "@/locales";
 
 import Icons from "./Icons";
@@ -359,6 +360,7 @@ const defaultLangUConfigMap: Record<
 export const LangSwitcher: React.FC<LangSwitcherProps> = (props) => {
   const { className, postLocalesData, icon, style, ...restProps } = props;
   const [locale, setLocale] = useAtom(localeAtom);
+  const [reporter] = useAtom(reporterAtom);
 
   const defaultLangUConfig = allLocales.map(
     (key) =>
@@ -394,7 +396,12 @@ export const LangSwitcher: React.FC<LangSwitcherProps> = (props) => {
             <Dropdown.Item
               key={item.lang}
               active={locale === item.lang}
-              onClick={() => setLocale(item.lang as any)}
+              onClick={() => {
+                setLocale(item.lang as any);
+                reporter?.sendClkEvent("clk", "EarthExplorer_tools_lang", {
+                  lang: item.lang,
+                });
+              }}
             >
               <>
                 <span

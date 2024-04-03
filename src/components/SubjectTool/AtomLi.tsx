@@ -108,14 +108,9 @@ const AtomLi = ({
           : t("add");
   }, [showDoubleEarth, isAdded, type]);
 
-  const getAtomLayer = async (id: number, ball: "first" | "double") => {
+  const getAtomLayer = async (id: number) => {
     if (showPanel === "discipline") {
-      const atomDetail = await getAtomDetail(id).catch((cat) => {
-        setIconLoading((old) => ({
-          ...old,
-          [ball]: false,
-        }));
-      });
+      const atomDetail = await getAtomDetail(id);
       if (atomDetail) {
         const { data: detailData } = atomDetail.data;
         return preHandleAtom(detailData);
@@ -126,47 +121,31 @@ const AtomLi = ({
     }
   };
 
-  const getDataSetLayer = async (id: number, ball: "first" | "double") => {
+  const getDataSetLayer = async (id: number) => {
     if (showPanel === "discipline") {
-      const setDetail = await getDataSetDetail(id).catch((cat) => {
-        setIconLoading((old) => ({
-          ...old,
-          [ball]: false,
-        }));
-      });
+      const setDetail = await getDataSetDetail(id);
       if (setDetail) {
         const { data: detailData } = setDetail.data;
         if (!detailData.ext.childrenTotal) {
-          setIconLoading((old) => ({
-            ...old,
-            [ball]: false,
-          }));
-          return;
+          throw new Error("Empty child");
         }
         const { children } = detailData.ext;
         const ids = children.map((item) => item.id);
-        const idsData = await batchAtomDetail(ids)
-          .then((res) => {
-            const layers = preHandleDataSet(res.data.data);
-            const setData = {
-              id: "" + detailData.id,
-              name: detailData.title,
-              desc: detailData.desc,
-              tags: detailData.tags,
-              geologicAge: [],
-              layers,
-              method: layers[0].method,
-            };
-            addDataSet(setData).then((res) => {
-              openLayerManage();
-            });
-          })
-          .finally(() => {
-            setIconLoading((old) => ({
-              ...old,
-              [ball]: false,
-            }));
+        const idsData = await batchAtomDetail(ids).then((res) => {
+          const layers = preHandleDataSet(res.data.data);
+          const setData = {
+            id: "" + detailData.id,
+            name: detailData.title,
+            desc: detailData.desc,
+            tags: detailData.tags,
+            geologicAge: [],
+            layers,
+            method: layers[0].method,
+          };
+          addDataSet(setData).then((res) => {
+            openLayerManage();
           });
+        });
       }
     } else {
       const setDetail: any = await getCaseDatasetDetail(String(id));
@@ -179,12 +158,7 @@ const AtomLi = ({
         layers: setDetail.children,
         method: setDetail.method,
       };
-      addDataSet(setData).finally(() => {
-        setIconLoading((old) => ({
-          ...old,
-          [ball]: false,
-        }));
-      });
+      await addDataSet(setData);
     }
   };
 
@@ -198,59 +172,47 @@ const AtomLi = ({
       ...old,
       [ballIndex]: true,
     }));
-    if (type === "dataAtom") {
-      if (ballIndex === "first") {
-        if (!isAdded) {
-          const layerData = await getAtomLayer(data.id, ballIndex);
-          addLayer(layerData as Layer.Layer).then(() => {
-            setIconLoading((old) => ({
-              ...old,
-              [ballIndex]: false,
-            }));
+    try {
+      if (type === "dataAtom") {
+        if (ballIndex === "first") {
+          if (!isAdded) {
+            const layerData = await getAtomLayer(data.id);
+            await addLayer(layerData as Layer.Layer);
             openLayerManage();
-          });
-        } else {
-          removeLayer("" + data?.id).then(() => {
-            setIconLoading((old) => ({
-              ...old,
-              [ballIndex]: false,
-            }));
-          });
+          } else {
+            await removeLayer("" + data?.id);
+          }
         }
-      }
-      if (ballIndex === "double") {
-        if (!isDoubleAdded) {
-          const layerData = await getAtomLayer(data.id, ballIndex);
-          addDoubleLayer(layerData as Layer.Layer, {
-            zoom: false,
-          }).then(() => {
-            setIconLoading((old) => ({
-              ...old,
-              [ballIndex]: false,
-            }));
+        if (ballIndex === "double") {
+          if (!isDoubleAdded) {
+            const layerData = await getAtomLayer(data.id);
+            await addDoubleLayer(layerData as Layer.Layer, {
+              zoom: false,
+            });
             openDoubleLayerManage();
-          });
-        } else {
-          removeDoubleLayer("" + data?.id).then(() => {
-            setIconLoading((old) => ({
-              ...old,
-              [ballIndex]: false,
-            }));
-          });
+          } else {
+            await removeDoubleLayer("" + data?.id);
+          }
         }
       }
-    }
-    if (type === "dataSet") {
-      if (!isAdded) {
-        getDataSetLayer(data.id, ballIndex);
-      } else {
-        removeDataSetById("" + data.id);
-        setIconLoading((old) => ({
-          ...old,
-          [ballIndex]: false,
-        }));
+      if (type === "dataSet") {
+        if (!isAdded) {
+          await getDataSetLayer(data.id);
+        } else {
+          await removeDataSetById("" + data.id);
+        }
       }
+    } catch (err: any) {
+      Toast.error(err.message);
+      setIconLoading((old) => ({
+        ...old,
+        [ballIndex]: false,
+      }));
     }
+    setIconLoading((old) => ({
+      ...old,
+      [ballIndex]: false,
+    }));
     const functionId = isAdded
       ? "EarthExplorer_secondaryTree_remooveData"
       : showPanel === "user"
