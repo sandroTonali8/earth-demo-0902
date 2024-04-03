@@ -27,6 +27,7 @@ export interface SubjectLiType {
   name: string;
   number: number;
   icon: (style: any) => React.ReactElement;
+  showSetTab: boolean;
   id: number;
 }
 
@@ -46,7 +47,6 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
   const [list, setList] = useState<SubjectLiType[]>(
     subjectList as SubjectLiType[],
   );
-  // const [list, setList] = useState<any[]>([]);
 
   const [initList, setInitList] = useState<any[]>([]);
   const [isEmpty, setEmpty] = useState(false);
@@ -83,6 +83,8 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
             ...item,
             number:
               result.find((temp) => temp.id === item.id)?.dataAtomCount ?? 0,
+            showSetTab: !!result.find((temp) => temp.id === item.id)
+              ?.dataSetCount,
             name: result.find((temp) => temp.id === item.id)?.name ?? "",
           }))
           .sort((a, b) => b.number - a.number);
