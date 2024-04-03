@@ -83,11 +83,17 @@ export const useLayer = (
   };
 
   async function addAtom(id: number | string, options?: PropOptions) {
-    const res = await getAtomDetail(id);
-    if (!res.data.data) return null;
+    try {
+      const res = await getAtomDetail(id);
+      if (!res.data.data) return null;
 
-    const layer = preHandleAtom(res.data.data);
-    return await addLayer(layer, options);
+      const layer = preHandleAtom(res.data.data);
+      return await addLayer(layer, options);
+    } catch (err) {
+      if (options?.showMessage !== false) {
+        Toast.error(err as any);
+      }
+    }
   }
 
   /**
@@ -156,7 +162,9 @@ export const useLayer = (
           const topLayer = getLayerById(topLayerId);
           if (topLayer?.raw) moveLayerItem(layerItem, topLayer.raw);
         }
-        if (autoOpenLegend && layer.LayerLegend) {
+        const whetherOpen =
+          (autoOpenLegend && layer.LayerLegend) || layer.method === "tiff";
+        if (whetherOpen) {
           openLegend();
         }
         return layerItem;
@@ -170,6 +178,7 @@ export const useLayer = (
       if (showMessage) {
         showMsg(layer.layerName, t("increase"), false);
       }
+      throw e;
     }
     return null;
   }

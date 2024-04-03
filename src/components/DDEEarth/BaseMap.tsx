@@ -8,6 +8,7 @@ import {
   earthConfigAtom,
   rightEarthConfigAtom,
 } from "@/globals/config";
+import { reporterAtom } from "@/globals/reporter";
 import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
@@ -211,6 +212,7 @@ export default function BaseMap() {
   const showDoubleEarth = useShowDoubleEarth();
   const [earthConfig, setEarthConfig] = useAtom(earthConfigAtom);
   const [rightEarthConfig, setRightEarthConfig] = useAtom(rightEarthConfigAtom);
+  const [reporter] = useAtom(reporterAtom);
 
   return (
     <div className=" max-h-[400px] overflow-y-auto border-t-[1px] border-t-[rgba(255,255,255,0.1)]">
@@ -218,13 +220,25 @@ export default function BaseMap() {
       <BaseMapContent
         config={earthConfig}
         title={showDoubleEarth ? t("leftBaseMap") : undefined}
-        changeBaseMap={(baseMap) => setEarthConfig({ baseMap })}
+        changeBaseMap={(baseMap) => {
+          setEarthConfig({ baseMap });
+          reporter?.sendClkEvent("clk", "EarthExplorer_tools_baseMap", {
+            ball: "first",
+            baseMap: baseMap,
+          });
+        }}
       />
       {showDoubleEarth && (
         <BaseMapContent
           config={rightEarthConfig}
           title={t("rightBaseMap")}
-          changeBaseMap={(baseMap) => setRightEarthConfig({ baseMap })}
+          changeBaseMap={(baseMap) => {
+            setRightEarthConfig({ baseMap });
+            reporter?.sendClkEvent("clk", "EarthExplorer_tools_baseMap", {
+              ball: "first",
+              baseMap: baseMap,
+            });
+          }}
         />
       )}
       <div className="px-3.5 pb-1 text-16px text-white">{t("baseTerrain")}</div>

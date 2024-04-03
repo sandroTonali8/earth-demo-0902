@@ -1,3 +1,4 @@
+import { Toast } from "@douyinfe/semi-ui";
 import { Resource } from "cesium";
 
 import {
@@ -94,6 +95,10 @@ export default async function preHandleLayer(
  * 为不同类型的atom数据处理成layer类型
  */
 export function preHandleAtom(detailData: API.DataAtomDetailType): Layer.Layer {
+  if (!detailData) {
+    Toast.error("Layer loading failed");
+    throw new Error("Empty detail");
+  }
   const { ext } = detailData;
   const { register, baseInfo } = detailData.payload;
   const url = ext.eeData;

@@ -44,12 +44,13 @@ export async function getTerrainLayer(params?: {
         LayerType: "Raster",
         owner: layer.userId,
         terrainRender: true,
+        url: layer.layerServiceInfo.url.split("url=")[1],
       },
     }),
     requestVertexNormals: true,
     type: "martini",
     image:
-      layer.imageURL ??
+      layer.browseGraph ??
       "https://resource.deep-time.org/resource/mapViewPic/terrain-cesium.png",
   };
 

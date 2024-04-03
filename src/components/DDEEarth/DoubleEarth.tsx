@@ -57,11 +57,6 @@ export default function DoubleEarth({
     };
   }, [viewer]);
 
-  useEffect(() => {
-    const geoLayer = getGeoTimeLayer(geotime);
-    setEarthConfig({ geoMap: geoLayer });
-  }, [geotime, setEarthConfig]);
-
   return (
     <div id="doubleEarth" className={clsx("relative", className)}>
       {children}

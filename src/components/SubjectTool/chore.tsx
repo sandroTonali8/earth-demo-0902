@@ -182,18 +182,21 @@ export const mockCaseList = [
   {
     name: "Paleo Coastlines Correction",
     number: 2,
+    showSetTab: false,
     icon: (props: any) => <Icons.SubjectPaleogeography {...props} />,
     id: 999,
   },
   {
     name: "Hundred million years of landscape dynamics from catchment to global scale",
     number: 3,
+    showSetTab: true,
     icon: (props: any) => <Icons.SubjectPhotogrammetry {...props} />,
     id: 888,
   },
   {
     name: "Reconstructing paleotopography in the Loess Plateau",
     number: 8,
+    showSetTab: false,
     icon: (props: any) => <Icons.SubjectDrilling {...props} />,
     id: 777,
   },

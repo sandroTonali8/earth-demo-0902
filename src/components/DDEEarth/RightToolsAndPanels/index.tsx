@@ -1,6 +1,7 @@
 import useUrlState from "@ahooksjs/use-url-state";
 import { Collapsible, Popover } from "@douyinfe/semi-ui";
 import clsx from "clsx";
+import { useAtom } from "jotai";
 import { Children, useEffect, useMemo, useState } from "react";
 
 import { DragablePanel } from "@/components/DragablePanel";
@@ -12,6 +13,7 @@ import Tooltip from "@/components/Tooltip";
 import TopIcons from "@/components/TopIcons";
 import { eventEmitter } from "@/event";
 import { closeRightPanel, openRightPanel } from "@/event";
+import { reporterAtom } from "@/globals/reporter";
 import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
@@ -50,6 +52,7 @@ export default function RightToolsAndPanels() {
   const [activeMenu, setActiveMenu] = useState<string>();
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const showDoubleEarth = useShowDoubleEarth();
+  const [reporter] = useAtom(reporterAtom);
 
   const [showProfileMap, setShowProfileMap] = useState("hode");
 
@@ -101,6 +104,7 @@ export default function RightToolsAndPanels() {
       if (activeMenu === "layer") {
         setActiveMenu("");
       }
+      reporter?.sendClkEvent("clk", "EarthExplorer_app_ProfileMap");
     }
   }, [queryParams["profileMap"]]);
 
@@ -203,6 +207,14 @@ export default function RightToolsAndPanels() {
     const params: any = {
       [tool]: open ? "true" : undefined,
     };
+    const arr = ["baseMap", "lineChart", "legend"];
+    if (arr.includes(tool) && open) {
+      arr.forEach((item) => {
+        if (item !== tool) {
+          params[item] = undefined;
+        }
+      });
+    }
     /** 移除关联url参数 */
     if (!open) {
       Menus.find((item) => item.key === tool)?.relates?.map((k) => {
@@ -301,8 +313,17 @@ export default function RightToolsAndPanels() {
                         active && "!bg-primary " + style.svgBox,
                       )}
                       onClick={() => {
-                        if (item.key === "legend" || item.key === "baseMap") {
+                        if (
+                          item.key === "legend" ||
+                          item.key === "baseMap" ||
+                          item.key === "lineChart"
+                        ) {
                           onSwitchTool(item.key, !active);
+                          reporter?.sendClkEvent(
+                            "clk",
+                            `EarthExplorer_tools_${item.key}`,
+                            { open: !active },
+                          );
                         } else {
                           setActiveMenu((old) =>
                             old === item.key ? undefined : item.key,

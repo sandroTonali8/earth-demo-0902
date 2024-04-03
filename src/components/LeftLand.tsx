@@ -48,14 +48,14 @@ export default function LeftLand() {
       icon: <Icons.Cases className="text-lg colorSvg" />,
     },
     {
-      name: t("cases"),
-      key: "cases",
-      icon: <Icons.Cases className="text-lg colorSvg" />,
-    },
-    {
       name: t("discipline"),
       key: "discipline",
       icon: <Icons.Book className="text-lg colorSvg" />,
+    },
+    {
+      name: t("cases"),
+      key: "cases",
+      icon: <Icons.Cases className="text-lg colorSvg" />,
     },
     {
       name: t("account"),

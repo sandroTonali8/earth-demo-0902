@@ -11,6 +11,7 @@ import EditableLegendContent from "../EditableLegendContent";
 import Icons from "../Icons";
 import { MapColorChange } from "../VectorLegend/ColorChange";
 import GeoJsonLegend from "../VectorLegend/GeoJsonLegend";
+import AutoLegend from "./AutoLegend";
 import PicLegend from "./PicLegend";
 
 import type { Layer } from "@/typings/layer";
@@ -55,6 +56,10 @@ export const RenderLegendContent = (props: RenderLegendContentProps) => {
         layerItem={layerItem}
       />
     );
+  }
+
+  if (method === "tiff") {
+    return <AutoLegend layerItem={layerItem} />;
   }
 
   return null;

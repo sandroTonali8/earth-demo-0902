@@ -35,7 +35,7 @@ export default function TopGeotime() {
     const timeScale = getGeoTimeScale();
 
     geotimeLine.current = new GeoTimeScale(element, timeScale, {
-      intervalSum: (d) => (d.leaf ? 1 : 0),
+      // intervalSum: (d) => (d.leaf ? 1 : 0),
       onChange: (val) => {
         setGeotime({ start: val.data.start, end: val.data.end });
       },
@@ -66,24 +66,25 @@ export default function TopGeotime() {
     }
   };
 
-  const setTooltip = (list: any[]) => {
-    return (
-      <Tooltip
-        content={
-          <div>
-            {list.map((item) => {
-              const text = `${item.layer.layerName}: ${
-                item.layer.geologicAge || 0
-              }`;
-              return <div>{text}</div>;
-            })}
-          </div>
-        }
-      >
-        <div className={style.lineboxBg}></div>
-      </Tooltip>
-    );
-  };
+  // const setTooltip = (list: any[]) => {
+  //   return (
+  //     <Tooltip
+  //       key={""}
+  //       content={
+  //         <div>
+  //           {list.map((item) => {
+  //             const text = `${item.layer.layerName}: ${
+  //               item.layer.geologicAge || 0
+  //             }`;
+  //             return <div>{text}</div>;
+  //           })}
+  //         </div>
+  //       }
+  //     >
+  //       <div className={style.lineboxBg}></div>
+  //     </Tooltip>
+  //   );
+  // };
 
   const beyondArrows = (list: any[]) => {
     return (
@@ -112,7 +113,7 @@ export default function TopGeotime() {
     );
   };
 
-  const lineList = [505, 410, 404, 360, 325, 286, 245, 208, 146, 50, 1.8]; // 注意要把时间轴第一个数拿出来放lineStart
+  const lineList = [500, 450, 400, 350, 300, 250, 200, 150, 100, 50, 0]; // 注意要把时间轴第一个数拿出来放lineStart
   const lineStart = 541; // 这是时间轴第一个数
   const TimeLine = useMemo(() => {
     let firstI = 0;
@@ -120,6 +121,7 @@ export default function TopGeotime() {
     let firstL = 0;
     let secendL = 0;
     let lightW = 0;
+    const arrowList: any[] = [];
     lineList.map((item, index) => {
       const showTip1 =
         (!index && val1 > lineList[0]) ||
@@ -155,13 +157,12 @@ export default function TopGeotime() {
       <div className={style.timeLine}>
         {lineList.map((item, index) => {
           const showTip1 =
-            (!index && val1 > lineList[0]) ||
-            (index && val1 >= item && val1 <= lineList[index - 1]) ||
-            (index == lineList.length - 1 &&
-              val1 < lineList[lineList.length - 1] &&
-              val1 + val2);
+            !!(val1 + val2) &&
+            ((!index && val1 > lineList[0]) ||
+              (index && val1 >= item && val1 <= lineList[index - 1]) ||
+              (index == lineList.length - 1 &&
+                val1 < lineList[lineList.length - 1]));
           const bigN = lineList[index - 1] || lineStart;
-          const arrowList: any[] = [];
           const beyondList: any[] = [];
           return (
             <div className={style.linebox} key={item}>
@@ -173,34 +174,38 @@ export default function TopGeotime() {
               )}
               {allLayers.map((layer) => {
                 const _time = layer.layer.geologicAge || 0;
-                if (
-                  (_time > item && _time < bigN) ||
-                  _time === item ||
-                  _time === bigN
-                ) {
+                if (allLayers.length == 2) {
+                  return "";
+                }
+                if ((_time > item && _time < bigN) || _time === item) {
+                  arrowList.push(layer);
+                  if (allLayers.length > 2 && [val1, val2].includes(_time)) {
+                    return "";
+                  }
                   const _left =
                     _time === item
                       ? 0
                       : bigN === _time
                         ? 100
                         : ((_time - item) / (bigN - item)) * 100;
-                  arrowList.push(layer);
                   return (
                     <div
                       className={style.arrow}
                       style={{
                         left: `${100 - _left}%`,
                       }}
-                    ></div>
+                    >
+                      <div className={style.arrowTip}>{_time}</div>
+                    </div>
                   );
-                } else if (_time < 1.8 && index === lineList.length - 1) {
+                } else if (_time < 0 && index === lineList.length - 1) {
                   beyondList.push(layer);
                   return beyondArrows(beyondList);
                 } else {
                   return "";
                 }
               })}
-              {arrowList.length ? setTooltip(arrowList) : ""}
+              {/* {arrowList.length ? setTooltip(arrowList) : ""} */}
               <span className={style.number}>{item}</span>
               <div
                 className={style.lightBlock}
@@ -234,12 +239,7 @@ export default function TopGeotime() {
 
   return (
     <div className="w-full h-full overflow-hidden">
-      <div
-        className={
-          "h-[1.25rem] overflow-hidden bg-[#1C2C35] relative " +
-          style.timeLineBox
-        }
-      >
+      <div className={"h-[1.25rem] bg-[#1C2C35] relative " + style.timeLineBox}>
         {" "}
         {TimeLine}
       </div>
