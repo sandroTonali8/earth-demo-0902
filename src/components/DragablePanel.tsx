@@ -3,6 +3,7 @@ import { useState } from "react";
 import Draggable from "react-draggable";
 
 import Icons from "@/components/Icons";
+import useT from "@/hooks/use-t";
 
 import type { ControlPosition, DraggableBounds } from "react-draggable";
 
@@ -29,6 +30,7 @@ export const DragablePanel = (props: DragablePanelProps) => {
     children,
   } = props;
 
+  const t = useT("control");
   const [disable, setDisable] = useState(false);
 
   const noMove = {
@@ -70,7 +72,7 @@ export const DragablePanel = (props: DragablePanelProps) => {
               className={
                 "text-white/70 text-sm cursor-pointer hover:text-white/90 transition-all"
               }
-              title="关闭"
+              title={t("close")}
               onClick={onClose}
             >
               <Icons.Close />

@@ -9,6 +9,9 @@ export interface EarthConfig {
   /** 古地理地图 */
   geoMap?: Layer.Layer;
   baseMap?: Layer.Layer | null;
+  geoTerrain?: Layer.Terrain | null;
+  terrain?: Layer.Terrain | null;
+  terrainExaggeration?: number;
 }
 
 const earthConfig = atom<EarthConfig>({});
@@ -30,10 +33,34 @@ function handleConfig(
     newConfig.baseMap = newConfig.geoMap;
   }
 
-  const { baseMap } = newConfig;
+  if (
+    oldConfig.terrain?.id === oldConfig.geoTerrain?.id &&
+    newConfig.geoTerrain &&
+    !newConfig.terrain
+  ) {
+    newConfig.terrain = newConfig.geoTerrain;
+  }
+
+  /* 如果是初始状态，则设置默认为WGS84椭球体 */
+  if (!oldConfig.terrain) {
+    newConfig.terrain = {
+      id: "none",
+    };
+  }
+
+  const { baseMap, terrain, terrainExaggeration } = newConfig;
   if (baseMap && baseMap?.id !== oldConfig.baseMap?.id) {
     earth?.layerManager.changeBaseLayer(baseMap as any);
   }
+  if (terrain && terrain?.id !== oldConfig.terrain?.id) {
+    earth?.terrainManager.setTerrain(terrain as any);
+  }
+
+  if (earth && terrainExaggeration) {
+    earth.viewer.scene.globe.terrainExaggeration = terrainExaggeration;
+    earth?.viewer.scene.requestRender();
+  }
+
   const config = {
     ...oldConfig,
     ...newConfig,

@@ -29,7 +29,8 @@ export default defineConfig(() => {
     server: {
       proxy: {
         "/platform-open": {
-          target: "http://8.217.44.137/platform-open",
+          // target: "https://dev-earth.deep-time.org/platform-open",
+          target: "http://47.242.153.54:8087",
           changeOrigin: true,
           secure: true,
           bypass(req, res, options: any) {
@@ -38,6 +39,17 @@ export default defineConfig(() => {
             res.setHeader("x-real", proxyURL); //设置响应头可以看到
           },
           rewrite: (path) => path.replace(/^\/platform-open/, ""),
+        },
+        "/alpha": {
+          target: "https://alpha.deep-time.org/v1.0/api",
+          changeOrigin: true,
+          secure: true,
+          bypass(req, res, options: any) {
+            const proxyURL = options.target + options.rewrite(req.url);
+            req.headers["x-real"] = proxyURL; //设置未生效
+            res.setHeader("x-real", proxyURL); //设置响应头可以看到
+          },
+          rewrite: (path) => path.replace(/^\/alpha/, ""),
         },
       },
     },

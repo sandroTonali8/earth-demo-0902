@@ -1,3 +1,5 @@
+import { Ion } from "cesium";
+
 import { Earth } from "@/utils/dde-earth";
 
 type MapObjType = {
@@ -9,6 +11,9 @@ type MapObjType = {
 export let earth: Earth | undefined = undefined;
 export let doubleEarth: Earth | undefined = undefined;
 export const MapObjs: Map<string, Earth> = new Map();
+
+Ion.defaultAccessToken =
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI4OGQwZTM2MC00NjkzLTRkZTgtYTU5MS0xZTA1NTljYWQyN2UiLCJpZCI6NTUwODUsImlhdCI6MTYyMDM5NjQ3NH0.lu_JBwyngYucPsvbCZt-xzmzgfwEKwcRXiYs5uV8uTM";
 
 export const addEarth = (mapObjItem: MapObjType) => {
   if (!(mapObjItem.obj instanceof Earth)) {

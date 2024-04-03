@@ -24,6 +24,7 @@ export type PropOptions = {
   topLayerId?: string;
   /** 是否对图层进行后处理, 默认为true */
   preHandle?: boolean;
+  autoOpenLegend?: boolean;
 };
 
 export const useLayer = (
@@ -82,11 +83,17 @@ export const useLayer = (
   };
 
   async function addAtom(id: number | string, options?: PropOptions) {
-    const res = await getAtomDetail(id);
-    if (!res.data.data) return null;
+    try {
+      const res = await getAtomDetail(id);
+      if (!res.data.data) return null;
 
-    const layer = preHandleAtom(res.data.data);
-    return await addLayer(layer, options);
+      const layer = preHandleAtom(res.data.data);
+      return await addLayer(layer, options);
+    } catch (err) {
+      if (options?.showMessage !== false) {
+        Toast.error(err as any);
+      }
+    }
   }
 
   /**
@@ -117,6 +124,7 @@ export const useLayer = (
       zoom = true,
       topLayerId,
       show = true,
+      autoOpenLegend = true,
     } = { ...options };
     if (getLayerById(layer.id)) {
       if (showMessage) {
@@ -129,7 +137,7 @@ export const useLayer = (
     }
 
     try {
-      const layerPro = await preHandleLayer(layer);
+      const layerPro = await preHandleLayer({ ...layer });
       if (!layerPro) return null;
 
       // 添加到地图
@@ -141,6 +149,7 @@ export const useLayer = (
           id: lay.id,
           layer: layerPro,
           layerObj: lay,
+          originLayer: layer,
           show,
         };
         lay.show = show;
@@ -153,7 +162,8 @@ export const useLayer = (
           const topLayer = getLayerById(topLayerId);
           if (topLayer?.raw) moveLayerItem(layerItem, topLayer.raw);
         }
-        if (layer.LayerLegend) {
+        const whetherOpen = autoOpenLegend && layer.LayerLegend;
+        if (whetherOpen) {
           openLegend();
         }
         return layerItem;
@@ -167,6 +177,7 @@ export const useLayer = (
       if (showMessage) {
         showMsg(layer.layerName, t("increase"), false);
       }
+      throw e;
     }
     return null;
   }
@@ -227,11 +238,12 @@ export const useLayer = (
     const temp: string[] = [];
     Toast.destroyAll();
     if (ids.length === 0) {
-      if (showMessage)
+      if (showMessage) {
         Toast.create({
           type: "warning",
           content: t("No_layers_removed"),
         });
+      }
       return temp;
     }
     let i = 0;

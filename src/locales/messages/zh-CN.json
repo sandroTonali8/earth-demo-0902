@@ -2,6 +2,10 @@
   "site": {
     "title": "地球浏览器"
   },
+  "noData": {
+    "noData": "无数据",
+    "tipP": "请重置筛选条件"
+  },
   "header": {
     "gohome": "回到首页",
     "login": "登录",
@@ -9,6 +13,13 @@
     "graticule": "切换经纬网",
     "doubleEarth": "切换双球模式",
     "setting": "设置"
+  },
+  "leftTabs": {
+    "scenarios": "场景",
+    "cases": "实例",
+    "discipline": "学科",
+    "account": "账号",
+    "language": "语言"
   },
   "theme": {
     "light": "亮色",
@@ -20,6 +31,30 @@
     "datasize": "数据大小",
     "export": "输出",
     "day": "天"
+  },
+  "legend": {
+    "expand": "展开",
+    "collapse": "收起"
+  },
+  "user": {
+    "account": "账号",
+    "login": "登录",
+    "tipTitle": "未登录",
+    "tipText": "请登录以管理您的数据",
+    "exampleTitle": "推荐数据",
+    "search": "查找",
+    "logOut": "退出"
+  },
+  "scenarios": {
+    "scenarios": "场景",
+    "exampleTitle": "推荐场景",
+    "saveData": "保存数据",
+    "search": "查找",
+    "switch2Private": "切换至私有",
+    "switch2Public": "切换至公有",
+    "privateList": "私有数据列表",
+    "publicList": "数据列表",
+    "data": "{num} 条"
   },
   "rectDrawer": {
     "addRect": "选择范围",
@@ -33,7 +68,8 @@
     "expandPanel": "展开渲染面板",
     "removeLayer": "移除图层",
     "show": "显示",
-    "hide": "隐藏"
+    "hide": "隐藏",
+    "close": "关闭"
   },
   "map": {
     "tiff": {
@@ -51,6 +87,7 @@
       "expressionPlaceholder": "设置要在绘图上评估的数学表达式。表达式可以包含具有整数/浮点值、波段标识符或带有单个参数的GLSL支持函数的数学运算。按下回车后生效。"
     },
     "SubjectTool": {
+      "waitPublication": "等待发布",
       "goMydde": "跳转至Mydde",
       "searchSubject": "搜索学科",
       "searchData": "搜索数据",
@@ -85,6 +122,8 @@
       "tools": "量算工具"
     },
     "menu": {
+      "dataSet": "数据集",
+      "layers": "图层",
       "tool": "工具",
       "layerManager": "图层管理",
       "leftLayerManager": "左球图层管理",
@@ -102,6 +141,7 @@
       "digitalOutcrop": "数字露头",
       "showCase": "场景案例",
       "loadCase": "加载场景",
+      "legend": "图例",
       "loading": "加载中..."
     },
     "deepTimeGeo": {
@@ -269,7 +309,8 @@
       "All": "全部",
       "retract": "收起",
       "geologicmMap": "地质图",
-      "DownloadGraph": "下载图谱",
+      "Download": "下载",
+      "Age": "年代",
       "analysis": "分析中..."
     },
     "baseMap": {
@@ -277,10 +318,23 @@
       "leftBaseMap": "左球设置",
       "rightBaseMap": "右球设置",
       "noMap": "纯色底图",
-      "amap": "高德街道底图"
+      "amap": "高德街道底图",
+      "baseMap": "切换底图",
+      "baseTerrain": "切换地形",
+      "noTerrain": "无地形",
+      "cesiumTerrain": "世界地形",
+      "terrainExaggeration": "地形夸张系数"
     },
     "reconstruct": {
       "tip": "古地理重建中..."
+    },
+    "legend": {
+      "cluster": "聚类",
+      "line": "线",
+      "name": "名称",
+      "point": "点",
+      "polygon": "面",
+      "Field": "字段"
     }
   },
   "loopBar": {
@@ -316,6 +370,7 @@
   "dataSetManage": {
     "dataset": "数据集",
     "play_dataset": "播放数据集",
+    "stop_dataset": "停止播放数据集",
     "remove_dataset": "移除数据集",
     "no_layer": "无图层",
     "layer": "图层",
@@ -365,5 +420,29 @@
     "Removal_failed_num": "剩余{num}个图层移除失败",
     "layer_notfound": "未能找到该图层",
     "Rendering_failed": "渲染失败  "
+  },
+  "saveData": {
+    "save": "保存",
+    "update": "更新",
+    "title": "标题",
+    "description": "描述",
+    "changeImage": "更换图片",
+    "cancel": "取消保存",
+    "saveData": "保存数据",
+    "enterTitle": "请为您的场景提供一个标题",
+    "enterDescription": "请为您的场景提供一个简短的描述",
+    "private": "私有",
+    "public": "公有",
+    "switch": "切换场景",
+    "reset": "还原场景",
+    "switchSuccess": "成功切换到场景{name}",
+    "loading": "加载场景中...",
+    "delete": "删除场景",
+    "confirm": "确认删除？",
+    "refreshImage": "刷新截图",
+    "createDate": "创建日期",
+    "saveSuccess": "保存成功",
+    "updateSuccess": "更新成功",
+    "overwrite": "覆盖内容"
   }
 }

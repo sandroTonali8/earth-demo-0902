@@ -15,6 +15,7 @@ declare namespace API {
     layers: Layer[];
     thumbnailUrl?: string;
     method: string;
+    originLayers?: Layer[];
   }
 
   type StatisticParams = {
@@ -201,7 +202,12 @@ declare namespace API {
     views: number;
   };
 
-  type DataSetDetailType = DataAtomDetailType & { children: any[] };
+  type DataSetDetailType = DataAtomDetailType & {
+    ext: {
+      children: any[];
+      childrenTotal: number;
+    };
+  };
 
   type CaseAtomReturnType = {
     data: {
@@ -232,14 +238,19 @@ declare namespace API {
     gravity: number | null;
   };
 
+  type LegendItem = {
+    type: string;
+    color: string;
+  };
+
   type ProfileMapResult = {
     total: number;
     list: ProfileMapItem[];
     legend: {
       /** 地貌图例 */
-      landform: Record<string, string>;
+      landform: LegendItem[];
       /** 岩性, 1:500万地质图图例 */
-      lithology: Record<string, string>;
+      lithology: LegendItem[];
     };
   };
 
@@ -258,15 +269,53 @@ declare namespace API {
     };
     legend: {
       /** 地貌图例 */
-      landform: [];
+      landform?: LegendItem[];
       /** 岩性, 1:500万地质图图例 */
-      lithology?: [];
+      lithology?: LegendItem[];
     };
     list: {
       index: number;
       lon: number;
       lat: number;
       landform: string;
+      lithology: string;
     }[];
   }
+
+  type BuildProjectParams = {
+    id?: string;
+    name: string;
+    desc: string;
+    thumbnail?: string;
+    content?: string;
+    privilege: boolean;
+    tags: string[];
+  };
+
+  type ProjectConfig = BuildProjectParams & {
+    id: number;
+    userId: number;
+    username: string;
+    tagNames: string[];
+    createDate: string;
+  };
+
+  type QueryProjectParams = {
+    pageNum?: number;
+    pageSize?: number;
+  };
+
+  type QueryProjectBody = {
+    keyword?: any;
+    tagNames?: any[];
+    allUserFlag?: boolean;
+    allPublicFlag?: boolean;
+  };
+
+  type QueryProjectResult = {
+    total: number;
+    rows: ProjectConfig[];
+    code: number;
+    msg: string;
+  };
 }

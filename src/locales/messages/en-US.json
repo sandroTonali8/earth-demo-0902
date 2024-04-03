@@ -6,9 +6,40 @@
     "gohome": "Go home",
     "login": "Login",
     "language": "Switch language",
-    "graticule": "Switch graticlue",
+    "graticule": "Switch graticule",
     "doubleEarth": "Switch double earth mode",
     "setting": "Setting"
+  },
+  "leftTabs": {
+    "scenarios": "Scenarios",
+    "cases": "Cases",
+    "discipline": "Discipline",
+    "account": "Account",
+    "language": "Language"
+  },
+  "noData": {
+    "noData": "No Data",
+    "tipP": "Please reset the filtering criteria"
+  },
+  "user": {
+    "account": "Account",
+    "login": "Login",
+    "tipTitle": "Not Logged In",
+    "tipText": "Please log in to manage your data",
+    "exampleTitle": "Recommended data",
+    "search": "Search",
+    "logOut": "LogOut"
+  },
+  "scenarios": {
+    "scenarios": "Scenarios",
+    "exampleTitle": "Recommended scenarios",
+    "saveData": "Save Data",
+    "search": "Search",
+    "switch2Private": "Switch to private scenarios",
+    "switch2Public": "Switch to public scenarios",
+    "privateList": "Private data list",
+    "publicList": "Data List",
+    "data": "{num} items"
   },
   "theme": {
     "light": "Light",
@@ -20,6 +51,10 @@
     "datasize": "Datasize",
     "export": "Export",
     "day": "Day"
+  },
+  "legend": {
+    "expand": "Expand",
+    "collapse": "Collapse"
   },
   "rectDrawer": {
     "addRect": "Bound",
@@ -33,7 +68,8 @@
     "expandPanel": "Expand rendering panel",
     "removeLayer": "Remove layer",
     "show": "Show",
-    "hide": "Hide"
+    "hide": "Hide",
+    "close": "Close"
   },
   "map": {
     "tiff": {
@@ -59,6 +95,7 @@
       "tools": "Measure tools"
     },
     "SubjectTool": {
+      "waitPublication": "Waiting for publication",
       "goMydde": "Go Mydde",
       "searchSubject": "Search Subject",
       "searchData": "search Data",
@@ -86,6 +123,8 @@
       "selfBuilt": "Self built"
     },
     "menu": {
+      "dataSet": "DataSet",
+      "layers": "Layers",
       "tool": "Tools",
       "layerManager": "Layer Manager",
       "leftLayerManager": "Left earth layer manager",
@@ -102,6 +141,7 @@
       "stopRotation": "Stop Rotation",
       "digitalOutcrop": "Digital Outcrop",
       "showCase": "Scenario",
+      "legend": "Legend",
       "loadCase": "Load scenario",
       "loading": "Loading..."
     },
@@ -169,7 +209,7 @@
       "custom-valueMax": "The number of values has reached the upper limit of 1000",
       "dashLength": "Dash length",
       "false": "false",
-      "field": "Select field",
+      "field": "Selected field",
       "fill": "Fill",
       "fill-multi": "Multi",
       "fill-single": "Single",
@@ -206,13 +246,13 @@
       "lineWidth": "Line width",
       "natural": "Natural",
       "opacity": "Opacity",
-      "outlineColor": "Outline color",
+      "outlineColor": "Color of outline",
       "outlineWidth": "Outline width",
       "pattern": "Texture",
       "section": "Section",
       "sectionNum": "Number of segments",
       "sectionRender": "Segmented",
-      "sectionType": "Segmentation type",
+      "sectionType": "Segment type",
       "singleRender": "Single color",
       "strokeColor": "Stroke color",
       "strokeWidth": "Stroke width",
@@ -267,11 +307,12 @@
       "altitude": "Altitude",
       "Meters": "M",
       "Geoinfomation": "Geoinfomation ",
-      "legend": "legend",
+      "legend": "Legend",
       "All": "All",
       "retract": "Retract",
       "geologicmMap": "Geologicm Map",
-      "DownloadGraph": "Download Graph",
+      "Download": "Download",
+      "Age": "Age",
       "analysis": "Analyzing..."
     },
     "baseMap": {
@@ -279,10 +320,23 @@
       "leftBaseMap": "Left earth settings",
       "rightBaseMap": "Right earth settings",
       "noMap": "None",
-      "amap": "Gaode street map"
+      "amap": "Gaode street map",
+      "baseMap": "Base map",
+      "baseTerrain": "Terrain",
+      "noTerrain": "None",
+      "cesiumTerrain": "World Terrain",
+      "terrainExaggeration": "Terrain Exaggeration Coefficient"
     },
     "reconstruct": {
       "tip": "Reconstruction in progress..."
+    },
+    "legend": {
+      "cluster": "Cluster",
+      "line": "Line",
+      "name": "Name",
+      "point": "Point",
+      "polygon": "Polygon",
+      "Field": "Field"
     }
   },
   "loopBar": {
@@ -318,6 +372,7 @@
   "dataSetManage": {
     "dataset": "Dataset",
     "play_dataset": "Play Dataset",
+    "stop_dataset": "Stop Dataset",
     "remove_dataset": "Remove Dataset",
     "no_layer": "No layer",
     "layer": "Layer",
@@ -367,5 +422,29 @@
     "Removal_failed_num": "Removal failed for remaining {num} layers",
     "layer_notfound": "The layer could not be found",
     "Rendering_failed": "Rendering failed  "
+  },
+  "saveData": {
+    "save": "Save",
+    "update": "Update",
+    "title": "Title",
+    "description": "Description",
+    "changeImage": "Change image",
+    "cancel": "Cancel",
+    "saveData": "Save Data",
+    "enterTitle": "Provide a title for your scenario.",
+    "enterDescription": "Provide a brief description for your Scenario",
+    "private": "Private",
+    "public": "Public",
+    "switch": "Switch to Scenario",
+    "reset": "Reset Scenario",
+    "switchSuccess": "Successfully switch to scenario {name}",
+    "loading": "Scenario loading...",
+    "delete": "Delete Scenario",
+    "confirm": "Confirm delete?",
+    "refreshImage": "Refresh image",
+    "createDate": "Create Date",
+    "saveSuccess": "Save Success",
+    "updateSuccess": "Update Success",
+    "overwrite": "Overwrite content"
   }
 }

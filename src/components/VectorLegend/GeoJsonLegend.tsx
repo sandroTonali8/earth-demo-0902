@@ -10,14 +10,18 @@ import "./index.module.scss";
 
 import useT from "@/hooks/use-t";
 
-import type { EntityStyle } from "cesium-extends";
+import StretchLegend from "../Legend/StretchLegend";
+
+import type { Layer } from "@/typings/layer";
+import type { PrimitiveGeojsonLayerItem } from "@/utils/EarthPlugins/plugin-geojson-loader/PrimitiveGeoJsonLayerItem";
+import type { EntityStyle, GeoJsonRenderConfig } from "cesium-extends";
 import type { CSSProperties } from "react";
 
 const GeneratedLegend = (props: {
   layerName: string;
   entityStyle?: EntityStyle;
 }) => {
-  const t = useT();
+  const t = useT("map.legend");
   const { layerName, entityStyle } = props;
   if (!entityStyle) return null;
 
@@ -240,7 +244,7 @@ const GeneratedLegend = (props: {
                 diameter
               />
             }
-            desc={"map.legend.point"}
+            desc={t("point")}
           />
         )}
         <LegendItem
@@ -252,7 +256,7 @@ const GeneratedLegend = (props: {
               }}
             />
           }
-          desc={"map.legend.line"}
+          desc={t("line")}
         />
         <LegendItem
           legend={
@@ -264,7 +268,7 @@ const GeneratedLegend = (props: {
               }}
             />
           }
-          desc={"map.legend.polygon"}
+          desc={t("polygon")}
         />
       </>
     );
@@ -274,24 +278,32 @@ const GeneratedLegend = (props: {
 };
 
 export interface GeoJsonLegendProps {
-  layerItem: any;
+  layerItem: Layer.layerManageItem;
   className?: string;
   style?: CSSProperties;
 }
 const GeoJsonLegend: React.FC<GeoJsonLegendProps> = (props) => {
-  const t = useT();
+  const t = useT("map.legend");
   const { layerItem, className, style: userStyle } = props;
-  const { layerName, entityStyle } = layerItem;
+  const { layerName } = layerItem;
+  const filed = layerItem.layer.renderOptions?.config?.field;
+  const entityStyle = (layerItem.layerObj as PrimitiveGeojsonLayerItem)
+    .entityStyle;
 
   return (
     <div className={classNames("vector-legend", className)} style={userStyle}>
+      {!!filed && (
+        <div className="text-sm font-bold my-1 break-words overflow-hidden">
+          <span className="mx-2">{t("Field")}: </span> <span>{filed}</span>{" "}
+        </div>
+      )}
       <GeneratedLegend layerName={layerName} entityStyle={entityStyle} />
       {entityStyle?.type === "point" &&
         entityStyle.cluster?.colorBar &&
         entityStyle.cluster?.enable && (
           <div className="cluster-legend">
-            <h4>{"map.pbf.cluster"}</h4>
-            {/* <StretchLegend
+            <h4>{t("cluster")}</h4>
+            <StretchLegend
               colorBar={{
                 colors: entityStyle.cluster.colorBar.map((color, index) => {
                   const maxNum = entityStyle.cluster?.maxNum;
@@ -306,7 +318,7 @@ const GeoJsonLegend: React.FC<GeoJsonLegendProps> = (props) => {
                 max: entityStyle.cluster.colorBar.length,
                 type: "discrete",
               }}
-            /> */}
+            />
           </div>
         )}
     </div>

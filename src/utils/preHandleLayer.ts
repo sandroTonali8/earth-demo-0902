@@ -1,3 +1,4 @@
+import { Toast } from "@douyinfe/semi-ui";
 import { Resource } from "cesium";
 
 import {
@@ -29,7 +30,12 @@ export async function handleGeojson(layer: Layer.GeoJsonLayer) {
 
   if (!layer.renderOptions) {
     const renderOptions = DefaultGeoJsonRenderOptions[layer.type];
-    layer.renderOptions = renderOptions;
+    layer.renderOptions = {
+      ...renderOptions,
+      sprite: {
+        url: "https://resource.deep-time.org/resource/mapViewPic/spriteIcon/sprite",
+      },
+    } as any;
   }
   layer.method = "primitiveGeojson";
   return layer;
@@ -89,6 +95,10 @@ export default async function preHandleLayer(
  * 为不同类型的atom数据处理成layer类型
  */
 export function preHandleAtom(detailData: API.DataAtomDetailType): Layer.Layer {
+  if (!detailData) {
+    Toast.error("Layer loading failed");
+    throw new Error("Empty detail");
+  }
   const { ext } = detailData;
   const { register, baseInfo } = detailData.payload;
   const url = ext.eeData;
@@ -110,7 +120,9 @@ export function preHandleAtom(detailData: API.DataAtomDetailType): Layer.Layer {
     const arr = Object.keys(otherParameters.requestList[1]).map(
       (item) => otherParameters.requestList[1][item].request,
     );
-    const result: any = {};
+    const result: any = {
+      style: "default",
+    };
     for (const item of arr) {
       if (item) {
         const [key, value] = item.split("=");
@@ -118,10 +130,12 @@ export function preHandleAtom(detailData: API.DataAtomDetailType): Layer.Layer {
           register.mapProtocol === "WMTS"
             ? key.charAt(0).toLowerCase() + key.slice(1)
             : key.toLowerCase();
-        result[realKey] =
-          (key === "TileMatrixLabels"
-            ? JSON.parse(value)
-            : value?.replace("%3A", ":")) ?? "";
+        if (value) {
+          result[realKey] =
+            (key === "TileMatrixLabels"
+              ? JSON.parse(value)
+              : decodeURIComponent(value)) ?? "";
+        }
       }
     }
     return result;
@@ -169,10 +183,10 @@ export async function preHandleUrlAtom({
     const setDetail = await getDataSetDetail(Number(id));
     if (setDetail) {
       const { data: detailData } = setDetail.data;
-      if (!detailData.childrenTotal) {
+      if (!detailData.ext?.childrenTotal) {
         return;
       }
-      const ids = detailData.children.map((item) => item.id);
+      const ids = detailData.ext.children.map((item) => item.id);
       const idsData = await batchAtomDetail(ids);
       const layers = preHandleDataSet(idsData.data.data);
       const setData = {

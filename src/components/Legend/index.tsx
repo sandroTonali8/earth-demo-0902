@@ -3,16 +3,67 @@ import { useMemo, useState } from "react";
 
 import { useLayer } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
+import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
 
 import EditableLegendContent from "../EditableLegendContent";
-import { GeoJsonLegend } from "../VectorLegend";
+import Icons from "../Icons";
 import { MapColorChange } from "../VectorLegend/ColorChange";
+import GeoJsonLegend from "../VectorLegend/GeoJsonLegend";
+import AutoLegend from "./AutoLegend";
 import PicLegend from "./PicLegend";
 
 import type { Layer } from "@/typings/layer";
+import type { WMSLayerItem } from "@/utils/EarthPlugins/recommend-plugins";
 import type { GeoJsonColor } from "./typing";
+
+/**
+ * 返回不同类型图层的图例内容
+ */
+interface RenderLegendContentProps {
+  layerItem: Layer.layerManageItem;
+  style?: React.CSSProperties;
+}
+export const RenderLegendContent = (props: RenderLegendContentProps) => {
+  const { layerItem, style: userStyle } = props;
+  const layer = layerItem.layer;
+  const { renderOptions = {}, method } = layer;
+
+  if (method === "wms") {
+    return (
+      <div className={style.wmsStyle}>
+        <PicLegend
+          radio={0.5}
+          src={`${
+            layer.url
+          }?service=WMS&version=1.1.1&request=GetLegendGraphic&format=image%2Fpng&sld_version=1.1.0&layer=${
+            (layer as WMSLayerItem.Data).layers
+          }&transparent=true&LEGEND_OPTIONS=fontSize%3A12%3BforceLabels%3Aon%3BfontAntiAliasing%3Atrue%3BlabelMargin%3A5%3Bdpi%3A182`}
+        />
+      </div>
+    );
+  }
+
+  if (
+    (method === "geojson" || method === "primitiveGeojson") &&
+    layer.renderOptions
+  ) {
+    return (
+      <GeoJsonLegend
+        className={style.legendContent}
+        style={{ ...userStyle, padding: 0 }}
+        layerItem={layerItem}
+      />
+    );
+  }
+
+  if (method === "tiff") {
+    return <AutoLegend layerItem={layerItem} />;
+  }
+
+  return null;
+};
 
 /**
  * 返回不同多边形图例内容
@@ -46,34 +97,13 @@ export function geometryLegend(
   return null;
 }
 
-interface RenderLegendContentProps {
-  layerItem: Layer.layerManageItem;
-  style?: React.CSSProperties;
-}
-export const RenderLegendContent = (props: RenderLegendContentProps) => {
-  const { layerItem, style: userStyle } = props;
-  const layer = layerItem.layer;
-  const { renderOptions = {}, method } = layer;
-
-  if ((method === "geojson" || method === "primitive") && layer.renderOptions) {
-    return (
-      <GeoJsonLegend
-        className={style.legendContent}
-        style={{ ...userStyle, padding: 0 }}
-        layerItem={layer}
-      />
-    );
-  }
-
-  return null;
-};
-
 export const LegendContent = (props: {
   layer: Layer.layerManageItem;
   contentStyle?: React.CSSProperties;
 }) => {
   const { layer, contentStyle } = props;
   const [close, setClose] = useState(false);
+  const t = useT("legend");
 
   const content = useMemo(() => {
     return RenderLegendContent({ layerItem: layer, style: contentStyle });
@@ -82,18 +112,45 @@ export const LegendContent = (props: {
   const { layerName } = layer;
   const customLegend = layer.layer.LayerLegend;
 
+  const iconHoverStyle =
+    "cursor-pointer p-[2px] hover:bg-gray-700 hover:border-3 hover:border-semi-color-text-0 hover:rounded-md";
+
   if (layer.show && (content !== null || customLegend)) {
     return (
       <div className={style.legendItem} key={layerName}>
-        <h2
-          className={style.title}
+        <div
+          className={cn("cursor-pointer flex items-center")}
           title={layerName}
-          style={{ color: close ? "#bbb" : "#FFF" }}
-          onClick={() => setClose((val) => !val)}
+          style={{ color: "#FFF" }}
         >
-          {layerName}
-        </h2>
-        {close ? null : <EditableLegendContent layerItem={layer} />}
+          <div
+            title={!close ? t("collapse") : t("expand")}
+            onClick={() => setClose((val) => !val)}
+            className={cn(iconHoverStyle, "transition-all")}
+          >
+            <Icons.ExpandBtn
+              className={cn(
+                "transition-all",
+                close ? style.rotateIcon : style.normalIcon,
+              )}
+            />
+          </div>
+          <span
+            className="truncate text-sm"
+            onClick={() => setClose((val) => !val)}
+          >
+            {layerName}
+          </span>
+        </div>
+
+        <div
+          className={classNames(style.legendItemExpand, {
+            [style.open]: !close,
+          })}
+        >
+          {content}
+          <EditableLegendContent layerItem={layer} />
+        </div>
       </div>
     );
   }
@@ -105,7 +162,7 @@ const Legend = (props: { layers?: Layer.layerManageItem[] }) => {
   const layers = props.layers ?? allLayers;
 
   return (
-    <div className="w-[200px] min-w-[150px] min-h-[200px] max-h-[400px] overflow-auto">
+    <div className={cn(style.legendItemContainer, "border-t border-[#384A54]")}>
       {layers.map((layer) => (
         <LegendContent key={layer.id} layer={layer} />
       ))}

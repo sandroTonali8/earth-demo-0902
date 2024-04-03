@@ -1,0 +1,46 @@
+.user{
+  :global{
+    .semi-input-wrapper-focus {
+      border-color: rgba(229, 231, 235, 0.11);
+    }
+  }
+  .userMoudle{
+    :global{
+      .semi-button-light{
+        background-color: var(--semi-color-primary);
+        color: white;
+      }
+      .semi-button-light:hover{
+        background-color: var(--semi-color-primary);
+      }
+    }
+  }
+  .caseDetailModel{
+    h1{
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    :global{
+      .semi-modal-header {
+        margin: 0;
+      }
+      .semi-button-tertiary.semi-button-borderless{
+        color: #fff;
+      }
+      .semi-modal-content{
+        background: rgba(20, 36, 40, 0.9);
+        border: none;
+        color: #fff;
+      }
+    }
+  } 
+  .rotateIcon {
+    transition: all ease 0.2s;
+    transform: rotate(180deg);
+  }
+  .normalIcon{
+    transition: all ease 0.2s;
+    transform: rotate(0deg);
+  } 
+}

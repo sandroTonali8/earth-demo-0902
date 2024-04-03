@@ -216,6 +216,7 @@ export namespace Earth {
     contextOptions: {
       webgl: {
         alpha: true,
+        preserveDrawingBuffer: true,
       },
     },
   };

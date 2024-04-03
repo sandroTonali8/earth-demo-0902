@@ -1,5 +1,5 @@
 .timeLineBox {
-  padding-top: 30px;
+  padding-top: 15px;
   :global {
     .semi-portal-inner {
       top: 0 !important;
@@ -36,63 +36,164 @@
   -webkit-user-select: none; /* Chrome/Safari/Opera */
   -moz-user-select: none; /* Firefox */
   -ms-user-select: none; /* Internet Explorer/Edge */
-  user-select: none; 
+  user-select: none;
+  position: relative;
 }
 .linebox {
   flex-grow: 1;
-  height: 8px;
+  height: 6px;
   width: 200px;
-  border-left: 1px solid #BABEBF;
-  border-bottom: 1px solid #BABEBF;
+  border-left: 2px solid #D2D5D7;
+  border-bottom: 1px solid #D2D5D7;
   position: relative;
-  
   .scale {
     position: absolute;
-    left: -1px;
+    left: -2px;
     bottom: 0;
-    height: 4px;
+    height: 3px;
     width: 100%;
-    background: linear-gradient(to right, #BABEBF 1px, transparent 1px), 
-    linear-gradient(to bottom, #BABEBF 0px, transparent 0px);
+    background: linear-gradient(to right, #D2D5D7 1px, transparent 1px), 
+    linear-gradient(to bottom, #D2D5D7 0px, transparent 0px);
     background-size: 10px 100%, 100% 10px;
     background-position: 0 0;
   }
+  .lineboxBg {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 16px;
+    width: 100%;
+    cursor: pointer;
+    z-index: 20;
+  }
+  .lineboxBg:hover {
+    background: linear-gradient(to bottom, rgba(248, 203, 186, 0.041), rgba(255, 68, 0, 0.808));
+  }
+
+  .arrow {
+    width: 5.5px;
+    height: 10px;
+    position: absolute;
+    background: #fc4c02;
+    bottom: 5px;
+    z-index: 10;
+    transform: translateX(-1px);
+    cursor: pointer;
+
+    .arrowTip {
+      position: absolute;
+      height: 12px;
+      line-height: 12px;
+      padding: 0 4px;
+      border-radius: 4px;
+      background: #fc4c02;
+      bottom: -21px;
+      left: 50%;
+      font-size: 10px;
+      text-align: center;
+      color: #fff;
+      transform: translateX(-50%);
+    }
+    .arrowTip::after {
+      content: '';
+      width: 0;
+      height: 0;
+      position: absolute;
+      left: 50%;
+      top: -3px;
+      border-left: 3px solid transparent;
+      border-right: 3px solid transparent;
+      border-bottom: 4px solid #fc4c02;
+      transform: translateX(-50%);
+    }
+  }
+    .arrow:hover{
+      .arrowTip {
+        opacity: 1 !important;
+      }
+    }
+  .arrow::after {
+    content: '';
+    width: 0;
+    height: 0;
+    position: absolute;
+    bottom: -4px;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+    border-top: 4px solid #fc4c02;
+  }
+
 }
 .linebox:last-child {
-  border-right: 1px solid #BABEBF;
+  border-right: 2px solid #D2D5D7;
 }
 .number,.number1 {
-  color: #D1D4D4;
+  color: #D2D5D7;
   position: absolute;
-  top: -20px;
-  right: -6px;
-  font-size: 12px;
+  top: -15px;
+  right: -8px;
+  font-size: 11px;
 }
 .number1 {
   left: -6px;
 }
-.firstTip {
-  position: absolute;
-  padding: 2px 3px;
-  background-color: #fff;
-  top: -22px;
-  left: 20px;
-  height: 16px;
-  line-height: 12px;
-  font-size: 12px;
-  border-radius: 2px;
-  transform: translate(-50%, 0px);
-  color: #1E1E1E;
 
+.lightBlock {
+  position: absolute;
+  width: 0;
+  background-color: rgba(240, 90, 40, 0.5);
+  top: -15px;
+  left: 20px;
+  height: 20px;
+  box-sizing: content-box;
+  transition: all 200ms ease-in-out;
 }
-.firstTip::after {
+.lightBlock::after,.lightBlock::before {
   content: '';
   position: absolute;
-  bottom: -10px;
-  left: 50%;
-  width: 0px;
-  height: 0px;
-  transform: translate(-5px, 0px);
-  border: 5px solid transparent;
-  border-top-color: #fff;
+  height: 20px;
+  width: 1px;
+  background: #F05A28;
+  top: 0;
+}
+.lightBlock::after {
+  right: 0;
+}
+.lightBlock::before {
+  left: 0;
+}
+
+
+.firstTip,.nextTip {
+  position: absolute;
+  padding: 2px 2px;
+  background-color: #F05A28;
+  top: 4px;
+  height: 12px;
+  line-height: 8px;
+  font-size: 10px;
+  border-radius: 2px;
+  transform: translate(-50%, 0px);
+  color: #fff;
+  z-index: 21;
+}
+
+.firstTip {
+  left: 0;
+  span {
+    white-space: nowrap
+  }
+}
+.nextTip {
+  right: 0;
+  transform: translate(50%, 0px);
+}
+:global {
+  .semi-tooltip-wrapper {
+    background: #0a0a0a;
+    color: #fff;
+  }
+  .semi-tooltip-wrapper .semi-tooltip-icon-arrow{
+    color: #0a0a0a;
+  }
 }

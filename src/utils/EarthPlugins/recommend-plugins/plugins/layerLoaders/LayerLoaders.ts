@@ -1,11 +1,11 @@
 import { BasePlugin, deepMerge } from "@/utils/dde-earth";
 
+import { TMSLayerItem } from "./TMSLayerItem";
+import { WMSLayerItem } from "./WMSLayerItem";
+import { WMTSLayerItem } from "./WMTSLayerItem";
 import { DefaultRenderOptions } from "./constant";
 
 import type { Earth, LayerManager } from "@/utils/dde-earth";
-import type { TMSLayerItem } from "./TMSLayerItem";
-import type { WMSLayerItem } from "./WMSLayerItem";
-import type { WMTSLayerItem } from "./WMTSLayerItem";
 
 export class LayerLoaders extends BasePlugin {
   readonly defaultRenderOptions: NonNullable<
@@ -25,19 +25,16 @@ export class LayerLoaders extends BasePlugin {
     this._init(earth);
     this.earth.layerManager.addLoader({
       wms: async (earth: Earth, data: any) => {
-        const { WMSLayerItem } = await import("./WMSLayerItem");
         return new WMSLayerItem(earth, data, {
           defaultRenderOptions: this.defaultRenderOptions.wms,
         });
       },
       wmts: async (earth: Earth, data: any) => {
-        const { WMTSLayerItem } = await import("./WMTSLayerItem");
         return new WMTSLayerItem(earth, data, {
           defaultRenderOptions: this.defaultRenderOptions.wmts,
         });
       },
       tms: async (earth: Earth, data: any) => {
-        const { TMSLayerItem } = await import("./TMSLayerItem");
         return new TMSLayerItem(earth, data, {
           defaultRenderOptions: this.defaultRenderOptions.tms,
         });

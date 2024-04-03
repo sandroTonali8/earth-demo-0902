@@ -1,3 +1,1 @@
-import GeoJsonLegend from "./GeoJsonLegend";
-
-export { GeoJsonLegend };
+export * from "./GeoJsonLegend";

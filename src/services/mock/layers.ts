@@ -7,23 +7,12 @@ export const TMSPaleogeographyLayers: Layer.Layer[] = [
     tags: "Scotese&Wright Map",
     desc: "paleogeographic map in Present-day  (Holocene, 0 Ma)",
     geologicAge: 0,
-    url: "https://alpha.deep-time.org/tms/Scotese2018/04326/{z}/{x}/{reverseY}.png",
+    url: "https://alpha.deep-time.org/tms/Scotese2018/00001/{z}/{x}/{y}.png",
     method: "tms",
     image: null,
     subjects: ["Paleogeography"],
-    srs: "EPSG:4326",
+    srs: "EPSG:3857",
     maximumLevel: 3,
-  },
-  {
-    id: "2486",
-    layerName: "Last Glacial Maximum  (Pleistocene, 21 ky)",
-    tags: "Scotese&Wright Map",
-    desc: "paleogeographic map in Last Glacial Maximum  (Pleistocene, 21 ky)",
-    geologicAge: 1,
-    url: "https://alpha.deep-time.org/tms/Scotese2018/14326/{z}/{x}/{reverseY}.png",
-    method: "tms",
-    image: null,
-    subjects: ["Paleogeography"],
   },
   {
     id: "2487",
@@ -1208,30 +1197,7 @@ export const TMSPaleogeographyLayers: Layer.Layer[] = [
     ({
       ...item,
       layerName: item.layerName,
-      srs: "EPSG:4326",
+      srs: item.srs ?? "EPSG:4326",
       maximumLevel: 3,
     }) as Layer.Layer,
 );
-
-export async function getPaleogeographyLayers() {
-  const layers = await fetch(
-    "http://dev.deeptime-engine.com/v1.0/api/data-central/dataset/17c5680a-ce7d-4d27-a01c-dec4de01ebcd/atoms?layered=1&pageSize=1000",
-  )
-    .then((res) => res.json())
-    .then((res) => res.data.list);
-  const res: Layer.Layer[] = [];
-  layers.map((item: any) => {
-    res.push({
-      id: String(item.id),
-      layerName: item.name,
-      tags: "Scotese&Wright Map",
-      desc: item.description,
-      geologicAge: +item.temporal.geologicAge,
-      url: item.layerServiceInfo.url,
-      method: "tms",
-      image: null,
-      subjects: ["Paleogeography"],
-    });
-  });
-  return res;
-}

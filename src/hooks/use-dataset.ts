@@ -27,10 +27,11 @@ export const useDataSet = () => {
     dataset: API.DataSet,
     options?: {
       showMessage?: boolean;
+      addTopLayer?: boolean;
     },
   ) => {
     const { name, id } = dataset;
-    const { showMessage = true } = options ?? {};
+    const { showMessage = true, addTopLayer = true } = options ?? {};
 
     if (!name) return false;
     if (datasetItems.find((item) => item.id === id)) {
@@ -45,18 +46,18 @@ export const useDataSet = () => {
     }
 
     const layers: any[] = await Promise.all(dataset.layers.map(preHandleLayer));
-    const newLayers = layers
-      .filter((item) => Boolean(item))
-      .sort((a, b) => (b.geologicAge ?? 0) - (a.geologicAge ?? 0));
+    const newLayers = layers.filter((item) => Boolean(item));
     if (newLayers.length) {
       const item = {
         ...dataset,
         layers: newLayers,
+        originLayers: dataset.layers,
       };
       setDatasetItems((old) => [...old, item]);
-      addLayer(newLayers[0], {
-        showMessage: false,
-      });
+      if (addTopLayer)
+        addLayer(newLayers[0], {
+          showMessage: false,
+        });
       if (showMessage) {
         Toast.destroyAll();
         Toast.create({
@@ -87,7 +88,11 @@ export const useDataSet = () => {
    * @param id 数据集id
    * @returns boolean
    */
-  const removeDataSetById = async (id: string) => {
+  const removeDataSetById = async (
+    id: string,
+    options?: { showMessage?: boolean },
+  ) => {
+    const { showMessage = true } = options ?? {};
     const dataSetItem = datasetItems.find((item) => item.id === id);
     if (dataSetItem) {
       setDatasetItems((old) => old.filter((item) => item !== dataSetItem));
@@ -98,16 +103,18 @@ export const useDataSet = () => {
         }),
       );
 
-      Toast.destroyAll();
-      Toast.create({
-        type: "success",
-        content: t("Successfully_removed_name", { name: dataSetItem.name }),
-      });
-      if (num) {
+      if (showMessage) {
+        Toast.destroyAll();
         Toast.create({
           type: "success",
-          content: t("Successfully_removed_num", { num }),
+          content: t("Successfully_removed_name", { name: dataSetItem.name }),
         });
+        if (num) {
+          Toast.create({
+            type: "success",
+            content: t("Successfully_removed_num", { num }),
+          });
+        }
       }
       return true;
     }
@@ -121,35 +128,42 @@ export const useDataSet = () => {
   /**
    * 清除所有数据集
    */
-  const removeAllDataSet = () => {
+  const removeAllDataSet = async (options?: { showMessage?: boolean }) => {
+    const { showMessage = true } = options ?? {};
     Toast.destroyAll();
     if (datasetItems.length === 0) {
-      Toast.create({
-        type: "warning",
-        content: t(`no_layers`),
-      });
+      if (showMessage) {
+        Toast.create({
+          type: "warning",
+          content: t(`no_layers`),
+        });
+      }
       return;
     }
     const temp: API.DataSet[] = [];
     let i = 0;
-    datasetItems.forEach((item) => {
-      if (!removeDataSetById(item.id)) {
-        temp.push(item);
-      } else {
-        i += 1;
-      }
-    });
+    await Promise.all(
+      datasetItems.map((item) => {
+        if (!removeDataSetById(item.id)) {
+          temp.push(item);
+        } else {
+          i += 1;
+        }
+      }),
+    );
 
     setDatasetItems(temp);
-    Toast.create({
-      type: "success",
-      content: t("Successfully_removed_num", { num: i }),
-    });
-    if (temp.length > 0) {
+    if (showMessage) {
       Toast.create({
-        type: "warning",
-        content: t("Failed_remove_num", { num: temp.length }),
+        type: "success",
+        content: t("Successfully_removed_num", { num: i }),
       });
+      if (temp.length > 0) {
+        Toast.create({
+          type: "warning",
+          content: t("Failed_remove_num", { num: temp.length }),
+        });
+      }
     }
   };
 

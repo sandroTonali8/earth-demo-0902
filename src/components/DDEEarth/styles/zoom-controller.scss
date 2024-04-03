@@ -1,0 +1,15 @@
+.cesium-zoom-controller {
+  display: flex !important;
+  right: 104px;
+  bottom: 14px;
+  top: auto;
+  border-radius: 8px;
+  background: var(--tools-background);
+  flex-direction: row;
+  padding: 5px 6px;
+  gap: 5px;
+  transition: all 75ms ease-in-out;
+  .cesium-button {
+    background: transparent;
+  }
+}

@@ -7,7 +7,8 @@ import type {
   WMSLayerItem,
   WMTSLayerItem,
 } from "@/utils/EarthPlugins/recommend-plugins/index";
-import type { LayerItem } from "@/utils/dde-earth";
+import type { LayerItem, TerrainManager } from "@/utils/dde-earth";
+import type { Resource } from "cesium";
 
 export namespace Layer {
   export type LayerObj = LayerItem;
@@ -65,6 +66,7 @@ export namespace Layer {
     /** 是否开启点击查询，默认为否 */
     enableQuery?: boolean;
     split?: boolean;
+    originLayer?: any;
   };
 
   export type LegendImage = string;
@@ -154,5 +156,13 @@ export namespace Layer {
     /** 是否覆盖自动生成的图例 */
     cover?: boolean;
     legends: CustomLegendItem[];
+  };
+
+  export type Terrain = (TerrainManager.LoaderDatas | {}) & {
+    id: number | string;
+    type?: string;
+    url?: string | Resource;
+    layerName?: string;
+    image?: string;
   };
 }
