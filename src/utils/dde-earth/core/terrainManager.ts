@@ -76,7 +76,6 @@ export class TerrainManager {
         );
       }
       provider = await loader(data);
-      console.log(provider);
     }
 
     if (provider) {
@@ -132,4 +131,6 @@ export namespace TerrainManager {
   export type LoaderTypes = ExtractLoaderTypes<Loaders>;
 
   export type LoaderMethods = keyof LoaderTypes;
+
+  export type LoaderDatas = ExtractLoaderTypes<Loaders>[LoaderMethods]["data"];
 }

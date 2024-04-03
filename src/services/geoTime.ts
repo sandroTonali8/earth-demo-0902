@@ -1,13 +1,13 @@
 import GTS2020 from "./geoTimescale/GTS_2020_simple.json";
 import { TMSPaleogeographyLayers } from "./mock/layers";
 
-import type { IntervalItem } from "@zjugis/geo-timeline";
-
 export function getGeoTimeScale() {
   return GTS2020;
 }
 
-export function getGeoTimeLayer(geotime: IntervalItem | undefined) {
+export function getGeoTimeLayer(
+  geotime: { start: number; end: number } | undefined,
+) {
   const { end } = geotime ?? { end: 0 };
   const layers = TMSPaleogeographyLayers.sort(
     (a, b) => (a.geologicAge ?? 0) - (b.geologicAge ?? 0),

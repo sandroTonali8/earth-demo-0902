@@ -26,6 +26,7 @@ import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 import { getGeoTimeLayer } from "@/services/geoTime";
 import { getProject } from "@/services/project";
+import { getTerrainLayer } from "@/services/terrain";
 import { Navigator } from "@/utils/EarthPlugins/plugin-navigator";
 import { getUrlShowData } from "@/utils/chore";
 import { createEarth } from "@/utils/createEarth";
@@ -131,6 +132,9 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   useEffect(() => {
     const geoLayer = getGeoTimeLayer(geotime);
     setEarthConfig({ geoMap: geoLayer });
+    getTerrainLayer(geotime).then((geoTerrain) => {
+      setEarthConfig({ geoTerrain });
+    });
   }, [geotime, setEarthConfig]);
 
   useEffect(() => {
