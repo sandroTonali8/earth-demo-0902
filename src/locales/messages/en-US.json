@@ -444,6 +444,7 @@
     "refreshImage": "Refresh image",
     "createDate": "Create Date",
     "saveSuccess": "Save Success",
-    "updateSuccess": "Update Success"
+    "updateSuccess": "Update Success",
+    "overwrite": "Overwrite content"
   }
 }
