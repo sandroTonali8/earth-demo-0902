@@ -1,6 +1,7 @@
 import useUrlState from "@ahooksjs/use-url-state";
 import { Collapsible, Popover } from "@douyinfe/semi-ui";
 import clsx from "clsx";
+import { useAtom } from "jotai";
 import { Children, useEffect, useMemo, useState } from "react";
 
 import { DragablePanel } from "@/components/DragablePanel";
@@ -12,6 +13,7 @@ import Tooltip from "@/components/Tooltip";
 import TopIcons from "@/components/TopIcons";
 import { eventEmitter } from "@/event";
 import { closeRightPanel, openRightPanel } from "@/event";
+import { reporterAtom } from "@/globals/reporter";
 import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
@@ -50,6 +52,7 @@ export default function RightToolsAndPanels() {
   const [activeMenu, setActiveMenu] = useState<string>();
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const showDoubleEarth = useShowDoubleEarth();
+  const [reporter] = useAtom(reporterAtom);
 
   const [showProfileMap, setShowProfileMap] = useState("hode");
 
@@ -101,6 +104,7 @@ export default function RightToolsAndPanels() {
       if (activeMenu === "layer") {
         setActiveMenu("");
       }
+      reporter?.sendClkEvent("clk", "EarthExplorer_app_ProfileMap");
     }
   }, [queryParams["profileMap"]]);
 
