@@ -203,6 +203,14 @@ export default function RightToolsAndPanels() {
     const params: any = {
       [tool]: open ? "true" : undefined,
     };
+    const arr = ["baseMap", "lineChart", "legend"];
+    if (arr.includes(tool) && open) {
+      arr.forEach((item) => {
+        if (item !== tool) {
+          params[item] = undefined;
+        }
+      });
+    }
     /** 移除关联url参数 */
     if (!open) {
       Menus.find((item) => item.key === tool)?.relates?.map((k) => {
@@ -301,7 +309,11 @@ export default function RightToolsAndPanels() {
                         active && "!bg-primary " + style.svgBox,
                       )}
                       onClick={() => {
-                        if (item.key === "legend" || item.key === "baseMap") {
+                        if (
+                          item.key === "legend" ||
+                          item.key === "baseMap" ||
+                          item.key === "lineChart"
+                        ) {
                           onSwitchTool(item.key, !active);
                         } else {
                           setActiveMenu((old) =>
