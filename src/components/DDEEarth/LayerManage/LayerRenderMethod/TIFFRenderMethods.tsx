@@ -133,11 +133,13 @@ const TIFFRenderMethods: React.FC<TIFFRenderMethodsProps> = ({
         single.noData
           ? {
               ...defaultStyle,
+              multi: undefined,
               single: singleValue,
               nodata: single.noData,
             }
           : {
               ...defaultStyle,
+              multi: undefined,
               single: singleValue,
             },
       );
