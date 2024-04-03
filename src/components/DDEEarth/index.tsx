@@ -13,7 +13,7 @@ import clsx from "clsx";
 import { useAtom } from "jotai";
 
 import { eventEmitter } from "@/event";
-import { earthConfigAtom } from "@/globals/config";
+import { earthConfigAtom, rightEarthConfigAtom } from "@/globals/config";
 import { addEarth, doubleEarth, earth, removeEarth } from "@/globals/earth";
 import { geotimeAtom } from "@/globals/geotime";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
@@ -58,6 +58,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   });
   const [splitLayers] = useAtom(splitLayersAtom);
   const [earthConfig, setEarthConfig] = useAtom(earthConfigAtom);
+  const [, setDoubleEarthConfig] = useAtom(rightEarthConfigAtom);
   const [openRightPanel, setRightPanel] = useState<boolean>(false);
   const [queryParams] = useUrlState();
   const { setProject, loadingId, project } = useProject();
@@ -130,12 +131,16 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   }, [showDoubleEarth, doubleViewer]);
 
   useEffect(() => {
+    if (!geotime) return;
+
     const geoLayer = getGeoTimeLayer(geotime);
     setEarthConfig({ geoMap: geoLayer });
+    setDoubleEarthConfig({ geoMap: geoLayer });
     getTerrainLayer(geotime).then((geoTerrain) => {
       setEarthConfig({ geoTerrain });
+      setDoubleEarthConfig({ geoTerrain });
     });
-  }, [geotime, setEarthConfig]);
+  }, [geotime]);
 
   useEffect(() => {
     const id = queryParams.projectId;

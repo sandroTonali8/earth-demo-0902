@@ -50,7 +50,7 @@ export async function getTerrainLayer(params?: {
     requestVertexNormals: true,
     type: "martini",
     image:
-      layer.imageURL ??
+      layer.browseGraph ??
       "https://resource.deep-time.org/resource/mapViewPic/terrain-cesium.png",
   };
 
