@@ -16,11 +16,11 @@ export default function TopGeotime() {
   const { allLayers } = useLayer();
 
   const setTime = (val: { start: number; end: number }) => {
-    setGeotime(val);
     setVal1(val.start);
     setVal2(val.end);
   };
 
+  const [isSame, setSame] = useState(false);
   const [val1, setVal1] = useState(0);
   const [val2, setVal2] = useState(0);
   // const [newLL, setnewLL] = useState([]);
@@ -38,12 +38,14 @@ export default function TopGeotime() {
     geotimeLine.current = new GeoTimeScale(element, timeScale, {
       // intervalSum: (d) => (d.leaf ? 1 : 0),
       onChange: (val) => {
-        setTime({ start: val.data.start, end: val.data.end });
+        setGeotime({ start: val.data.start, end: val.data.end });
       },
       height: 140,
       tickLength: 10,
       neighborWidth: 80,
     });
+    setGeotime({ start: 0, end: 0 });
+    // setnewA()
   }, []);
 
   useEffect(() => {
@@ -53,8 +55,9 @@ export default function TopGeotime() {
         _times.push(item.layer.geologicAge || 0);
       }
     });
+    setSame(_times.every((element) => element === _times[0]));
     setGeo(_times);
-  }, [allLayers]);
+  }, [allLayers.length]);
 
   // const setnewA = () => {
   //   let aab = [3,0];
@@ -191,8 +194,8 @@ export default function TopGeotime() {
                 const _time = layer.layer.geologicAge || 0;
                 if (
                   allLayers.length == 2 &&
-                  allLayers[0].layer.geologicAge !==
-                    allLayers[1].layer.geologicAge
+                  (allLayers[0].layer.geologicAge || 0) !==
+                    (allLayers[1].layer.geologicAge || 0)
                 ) {
                   return "";
                 }
@@ -203,7 +206,11 @@ export default function TopGeotime() {
                   (_time === lineStart && !index)
                 ) {
                   // arrowList.push(layer);
-                  if (allLayers.length > 2 && [val1, val2].includes(_time)) {
+                  if (
+                    allLayers.length > 2 &&
+                    [val1, val2].includes(_time) &&
+                    !isSame
+                  ) {
                     return "";
                   }
                   const _left =
@@ -228,7 +235,7 @@ export default function TopGeotime() {
                             : style.arrowTip0
                         }
                         style={{
-                          opacity: allLayers.length > 3 ? 0 : 1,
+                          opacity: allLayers.length > 3 && !isSame ? 0 : 1,
                         }}
                       >
                         {_time}

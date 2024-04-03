@@ -32,9 +32,11 @@ const AutoLegend: React.FC<GeoJsonLegendProps> = (props) => {
           imageryProvider?.plot.colorScaleImage as HTMLCanvasElement
         )?.toDataURL()}
       />
-      <span className="relative left-3">{imageryProvider.plot.domain[1]}</span>
+      <span className="relative left-3">
+        {imageryProvider.plot.domain[1].toFixed(2)}
+      </span>
       <span className="relative left-3 bottom-3">
-        {imageryProvider.plot.domain[0]}
+        {imageryProvider.plot.domain[0].toFixed(2)}
       </span>
     </div>
   );

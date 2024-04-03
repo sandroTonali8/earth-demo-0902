@@ -105,12 +105,16 @@ export const useProject = () => {
       item.layers = item.originLayers ?? [];
       delete item.originLayers;
     });
+
     const content = {
       search: { ...queryParams, projectId: undefined } as any,
       layers: [allLayers, allDoubleLayers].map((layers) =>
         layers
           .map((layer) => ({
-            layer: layer.originLayer,
+            layer: {
+              ...layer.originLayer,
+              renderOptions: layer.layerObj.renderOptions,
+            },
             show: layer.show,
           }))
           .reverse(),
@@ -123,6 +127,7 @@ export const useProject = () => {
       config: [earthConfig, rightEarthConfig],
       camera: getCesiumEnv(earth),
     };
+
     return content;
   }
 
