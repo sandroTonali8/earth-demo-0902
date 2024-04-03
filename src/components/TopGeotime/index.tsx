@@ -16,7 +16,6 @@ export default function TopGeotime() {
   const { allLayers } = useLayer();
 
   const setTime = (val: { start: number; end: number }) => {
-    setGeotime(val);
     setVal1(val.start);
     setVal2(val.end);
   };
@@ -44,6 +43,7 @@ export default function TopGeotime() {
       tickLength: 10,
       neighborWidth: 80,
     });
+    setGeotime({ start: 0, end: 0 });
     // setnewA()
   }, []);
 
@@ -55,7 +55,7 @@ export default function TopGeotime() {
       }
     });
     setGeo(_times);
-  }, [allLayers]);
+  }, [allLayers.length]);
 
   // const setnewA = () => {
   //   let aab = [150,140,130,120,110];
