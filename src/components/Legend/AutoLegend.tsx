@@ -21,11 +21,11 @@ const AutoLegend: React.FC<GeoJsonLegendProps> = (props) => {
 
   return (
     <div
-      className="h-52 relative py-4 px-12 flex flex-col text-white justify-between"
+      className="h-32 relative pb-1 px-12 flex flex-col text-white justify-between"
       style={userStyle}
     >
       <img
-        className="w-40  h-7 absolute bottom-0 left-6 -rotate-90 origin-top-left rounded-md"
+        className="w-24 h-6 absolute bottom-0 left-6 -rotate-90 origin-top-left rounded"
         src={(
           imageryProvider?.plot.colorScaleImage as HTMLCanvasElement
         )?.toDataURL()}
