@@ -4,6 +4,7 @@ import useT from "@/hooks/use-t";
 
 import type { Layer } from "@/typings/layer";
 import type { CSSProperties } from "react";
+import type { TIFFImageryProvider } from "tiff-imagery-provider";
 
 export interface GeoJsonLegendProps {
   layerItem: Layer.layerManageItem;
@@ -13,7 +14,8 @@ export interface GeoJsonLegendProps {
 const AutoLegend: React.FC<GeoJsonLegendProps> = (props) => {
   const t = useT("map.legend");
   const { layerItem, className, style: userStyle } = props;
-  const { imageryProvider } = layerItem.layerObj.instance;
+  const imageryProvider = layerItem.layerObj.instance
+    .imageryProvider as TIFFImageryProvider;
 
   if (!imageryProvider) {
     return null;
@@ -30,11 +32,9 @@ const AutoLegend: React.FC<GeoJsonLegendProps> = (props) => {
           imageryProvider?.plot.colorScaleImage as HTMLCanvasElement
         )?.toDataURL()}
       />
-      <span className="relative left-3">
-        {imageryProvider.bands[1].max.toFixed(2)}
-      </span>
+      <span className="relative left-3">{imageryProvider.plot.domain[1]}</span>
       <span className="relative left-3 bottom-3">
-        {imageryProvider.bands[1].min.toFixed(2)}
+        {imageryProvider.plot.domain[0]}
       </span>
     </div>
   );
