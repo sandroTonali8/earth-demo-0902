@@ -120,7 +120,7 @@ const ActiveCase = ({
 
   useEffect(() => {
     if (currentSubject) {
-      setCurrentTab(currentSubject?.showTabType ? "dataSet" : "dataAtom");
+      setCurrentTab(currentSubject?.showTabType);
     }
   }, [currentSubject]);
 

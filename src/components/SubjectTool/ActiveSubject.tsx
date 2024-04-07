@@ -109,19 +109,19 @@ const ActiveSubject = ({
 
   useEffect(() => {
     if (currentSubject && showPanel === "discipline") {
-      requestData();
+      if (params.page !== 1) {
+        setParams((old) => ({ ...old, page: 1 }));
+      } else {
+        requestData();
+      }
     }
   }, [currentTab]);
 
   useEffect(() => {
-    if (params.page !== 1) {
-      setParams((old) => ({ ...old, page: 1 }));
-    }
-  }, [currentSubject, currentTab]);
-
-  useEffect(() => {
     if (currentSubject?.showTabType !== currentTab) {
       setCurrentTab(currentSubject?.showTabType ?? "dataAtom");
+    } else if (params.page !== 1) {
+      setParams((old) => ({ ...old, page: 1 }));
     } else {
       requestData();
     }
