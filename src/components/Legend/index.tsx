@@ -11,8 +11,8 @@ import EditableLegendContent from "../EditableLegendContent";
 import Icons from "../Icons";
 import { MapColorChange } from "../VectorLegend/ColorChange";
 import GeoJsonLegend from "../VectorLegend/GeoJsonLegend";
-import AutoLegend from "./AutoLegend";
 import PicLegend from "./PicLegend";
+import TiffLegend from "./TiffLegend";
 
 import type { Layer } from "@/typings/layer";
 import type { WMSLayerItem } from "@/utils/EarthPlugins/recommend-plugins";
@@ -59,7 +59,7 @@ export const RenderLegendContent = (props: RenderLegendContentProps) => {
   }
 
   if (method === "tiff") {
-    return <AutoLegend layerItem={layerItem} />;
+    return <TiffLegend layerItem={layerItem} />;
   }
 
   return null;
@@ -115,7 +115,7 @@ export const LegendContent = (props: {
   const iconHoverStyle =
     "cursor-pointer p-[2px] hover:bg-gray-700 hover:border-3 hover:border-semi-color-text-0 hover:rounded-md";
 
-  if (layer.show && (content !== null || customLegend)) {
+  if (layer.show && (content !== null || true)) {
     return (
       <div className={style.legendItem} key={layerName}>
         <div
