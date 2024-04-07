@@ -128,14 +128,13 @@ const ActiveSubject = ({
     return <></>;
   }
   const toShowDetail = async (id: any, type: any) => {
+    setShowDetail(true);
     if (type === "dataSet") {
       const setDetail = await getDataSetDetail(id).catch((cat) => {});
       setDataDetail(setDetail.data.data);
-      setShowDetail(true);
     } else {
       const atomDetail = await getAtomDetail(id).catch((cat) => {});
       setDataDetail(atomDetail.data.data);
-      setShowDetail(true);
     }
   };
 
@@ -269,7 +268,10 @@ const ActiveSubject = ({
         visible={isShowDetail}
         closeOnEsc={true}
         centered={true}
-        onCancel={() => setShowDetail(false)}
+        onCancel={() => {
+          setShowDetail(false);
+          setDataDetail(null);
+        }}
         hasCancel={false}
         mask={true}
         width={"50rem"}
