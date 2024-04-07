@@ -30,7 +30,7 @@
 
 .timeLine {
   width: 100%;
-  padding: 0 20px;
+  padding: 0;
   display: flex;
   justify-content: flex-start;
   -webkit-user-select: none; /* Chrome/Safari/Opera */
@@ -78,11 +78,12 @@
     bottom: 5px;
     z-index: 10;
     transform: translateX(-1px);
+    cursor: pointer;
 
-    .arrowTip {
+    .arrowTip,.arrowTip0,.arrowTipM {
       position: absolute;
-      height: 12px;
-      line-height: 12px;
+      height: 13px;
+      line-height: 13px;
       padding: 0 4px;
       border-radius: 4px;
       background: #fc4c02;
@@ -93,7 +94,7 @@
       color: #fff;
       transform: translateX(-50%);
     }
-    .arrowTip::after {
+    .arrowTip::after,.arrowTip0::after,.arrowTipM::after {
       content: '';
       width: 0;
       height: 0;
@@ -104,6 +105,28 @@
       border-right: 3px solid transparent;
       border-bottom: 4px solid #fc4c02;
       transform: translateX(-50%);
+    }
+  }
+  .arrowTip0 {
+    left: 0 !important;
+  }
+  .arrowTip0::after {
+    left: auto !important;
+  }
+  .arrowTipM {
+    left: 0 !important;
+    transform: translateX(0) !important;
+  }
+  .arrowTipM::after {
+    left: 0 !important;
+    transform: translateX(0) !important;
+  }
+
+  .arrow:hover{
+    .arrowTip {
+      opacity: 1 !important;
+      bottom: -29px;
+
     }
   }
   .arrow::after {
@@ -129,7 +152,8 @@
   font-size: 11px;
 }
 .number1 {
-  left: -6px;
+  left: -2px;
+  max-width: 20px;
 }
 
 .lightBlock {
