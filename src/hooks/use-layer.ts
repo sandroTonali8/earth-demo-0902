@@ -108,7 +108,7 @@ export const useLayer = (
       zoom = true,
       topLayerId,
       show = true,
-      autoOpenLegend = true,
+      autoOpenLegend = false,
     } = { ...options };
 
     try {
@@ -155,8 +155,7 @@ export const useLayer = (
           const topLayer = getLayerById(topLayerId);
           if (topLayer?.raw) moveLayerItem(layerItem, topLayer.raw);
         }
-        const whetherOpen = autoOpenLegend && layer.LayerLegend;
-        if (whetherOpen) {
+        if (autoOpenLegend && (layer.LayerLegend || layer.method === "tiff")) {
           openLegend();
         }
         return layerItem;
