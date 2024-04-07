@@ -148,8 +148,8 @@ export const LegendContent = (props: {
             [style.open]: !close,
           })}
         >
-          {content}
           <EditableLegendContent layerItem={layer} />
+          {content}
         </div>
       </div>
     );

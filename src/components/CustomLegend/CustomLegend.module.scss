@@ -24,22 +24,6 @@
   }
 }
 .legend-view {
-  .name {
-    overflow: hidden;
-    font-weight: 700;
-    font-size: 15px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    word-wrap: break-word;
-  }
-  .tip {
-    margin: 4px;
-    overflow: hidden;
-    font-size: 12px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    word-wrap: break-word;
-  }
   .legend-container {
     display: grid;
     grid-template-columns: repeat(auto-fill, 190px);

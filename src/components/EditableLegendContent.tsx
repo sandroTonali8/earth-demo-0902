@@ -9,11 +9,7 @@ const EditableLegendContent = (props: EditableLegendContentProps) => {
   const { layerItem } = props;
 
   return (
-    <CustomLegend
-      layerItem={layerItem}
-      // legend={{ legends: mockLegends }}
-      legend={layerItem?.layer.LayerLegend}
-    />
+    <CustomLegend layerItem={layerItem} legend={layerItem?.layer.LayerLegend} />
   );
 };
 
