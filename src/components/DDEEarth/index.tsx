@@ -6,9 +6,6 @@ import type { PropsWithChildren } from "react";
 
 import "./styles/index.scss";
 
-import useUrlState from "@ahooksjs/use-url-state";
-import { IconSpin } from "@douyinfe/semi-icons";
-import { Spin, Toast } from "@douyinfe/semi-ui";
 import clsx from "clsx";
 import { useAtom } from "jotai";
 
@@ -21,16 +18,12 @@ import { splitLayersAtom } from "@/globals/splitLayers";
 import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
 import { useDataSet } from "@/hooks/use-dataset";
 import { useLayer } from "@/hooks/use-layer";
-import { useProject } from "@/hooks/use-project";
 import useShowDoubleEarth from "@/hooks/use-show-double-earth";
-import useT from "@/hooks/use-t";
 import { getGeoTimeLayer } from "@/services/geoTime";
-import { getProject } from "@/services/project";
 import { getTerrainLayer } from "@/services/terrain";
 import { Navigator } from "@/utils/EarthPlugins/plugin-navigator";
 import { getUrlShowData } from "@/utils/chore";
 import { createEarth } from "@/utils/createEarth";
-import { safeJSONParse } from "@/utils/json";
 import { setViewPort } from "@/utils/map";
 import { preHandleUrlAtom } from "@/utils/preHandleLayer";
 
@@ -60,9 +53,6 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const [earthConfig, setEarthConfig] = useAtom(earthConfigAtom);
   const [, setDoubleEarthConfig] = useAtom(rightEarthConfigAtom);
   const [openRightPanel, setRightPanel] = useState<boolean>(false);
-  const [queryParams] = useUrlState();
-  const { setProject, loadingId, project } = useProject();
-  const t = useT();
 
   const showDoubleEarth = useShowDoubleEarth();
 
@@ -142,14 +132,6 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     });
   }, [geotime]);
 
-  useEffect(() => {
-    const id = queryParams.projectId;
-
-    if (!viewer || project?.id === id || loadingId !== undefined) return;
-
-    setProject(id);
-  }, [viewer, queryParams.projectId]);
-
   return (
     <div className="w-full h-full relative" id="earth">
       <div
@@ -201,15 +183,6 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
       </div>
       <LoopBar />
       {children}
-      {loadingId !== undefined && (
-        <Toast
-          content={
-            <div>
-              {t("saveData.loading")} <IconSpin spin size="small" />{" "}
-            </div>
-          }
-        />
-      )}
     </div>
   );
 }

@@ -103,22 +103,6 @@ export const useLayer = (
    * @returns layerManageItem | null
    */
   async function addLayer(layer: Layer.Layer, options?: PropOptions) {
-    if (!earth) return null;
-    Toast.destroyAll();
-    if (!layer || !layer.url) {
-      Toast.create({
-        type: "warning",
-        content: t("Layer_empty"),
-      });
-      return null;
-    }
-    if (!layer.method) {
-      Toast.create({
-        type: "warning",
-        content: t("Layer_missing_method"),
-      });
-      return null;
-    }
     const {
       showMessage = true,
       zoom = true,
@@ -126,17 +110,26 @@ export const useLayer = (
       show = true,
       autoOpenLegend = true,
     } = { ...options };
-    if (getLayerById(layer.id)) {
-      if (showMessage) {
-        Toast.create({
-          type: "warning",
-          content: t("Repeatedly_adding_layers", { str: layer.layerName }),
-        });
-      }
-      return null;
-    }
 
     try {
+      if (!earth) throw new Error("Can't find earth!");
+      Toast.destroyAll();
+      if (!layer || !layer.url) {
+        throw new Error(t("Layer_empty"));
+      }
+      if (!layer.method) {
+        throw new Error(t("Layer_missing_method"));
+      }
+      if (getLayerById(layer.id)) {
+        if (showMessage) {
+          Toast.create({
+            type: "warning",
+            content: t("Repeatedly_adding_layers", { str: layer.layerName }),
+          });
+        }
+        return null;
+      }
+
       const layerPro = await preHandleLayer({ ...layer });
       if (!layerPro) return null;
 
@@ -173,9 +166,8 @@ export const useLayer = (
       }
     } catch (e: any) {
       console.error(e);
-      Toast.error(e.message);
       if (showMessage) {
-        showMsg(layer.layerName, t("increase"), false);
+        Toast.error(e.message);
       }
       throw e;
     }

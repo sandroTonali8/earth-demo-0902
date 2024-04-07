@@ -1,3 +1,4 @@
+import useUrlState from "@ahooksjs/use-url-state";
 import clsx from "clsx";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
@@ -8,6 +9,7 @@ import { geotimeAtom } from "@/globals/geotime";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
 import { useLayer } from "@/hooks/use-layer";
+import { useProject } from "@/hooks/use-project";
 import { getGeoTimeLayer } from "@/services/geoTime";
 import SyncViewer from "@/utils/EarthPlugins/SyncViewer";
 import { Navigator } from "@/utils/EarthPlugins/plugin-navigator";
@@ -29,8 +31,9 @@ export default function DoubleEarth({
     earth: doubleEarth,
     atom: doubleLayerItemsAtom,
   });
-  const [earthConfig, setEarthConfig] = useAtom(rightEarthConfigAtom);
-  const [geotime] = useAtom(geotimeAtom);
+  const [earthConfig] = useAtom(rightEarthConfigAtom);
+  const [queryParams] = useUrlState();
+  const { setProject, loadingId, project } = useProject();
 
   useEffect(() => {
     if (!viewer || viewer.isDestroyed()) return;
@@ -56,6 +59,14 @@ export default function DoubleEarth({
       resetLayerState();
     };
   }, [viewer]);
+
+  useEffect(() => {
+    const id = queryParams.projectId;
+
+    if (!doubleEarth || project?.id === id || loadingId !== undefined) return;
+
+    setProject(id);
+  }, [doubleEarth, queryParams.projectId]);
 
   return (
     <div id="doubleEarth" className={clsx("relative", className)}>

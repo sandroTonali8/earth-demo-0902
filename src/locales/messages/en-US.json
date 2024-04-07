@@ -54,7 +54,9 @@
   },
   "legend": {
     "expand": "Expand",
-    "collapse": "Collapse"
+    "collapse": "Collapse",
+    "left": "Left Earth Layers",
+    "right": "Right Earth Layers"
   },
   "rectDrawer": {
     "addRect": "Bound",
