@@ -73,36 +73,45 @@ const ActiveSubject = ({
   const [dataDetail, setDataDetail] = useState<any>();
   const [isShowDetail, setShowDetail] = useState(false);
   const [currentTab, setCurrentTab] = useState("dataAtom");
+
+  const requestData = () => {
+    const top = !params.top && !params.base ? "" : params.top;
+    const base = !params.top && !params.base ? "" : params.base;
+    const paramData = {
+      keywords: params.keyword,
+      subjectId: currentSubject?.id,
+      spatial: params.spatialWkt,
+      top,
+      base,
+    };
+    const param = {
+      pageSize: 10,
+      pageNum: params.page,
+    };
+    if (currentTab === "dataAtom") {
+      runAtom(param, paramData);
+    } else {
+      runDataSet(param, paramData);
+    }
+  };
+
   useEffect(() => {
     const searchDebounce = debounce(() => {
-      const top = !params.top && !params.base ? "" : params.top;
-      const base = !params.top && !params.base ? "" : params.base;
-
-      const paramData = {
-        keywords: params.keyword,
-        subjectId: currentSubject?.id,
-        spatial: params.spatialWkt,
-        top,
-        base,
-      };
-      const param = {
-        pageSize: 10,
-        pageNum: params.page,
-      };
-      if (currentTab === "dataAtom") {
-        runAtom(param, paramData);
-      } else {
-        runDataSet(param, paramData);
-      }
+      requestData();
     }, 300);
-
     if (currentSubject && showPanel === "discipline") {
       searchDebounce();
     }
     return () => {
       searchDebounce.cancel();
     };
-  }, [currentSubject, showPanel, currentTab, params]);
+  }, [params]);
+
+  useEffect(() => {
+    if (currentSubject && showPanel === "discipline") {
+      requestData();
+    }
+  }, [currentTab]);
 
   useEffect(() => {
     if (params.page !== 1) {
@@ -111,8 +120,10 @@ const ActiveSubject = ({
   }, [currentSubject, currentTab]);
 
   useEffect(() => {
-    if (currentSubject) {
-      setCurrentTab(currentSubject?.showSetTab ? "dataSet" : "dataAtom");
+    if (currentSubject?.showTabType !== currentTab) {
+      setCurrentTab(currentSubject?.showTabType ?? "dataAtom");
+    } else {
+      requestData();
     }
   }, [currentSubject]);
 

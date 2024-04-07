@@ -27,7 +27,7 @@ export interface SubjectLiType {
   name: string;
   number: number;
   icon: (style: any) => React.ReactElement;
-  showSetTab: boolean;
+  showTabType: "dataSet" | "dataAtom";
   id: number;
 }
 
@@ -83,8 +83,10 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
             ...item,
             number:
               result.find((temp) => temp.id === item.id)?.dataAtomCount ?? 0,
-            showSetTab: !!result.find((temp) => temp.id === item.id)
-              ?.dataSetCount,
+            showTabType: result.find((temp) => temp.id === item.id)
+              ?.dataSetCount
+              ? "dataSet"
+              : "dataAtom",
             name: result.find((temp) => temp.id === item.id)?.name ?? "",
           }))
           .sort((a, b) => b.number - a.number);
