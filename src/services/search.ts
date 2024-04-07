@@ -8,6 +8,8 @@ import {
   caseList,
 } from "./mock/cases";
 
+import type { Layer } from "@/typings/layer";
+
 export const getSubjectNumbers = (params: Record<string, any> = {}) => {
   request.defaults.timeout = 20000;
   return request({
@@ -118,8 +120,8 @@ export const getCasSetData = async (
 };
 
 export const getCaseDetail = (id: string) => {
-  return new Promise((resolve, reject) => {
-    resolve(caseDetailList.find((item) => item.id === id));
+  return new Promise<Layer.Layer>((resolve, reject) => {
+    resolve(caseDetailList.find((item) => item.id === id) as Layer.Layer);
   });
 };
 

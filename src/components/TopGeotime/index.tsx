@@ -12,7 +12,7 @@ import { cn } from "@/utils/shadcn";
 import style from "./index.module.scss";
 
 export default function TopGeotime() {
-  const [Geotime, setGeotime] = useAtom(geotimeAtom);
+  const [geoTime, setGeoTime] = useAtom(geotimeAtom);
   const { allLayers } = useLayer();
 
   const setTime = (val: { start: number; end: number }) => {
@@ -36,17 +36,31 @@ export default function TopGeotime() {
     const timeScale = getGeoTimeScale();
 
     geotimeLine.current = new GeoTimeScale(element, timeScale, {
-      // intervalSum: (d) => (d.leaf ? 1 : 0),
       onChange: (val) => {
-        setGeotime({ start: val.data.start, end: val.data.end });
+        setGeoTime({
+          start: val.data.start,
+          end: val.data.end,
+          name: val.data.name,
+        });
       },
       height: 140,
       tickLength: 10,
       neighborWidth: 80,
     });
-    setGeotime({ start: 0, end: 0 });
-    // setnewA()
+    setGeoTime({ start: 0, end: 0, name: "Phanerozoic" });
   }, []);
+
+  useEffect(() => {
+    if (
+      geotimeLine.current &&
+      geoTime?.name &&
+      geotimeLine.current.stage !== geoTime.name
+    ) {
+      geotimeLine.current.transition = 0;
+      geotimeLine.current.stage = geoTime.name;
+      geotimeLine.current.transition = 450;
+    }
+  }, [geoTime?.name]);
 
   useEffect(() => {
     const _times = [] as any[];
@@ -59,19 +73,6 @@ export default function TopGeotime() {
     setSame(_times.every((element) => element === _times[0]));
   }, [allLayers.length]);
 
-  // const setnewA = () => {
-  //   let aab = [3,0];
-  //   let newA = []
-  //   aab.forEach((item) => {
-  //       newA.push({
-  //         layer: {
-  //           geologicAge: item
-  //         }
-  //       })
-  //   })
-  //   setnewLL(newA)
-  // };
-
   const setGeo = (list: any[]) => {
     const unique = Array.from(new Set(list));
     if (unique.length > 1) {
@@ -82,26 +83,6 @@ export default function TopGeotime() {
       setTime({ start: 0, end: 0 });
     }
   };
-
-  // const setTooltip = (list: any[]) => {
-  //   return (
-  //     <Tooltip
-  //       key={""}
-  //       content={
-  //         <div>
-  //           {list.map((item) => {
-  //             const text = `${item.layer.layerName}: ${
-  //               item.layer.geologicAge || 0
-  //             }`;
-  //             return <div>{text}</div>;
-  //           })}
-  //         </div>
-  //       }
-  //     >
-  //       <div className={style.lineboxBg}></div>
-  //     </Tooltip>
-  //   );
-  // };
 
   const beyondArrows = (list: any[]) => {
     return (

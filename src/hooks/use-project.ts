@@ -10,6 +10,7 @@ import { eventEmitter } from "@/event";
 import { albumAtom } from "@/globals/album";
 import { earthConfigAtom, rightEarthConfigAtom } from "@/globals/config";
 import { doubleEarth, earth } from "@/globals/earth";
+import { geotimeAtom } from "@/globals/geotime";
 import { doubleLayerItemsAtom, layerItemsAtom } from "@/globals/layerItems";
 import { loadingProjectId, projectAtom } from "@/globals/project";
 import { splitLayersAtom } from "@/globals/splitLayers";
@@ -31,6 +32,7 @@ import type { Earth } from "@/utils/dde-earth";
 export const useProject = () => {
   const [queryParams, setQueryParams] = useUrlState();
   const [activeProject, setActiveProject] = useAtom(projectAtom);
+  const [geoTime, setGeoTime] = useAtom(geotimeAtom);
   const { allLayers, addLayer, removeLayerByIds } = useLayer();
   const {
     allLayers: allDoubleLayers,
@@ -125,6 +127,7 @@ export const useProject = () => {
       splitLayer: splitLayers.map((layer) => layer.id),
       album: album.id,
       config: [earthConfig, rightEarthConfig],
+      geoTime: geoTime,
       camera: getCesiumEnv(earth),
     };
 
@@ -155,6 +158,7 @@ export const useProject = () => {
     );
     await removeAllDataSet({ showMessage: false });
     setSplitLayers([]);
+    setGeoTime({ start: 0, end: 0, name: "Phanerozoic" });
     setAlbum({
       id: "",
       layers: [],
@@ -185,8 +189,16 @@ export const useProject = () => {
   }
 
   async function applyContent(content: ReturnType<typeof getContent>) {
-    const { search, layers, datasets, splitLayer, album, config, camera } =
-      content;
+    const {
+      search,
+      layers,
+      datasets,
+      splitLayer,
+      album,
+      config,
+      geoTime,
+      camera,
+    } = content;
     await flushSync(async () => {
       await resetAllContent(search);
     });
@@ -204,6 +216,7 @@ export const useProject = () => {
     }
 
     for (const layer of layers[1]) {
+      await handleLayer(layer.layer);
       await addDoubleLayer(layer.layer, {
         show: layer.show,
         showMessage: false,
@@ -226,6 +239,7 @@ export const useProject = () => {
           setAlbum({ id: album, layers: dataset.layers });
       }),
     );
+    setGeoTime(geoTime);
     setEarthConfig(config[0]);
     setRigthEarthConfig(config[1]);
     setTimeout(

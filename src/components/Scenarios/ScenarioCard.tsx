@@ -89,9 +89,13 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
         <h2 className="text-sm" title={data.name}>
           {data.name}
         </h2>
-        <ScrollArea className={`h-[100px] text-xs mx-1`}>
-          {data.desc}
-        </ScrollArea>
+        {data.desc.length < 200 ? (
+          <div className={`text-xs mx-1`}>{data.desc}</div>
+        ) : (
+          <ScrollArea className={`h-[100px] text-xs mx-1`}>
+            {data.desc}
+          </ScrollArea>
+        )}
         <div className="text-xs mx-1">
           {t("createDate")}: {moment(data.createDate).format("YYYY-MM-DD")}
         </div>
