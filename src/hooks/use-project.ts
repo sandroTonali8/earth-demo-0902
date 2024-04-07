@@ -216,6 +216,7 @@ export const useProject = () => {
     }
 
     for (const layer of layers[1]) {
+      await handleLayer(layer.layer);
       await addDoubleLayer(layer.layer, {
         show: layer.show,
         showMessage: false,

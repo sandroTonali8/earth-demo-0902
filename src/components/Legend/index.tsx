@@ -1,6 +1,8 @@
 import classNames from "classnames";
 import { useMemo, useState } from "react";
 
+import { doubleEarth } from "@/globals/earth";
+import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { useLayer } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
@@ -120,12 +122,12 @@ export const LegendContent = (props: {
       <div className={style.legendItem} key={layerName}>
         <div
           className={cn("cursor-pointer flex items-center")}
-          title={layerName}
+          title={!close ? t("collapse") : t("expand")}
           style={{ color: "#FFF" }}
+          onClick={() => setClose((val) => !val)}
         >
           <div
-            title={!close ? t("collapse") : t("expand")}
-            onClick={() => setClose((val) => !val)}
+            title={layerName}
             className={cn(iconHoverStyle, "transition-all")}
           >
             <Icons.ExpandBtn
@@ -159,11 +161,26 @@ export const LegendContent = (props: {
 
 const Legend = (props: { layers?: Layer.layerManageItem[] }) => {
   const { allLayers } = useLayer();
+  const { allLayers: allDoubleLayers } = useLayer({
+    earth: doubleEarth,
+    atom: doubleLayerItemsAtom,
+  });
+  const t = useT("legend");
   const layers = props.layers ?? allLayers;
+  const showRight = allDoubleLayers.filter((item) => item.show).length > 0;
 
   return (
     <div className={cn(style.legendItemContainer, "border-t border-[#384A54]")}>
+      {showRight && (
+        <div className="text-white ml-2 mt-1 font-bold">{t("left")}</div>
+      )}
       {layers.map((layer) => (
+        <LegendContent key={layer.id} layer={layer} />
+      ))}
+      {showRight && (
+        <div className="text-white ml-2 mt-1 font-bold">{t("right")}</div>
+      )}
+      {allDoubleLayers.map((layer) => (
         <LegendContent key={layer.id} layer={layer} />
       ))}
     </div>
