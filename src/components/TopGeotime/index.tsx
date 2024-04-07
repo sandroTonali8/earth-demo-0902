@@ -12,17 +12,18 @@ import { cn } from "@/utils/shadcn";
 import style from "./index.module.scss";
 
 export default function TopGeotime() {
-  const [Geotime, setGeotime] = useAtom(geotimeAtom);
+  const [geoTime, setGeoTime] = useAtom(geotimeAtom);
   const { allLayers } = useLayer();
 
   const setTime = (val: { start: number; end: number }) => {
-    setGeotime(val);
     setVal1(val.start);
     setVal2(val.end);
   };
 
+  const [isSame, setSame] = useState(false);
   const [val1, setVal1] = useState(0);
   const [val2, setVal2] = useState(0);
+  // const [newLL, setnewLL] = useState([]);
 
   const geotimeLine = useRef<GeoTimeScale>();
   const id = uniqueId();
@@ -35,15 +36,31 @@ export default function TopGeotime() {
     const timeScale = getGeoTimeScale();
 
     geotimeLine.current = new GeoTimeScale(element, timeScale, {
-      // intervalSum: (d) => (d.leaf ? 1 : 0),
       onChange: (val) => {
-        setGeotime({ start: val.data.start, end: val.data.end });
+        setGeoTime({
+          start: val.data.start,
+          end: val.data.end,
+          name: val.data.name,
+        });
       },
       height: 140,
       tickLength: 10,
       neighborWidth: 80,
     });
+    setGeoTime({ start: 0, end: 0, name: "Phanerozoic" });
   }, []);
+
+  useEffect(() => {
+    if (
+      geotimeLine.current &&
+      geoTime?.name &&
+      geotimeLine.current.stage !== geoTime.name
+    ) {
+      geotimeLine.current.transition = 0;
+      geotimeLine.current.stage = geoTime.name;
+      geotimeLine.current.transition = 450;
+    }
+  }, [geoTime?.name]);
 
   useEffect(() => {
     const _times = [] as any[];
@@ -53,7 +70,8 @@ export default function TopGeotime() {
       }
     });
     setGeo(_times);
-  }, [allLayers]);
+    setSame(_times.every((element) => element === _times[0]));
+  }, [allLayers.length]);
 
   const setGeo = (list: any[]) => {
     const unique = Array.from(new Set(list));
@@ -65,26 +83,6 @@ export default function TopGeotime() {
       setTime({ start: 0, end: 0 });
     }
   };
-
-  // const setTooltip = (list: any[]) => {
-  //   return (
-  //     <Tooltip
-  //       key={""}
-  //       content={
-  //         <div>
-  //           {list.map((item) => {
-  //             const text = `${item.layer.layerName}: ${
-  //               item.layer.geologicAge || 0
-  //             }`;
-  //             return <div>{text}</div>;
-  //           })}
-  //         </div>
-  //       }
-  //     >
-  //       <div className={style.lineboxBg}></div>
-  //     </Tooltip>
-  //   );
-  // };
 
   const beyondArrows = (list: any[]) => {
     return (
@@ -121,7 +119,7 @@ export default function TopGeotime() {
     let firstL = 0;
     let secendL = 0;
     let lightW = 0;
-    const arrowList: any[] = [];
+    // const arrowList: any[] = [];
     lineList.map((item, index) => {
       const showTip1 =
         (!index && val1 > lineList[0]) ||
@@ -157,29 +155,43 @@ export default function TopGeotime() {
       <div className={style.timeLine}>
         {lineList.map((item, index) => {
           const showTip1 =
-            !!(val1 + val2) &&
-            ((!index && val1 > lineList[0]) ||
-              (index && val1 >= item && val1 <= lineList[index - 1]) ||
-              (index == lineList.length - 1 &&
-                val1 < lineList[lineList.length - 1]));
+            (!index && val1 > lineList[0]) ||
+            (index && val1 > item && val1 <= lineList[index - 1]) ||
+            (index == lineList.length - 1 &&
+              val1 < lineList[lineList.length - 1] &&
+              !!(val1 + val2));
+          // console.log(index,val1,item,lineList[index - 1], index && val1 >= item, val1 <= lineList[index - 1]);
           const bigN = lineList[index - 1] || lineStart;
           const beyondList: any[] = [];
           return (
             <div className={style.linebox} key={item}>
               <div className={style.scale}></div>
-              {!index ? (
-                <label className={style.number1}>{lineStart}</label>
+              {/* {!index ? (
+                <span className={style.number1}>{lineStart}</span>
               ) : (
                 ""
-              )}
+              )} */}
               {allLayers.map((layer) => {
                 const _time = layer.layer.geologicAge || 0;
-                if (allLayers.length == 2) {
+                if (
+                  allLayers.length == 2 &&
+                  (allLayers[0].layer.geologicAge || 0) !==
+                    (allLayers[1].layer.geologicAge || 0)
+                ) {
                   return "";
                 }
-                if ((_time > item && _time < bigN) || _time === item) {
-                  arrowList.push(layer);
-                  if (allLayers.length > 2 && [val1, val2].includes(_time)) {
+                // console.log(222,_time,(_time > item && _time < bigN),_time === item)
+                if (
+                  (_time > item && _time < bigN) ||
+                  _time === item ||
+                  (_time === lineStart && !index)
+                ) {
+                  // arrowList.push(layer);
+                  if (
+                    allLayers.length > 2 &&
+                    [val1, val2].includes(_time) &&
+                    !isSame
+                  ) {
                     return "";
                   }
                   const _left =
@@ -192,10 +204,23 @@ export default function TopGeotime() {
                     <div
                       className={style.arrow}
                       style={{
-                        left: `${100 - _left}%`,
+                        left: `${_time ? 100 - _left : 98}%`,
                       }}
                     >
-                      <div className={style.arrowTip}>{_time}</div>
+                      <div
+                        className={
+                          _time
+                            ? _time > 538
+                              ? style.arrowTipM
+                              : style.arrowTip
+                            : style.arrowTip0
+                        }
+                        style={{
+                          opacity: allLayers.length > 3 && !isSame ? 0 : 1,
+                        }}
+                      >
+                        {_time}
+                      </div>
                     </div>
                   );
                 } else if (_time < 0 && index === lineList.length - 1) {
@@ -219,13 +244,26 @@ export default function TopGeotime() {
                 <div
                   className={cn(style.firstTip)}
                   style={{
-                    left: lightW < 43 ? "50%" : 0,
+                    left:
+                      val1 <= lineStart && val1 >= 539
+                        ? 8 - (lineStart - val1) + "px"
+                        : lightW < 43
+                          ? "50%"
+                          : 0,
                   }}
                 >
                   <span>{lightW < 43 ? `${val1}~${val2}` : val1}</span>
                 </div>
                 {lightW >= 43 ? (
-                  <div className={style.nextTip}> {val2} </div>
+                  <div
+                    className={style.nextTip}
+                    style={{
+                      right: val2 <= 2 && val2 >= 0 ? 5 - val2 + "px" : 0,
+                    }}
+                  >
+                    {" "}
+                    {val2}{" "}
+                  </div>
                 ) : (
                   ""
                 )}
@@ -235,7 +273,7 @@ export default function TopGeotime() {
         })}
       </div>
     );
-  }, [Geotime, allLayers]);
+  }, [allLayers.length, val1, val2]);
 
   return (
     <div className="w-full h-full overflow-hidden">

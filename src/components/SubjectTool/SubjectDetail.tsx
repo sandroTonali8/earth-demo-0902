@@ -230,7 +230,11 @@ const DetailContent = ({
                   {t("desc")}
                 </div>
                 <div className="ml-3 pr-1.5">
-                  <p className="block w-full break-word h-[4rem] overflow-ellipsis overflow-hidden text-white">
+                  <p
+                    className={cn(
+                      "block w-full break-word h-[6.5rem] overflow-y-auto text-white",
+                    )}
+                  >
                     {data.desc}
                   </p>
                 </div>

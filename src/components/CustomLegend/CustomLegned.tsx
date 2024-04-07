@@ -18,9 +18,9 @@ export const LegendView: React.FC<LegendViewProps> = (props) => {
   const { name, tip, legends } = legend;
 
   return (
-    <div className={cn(`${className}`, styles["legend-view"])} style={style}>
-      {!!name && <div className={cn(styles["name"])}>{name}</div>}
-      {!!tip && <div className={cn(styles["tip"])}>{tip}</div>}
+    <div className={cn(`ml-6 ${className}`)} style={style}>
+      {!!name && <div className="font-bold">{name}</div>}
+      {!!tip && <div className="text-sm">{tip}</div>}
       {legends?.map((item, index) => (
         <LegendItemPreview key={item.desc + index.toString()} legend={item} />
       ))}
@@ -38,11 +38,7 @@ const CustomLegend: React.FC<CustomLegendProps> = (props) => {
   const t = useT();
   const { layerItem, legend, onChange } = props;
 
-  return (
-    <div className="custom-legend">
-      {legend && <LegendView legend={legend} />}
-    </div>
-  );
+  return <div>{legend && <LegendView legend={legend} />}</div>;
 };
 
 export default CustomLegend;

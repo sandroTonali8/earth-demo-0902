@@ -1,5 +1,5 @@
 import { IconRefresh } from "@douyinfe/semi-icons";
-import { Button, Form, Image, Modal, Spin } from "@douyinfe/semi-ui";
+import { Button, Form, Image, Modal, Spin, Switch } from "@douyinfe/semi-ui";
 import { useEffect, useMemo, useState } from "react";
 
 import Icon from "@/components/Icons";
@@ -34,6 +34,7 @@ const SaveOrUpdateModal = ({
   const [loading, setLoading] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
   const [image, setImage] = useState<string | undefined>(data?.thumbnail);
+  const [overlap, setOverlap] = useState(false);
 
   const refreshImage = () => {
     setImageLoading(true);
@@ -136,6 +137,13 @@ const SaveOrUpdateModal = ({
                 >
                   {t("refreshImage")}
                 </Button>
+
+                {data && (
+                  <div className="flex gap-2 my-2">
+                    <span className="font-bold">{t("overwrite")}</span>
+                    <Switch checked={overlap} onChange={setOverlap} />
+                  </div>
+                )}
               </div>
             </div>
             {/* save与cancel按钮 */}
@@ -154,11 +162,14 @@ const SaveOrUpdateModal = ({
                 loading={loading}
                 onClick={() => {
                   setLoading(true);
-                  (!data ? create : update)({
-                    ...values,
-                    privilege: !values.privilege,
-                    thumbnail: image,
-                  })
+                  (!data ? create : update)(
+                    {
+                      ...values,
+                      privilege: !values.privilege,
+                      thumbnail: image,
+                    },
+                    overlap,
+                  )
                     .then(() => {
                       setLoading(false);
                       onOpenChange?.(false);

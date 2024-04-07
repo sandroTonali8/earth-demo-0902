@@ -3715,9 +3715,9 @@ ee-first@1.1.1:
   integrity sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==
 
 electron-to-chromium@^1.4.668:
-  version "1.4.723"
-  resolved "https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.4.723.tgz#827da30c96b316684d352c3d81430029df01bb8e"
-  integrity sha512-rxFVtrMGMFROr4qqU6n95rUi9IlfIm+lIAt+hOToy/9r6CDv0XiEcQdC3VP71y1pE5CFTzKV0RvxOGYCPWWHPw==
+  version "1.4.724"
+  resolved "https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.4.724.tgz#e0a86fe4d3d0e05a4d7b032549d79608078f830d"
+  integrity sha512-RTRvkmRkGhNBPPpdrgtDKvmOEYTrPlXDfc0J/Nfq5s29tEahAwhiX4mmhNzj6febWMleulxVYPh7QwCSL/EldA==
 
 emoji-regex@^9.2.2:
   version "9.2.2"
@@ -5772,10 +5772,10 @@ thenify-all@^1.0.0:
   dependencies:
     any-promise "^1.0.0"
 
-tiff-imagery-provider@^2.10.4:
-  version "2.10.4"
-  resolved "https://registry.npmmirror.com/tiff-imagery-provider/-/tiff-imagery-provider-2.10.4.tgz#d87dd2a12f73c137f1601a22a03d2fc852755dc1"
-  integrity sha512-eeDJdhd/nuc20IIyeXmpOIvN+ILKDDqdpU9Crw7JhrPiV7ETUIJTcjwBF5ML6X2KUmzGIixkqWrnI0KpM2i3wg==
+tiff-imagery-provider@^2.10.5:
+  version "2.10.5"
+  resolved "https://registry.yarnpkg.com/tiff-imagery-provider/-/tiff-imagery-provider-2.10.5.tgz#a66eb232506a72fbb1257162c4a592d9b46f6881"
+  integrity sha512-eiRmaHVY26XI+e467Umt4sQa4px/cWnfzwyH1DKC1/2sWI/1gDO3fZ67yYNHIIECIfwynx6pjeXmIwMJfYpg3A==
   dependencies:
     geotiff "^2.0.7"
 

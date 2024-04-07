@@ -15,21 +15,13 @@ const LegendItemPreview: React.FC<LegendItemPreviewProps> = (props) => {
   const { type, paint, desc } = props.legend;
 
   if (type === "colorBar") {
-    return (
-      <StretchLegend
-        style={{
-          margin: "4px 0",
-        }}
-        colorBar={paint}
-        desc={desc}
-      />
-    );
+    return <StretchLegend colorBar={paint} desc={desc} />;
   }
 
   return (
     <LegendItem
       style={{
-        margin: "6px 4px",
+        margin: "6px 0",
       }}
       legend={
         type === "point" ? (

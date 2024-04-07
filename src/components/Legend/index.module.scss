@@ -105,10 +105,10 @@ $lengdHeight: 8px;
 
   .cogStyle {
     position: absolute;
-    left: -10px;
+    left: -20px;
     width: 60px;
     height: 20px;
-    border-radius: 3px;
+    border-radius: 4px;
     transform: rotate(-90deg);
   }
 
@@ -125,7 +125,7 @@ $lengdHeight: 8px;
     position: relative;
     width: calc(100% - 60px);
     height: 100%;
-    margin-left: 40px;
+    margin-left: 30px;
     font-size: 12px;
 
     .stopDesc {

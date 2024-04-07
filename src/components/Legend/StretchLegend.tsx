@@ -89,7 +89,7 @@ const StretchLegend: React.FC<StretchLegendProps> = (props) => {
           className={style.cogStyle}
           style={{
             width: Height,
-            left: 20 - Height / 2,
+            left: 10 - Height / 2,
           }}
         />
       ) : image ? (

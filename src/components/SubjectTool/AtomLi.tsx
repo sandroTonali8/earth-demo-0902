@@ -4,7 +4,7 @@ import { useAtom } from "jotai";
 import { useMemo, useState } from "react";
 
 import Icons from "@/components/Icons";
-import { openDoubleLayerManage, openLayerManage } from "@/event";
+import { openDoubleLayerManage, openLayerManage, openLegend } from "@/event";
 import { doubleEarth } from "@/globals/earth";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { reporterAtom } from "@/globals/reporter";
@@ -179,6 +179,9 @@ const AtomLi = ({
             const layerData = await getAtomLayer(data.id);
             await addLayer(layerData as Layer.Layer);
             openLayerManage();
+            if (layerData?.method === "tiff") {
+              openLegend();
+            }
           } else {
             await removeLayer("" + data?.id);
           }
