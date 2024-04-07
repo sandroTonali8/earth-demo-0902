@@ -21,7 +21,7 @@ const LegendItemPreview: React.FC<LegendItemPreviewProps> = (props) => {
   return (
     <LegendItem
       style={{
-        margin: "6px 4px",
+        margin: "6px 0",
       }}
       legend={
         type === "point" ? (

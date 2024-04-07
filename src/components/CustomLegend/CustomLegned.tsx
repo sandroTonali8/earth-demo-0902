@@ -38,11 +38,7 @@ const CustomLegend: React.FC<CustomLegendProps> = (props) => {
   const t = useT();
   const { layerItem, legend, onChange } = props;
 
-  return (
-    <div className="custom-legend">
-      {legend && <LegendView legend={legend} />}
-    </div>
-  );
+  return <div>{legend && <LegendView legend={legend} />}</div>;
 };
 
 export default CustomLegend;

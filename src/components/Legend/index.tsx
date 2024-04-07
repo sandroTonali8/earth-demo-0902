@@ -115,7 +115,7 @@ export const LegendContent = (props: {
   const iconHoverStyle =
     "cursor-pointer p-[2px] hover:bg-gray-700 hover:border-3 hover:border-semi-color-text-0 hover:rounded-md";
 
-  if (layer.show && (content !== null || true)) {
+  if (layer.show && (content !== null || customLegend)) {
     return (
       <div className={style.legendItem} key={layerName}>
         <div
