@@ -73,46 +73,57 @@ const ActiveSubject = ({
   const [dataDetail, setDataDetail] = useState<any>();
   const [isShowDetail, setShowDetail] = useState(false);
   const [currentTab, setCurrentTab] = useState("dataAtom");
+
+  const requestData = () => {
+    const top = !params.top && !params.base ? "" : params.top;
+    const base = !params.top && !params.base ? "" : params.base;
+    const paramData = {
+      keywords: params.keyword,
+      subjectId: currentSubject?.id,
+      spatial: params.spatialWkt,
+      top,
+      base,
+    };
+    const param = {
+      pageSize: 10,
+      pageNum: params.page,
+    };
+    if (currentTab === "dataAtom") {
+      runAtom(param, paramData);
+    } else {
+      runDataSet(param, paramData);
+    }
+  };
+
   useEffect(() => {
     const searchDebounce = debounce(() => {
-      const top = !params.top && !params.base ? "" : params.top;
-      const base = !params.top && !params.base ? "" : params.base;
-
-      const paramData = {
-        keywords: params.keyword,
-        subjectId: currentSubject?.id,
-        spatial: params.spatialWkt,
-        top,
-        base,
-      };
-      const param = {
-        pageSize: 10,
-        pageNum: params.page,
-      };
-      if (currentTab === "dataAtom") {
-        runAtom(param, paramData);
-      } else {
-        runDataSet(param, paramData);
-      }
+      requestData();
     }, 300);
-
     if (currentSubject && showPanel === "discipline") {
       searchDebounce();
     }
     return () => {
       searchDebounce.cancel();
     };
-  }, [currentSubject, showPanel, currentTab, params]);
+  }, [params]);
 
   useEffect(() => {
-    if (params.page !== 1) {
-      setParams((old) => ({ ...old, page: 1 }));
+    if (currentSubject && showPanel === "discipline") {
+      if (params.page !== 1) {
+        setParams((old) => ({ ...old, page: 1 }));
+      } else {
+        requestData();
+      }
     }
-  }, [currentSubject, currentTab]);
+  }, [currentTab]);
 
   useEffect(() => {
-    if (currentSubject) {
-      setCurrentTab(currentSubject?.showSetTab ? "dataSet" : "dataAtom");
+    if (currentSubject?.showTabType !== currentTab) {
+      setCurrentTab(currentSubject?.showTabType ?? "dataAtom");
+    } else if (params.page !== 1) {
+      setParams((old) => ({ ...old, page: 1 }));
+    } else {
+      requestData();
     }
   }, [currentSubject]);
 
@@ -128,14 +139,13 @@ const ActiveSubject = ({
     return <></>;
   }
   const toShowDetail = async (id: any, type: any) => {
+    setShowDetail(true);
     if (type === "dataSet") {
       const setDetail = await getDataSetDetail(id).catch((cat) => {});
       setDataDetail(setDetail.data.data);
-      setShowDetail(true);
     } else {
       const atomDetail = await getAtomDetail(id).catch((cat) => {});
       setDataDetail(atomDetail.data.data);
-      setShowDetail(true);
     }
   };
 
@@ -269,7 +279,10 @@ const ActiveSubject = ({
         visible={isShowDetail}
         closeOnEsc={true}
         centered={true}
-        onCancel={() => setShowDetail(false)}
+        onCancel={() => {
+          setShowDetail(false);
+          setDataDetail(null);
+        }}
         hasCancel={false}
         mask={true}
         width={"50rem"}
