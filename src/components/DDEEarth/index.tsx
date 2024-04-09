@@ -147,7 +147,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
           {viewer && (
             <LayerGetFeaturesInfo viewer={viewer} layers={allLayers} />
           )}
-          {viewer && <EntityPickQuery />}
+          {viewer && <EntityPickQuery earth={earth} />}
           {viewer && <CesiumGraticule earth={earth} />}
           {splitLayers.length > 0 && <LayerSplit />}
         </div>
@@ -161,6 +161,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
             <SelectionIndicator viewer={doubleViewer} earth={doubleEarth} />
           )}
           {doubleViewer && <CesiumGraticule earth={doubleEarth} />}
+          {doubleViewer && <EntityPickQuery earth={doubleEarth} />}
           {doubleViewer && (
             <LayerGetFeaturesInfo
               viewer={doubleViewer}
