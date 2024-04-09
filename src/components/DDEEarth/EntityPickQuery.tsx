@@ -1,24 +1,21 @@
 import { IconClose } from "@douyinfe/semi-icons";
-import { Popover, Typography } from "@douyinfe/semi-ui";
+import { Typography } from "@douyinfe/semi-ui";
 import {
   type Entity,
-  JulianDate,
   type PointPrimitive,
   type PointPrimitiveCollection,
 } from "cesium";
 import { Popup } from "cesium-extends";
-import { useAtom } from "jotai";
 import { useEffect, useRef, useState } from "react";
 
-import { eventEmitter } from "@/event";
-import { earth } from "@/globals/earth";
-import { viewerAtom } from "@/globals/viewer";
 import { cn } from "@/utils/shadcn";
 import { lonLat2DMS } from "@/utils/usefulFunc";
 
 import { JSONCard } from "./JSONCard";
 
 import type { Subscriber } from "@/utils/EarthPlugins/recommend-plugins";
+import type { Earth } from "@/utils/dde-earth";
+import type { Viewer } from "cesium";
 
 export type MoveResult =
   | {
@@ -28,31 +25,17 @@ export type MoveResult =
     }
   | undefined;
 
-export default function EntityPickQuery() {
-  const [viewer] = useAtom(viewerAtom);
+export default function EntityPickQuery({ earth }: { earth?: Earth }) {
+  const viewer = earth?.viewer;
   const [properties, setProperties] = useState<Record<string, any>>();
   const [position, setPosition] = useState<number[]>();
   const PopupObj = useRef<Popup>();
   const { Text } = Typography;
-  const [newLeft, setNewLeft] = useState(0);
-  const openRightPanel = useRef(false);
-
-  useEffect(() => {
-    eventEmitter.on("open_RightPanel", () => {
-      openRightPanel.current = true;
-    });
-    eventEmitter.on("close_RightPanel", () => {
-      openRightPanel.current = false;
-    });
-    return () => {
-      eventEmitter.off("open_RightPanel");
-      eventEmitter.off("close_RightPanel");
-    };
-  }, []);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!viewer || viewer.isDestroyed() || !earth) return;
-    const element = document.getElementById("entityPickResult");
+    const element = ref.current;
 
     const onClick = (result: {
       feature: any;
@@ -63,15 +46,6 @@ export default function EntityPickQuery() {
       const { properties, position } = result;
       setProperties(properties);
       setPosition(position);
-
-      if (openRightPanel.current) {
-        setTimeout(() => {
-          setTranslate();
-        }, 0);
-      } else {
-        element.style.transform = `translateX(0)`;
-        setNewLeft(0);
-      }
     };
 
     const onClickMap = (move: Subscriber.EventArgs, result: MoveResult) => {
@@ -109,24 +83,6 @@ export default function EntityPickQuery() {
     };
   }, [viewer]);
 
-  // 当右侧弹框出现时，将位置进行处理
-  const setTranslate = () => {
-    const _element = document.getElementById("entityPickResult");
-    const screenWidth = document.documentElement.clientWidth;
-    const left = Number(_element?.style.left.replace("px", ""));
-    const width = Number(_element?.offsetWidth);
-    const _num = screenWidth - 354 - (left + width / 2) >= 0 ? 354 : 300;
-    const difference = left - (screenWidth - _num - width);
-    if (difference > 0) {
-      const result = (difference / width) * 100;
-      setNewLeft(result);
-      _element.style.transform = `translateX(-${(difference / width) * 100}%)`;
-    } else {
-      _element.style.transform = `translateX(0)`;
-      setNewLeft(0);
-    }
-  };
-
   useEffect(() => {
     if (PopupObj.current) PopupObj.current.position = position;
   }, [properties, position]);
@@ -134,10 +90,10 @@ export default function EntityPickQuery() {
   return (
     <div
       className={cn(
-        "absolute min-w-[2rem] min-h-[2rem] p-2 break-words bg-component-background shadow rounded text-white",
+        "absolute z-10 min-w-[2rem] min-h-[2rem] p-2 break-words bg-component-background shadow rounded text-white",
         !properties && "hidden",
       )}
-      id="entityPickResult"
+      ref={ref}
     >
       <p className="mr-5 mb-2">{`Properties( ${
         position && lonLat2DMS(position)?.join(", ")
@@ -157,10 +113,7 @@ export default function EntityPickQuery() {
       <div className="min-w-[12rem] max-w-[25rem] max-h-[20rem] p-1 overflow-auto rounded">
         {properties ? <JSONCard json={properties} /> : "No Properties"}
       </div>
-      <div
-        className="absolute -bottom-[5px] left-1/2 -translate-x-1/2"
-        style={{ left: `${50 + newLeft > 98 ? 98 : 50 + newLeft}%` }}
-      >
+      <div className="absolute -bottom-[5px] left-1/2 -translate-x-1/2">
         <svg
           className="fill-component-background"
           width="10"

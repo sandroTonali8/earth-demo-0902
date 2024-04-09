@@ -337,7 +337,7 @@ const ProfileMap = () => {
                   <ReactECharts
                     option={ChartOptions}
                     onEvents={mouseEvents}
-                    className="h-full relative z-9 rounded-md bg-[#344650] p-1"
+                    className="h-full relative z-20 rounded-md bg-[#344650] p-1"
                     style={{
                       width: "100%",
                       height: "100%",

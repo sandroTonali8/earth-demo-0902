@@ -10,15 +10,10 @@ import type { Earth } from "@/utils/dde-earth";
 import type { Viewer } from "cesium";
 import type { MoveResult } from "../EntityPickQuery";
 
-export default function SelectionIndicator({
-  viewer,
-  earth,
-}: {
-  viewer: Viewer;
-  earth?: Earth;
-}) {
+export default function SelectionIndicator({ earth }: { earth?: Earth }) {
+  const viewer = earth?.viewer;
   const PopupObj = useRef<Popup>();
-  const Id = useRef(uniqueId());
+  const ref = useRef<HTMLDivElement>(null);
   const [animation, setAnimation] = useState(false);
   const [queryParams, setQueryParams] = useUrlState();
   const pos = useMemo(
@@ -33,7 +28,7 @@ export default function SelectionIndicator({
     if (!viewer || viewer.isDestroyed()) {
       return;
     }
-    const element = document.getElementById(Id.current);
+    const element = ref.current;
 
     if (element) {
       PopupObj.current = new Popup(viewer, {
@@ -81,7 +76,7 @@ export default function SelectionIndicator({
       className={`${styles["selection-indicator"]} ${
         animation ? styles.animation : ""
       }`}
-      id={Id.current}
+      ref={ref}
     >
       <svg
         viewBox="0 0 1024 1024"
