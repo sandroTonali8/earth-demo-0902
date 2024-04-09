@@ -1,14 +1,16 @@
 import useUrlState from "@ahooksjs/use-url-state";
 import {
+  IconCopy,
   IconDelete,
   IconEdit,
   IconSpin,
   IconTickCircle,
 } from "@douyinfe/semi-icons";
-import { Image, Popconfirm } from "@douyinfe/semi-ui";
+import { Image, Popconfirm, Toast } from "@douyinfe/semi-ui";
+import ClipboardJS from "clipboard";
 import { useAtom } from "jotai";
 import moment from "moment";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { eventEmitter } from "@/event";
@@ -30,6 +32,7 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
   const loading = String(loadingId) === String(data.id);
   const [currentUser] = useAtom(userAtom);
   const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
 
   const onConfirm = async () => {
     if (data.id) {
@@ -37,6 +40,20 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
       eventEmitter.emit("refresh_projectList");
     }
   };
+  useEffect(() => {
+    if (ref.current) {
+      const clipboard = new ClipboardJS(ref.current);
+
+      clipboard.on("success", function (e) {
+        Toast.success(t("copySuccess"));
+        e.clearSelection();
+      });
+
+      clipboard.on("error", function (e) {
+        Toast.error(e.text);
+      });
+    }
+  }, [ref]);
 
   const btnClass = cn(
     "h-[28px] w-[28px] flex justify-center items-center rounded-md hover:bg-white/[0.3] cursor-pointer text-white/80",
@@ -53,7 +70,7 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
             />
           </div>
         </div>
-        <div className="h-full flex flex-col gap-2 py-3">
+        <div className="h-full flex flex-col gap-1">
           <Tooltip content={added ? t("reset") : t("switch")}>
             <div
               className={btnClass}
@@ -68,6 +85,18 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
               ) : (
                 <Icons.Switch className="w-[24px] h-[24px] font-bold" />
               )}
+            </div>
+          </Tooltip>
+          <Tooltip content={t("share")}>
+            <div
+              ref={ref}
+              data-clipboard-text={`${location.origin}?project=${data.id}`}
+              className={cn(
+                btnClass,
+                "group-hover:flex hidden animate-fadeIn animate-duration-300",
+              )}
+            >
+              <IconCopy size="large" />
             </div>
           </Tooltip>
           {currentUser.id === data.userId && (

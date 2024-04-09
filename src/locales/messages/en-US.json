@@ -447,6 +447,9 @@
     "createDate": "Create Date",
     "saveSuccess": "Save Success",
     "updateSuccess": "Update Success",
-    "overwrite": "Overwrite content"
+    "overwrite": "Overwrite content",
+    "share": "Copy sharing link",
+    "copySuccess": "Copy successful",
+    "copyFailed": "Copy failed"
   }
 }

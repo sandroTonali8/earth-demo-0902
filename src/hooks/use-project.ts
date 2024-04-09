@@ -163,6 +163,7 @@ export const useProject = () => {
       id: "",
       layers: [],
     });
+    earth?.resetView();
   }
 
   // 判断图层是否是临时oss文件
