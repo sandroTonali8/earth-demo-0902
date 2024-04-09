@@ -90,7 +90,7 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
           <Tooltip content={t("share")}>
             <div
               ref={ref}
-              data-clipboard-text={`${location.origin}?project=${data.id}`}
+              data-clipboard-text={`${location.origin}?projectId=${data.id}`}
               className={cn(
                 btnClass,
                 "group-hover:flex hidden animate-fadeIn animate-duration-300",
