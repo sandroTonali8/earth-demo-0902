@@ -143,9 +143,13 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
       >
         <div id="mainEarth" className="relative w-full h-full z-0">
           <div className="absolute right-5 bottom-[110px] z-10"></div>
-          {viewer && <SelectionIndicator viewer={viewer} earth={earth} />}
+          {viewer && <SelectionIndicator earth={earth} />}
           {viewer && (
-            <LayerGetFeaturesInfo viewer={viewer} layers={allLayers} />
+            <LayerGetFeaturesInfo
+              viewer={viewer}
+              layers={allLayers}
+              contract={!showDoubleEarth && openRightPanel}
+            />
           )}
           {viewer && <EntityPickQuery earth={earth} />}
           {viewer && <CesiumGraticule earth={earth} />}
@@ -157,15 +161,14 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
             !showDoubleEarth && "hidden",
           )}
         >
-          {doubleViewer && (
-            <SelectionIndicator viewer={doubleViewer} earth={doubleEarth} />
-          )}
+          {doubleViewer && <SelectionIndicator earth={doubleEarth} />}
           {doubleViewer && <CesiumGraticule earth={doubleEarth} />}
           {doubleViewer && <EntityPickQuery earth={doubleEarth} />}
           {doubleViewer && (
             <LayerGetFeaturesInfo
               viewer={doubleViewer}
               layers={allDoubleLayers}
+              contract={openRightPanel}
             />
           )}
         </DoubleEarth>

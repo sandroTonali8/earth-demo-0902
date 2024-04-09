@@ -20,11 +20,13 @@ const { Panel } = Collapse;
 export interface LayerGetFeaturesInfoProps {
   layers: Layer.layerManageItem[];
   viewer: Viewer;
+  contract?: boolean;
 }
 
 export default function LayerGetFeaturesInfo({
   layers,
   viewer,
+  contract,
 }: LayerGetFeaturesInfoProps) {
   const t = useT("map.spatialQuery");
   const [queryParams, setQueryParams] = useUrlState();
@@ -46,7 +48,6 @@ export default function LayerGetFeaturesInfo({
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
   const [imageLayerIds, setImageLayerIds] = useState<string[]>([]);
-  const [openRightPanel, setRightPanel] = useState<boolean>(false);
 
   useEffect(() => {
     const result: string[] = [];
@@ -63,19 +64,6 @@ export default function LayerGetFeaturesInfo({
       setImageLayerIds(result);
     }
   }, [layers]);
-
-  useEffect(() => {
-    eventEmitter.on("open_RightPanel", () => {
-      setRightPanel(true);
-    });
-    eventEmitter.on("close_RightPanel", () => {
-      setRightPanel(false);
-    });
-    return () => {
-      eventEmitter.off("open_RightPanel");
-      eventEmitter.off("close_RightPanel");
-    };
-  }, []);
 
   useEffect(() => {
     const ImageLayer = layers.filter((item) => imageLayerIds.includes(item.id));
@@ -144,7 +132,7 @@ export default function LayerGetFeaturesInfo({
       visible={visible}
       className={cn(
         "semi-always-dark absolute top-14 z-10 w-80 p-2 bg-component-background shadow-lg rounded-lg",
-        openRightPanel ? "right-[22.125rem]" : "right-28",
+        contract ? "right-[22.125rem]" : "right-28",
       )}
       bounds={{ top: -30, right: 90 }}
       onClose={() => {
