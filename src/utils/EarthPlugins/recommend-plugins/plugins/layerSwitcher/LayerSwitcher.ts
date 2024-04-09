@@ -140,6 +140,7 @@ export class LayerSwitcher extends BasePlugin {
    * @returns boolean
    */
   moveLayer(source: LayerItem, target: LayerItem) {
+    console.log(source, target);
     let bool = false,
       avaliable = false;
     let sourceLayer = source.instance,

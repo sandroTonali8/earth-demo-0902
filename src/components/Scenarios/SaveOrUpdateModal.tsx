@@ -24,7 +24,7 @@ const SaveOrUpdateModal = ({
   const { create, update } = useProject();
   const [values, setValues] = useState<Partial<API.ProjectConfig> | undefined>({
     ...data,
-    privilege: !data?.privilege,
+    privilege: data?.privilege ?? true,
     content: undefined,
     createDate: undefined,
     userId: undefined,
@@ -121,7 +121,7 @@ const SaveOrUpdateModal = ({
                     borderRadius: 4,
                   }}
                 />
-                <Form.Switch field="privilege" label={t("public")} />
+                {/* <Form.Switch field="privilege" label={t("public")} /> */}
               </div>
               {/* 图像与changeimage按钮 */}
               <div className="text-center flex flex-col gap-2">
@@ -165,7 +165,6 @@ const SaveOrUpdateModal = ({
                   (!data ? create : update)(
                     {
                       ...values,
-                      privilege: !values.privilege,
                       thumbnail: image,
                     },
                     overlap,

@@ -443,6 +443,9 @@
     "createDate": "创建日期",
     "saveSuccess": "保存成功",
     "updateSuccess": "更新成功",
-    "overwrite": "覆盖内容"
+    "overwrite": "覆盖内容",
+    "share": "复制分享链接",
+    "copySuccess": "复制成功",
+    "copyFailed": "复制失败"
   }
 }
