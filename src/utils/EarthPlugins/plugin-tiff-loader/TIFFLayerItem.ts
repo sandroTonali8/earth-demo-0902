@@ -1,4 +1,3 @@
-import _ from "lodash";
 import { TIFFImageryProvider } from "tiff-imagery-provider";
 
 import { LayerItem } from "@/utils/dde-earth";

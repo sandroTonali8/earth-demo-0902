@@ -1,14 +1,10 @@
-import { TabPane, Tabs, Tooltip } from "@douyinfe/semi-ui";
-import { useRequest } from "ahooks";
+import { Tooltip } from "@douyinfe/semi-ui";
 import { useAtom } from "jotai";
-import { debounce } from "lodash";
 import { useEffect, useMemo, useState } from "react";
 
-import Icons from "@/components/Icons";
-import { Input } from "@/components/ui/input";
 import { subjectAtom } from "@/globals/subject";
 import useT from "@/hooks/use-t";
-import { getDataAtoms, getSubjectNumbers } from "@/services/search";
+import { getSubjectNumbers } from "@/services/search";
 import { cn } from "@/utils/shadcn";
 
 import style from "./index.module.scss";
