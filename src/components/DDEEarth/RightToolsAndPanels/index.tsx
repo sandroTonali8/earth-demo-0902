@@ -23,6 +23,7 @@ import DataManager, { DoubleEarthDataManager } from "../DataManager";
 import GeoReconstructor from "../GeoReconstructor";
 import ProfileMap from "../ProfileMap";
 import RotateTimeLine from "../RotateTimeLine";
+import TimeSeries from "../TimeSeries";
 import DeeptimeGeoBtn from "./DeeptimeGeoBtn";
 import DigitalOutcropBtn from "./DigitalOutcropBtn";
 import Panel from "./Panel";
@@ -165,7 +166,7 @@ export default function RightToolsAndPanels() {
         name: t("lineChart"),
         key: "lineChart",
         icon: <Icons.LineChartN className="text-lg" />,
-        component: import("../TimeSeries"),
+        component: <TimeSeries />,
         position: "left",
         relates: ["dataset"],
         positionStyle: "absolute right-[3rem] top-[8.5rem] z-20",
