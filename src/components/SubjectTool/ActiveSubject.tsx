@@ -52,7 +52,7 @@ const ActiveSubject = ({
     run: runAtom,
   } = useRequest((param, paramData) => getDataAtoms(param, paramData), {
     manual: true,
-    loadingDelay: 300,
+    // loadingDelay: 300,
   });
   const {
     data: dataSetData,
@@ -60,7 +60,7 @@ const ActiveSubject = ({
     run: runDataSet,
   } = useRequest((param, paramData) => getDataSets(param, paramData), {
     manual: true,
-    loadingDelay: 300,
+    // loadingDelay: 300,
   });
   const [geoTimeVisible, setGeoTimeVisible] = useState(false);
   const [params, setParams] = useState<SearchParamsType>({

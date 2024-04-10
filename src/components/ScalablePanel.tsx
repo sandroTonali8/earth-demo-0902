@@ -98,7 +98,7 @@ export default function ScalablePanel({
   return (
     <div
       className={clsx(
-        `relative transition-all duration-75 ease-in-out inline-block z-20`,
+        `relative transition-all duration-75 ease-in-out inline-block z-[1]`,
         className,
       )}
       style={isExpanded ? expandedStyle : unExpandedStyle}

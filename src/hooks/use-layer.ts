@@ -1,6 +1,6 @@
 import { Toast } from "@douyinfe/semi-ui";
 import { useAtom } from "jotai";
-import _ from "lodash";
+import { isEqual } from "lodash";
 
 import { closeLegend, openLegend } from "@/event";
 import { earth } from "@/globals/earth";
@@ -325,7 +325,7 @@ export const useLayer = (
     }
     const layerItem = obj.raw;
 
-    if (_.isEqual(layerItem.layerObj.renderOptions, options)) {
+    if (isEqual(layerItem.layerObj.renderOptions, options)) {
       return true;
     }
 

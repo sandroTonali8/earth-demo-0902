@@ -1,10 +1,10 @@
 import { BasePlugin } from "@/utils/dde-earth";
 
+import { GeoJsonLayerItem } from "./GeoJsonLayerItem";
+import { PrimitiveGeojsonLayerItem } from "./PrimitiveGeoJsonLayerItem";
 import { DefaultGeoJsonRenderOptions } from "./constant";
 
 import type { Earth } from "@/utils/dde-earth";
-import type { GeoJsonLayerItem } from "./GeoJsonLayerItem";
-import type { PrimitiveGeojsonLayerItem } from "./PrimitiveGeoJsonLayerItem";
 
 export class GeoJsonLayerLoader extends BasePlugin {
   constructor(options?: GeoJsonLayerLoader.Options) {
@@ -16,15 +16,11 @@ export class GeoJsonLayerLoader extends BasePlugin {
     this._init(earth);
     this.earth.layerManager.addLoader({
       geojson: async (earth: Earth, data: any) => {
-        const { GeoJsonLayerItem } = await import("./GeoJsonLayerItem");
         return new GeoJsonLayerItem(earth, data, {
           defaultRenderOptions: this.defaultRenderOptions,
         });
       },
       primitiveGeojson: async (earth: Earth, data: any) => {
-        const { PrimitiveGeojsonLayerItem } = await import(
-          "./PrimitiveGeoJsonLayerItem"
-        );
         return new PrimitiveGeojsonLayerItem(earth, data, {
           defaultRenderOptions: this.defaultRenderOptions,
         });

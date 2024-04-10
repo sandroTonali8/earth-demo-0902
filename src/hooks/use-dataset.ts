@@ -30,52 +30,47 @@ export const useDataSet = () => {
       addTopLayer?: boolean;
     },
   ) => {
-    const { name, id } = dataset;
+    const { name, id } = dataset ?? {};
     const { showMessage = true, addTopLayer = true } = options ?? {};
+    try {
+      if (!name) throw new Error("No name provided");
+      if (datasetItems.find((item) => item.id === id)) {
+        throw new Error(t("dataset_exists"));
+      }
 
-    if (!name) return false;
-    if (datasetItems.find((item) => item.id === id)) {
+      const layers: any[] = await Promise.all(
+        dataset.layers.map(preHandleLayer),
+      );
+      const newLayers = layers.filter((item) => Boolean(item));
+      if (newLayers.length) {
+        const item = {
+          ...dataset,
+          layers: newLayers,
+          originLayers: dataset.layers,
+        };
+        setDatasetItems((old) => [...old, item]);
+        if (addTopLayer)
+          addLayer(newLayers[0], {
+            showMessage: false,
+          });
+        if (showMessage) {
+          Toast.destroyAll();
+          Toast.create({
+            type: "success",
+            content: t("dataset_add_success"),
+          });
+        }
+      } else {
+        throw new Error(t("dataset_is_empty"));
+      }
+      return true;
+    } catch (err: any) {
+      console.error(err);
       if (showMessage) {
-        Toast.destroyAll();
-        Toast.create({
-          type: "warning",
-          content: t("dataset_exists"),
-        });
+        Toast.warning(err.message);
       }
       return false;
     }
-
-    const layers: any[] = await Promise.all(dataset.layers.map(preHandleLayer));
-    const newLayers = layers.filter((item) => Boolean(item));
-    if (newLayers.length) {
-      const item = {
-        ...dataset,
-        layers: newLayers,
-        originLayers: dataset.layers,
-      };
-      setDatasetItems((old) => [...old, item]);
-      if (addTopLayer)
-        addLayer(newLayers[0], {
-          showMessage: false,
-        });
-      if (showMessage) {
-        Toast.destroyAll();
-        Toast.create({
-          type: "success",
-          content: t("dataset_add_success"),
-        });
-      }
-    } else {
-      if (showMessage) {
-        Toast.destroyAll();
-        Toast.create({
-          type: "warning",
-          content: t("dataset_is_empty"),
-        });
-      }
-      return false;
-    }
-    return true;
   };
 
   async function removeDataSetByName(name: string) {

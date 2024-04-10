@@ -2,7 +2,7 @@
 module.exports = {
   overrides: [
     {
-      files: "**/*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}",
+      files: ["**/*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}", "vite.config.ts"],
       extends: [
         "eslint:recommended",
         "plugin:@typescript-eslint/recommended",
