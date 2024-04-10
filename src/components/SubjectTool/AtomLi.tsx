@@ -243,7 +243,7 @@ const AtomLi = ({
           style.atomli,
         )}
       >
-        <div className="flex flex-1 items-center justify-between">
+        <div className="flex items-center justify-between">
           <Image className="w-[80px]" src={thumbnail} />
           <div className="flex  max-w-[8.5rem] overflow-hidden flex-col h-full min-h-[6rem] gap-2 py-3 justify-between mx-2">
             {isRepository ? (
