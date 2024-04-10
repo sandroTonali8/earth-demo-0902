@@ -7,20 +7,30 @@ import cesium from "vite-plugin-cesium";
 import SemiPlugin from "vite-plugin-semi-theme";
 import svgr from "vite-plugin-svgr";
 
-import type { PluginOption } from "vite";
+import type { UserConfig } from "vite";
 
 // https://vitejs.dev/config/
 export default defineConfig(() => {
-  const plugins: PluginOption[] = [
-    react({ babel: { plugins: [jotaiReactRefresh] } }),
-    svgr(),
-    cesium(),
-    SemiPlugin({
-      theme: "@semi-bot/semi-theme-dde",
-    }),
-  ];
-  return {
-    plugins,
+  const config: UserConfig = {
+    plugins: [
+      react({ babel: { plugins: [jotaiReactRefresh] } }),
+      svgr(),
+      cesium(),
+      SemiPlugin({
+        theme: "@semi-bot/semi-theme-dde",
+      }),
+    ],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            lodash: ["lodash", "lodash-es"],
+            echarts: ["echarts"],
+            ui: ["@douyinfe/semi-ui"],
+          },
+        },
+      },
+    },
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "src"),
@@ -54,4 +64,5 @@ export default defineConfig(() => {
       },
     },
   };
+  return config;
 });

@@ -1,10 +1,8 @@
 import useUrlState from "@ahooksjs/use-url-state";
-import { Collapsible, Popover } from "@douyinfe/semi-ui";
 import clsx from "clsx";
 import { useAtom } from "jotai";
 import { Children, useEffect, useMemo, useState } from "react";
 
-import { DragablePanel } from "@/components/DragablePanel";
 import { FixedPanel } from "@/components/FixedPanel";
 import Icons from "@/components/Icons";
 import Legend from "@/components/Legend";
@@ -25,8 +23,6 @@ import DataManager, { DoubleEarthDataManager } from "../DataManager";
 import GeoReconstructor from "../GeoReconstructor";
 import ProfileMap from "../ProfileMap";
 import RotateTimeLine from "../RotateTimeLine";
-import ShowCase from "../ShowCase";
-import TimeSeries from "../TimeSeries";
 import DeeptimeGeoBtn from "./DeeptimeGeoBtn";
 import DigitalOutcropBtn from "./DigitalOutcropBtn";
 import Panel from "./Panel";
@@ -169,7 +165,7 @@ export default function RightToolsAndPanels() {
         name: t("lineChart"),
         key: "lineChart",
         icon: <Icons.LineChartN className="text-lg" />,
-        component: <TimeSeries />,
+        component: import("../TimeSeries"),
         position: "left",
         relates: ["dataset"],
         positionStyle: "absolute right-[3rem] top-[8.5rem] z-20",
@@ -194,11 +190,6 @@ export default function RightToolsAndPanels() {
         key: "digitalOutcrop",
         component: <DigitalOutcropBtn />,
       },
-      // {
-      //   name: t("showCase"),
-      //   key: "showCase",
-      //   component: <ShowCase />,
-      // },
     ];
   }, [t]);
 
