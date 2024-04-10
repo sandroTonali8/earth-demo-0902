@@ -1,6 +1,7 @@
 import { Button, Input, Pagination, Tooltip } from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
 import { useAtom } from "jotai";
+import { debounce } from "lodash";
 import { useEffect, useRef, useState } from "react";
 
 import { eventEmitter } from "@/event";
@@ -36,15 +37,27 @@ const Scenarios: React.FC<UserProps> = (props) => {
     allUserFlag: true,
     ...defaultQuery,
   });
+  const [keyword, setKeyword] = useState("");
+
   const [isSceSaveOpen, setSceSaveOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   const { data, error, loading, run } = useRequest(
-    () => queryProject(params, queryBody),
+    () => queryProject(params, { ...queryBody, keyword }),
     {
       refreshDeps: [params, queryBody],
     },
   );
+
+  useEffect(() => {
+    const searchDebounce = debounce(() => {
+      run();
+    }, 300);
+    searchDebounce();
+    return () => {
+      searchDebounce.cancel();
+    };
+  }, [keyword]);
 
   useEffect(() => {
     eventEmitter.on("refresh_projectList", run);
@@ -87,12 +100,8 @@ const Scenarios: React.FC<UserProps> = (props) => {
             type="search"
             placeholder={t("search")}
             className="my-2 bg-[#142428BF] border border-gray-200 border-opacity-25"
-            onChange={(val) =>
-              setQueryBody((old) => ({
-                ...old,
-                keyword: val,
-              }))
-            }
+            value={keyword}
+            onChange={(val) => setKeyword(val)}
             showClear
           />
           {currentUser.name && (
@@ -150,7 +159,11 @@ const Scenarios: React.FC<UserProps> = (props) => {
         showSizeChanger={false}
         onChange={(pageNum, pageSize) => {
           setParams({ pageNum, pageSize });
-          if (ref.current) ref.current.scrollTop = 0;
+          if (ref.current)
+            ref.current.scrollTo({
+              top: 0,
+              behavior: "smooth",
+            });
         }}
         hoverShowPageSelect
       />

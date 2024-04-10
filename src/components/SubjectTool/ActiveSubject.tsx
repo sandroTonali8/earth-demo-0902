@@ -8,8 +8,8 @@ import {
   Tabs,
 } from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
-import { debounce } from "lodash";
-import { useEffect, useState } from "react";
+import { debounce, set } from "lodash";
+import { useEffect, useRef, useState } from "react";
 
 import Icons from "@/components/Icons";
 import RectDrawer from "@/components/RectDrawer/RectDrawer";
@@ -31,7 +31,6 @@ import SubjectDetail from "./SubjectDetail";
 import type { SubjectLiType } from ".";
 
 type SearchParamsType = {
-  keyword: string;
   spatialWkt: string | null;
   page: number;
   top: number;
@@ -47,24 +46,38 @@ const ActiveSubject = ({
 }) => {
   const t = useT("map.SubjectTool");
   const {
-    data: atomData,
+    data,
     loading: atomLoading,
     run: runAtom,
   } = useRequest((param, paramData) => getDataAtoms(param, paramData), {
     manual: true,
-    // loadingDelay: 300,
+    onSuccess: (result, params) => {
+      // console.log('atom', result, params);
+
+      setAtomData(result.data);
+    },
+    loadingDelay: 300,
   });
   const {
-    data: dataSetData,
+    data: setData,
     loading: dataSetLoading,
     run: runDataSet,
   } = useRequest((param, paramData) => getDataSets(param, paramData), {
     manual: true,
-    // loadingDelay: 300,
+    onSuccess: (result, params) => {
+      // console.log('set', result, params);
+      setDataSetData(result.data);
+    },
+    loadingDelay: 300,
   });
+
+  const [atomData, setAtomData] = useState({ rows: [], total: 0 });
+  const [dataSetData, setDataSetData] = useState({ rows: [], total: 0 });
   const [geoTimeVisible, setGeoTimeVisible] = useState(false);
+  const [keyword, setKeyword] = useState("");
+  const atomRef = useRef<HTMLDivElement>(null);
+  const setRef = useRef<HTMLDivElement>(null);
   const [params, setParams] = useState<SearchParamsType>({
-    keyword: "",
     spatialWkt: "",
     page: 1,
     top: 0,
@@ -78,7 +91,7 @@ const ActiveSubject = ({
     const top = !params.top && !params.base ? "" : params.top;
     const base = !params.top && !params.base ? "" : params.base;
     const paramData = {
-      keywords: params.keyword,
+      keywords: keyword,
       subjectId: currentSubject?.id,
       spatial: params.spatialWkt,
       top,
@@ -96,6 +109,12 @@ const ActiveSubject = ({
   };
 
   useEffect(() => {
+    if (currentSubject && showPanel === "discipline") {
+      requestData();
+    }
+  }, [params]);
+
+  useEffect(() => {
     const searchDebounce = debounce(() => {
       requestData();
     }, 300);
@@ -105,9 +124,14 @@ const ActiveSubject = ({
     return () => {
       searchDebounce.cancel();
     };
-  }, [params]);
+  }, [keyword]);
 
   useEffect(() => {
+    if (currentTab === "dataAtom") {
+      setDataSetData({ rows: [], total: 0 });
+    } else {
+      setAtomData({ rows: [], total: 0 });
+    }
     if (currentSubject && showPanel === "discipline") {
       if (params.page !== 1) {
         setParams((old) => ({ ...old, page: 1 }));
@@ -132,7 +156,10 @@ const ActiveSubject = ({
   };
 
   const inputChange = (e: any) => {
-    setParams((old) => ({ ...old, keyword: e.target.value }));
+    setKeyword(e.target.value);
+    if (params.page !== 1) {
+      setParams((old) => ({ ...old, page: 1 }));
+    }
   };
 
   if (!currentSubject) {
@@ -156,7 +183,7 @@ const ActiveSubject = ({
         type="search"
         placeholder={t("searchData")}
         className="my-2 h-8 bg-[#142428BF] border border-gray-200 border-opacity-25"
-        value={params.keyword}
+        value={keyword}
         onChange={inputChange}
       />
       <div className="flex justify-between items-center">
@@ -194,9 +221,7 @@ const ActiveSubject = ({
           />
         </div>
         <div className="text-white/[0.5] text-xs">
-          {currentTab === "dataAtom"
-            ? atomData?.data.total
-            : dataSetData?.data.total}
+          {currentTab === "dataAtom" ? atomData?.total : dataSetData?.total}
           &nbsp;{t("numbers")}
         </div>
       </div>
@@ -212,13 +237,14 @@ const ActiveSubject = ({
             <TabPane tab="DataSet" itemKey="dataSet">
               <div
                 className={cn("h-full overflow-y-auto flex flex-col gap-2 p-2")}
+                ref={setRef}
               >
                 <Skeleton
                   placeholder={<TemplateSkeleton />}
                   loading={dataSetLoading}
                 >
-                  {(dataSetData?.data.rows?.length ?? 0) > 0 ? (
-                    dataSetData?.data.rows?.map((item: any, index: number) => (
+                  {(dataSetData?.rows?.length ?? 0) > 0 ? (
+                    dataSetData?.rows?.map((item: any, index: number) => (
                       <AtomLi
                         showDetail={toShowDetail}
                         type="dataSet"
@@ -235,13 +261,14 @@ const ActiveSubject = ({
             <TabPane tab="DataAtom" itemKey="dataAtom">
               <div
                 className={cn("h-full overflow-y-auto flex flex-col gap-2 p-2")}
+                ref={atomRef}
               >
                 <Skeleton
                   placeholder={<TemplateSkeleton />}
                   loading={atomLoading}
                 >
-                  {(atomData?.data?.rows?.length ?? 0) > 0 ? (
-                    atomData?.data?.rows?.map((item: any, index: number) => (
+                  {(atomData?.rows?.length ?? 0) > 0 ? (
+                    atomData?.rows?.map((item: any, index: number) => (
                       <AtomLi
                         type="dataAtom"
                         data={item}
@@ -261,13 +288,22 @@ const ActiveSubject = ({
           <Pagination
             currentPage={params.page}
             total={
-              currentTab === "dataSet"
-                ? dataSetData?.data.total
-                : atomData?.data.total
+              currentTab === "dataSet" ? dataSetData.total : atomData.total
             }
             pageSize={10}
             onPageChange={(page: number) => {
               setParams((old) => ({ ...old, page }));
+              if (currentTab === "dataAtom" && atomRef.current) {
+                atomRef.current.scrollTo({
+                  top: 0,
+                  behavior: "smooth",
+                });
+              } else if (setRef.current) {
+                setRef.current.scrollTo({
+                  top: 0,
+                  behavior: "smooth",
+                });
+              }
             }}
             size="small"
             hoverShowPageSelect
