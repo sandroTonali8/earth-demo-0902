@@ -184,7 +184,7 @@ export async function preHandleUrlAtom({
     if (setDetail) {
       const { data: detailData } = setDetail.data;
       if (!detailData.ext?.childrenTotal) {
-        return;
+        throw new Error("Empty dataSet");
       }
       const ids = detailData.ext.children.map((item) => item.id);
       const idsData = await batchAtomDetail(ids);

@@ -6,6 +6,7 @@ import type { PropsWithChildren } from "react";
 
 import "./styles/index.scss";
 
+import { Toast } from "@douyinfe/semi-ui";
 import clsx from "clsx";
 import { useAtom } from "jotai";
 
@@ -89,13 +90,17 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
 
     const urlShowData = getUrlShowData();
     if (urlShowData) {
-      preHandleUrlAtom(urlShowData).then((res) => {
-        if (urlShowData.type === "dataSet") {
-          addDataSet(res as API.DataSet);
-        } else {
-          addLayer(res as Layer.Layer);
-        }
-      });
+      preHandleUrlAtom(urlShowData)
+        .then((res) => {
+          if (urlShowData.type === "dataSet") {
+            addDataSet(res as API.DataSet);
+          } else {
+            addLayer(res as Layer.Layer);
+          }
+        })
+        .catch((err: any) => {
+          Toast.error(err.message);
+        });
     }
   }, [viewer]);
 
