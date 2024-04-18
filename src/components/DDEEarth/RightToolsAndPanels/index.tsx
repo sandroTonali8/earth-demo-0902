@@ -305,22 +305,25 @@ export default function RightToolsAndPanels() {
                         active && "!bg-primary " + style.svgBox,
                       )}
                       onClick={() => {
+                        let open = false;
                         if (
                           item.key === "legend" ||
                           item.key === "baseMap" ||
                           item.key === "lineChart"
                         ) {
                           onSwitchTool(item.key, !active);
-                          reporter?.sendClkEvent(
-                            "clk",
-                            `EarthExplorer_tools_${item.key}`,
-                            { open: !active },
-                          );
+                          open = !active;
                         } else {
                           setActiveMenu((old) =>
                             old === item.key ? undefined : item.key,
                           );
+                          open = !(activeMenu === item.key);
                         }
+                        reporter?.sendClkEvent(
+                          "clk",
+                          `EarthExplorer_tools_${item.key}`,
+                          { open },
+                        );
                       }}
                     >
                       {item.icon}
