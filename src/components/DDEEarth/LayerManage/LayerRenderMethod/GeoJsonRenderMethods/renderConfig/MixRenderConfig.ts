@@ -76,7 +76,8 @@ const MixRenderConfig: RenderConfigType[] = [
   {
     key: "single",
     title: "singleRender",
-    pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-polygon-single.png",
+    //"https://resource.deep-time.org
+    pic: "./resource/mapViewPic/pbf-polygon-single.png",
     option: MixSingleOption,
   },
 ];

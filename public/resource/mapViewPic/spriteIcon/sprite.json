@@ -1,0 +1,15 @@
+{
+  "bauxite/01.svg":{"x":0,"y":0,"width":57,"height":57,"pixelRatio":1,"sdf":false},
+  "calcrete/01.svg":{"x":57,"y":0,"width":57,"height":57,"pixelRatio":1,"sdf":false},
+  "coal/01.svg":{"x":114,"y":0,"width":57,"height":57,"pixelRatio":1,"sdf":false},
+  "crocodilians/01.svg":{"x":171,"y":0,"width":57,"height":57,"pixelRatio":1,"sdf":false},
+  "dropstone/01.svg":{"x":0,"y":57,"width":57,"height":57,"pixelRatio":1,"sdf":false},
+  "evaporite/01.svg":{"x":57,"y":57,"width":57,"height":57,"pixelRatio":1,"sdf":false},
+  "glendonite/01.svg":{"x":114,"y":57,"width":57,"height":57,"pixelRatio":1,"sdf":false},
+  "kaolinite/01.svg":{"x":171,"y":57,"width":57,"height":57,"pixelRatio":1,"sdf":false},
+  "laterite/01.svg":{"x":0,"y":114,"width":57,"height":57,"pixelRatio":1,"sdf":false},
+  "mangrove/01.svg":{"x":57,"y":114,"width":57,"height":57,"pixelRatio":1,"sdf":false},
+  "oolitic ironstones/01.svg":{"x":114,"y":114,"width":57,"height":57,"pixelRatio":1,"sdf":false},
+  "palm/01.svg":{"x":171,"y":114,"width":57,"height":57,"pixelRatio":1,"sdf":false},
+  "tillite/01.svg":{"x":0,"y":171,"width":57,"height":57,"pixelRatio":1,"sdf":false}
+}
