@@ -244,7 +244,19 @@ const AtomLi = ({
         )}
       >
         <div className="flex items-center justify-between">
-          <Image className="w-[80px]" src={thumbnail} />
+          <Image
+            className="w-[80px]"
+            src={thumbnail}
+            onClick={() => {
+              reporter?.sendClkEvent(
+                "clk",
+                "EarthExplorer_secondaryTree_bigImg",
+                {
+                  title: data.title,
+                },
+              );
+            }}
+          />
           <div className="flex  max-w-[8.5rem] overflow-hidden flex-col h-full min-h-[6rem] gap-2 py-3 justify-between mx-2">
             {isRepository ? (
               <Tooltip content={<div>{t("selfBuilt")}</div>}>

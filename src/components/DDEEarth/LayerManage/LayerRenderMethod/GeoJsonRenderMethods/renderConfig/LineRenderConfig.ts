@@ -130,21 +130,24 @@ const LineRenderConfig: RenderConfigType[] = [
   {
     key: "single",
     title: "singleRender",
-    pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-line-single.png",
+    //"https://resource.deep-time.org
+    pic: "./resource/mapViewPic/pbf-line-single.png",
     option: LineSingleOption,
   },
   {
     key: "section",
     title: "sectionRender",
     needColumnType: "number",
-    pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-line-section.png",
+    //"https://resource.deep-time.org
+    pic: "./resource/mapViewPic/pbf-line-section.png",
     enable: ["number"],
     option: LineSectionOption,
   },
   {
     key: "value",
     title: "valueRender",
-    pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-line-value.png",
+    //"https://resource.deep-time.org
+    pic: "./resource/mapViewPic/pbf-line-value.png",
     option: LineValueOption,
   },
 ];

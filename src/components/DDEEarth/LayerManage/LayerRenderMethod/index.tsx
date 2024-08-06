@@ -1,5 +1,8 @@
 import { Form, Spin, Toast } from "@douyinfe/semi-ui";
+import { useAtom } from "jotai";
 import { useState } from "react";
+
+import { reporterAtom } from "@/globals/reporter";
 
 import styles from "../index.module.scss";
 
@@ -22,8 +25,14 @@ type RenderMethodProps = {
  */
 const LayerRenderMethod = ({ layerItem, renderLayer }: RenderMethodProps) => {
   const [rendering, setRendering] = useState(false);
+  const [reporter, setReporter] = useAtom(reporterAtom);
   const { renderOptions, method } = layerItem.layer;
+
   const onValuesChange = (values: Layer.RenderOptions) => {
+    reporter?.sendClkEvent("search", "EarthExplorer_layerManage_paramsChange", {
+      layerItem: layerItem.layerName,
+      changValues: values,
+    });
     if (rendering) return;
     setRendering(true);
     renderLayer(layerItem.id, values)
@@ -65,7 +74,8 @@ const LayerRenderMethod = ({ layerItem, renderLayer }: RenderMethodProps) => {
                 onValuesChange({
                   ...values,
                   sprite: {
-                    url: "https://resource.deep-time.org/resource/mapViewPic/spriteIcon/sprite",
+                    //"https://resource.deep-time.org
+                    url: "./resource/mapViewPic/spriteIcon/sprite",
                   },
                 });
               }}

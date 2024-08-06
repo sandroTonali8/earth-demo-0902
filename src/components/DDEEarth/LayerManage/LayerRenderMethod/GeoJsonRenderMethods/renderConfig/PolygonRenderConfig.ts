@@ -200,21 +200,24 @@ const PolygonRenderConfig: RenderConfigType[] = [
     key: "section",
     title: "sectionRender",
     needColumnType: "number",
-    pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-polygon-section.png",
+    //"https://resource.deep-time.org
+    pic: "./resource/mapViewPic/pbf-polygon-section.png",
     enable: ["number"],
     option: PolygonSectionOption,
   },
   {
     key: "value",
     title: "valueRender",
-    pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-polygon-value.png",
+    //"https://resource.deep-time.org
+    pic: "./resource/mapViewPic/pbf-polygon-value.png",
     option: PolygonValueOption,
   },
   {
     key: "height",
     title: "heightRender",
     needColumnType: "number",
-    pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-polygon-section.png",
+    //"https://resource.deep-time.org
+    pic: "./resource/mapViewPic/pbf-polygon-section.png",
     enable: ["number"],
     option: PolygonHeightOption,
   },

@@ -34,7 +34,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="w-screen h-screen overflow-hidden flex flex-col">
+    <div className="w-screen min-h-[720px] h-screen overflow-hidden flex flex-col">
       <Reporter />
       <ScalablePanel
         unExpandedStyle={{ height: 0 }}

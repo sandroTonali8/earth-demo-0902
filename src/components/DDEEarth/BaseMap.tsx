@@ -136,22 +136,25 @@ export function BaseTerrainContent({
       id: "none",
       layerName: t("noTerrain"),
       image:
-        "https://resource.deep-time.org/resource/mapViewPic/terrain-none.png",
+        //"https://resource.deep-time.org
+        "./resource/mapViewPic/terrain-none.png",
     },
     {
       id: "cesium",
       layerName: t("cesiumTerrain"),
       type: "cesium",
       image:
-        "https://resource.deep-time.org/resource/mapViewPic/terrain-cesium.png",
+        //"https://resource.deep-time.org
+        "./resource/mapViewPic/terrain-cesium.png",
     },
   ];
 
-  /* 处理动态的古地理地形（目前暂无，直接返回静态地形列表） */
+  /* 处理动态的古地理地形 */
   const BaseTerrainList = useMemo(() => {
-    if (config.geoTerrain) {
+    // 由于目前古高程服务未启动，故强制返回List
+    /* if (config.geoTerrain) {
       return [...List, config.geoTerrain];
-    } else return List;
+    } else  */ return List;
   }, [config, t]);
 
   return (

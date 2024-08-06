@@ -8,6 +8,7 @@ import {
   Tabs,
 } from "@douyinfe/semi-ui";
 import { useRequest } from "ahooks";
+import { useAtom } from "jotai";
 import { debounce, set } from "lodash";
 import { useEffect, useRef, useState } from "react";
 
@@ -15,6 +16,7 @@ import Icons from "@/components/Icons";
 import RectDrawer from "@/components/RectDrawer/RectDrawer";
 import TemplateSkeleton from "@/components/TemplateSkeleton";
 import { Input } from "@/components/ui/input";
+import { reporterAtom } from "@/globals/reporter";
 import useT from "@/hooks/use-t";
 import { getDataAtoms, getDataSets } from "@/services/search";
 import { getAtomDetail, getDataSetDetail } from "@/services/search";
@@ -86,6 +88,7 @@ const ActiveSubject = ({
   const [dataDetail, setDataDetail] = useState<any>();
   const [isShowDetail, setShowDetail] = useState(false);
   const [currentTab, setCurrentTab] = useState("dataAtom");
+  const [reporter, setReporter] = useAtom(reporterAtom);
 
   const requestData = () => {
     const top = !params.top && !params.base ? "" : params.top;
@@ -117,6 +120,9 @@ const ActiveSubject = ({
   useEffect(() => {
     const searchDebounce = debounce(() => {
       requestData();
+      reporter?.sendClkEvent("search", "EarthExplorer_secondaryTree_search", {
+        keyword,
+      });
     }, 300);
     if (currentSubject && showPanel === "discipline") {
       searchDebounce();
@@ -152,6 +158,14 @@ const ActiveSubject = ({
   }, [currentSubject]);
 
   const setTime = (val: { top: number; base: number }) => {
+    reporter?.sendClkEvent(
+      "clk",
+      "EarthExplorer_secondaryTree_timeScaleChange",
+      {
+        top: val.top,
+        base: val.base,
+      },
+    );
     setParams((old) => ({ ...old, top: val.top, base: val.base }));
   };
 
@@ -213,6 +227,13 @@ const ActiveSubject = ({
           <RectDrawer
             boundary={params.spatialWkt}
             onChange={(bound) => {
+              reporter?.sendClkEvent(
+                "clk",
+                "EarthExplorer_secondaryTree_bound",
+                {
+                  spatialWkt: bound,
+                },
+              );
               setParams((old) => ({
                 ...old,
                 spatialWkt: bound,
@@ -232,7 +253,12 @@ const ActiveSubject = ({
             type="button"
             className={style.tabs}
             activeKey={currentTab}
-            onChange={(activeKey: string) => setCurrentTab(activeKey)}
+            onChange={(activeKey: string) => {
+              setCurrentTab(activeKey);
+              reporter?.sendClkEvent("clk", "EarthExplorer_secondaryTree_tab", {
+                activeKey,
+              });
+            }}
           >
             <TabPane tab="DataSet" itemKey="dataSet">
               <div
