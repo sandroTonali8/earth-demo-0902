@@ -51,7 +51,8 @@ export async function getTerrainLayer(params?: {
     type: "martini",
     image:
       layer.browseGraph ??
-      "https://resource.deep-time.org/resource/mapViewPic/terrain-cesium.png",
+      //"https://resource.deep-time.org
+      "./resource/mapViewPic/terrain-cesium.png",
   };
 
   return terrainLayer;

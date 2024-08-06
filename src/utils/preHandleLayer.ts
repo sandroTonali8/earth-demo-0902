@@ -33,7 +33,8 @@ export async function handleGeojson(layer: Layer.GeoJsonLayer) {
     layer.renderOptions = {
       ...renderOptions,
       sprite: {
-        url: "https://resource.deep-time.org/resource/mapViewPic/spriteIcon/sprite",
+        //"https://resource.deep-time.org
+        url: "./resource/mapViewPic/spriteIcon/sprite",
       },
     } as any;
   }

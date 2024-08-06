@@ -353,35 +353,40 @@ const PointRenderConfig: RenderConfigType[] = [
   {
     key: "single",
     title: "point-singleRender",
-    pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-point-single.png",
+    //"https://resource.deep-time.org
+    pic: "./resource/mapViewPic/pbf-point-single.png",
     option: PointSingleOption,
   },
   {
     key: "section",
     title: "point-sectionRender",
     needColumnType: "number",
-    pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-point-section.png",
+    //"https://resource.deep-time.org
+    pic: "./resource/mapViewPic/pbf-point-section.png",
     enable: ["number"],
     option: PointSectionOption,
   },
   {
     key: "value",
     title: "point-valueRender",
-    pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-point-value.png",
+    //"https://resource.deep-time.org
+    pic: "./resource/mapViewPic/pbf-point-value.png",
     option: PointValueOption,
   },
   {
     key: "bubble",
     title: "point-bubbleRender",
     needColumnType: "number",
-    pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-point-bubble.png",
+    //"https://resource.deep-time.org
+    pic: "./resource/mapViewPic/pbf-point-bubble.png",
     option: PointBubbleOption,
   },
   // {
   //   key: "height",
   //   title: "heightRender",
   //   needColumnType: "number",
-  //   pic: "https://resource.deep-time.org/resource/mapViewPic/pbf-point-section.png",
+  //   pic: //"https://resource.deep-time.org
+  "./resource/mapViewPic/pbf-point-section.png",
   //   option: PointHeightOption,
   // },
 ];
