@@ -9,7 +9,9 @@ svg.colorSvg {
   path {
     fill: currentColor !important;
   }
-  transition: all 100ms ease-in-out;
+  & {
+    transition: all 100ms ease-in-out;
+  }
 }
 .semi-dropdown-wrapper {
   background-color: $bg-deepLitte;
@@ -23,7 +25,8 @@ svg.colorSvg {
 .semi-tooltip-wrapper {
   background-color: $component-bg;
   color: white;
-}
-.semi-tooltip-wrapper .semi-tooltip-icon-arrow {
-  color: $component-bg;
+  
+  .semi-tooltip-icon-arrow {
+    color: $component-bg;
+  }
 }
