@@ -1,31 +1,31 @@
-.dataTypes{
-  :global{
-    .semi-checkbox-addon{
+.dataTypes {
+  :global {
+    .semi-checkbox-addon {
       color: rgba(255, 255, 255);
     }
-    .semi-checkbox-inner-display .semi-icon{
+    .semi-checkbox-inner-display .semi-icon {
       background-color: var(--semi-color-primary);
     }
-    .semi-checkbox-inner-display{
+    .semi-checkbox-inner-display {
       background-color: black;
     }
-    .semi-collapse-item{
+    .semi-collapse-item {
       padding: 4px;
       border-radius: 4px;
-      background-color: rgba(255,255,255, 0.1);
+      background-color: rgba(255, 255, 255, 0.1);
       border: 3px solid var(--component-background);
     }
-    .semi-collapse-header{
+    .semi-collapse-header {
       color: rgba(255, 255, 255);
       flex-direction: row-reverse;
       gap: 7px;
       font-size: 16px;
       justify-content: flex-end;
-      .semi-collapse-header-icon{
+      .semi-collapse-header-icon {
         color: #ffffff;
       }
     }
-    .semi-checkboxGroup-vertical{
+    .semi-checkboxGroup-vertical {
       row-gap: 7px;
     }
   }

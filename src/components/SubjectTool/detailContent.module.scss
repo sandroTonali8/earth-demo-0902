@@ -3,7 +3,7 @@
   overflow: hidden;
   border-radius: 10px 0 0 0;
   background: rgba(20, 36, 40, 0.9);
-  
+
   p {
     margin: 0;
   }
@@ -15,8 +15,8 @@
     .semi-radio-buttonRadioGroup-large {
       padding: 0;
     }
-    .semi-radio-addon-buttonRadio-checked{
-      background: #F05A28;
+    .semi-radio-addon-buttonRadio-checked {
+      background: #f05a28;
       color: #fff;
     }
   }
@@ -27,15 +27,15 @@
     margin-bottom: 14px;
     label {
       margin-right: 20px;
-      color: #BCC0C1;
+      color: #bcc0c1;
       font-size: 14px;
       text-align: right;
     }
     :global {
-      .semi-tag-red-light{
+      .semi-tag-red-light {
         color: var(--semi-color-primary) !important;
         border-radius: 10px;
-        border: 1px solid #F05A28;
+        border: 1px solid #f05a28;
         margin-bottom: 8px;
         margin-right: 6px;
       }
@@ -46,10 +46,9 @@
       color: #fff;
     }
     .primary-color {
-      color: rgba(252,76,2,0.25);
+      color: rgba(252, 76, 2, 0.25);
     }
   }
-
 }
 
 .atomTable {
@@ -59,19 +58,19 @@
       background-color: transparent;
       color: #fff;
       .semi-table-row-cell {
-        border-color: #505B62;
+        border-color: #505b62;
       }
     }
-    .semi-table-tbody > .semi-table-row > .semi-table-row-cell{
+    .semi-table-tbody > .semi-table-row > .semi-table-row-cell {
       padding: 9px;
     }
     .semi-table-row:hover > .semi-table-row-cell {
       background: rgba(63, 75, 79, 0.5);
     }
-    .semi-table-thead > .semi-table-row > .semi-table-row-head{
+    .semi-table-thead > .semi-table-row > .semi-table-row-head {
       background: rgba(63, 75, 79, 0.8);
       color: #fff;
-        border-color: #505B62;
+      border-color: #505b62;
     }
     .semi-table-header {
       border-radius: 4px 4px 0px 0px;
@@ -79,14 +78,14 @@
       overflow: hidden !important;
     }
     .semi-page-item {
-      color: #AEB3B4;
+      color: #aeb3b4;
     }
     .semi-table-pagination-outer {
       justify-content: center;
     }
     .semi-page-item.semi-page-item-active {
-      background: #F05A28;
-      color: #FFFFFF;
+      background: #f05a28;
+      color: #ffffff;
     }
   }
 }

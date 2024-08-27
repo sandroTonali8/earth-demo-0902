@@ -1,6 +1,6 @@
-$primary: #FC4C02;
-$bg-deepLitte:  #2D3E48;
-$component-bg: #142428BF;
+$primary: #fc4c02;
+$bg-deepLitte: #2d3e48;
+$component-bg: #142428bf;
 
 .semi-spin-wrapper > svg {
   display: inline-block;
@@ -11,10 +11,10 @@ svg.colorSvg {
   }
   transition: all 100ms ease-in-out;
 }
-.semi-dropdown-wrapper{
+.semi-dropdown-wrapper {
   background-color: $bg-deepLitte;
 }
-.semi-dropdown-item{
+.semi-dropdown-item {
   padding: 6px 20px 6px 0;
 }
 .semi-popover-content {

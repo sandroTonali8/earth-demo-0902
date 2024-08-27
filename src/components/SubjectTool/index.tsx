@@ -105,7 +105,7 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
   const [, setSubject] = useAtom(subjectAtom);
   const liClick = (item: SubjectLiType | null) => {
     setSubject({
-      name: item?.name === currentSubject?.name ? null : item?.name ?? null,
+      name: item?.name === currentSubject?.name ? null : (item?.name ?? null),
     });
     setCurrentSubject(item?.id === currentSubject?.id ? null : item);
     setShowPanel(tabKey);

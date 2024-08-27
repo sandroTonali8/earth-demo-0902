@@ -1,9 +1,9 @@
-@import '@/styles/global.scss';
+@import "@/styles/global.scss";
 
 #earth {
-  @import './compass.scss';
-  @import './zoom-controller.scss';
-  @import './cesium.scss';
+  @import "./compass.scss";
+  @import "./zoom-controller.scss";
+  @import "./cesium.scss";
 
   .right-tools {
     .cesium-button {
@@ -29,10 +29,10 @@
     }
   }
   .onRightPanel {
-    .cesium-compass{
+    .cesium-compass {
       right: 314px !important;
     }
-    .cesium-zoom-controller{
+    .cesium-zoom-controller {
       right: 404px !important;
     }
   }
