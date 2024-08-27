@@ -34,7 +34,7 @@ export async function handleGeojson(layer: Layer.GeoJsonLayer) {
       ...renderOptions,
       sprite: {
         //"https://resource.deep-time.org
-        url: "./resource/mapViewPic/spriteIcon/sprite",
+        url: "./resource/mapViewPic/spriteIcon/sprite.png",
       },
     } as any;
   }
@@ -64,6 +64,7 @@ export default async function preHandleLayer(
           single: {
             colorScale: "jet",
           },
+          resampleMethod: "bilinear",
           brightness: 1,
           alpha: 0.8,
           gamma: 1,

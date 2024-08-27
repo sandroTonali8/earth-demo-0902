@@ -247,7 +247,7 @@ const ActiveCase = ({
                   placeholder={<TemplateSkeleton />}
                   loading={caseLoading}
                 >
-                  {caseData?.data?.rows.length ?? 0 ? (
+                  {(caseData?.data?.rows.length ?? 0) ? (
                     caseData?.data?.rows.map((item: any, index: number) => (
                       <AtomLi
                         type="dataAtom"

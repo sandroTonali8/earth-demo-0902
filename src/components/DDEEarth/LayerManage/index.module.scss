@@ -4,7 +4,7 @@
   .addLayer {
     display: flex;
     margin-bottom: 10px;
-    >button {
+    > button {
       margin: 0 10px;
     }
   }
@@ -50,7 +50,7 @@
         transition: all ease 0.2s;
         transform: rotate(180deg);
       }
-      .normalIcon{
+      .normalIcon {
         transition: all ease 0.2s;
         transform: rotate(0deg);
       }
@@ -161,13 +161,13 @@
 }
 
 .paramsSetting {
-    color: var(--semi-color-text-0);
+  color: var(--semi-color-text-0);
   :global {
     .semi-form-field-label {
       font-weight: normal;
     }
     .semi-form-vertical .semi-form-field {
-      padding: 0; 
+      padding: 0;
       margin-bottom: 10px;
     }
   }

@@ -1,12 +1,12 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
- 
+
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --component-background: #142428BF;
-    --tools-background: #23343D;
+    --component-background: #142428bf;
+    --tools-background: #23343d;
     --card-background: #344650;
     --foreground: 20 14.3% 4.1%;
     --card: 0 0% 100%;
@@ -28,10 +28,10 @@
     --ring: 17.76 98.43% 49.8%;
     --radius: 0.5rem;
   }
- 
+
   .dark {
-    --component-background: #142428BF;
-    --tools-background: #23343D;
+    --component-background: #142428bf;
+    --tools-background: #23343d;
     --card-background: #344650;
     --foreground: 60 9.1% 97.8%;
     --card: 20 14.3% 4.1%;
@@ -64,5 +64,5 @@
 }
 
 .btn {
-  @apply inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md bg-transparent text-sm font-medium hover:bg-primary focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent
+  @apply inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md bg-transparent text-sm font-medium hover:bg-primary focus:outline-none focus:bg-primary fill-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-transparent;
 }

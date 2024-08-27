@@ -75,7 +75,7 @@ const LayerRenderMethod = ({ layerItem, renderLayer }: RenderMethodProps) => {
                   ...values,
                   sprite: {
                     //"https://resource.deep-time.org
-                    url: "./resource/mapViewPic/spriteIcon/sprite",
+                    url: "./resource/mapViewPic/spriteIcon/sprite.png",
                   },
                 });
               }}

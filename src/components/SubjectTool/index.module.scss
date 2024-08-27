@@ -1,85 +1,83 @@
-.pagination{
+.pagination {
   display: flex;
   justify-content: center;
   :global {
-    .semi-page-item{
-      color: white
+    .semi-page-item {
+      color: white;
     }
   }
 }
-.tabs{
+.tabs {
   width: 100%;
   margin: 0.8rem 0;
-  :global{
-    .semi-tabs-bar{
+  :global {
+    .semi-tabs-bar {
       display: flex;
       justify-content: center;
     }
-    .semi-tabs-tab-button.semi-tabs-tab{
+    .semi-tabs-tab-button.semi-tabs-tab {
       padding: 0.4rem 2.2rem;
       background-color: #152127;
       margin-right: 0 !important;
       color: #ffffff7d;
     }
-    .semi-tabs-tab-button.semi-tabs-tab-active{
-      background-color: #384A54;
-      color: #FFF;
+    .semi-tabs-tab-button.semi-tabs-tab-active {
+      background-color: #384a54;
+      color: #fff;
     }
-    .semi-tabs-content{
+    .semi-tabs-content {
       height: calc(100% - 35px);
     }
-    .semi-tabs-pane{
+    .semi-tabs-pane {
       height: 100%;
     }
-    .semi-tabs-pane-motion-overlay{
+    .semi-tabs-pane-motion-overlay {
       height: 100%;
     }
-    .semi-tabs-bar-line.semi-tabs-bar-top{
+    .semi-tabs-bar-line.semi-tabs-bar-top {
       border-bottom: none;
     }
   }
 }
-.atomli{
-  :global{
-    .semi-image{
-      img{
+.atomli {
+  :global {
+    .semi-image {
+      img {
         width: 80px;
         height: 65px;
       }
     }
   }
-  
 }
 .selfBuilt {
-  :global{
+  :global {
     button {
-      text-align:left;
+      text-align: left;
     }
   }
-
 }
 
 .emptyBox {
-  :global{
+  :global {
     .semi-empty-description {
       color: #fff;
     }
   }
 }
-.caseDetailModel{
-  h1{
+.caseDetailModel {
+  h1 {
     font-size: 22px;
     font-weight: 500;
     margin-bottom: 1rem;
   }
-  :global{
+  :global {
     .semi-modal-header {
       margin: 0;
     }
-    .semi-button-tertiary.semi-button-borderless{
+    .semi-button-tertiary.semi-button-borderless {
       color: #fff;
     }
-    .semi-modal-content{
+    .semi-modal-content {
       background: rgba(20, 36, 40, 0.9);
       border: none;
       color: #fff;
@@ -88,7 +86,7 @@
 }
 
 .detailModel {
-  :global{
+  :global {
     .semi-modal-footer {
       display: none !important;
     }

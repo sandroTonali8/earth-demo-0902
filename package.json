@@ -37,7 +37,7 @@
     "ahooks": "^3.7.8",
     "axios": "^1.6.1",
     "cesium": "1.108.0",
-    "cesium-extends": "^1.8.12",
+    "cesium-extends": "^1.8.19",
     "cesium-graticule": "^0.3.3",
     "class-variance-authority": "^0.7.0",
     "clipboard": "^2.0.11",
@@ -71,7 +71,7 @@
     "swr": "^2.2.0",
     "tailwind-merge": "^2.0.0",
     "tailwindcss-animate": "^1.0.7",
-    "tiff-imagery-provider": "^2.10.5",
+    "tiff-imagery-provider": "^2.12.1",
     "uuid": "^9.0.1"
   },
   "devDependencies": {

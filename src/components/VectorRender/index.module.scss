@@ -15,12 +15,16 @@
         margin: 0 auto;
         background-size: 60px 60px;
         border-radius: 3px;
-        box-shadow: 0 0 2px 0 #00000021, 0 2px 4px 0 #779cdd1a;
+        box-shadow:
+          0 0 2px 0 #00000021,
+          0 2px 4px 0 #779cdd1a;
         cursor: pointer;
         transition: all ease 0.3s;
       }
       .active {
-        box-shadow: 0 0 0 2px #5182e38a, inset 0 0 0 2px rgba(252, 77, 2, 0.582);
+        box-shadow:
+          0 0 0 2px #5182e38a,
+          inset 0 0 0 2px rgba(252, 77, 2, 0.582);
       }
       p {
         margin-top: 4px;
@@ -50,8 +54,7 @@
   right: 17px;
   bottom: 0px;
   &.active {
-    color: rgba(252,76,2,0.25);
-    border-color: rgba(252,76,2,0.25);
+    color: rgba(252, 76, 2, 0.25);
+    border-color: rgba(252, 76, 2, 0.25);
   }
 }
-
