@@ -5,6 +5,7 @@ $dataSet-height: 330px;
   // height: $dataSet-height + $header-height;
   .dataSetItem {
     padding: 8px 0;
+    border-bottom: 1px solid #384a54;
     .header {
       display: flex;
       justify-content: space-between;
@@ -47,7 +48,6 @@ $dataSet-height: 330px;
         }
       }
     }
-    border-bottom: 1px solid #384a54;
   }
 
   .legendContainer {
