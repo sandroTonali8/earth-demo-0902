@@ -71,7 +71,7 @@
     "swr": "^2.2.0",
     "tailwind-merge": "^2.0.0",
     "tailwindcss-animate": "^1.0.7",
-    "tiff-imagery-provider": "^2.12.1",
+    "tiff-imagery-provider": "^2.12.2",
     "uuid": "^9.0.1"
   },
   "devDependencies": {
