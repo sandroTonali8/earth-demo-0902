@@ -1,9 +1,11 @@
 import { Typography } from "@douyinfe/semi-ui";
 import classNames from "classnames";
+import { useAtom } from "jotai";
 import { useRef, useState } from "react";
 
 import Icons from "@/components/Icons";
 import Tooltip from "@/components/Tooltip";
+import { reporterAtom } from "@/globals/reporter";
 import useT from "@/hooks/use-t";
 import { cn } from "@/utils/shadcn";
 
@@ -52,6 +54,7 @@ export default function LayerItemControl({
   renderLayer,
 }: LayerItemControlProps) {
   const [showRender, setShowRender] = useState(false);
+  const [reporter, setReporter] = useAtom(reporterAtom);
 
   const t = useT("control");
   const ref = useRef(null);
@@ -89,6 +92,11 @@ export default function LayerItemControl({
             <div title={t("removeLayer")} className={cn(iconHoverStyle)}>
               <Icons.DeleteBtn
                 onClick={() => {
+                  reporter?.sendClkEvent(
+                    "clk",
+                    "EarthExplorer_layerManage_removeLayer",
+                    { layer: layerItem.layerName },
+                  );
                   removeLayer(layerItem.id);
                 }}
               />
@@ -98,6 +106,11 @@ export default function LayerItemControl({
             <div title={t("zoomTo")} className={cn(iconHoverStyle)}>
               <Icons.ZoomToBtn
                 onClick={() => {
+                  reporter?.sendClkEvent(
+                    "clk",
+                    "EarthExplorer_layerManage_zoomToLayer",
+                    { layer: layerItem.layerName },
+                  );
                   layerItem.layerObj.zoomTo();
                 }}
               />
@@ -108,6 +121,14 @@ export default function LayerItemControl({
               title={layerItem.show ? t("hide") : t("show")}
               className={cn(iconHoverStyle)}
               onClick={() => {
+                reporter?.sendClkEvent(
+                  "clk",
+                  "EarthExplorer_layerManage_showLayer",
+                  {
+                    layer: layerItem.layerName,
+                    show: !layerItem.show,
+                  },
+                );
                 onChangeShow(!layerItem.show);
               }}
             >
@@ -121,7 +142,14 @@ export default function LayerItemControl({
             >
               <Icons.ExpandBtn
                 className={!showRender ? styles.rotateIcon : styles.normalIcon}
-                onClick={() => setShowRender((val) => !val)}
+                onClick={() => {
+                  reporter?.sendClkEvent(
+                    "clk",
+                    "EarthExplorer_layerManage_expandLayer",
+                    { layer: layerItem.layerName },
+                  );
+                  setShowRender((val) => !val);
+                }}
               />
             </div>
           )}

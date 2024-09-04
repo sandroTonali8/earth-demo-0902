@@ -5,6 +5,7 @@ import { debounce } from "lodash";
 import { useEffect, useRef, useState } from "react";
 
 import { eventEmitter } from "@/event";
+import { reporterAtom } from "@/globals/reporter";
 import { userAtom } from "@/globals/user";
 import useT from "@/hooks/use-t";
 import { queryProject } from "@/services/project";
@@ -27,6 +28,8 @@ const Scenarios: React.FC<UserProps> = (props) => {
   const { className, hideHeader, defaultQuery } = props;
   const t = useT("scenarios");
   const [currentUser] = useAtom(userAtom);
+  const [reporter, setReporter] = useAtom(reporterAtom);
+
   const [params, setParams] = useState({
     pageNum: 1,
     pageSize: 6,
@@ -52,6 +55,9 @@ const Scenarios: React.FC<UserProps> = (props) => {
   useEffect(() => {
     const searchDebounce = debounce(() => {
       run();
+      reporter?.sendClkEvent("search", "EarthExplorer_user_search", {
+        keyword,
+      });
     }, 300);
     searchDebounce();
     return () => {

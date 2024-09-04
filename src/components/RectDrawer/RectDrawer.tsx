@@ -53,8 +53,8 @@ const RectDrawer: React.FC<RectDrawerProps> = (props) => {
       DrawTool.current?.start({
         type,
         onEnd: (_, positions) => {
-          const coors = positions.map(
-            (pos) => CartesiantoLonlat(pos, viewer as Viewer)?.slice(0, 2),
+          const coors = positions.map((pos) =>
+            CartesiantoLonlat(pos, viewer as Viewer)?.slice(0, 2),
           );
           if (!coors || coors.includes(undefined) || coors.length < 2) {
             setWorking(false);

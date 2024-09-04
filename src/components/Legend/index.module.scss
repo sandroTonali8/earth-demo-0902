@@ -33,7 +33,6 @@ $lengdHeight: 8px;
   .closebtn :hover {
     color: #000;
   }
-
 }
 .legendItemContainer {
   width: 300px;
@@ -47,20 +46,20 @@ $lengdHeight: 8px;
   color: #fff !important;
   border-bottom: 1px solid var(--semi-color-border);
 
-  .legendItemExpand{
+  .legendItemExpand {
     max-height: 0;
     overflow: hidden;
     transition: all 0.3s cubic-bezier(0, 0, 0.2, 1);
-      &.open {
-        max-height: 1800px;
-        transition-timing-function: ease-in;
+    &.open {
+      max-height: 1800px;
+      transition-timing-function: ease-in;
     }
   }
   .rotateIcon {
     transition: all ease 0.2s;
     transform: rotate(180deg);
   }
-  .normalIcon{
+  .normalIcon {
     transition: all ease 0.2s;
     transform: rotate(0deg);
   }

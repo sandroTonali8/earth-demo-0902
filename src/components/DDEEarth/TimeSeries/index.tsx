@@ -1,7 +1,9 @@
 import useUrlState from "@ahooksjs/use-url-state";
 import { InputNumber, Select, Spin, Toast } from "@douyinfe/semi-ui";
+import { useAtom } from "jotai";
 import { useEffect, useMemo, useState } from "react";
 
+import { reporterAtom } from "@/globals/reporter";
 import { useDataSet } from "@/hooks/use-dataset";
 import useT from "@/hooks/use-t";
 import { getTifValueByPos } from "@/services/tiff";
@@ -13,6 +15,7 @@ const TimeSeries = () => {
   const [data, setData] = useState<number[][]>([]);
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const [loading, setLoading] = useState(false);
+  const [reporter, setReporter] = useAtom(reporterAtom);
 
   const t = useT("timeSeries");
 
@@ -74,6 +77,13 @@ const TimeSeries = () => {
           showArrow
           showClear
           onChange={(val) => {
+            reporter?.sendClkEvent(
+              "clk",
+              "EarthExplorer_timeSeriesAnalysis_selectDataSet",
+              {
+                datasetId: val,
+              },
+            );
             setQueryParams({
               dataset: dataSet.find((e) => e.id === val)?.id,
             });

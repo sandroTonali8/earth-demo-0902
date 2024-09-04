@@ -14,6 +14,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { eventEmitter } from "@/event";
+import { reporterAtom } from "@/globals/reporter";
 import { userAtom } from "@/globals/user";
 import { useProject } from "@/hooks/use-project";
 import useT from "@/hooks/use-t";
@@ -31,6 +32,8 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
   const added = String(project?.id) === String(data.id);
   const loading = String(loadingId) === String(data.id);
   const [currentUser] = useAtom(userAtom);
+  const [reporter, setReporter] = useAtom(reporterAtom);
+
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -45,6 +48,10 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
       const clipboard = new ClipboardJS(ref.current);
 
       clipboard.on("success", function (e) {
+        reporter?.sendClkEvent("clk", "EarthExplorer_Scenarios_copy", {
+          projectUrl: `${location.origin}?projectId=${data.id}`,
+        });
+
         Toast.success(t("copySuccess"));
         e.clearSelection();
       });
@@ -74,9 +81,17 @@ export default function ScenarioCard({ data }: { data: API.ProjectConfig }) {
           <Tooltip content={added ? t("reset") : t("switch")}>
             <div
               className={btnClass}
-              onClick={() =>
-                setQueryParams({ projectId: added ? undefined : data.id })
-              }
+              onClick={() => {
+                reporter?.sendClkEvent(
+                  "clk",
+                  "EarthExplorer_Scenarios_switchto",
+                  {
+                    projectId: data.id,
+                    added: !added,
+                  },
+                );
+                setQueryParams({ projectId: added ? undefined : data.id });
+              }}
             >
               {loading ? (
                 <IconSpin spin size="large" />

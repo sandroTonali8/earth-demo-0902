@@ -131,10 +131,11 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     const geoLayer = getGeoTimeLayer(geotime);
     setEarthConfig({ geoMap: geoLayer });
     setDoubleEarthConfig({ geoMap: geoLayer });
-    getTerrainLayer(geotime).then((geoTerrain) => {
+    // 暂时关闭古地形功能
+    /* getTerrainLayer(geotime).then((geoTerrain) => {
       setEarthConfig({ geoTerrain });
       setDoubleEarthConfig({ geoTerrain });
-    });
+    }); */
   }, [geotime]);
 
   return (

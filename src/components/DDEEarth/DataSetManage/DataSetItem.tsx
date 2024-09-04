@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 
 import Icons from "@/components/Icons";
 import { albumAtom } from "@/globals/album";
+import { reporterAtom } from "@/globals/reporter";
 import { useDataSet } from "@/hooks/use-dataset";
 import { useLayer } from "@/hooks/use-layer";
 import useT from "@/hooks/use-t";
@@ -26,6 +27,7 @@ const DataSetItem = ({ setItem, hideLayerPlayer }: DataSetItemPropsType) => {
   const { dataSet, removeDataSetById } = useDataSet();
   const { allLayers, addLayer, removeLayer, removeLayerByIds } = useLayer();
   const [album, setAlbum] = useAtom(albumAtom);
+  const [reporter, setReporter] = useAtom(reporterAtom);
 
   const t = useT("dataSetManage");
 
@@ -36,6 +38,10 @@ const DataSetItem = ({ setItem, hideLayerPlayer }: DataSetItemPropsType) => {
     return dataSet.find((item) => item.id === id)?.layers ?? [];
   };
   const onCheck = async (dataSetId: string, id: string, checked: boolean) => {
+    reporter?.sendClkEvent("clk", "EarthExplorer_layerManage_addLayer", {
+      dataSetId,
+      checked,
+    });
     const checking = checkingKeys.includes(id);
     if (checking) return;
     if (checked) {
@@ -88,7 +94,17 @@ const DataSetItem = ({ setItem, hideLayerPlayer }: DataSetItemPropsType) => {
             ? "var(--semi-color-text-0)"
             : "var(--semi-color-text-2)",
         }}
-        onClick={() => setShowRender((oldval) => !oldval)}
+        onClick={() => {
+          reporter?.sendClkEvent(
+            "clk",
+            "EarthExplorer_layerManage_panelChange",
+            {
+              setItemId: setItem.id,
+              show: !showRender,
+            },
+          );
+          setShowRender((oldval) => !oldval);
+        }}
       >
         <div className="cursor-pointer flex items-center gap-2 text-white">
           {!hideLayerPlayer ? (
@@ -100,6 +116,11 @@ const DataSetItem = ({ setItem, hideLayerPlayer }: DataSetItemPropsType) => {
                 <Icons.Stop
                   onClick={(event) => {
                     event.stopPropagation();
+                    reporter?.sendClkEvent(
+                      "clk",
+                      "EarthExplorer_layerManage_stopDataSet",
+                      { setItemId: setItem.id },
+                    );
                     setAlbum({
                       id: "",
                       layers: [],
@@ -109,6 +130,11 @@ const DataSetItem = ({ setItem, hideLayerPlayer }: DataSetItemPropsType) => {
               ) : (
                 <Icons.Play
                   onClick={(event) => {
+                    reporter?.sendClkEvent(
+                      "clk",
+                      "EarthExplorer_layerManage_playDataSet",
+                      { setItemId: setItem.id },
+                    );
                     startVideo(event, setItem.id);
                   }}
                 />
@@ -129,6 +155,11 @@ const DataSetItem = ({ setItem, hideLayerPlayer }: DataSetItemPropsType) => {
           >
             <Icons.DeleteBtn
               onClick={() => {
+                reporter?.sendClkEvent(
+                  "clk",
+                  "EarthExplorer_layerManage_removeDataSet",
+                  { setItemId: setItem.id },
+                );
                 removeDataSetById(setItem.id);
               }}
             />

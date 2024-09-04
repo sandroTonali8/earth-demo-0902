@@ -30,13 +30,11 @@ export async function handleGeojson(layer: Layer.GeoJsonLayer) {
 
   if (!layer.renderOptions) {
     const renderOptions = DefaultGeoJsonRenderOptions[layer.type];
-    layer.renderOptions = {
-      ...renderOptions,
-      sprite: {
-        url: "https://resource.deep-time.org/resource/mapViewPic/spriteIcon/sprite",
-      },
-    } as any;
+    layer.renderOptions = renderOptions;
   }
+  (layer.renderOptions as any).sprite = {
+    url: "./resource/mapViewPic/spriteIcon/sprite.png",
+  };
   layer.method = "primitiveGeojson";
   return layer;
 }
@@ -63,6 +61,7 @@ export default async function preHandleLayer(
           single: {
             colorScale: "jet",
           },
+          resampleMethod: "bilinear",
           brightness: 1,
           alpha: 0.8,
           gamma: 1,
