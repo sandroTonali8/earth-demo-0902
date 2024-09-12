@@ -172,6 +172,60 @@ export const caseDetailList = [
     method: "geojson",
     desc: "The lithosphere, as the outermost solid layer of our planet, preserves a progressively more fragmentary record of geological events and processes from Earth's history the further back in time one looks. Thus, the evolution of lithospheric thickness and its cascading impacts on Earth’s tectonic system are presently unknown. Herein, we track the lithospheric thickness history using machine learning based on lithogeochemical big data of basalt. Our results demonstrate that four dramatic lithospheric thinning events occurred during the Paleoarchean, early Paleoproterozoic, Neoproterozoic, and Phanerozoic with intermediate thickening scenarios. These events respectively correspond to supercontinent breakup and assembly periods. Causality investigation further indicates that crustal metamorphic and deformation styles are the feedback of lithospheric thickness. Cross-correlation between lithospheric thickness and metamorphic thermal gradients record the transition from intra-oceanic subduction systems to continental margin plus intra-oceanic in the Paleoarchean and Mesoarchean, and a progressive emergence of large thick continents that allow supercontinent growth, which promoted assembly of the first supercontinent during the Neoarchean.",
   },
+  {
+    id: "age_co2_plot_data_selected",
+    layerName: "Cenozoic paleo-CO2 data",
+    url: "/case/age_co2_plot_data_selected.geojson",
+    method: "geojson",
+    desc: "The CenCO2PIP Consortium,Towards a Cenozoic History of Atmospheric CO2, Science 382, eadi5177, doi: 10.1126/science.adi5177 (2023).",
+    renderOptions: {
+      type: "bubble",
+      config: {
+        "circle-stroke-color": {
+          r: 255,
+          g: 255,
+          b: 255,
+          a: 1,
+        },
+        "circle-stroke-width": 1,
+        opacity: 1,
+        "label-type": "vector",
+        color: {
+          r: 252,
+          g: 76,
+          b: 2,
+          a: 1,
+        },
+        "label-size": [10, 40],
+        field: "co2",
+        "section-type": "natural",
+        "section-num": 20,
+        "fill-type": "multi",
+        colors: [
+          "#f7fbff",
+          "#ecf4fc",
+          "#e2eef8",
+          "#d8e7f5",
+          "#cde0f1",
+          "#c0d9ed",
+          "#b0d2e8",
+          "#9fc9e2",
+          "#8bbfdd",
+          "#77b4d8",
+          "#63a8d2",
+          "#529ccc",
+          "#4190c5",
+          "#3382be",
+          "#2575b6",
+          "#1a67ad",
+          "#1059a1",
+          "#0a4c92",
+          "#083e7f",
+          "#08306b",
+        ],
+      },
+    },
+  },
 ];
 
 export const caseList = [
@@ -353,6 +407,12 @@ export const caseList = [
     title: "Neogene Metamorphic Thermal Gradient",
     myddeUrl: "",
     subjectId: 666,
+  },
+  {
+    id: "age_co2_plot_data_selected",
+    title: "Cenozoic paleo-CO2 data",
+    myddeUrl: "",
+    subjectId: 555,
   },
 ];
 

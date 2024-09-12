@@ -67,14 +67,14 @@ const LayerRenderMethod = ({ layerItem, renderLayer }: RenderMethodProps) => {
           {["geojson", "primitiveGeojson"].indexOf(method) > -1 && (
             <GeoJsonRenderFormItem
               geoType={(layerItem.layerObj.data as GeoJsonLayerItem)?.type}
-              initValue={renderOptions}
+              initialValues={renderOptions}
               field="geojson"
               noLabel
               onChange={(values) => {
+                console.log("onchange", values);
                 onValuesChange({
                   ...values,
                   sprite: {
-                    //"https://resource.deep-time.org
                     url: "./resource/mapViewPic/spriteIcon/sprite.png",
                   },
                 });

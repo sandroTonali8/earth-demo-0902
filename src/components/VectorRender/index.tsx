@@ -29,15 +29,15 @@ export default function VectorRender({
   renderConfig,
   clusterRenderOption,
   symbolRenderOption,
-  initialValues: initValues,
+  initialValues: initValue,
 }: VectorRenderProps) {
   const Config: RenderConfigType[] = renderConfig[geoType];
   const t = useT("map.geojson") as any;
 
-  const [initialValues, setInitialValues] = useState(initValues);
+  const [initialValues, setInitialValues] = useState(initValue);
 
   const [mode, setMode] = useState(
-    Config?.find((item) => item.key === initValues?.type) ?? Config[0],
+    Config?.find((item) => item.key === initValue?.type) ?? Config[0],
   );
 
   const onValuesChange = debounce((values: any) => {
