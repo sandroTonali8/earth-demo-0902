@@ -200,6 +200,13 @@ export const mockCaseList = [
     icon: (props: any) => <Icons.SubjectDrilling {...props} />,
     id: 777,
   },
+  {
+    name: "Cenozoic paleo-CO2 data",
+    number: 1,
+    showTabType: "dataAtom",
+    icon: (props: any) => <Icons.SubjectPaleoclimate {...props} />,
+    id: 555,
+  },
   // {
   //   name: "Global lithospheric thickness reconstruction",
   //   number: 3,
