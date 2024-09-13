@@ -182,9 +182,9 @@ export const caseDetailList = [
       type: "value",
       config: {
         "circle-stroke-color": {
-          r: 153,
-          g: 153,
-          b: 153,
+          r: 255,
+          g: 255,
+          b: 255,
           a: 1,
         },
         "circle-stroke-width": 1,
