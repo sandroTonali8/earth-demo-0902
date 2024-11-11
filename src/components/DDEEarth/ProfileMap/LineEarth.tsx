@@ -8,7 +8,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 import { addEarth, getEarth } from "@/globals/earth";
-import { TMSPaleogeographyLayers } from "@/services/mock/layers";
+import { PICPaleogeographyLayers } from "@/services/mock/layers";
 import { createEarth } from "@/utils/createEarth";
 import preHandleLayer from "@/utils/preHandleLayer";
 
@@ -35,7 +35,7 @@ export default function LineEarth({
         backgroundColor: "transparent",
         defaultViewPort: [116.3, 39.9, 5000000],
       });
-      obj.layerManager.changeBaseLayer(TMSPaleogeographyLayers[0]);
+      obj.layerManager.changeBaseLayer(PICPaleogeographyLayers[0]);
       addEarth({
         name: "lineEarth",
         type: "other",
