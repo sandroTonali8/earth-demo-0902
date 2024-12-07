@@ -1,9 +1,11 @@
+import { BASE_OSS_URL } from "@/config/constants";
+
 export const exampleList = [
   {
     id: "waterfluxes",
     layerName: "water fluxes",
     title: "water fluxes",
-    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-GeoJson/flow_80Ma.geojson",
+    url: `${BASE_OSS_URL}/DataTrans-Earth-Explorer-GeoJson/flow_80Ma.geojson`,
     myddeUrl:
       "https://mydde.deep-time.org/org-portal/MyDDE/project/65a8ecf2aa024cfb07802255",
     method: "geojson",
@@ -13,7 +15,7 @@ export const exampleList = [
     id: "sedimentfluxes",
     layerName: "sediment fluxes",
     title: "Sediment fluxes",
-    url: "https://data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-GeoJson/sed_80Ma.geojson",
+    url: `${BASE_OSS_URL}/DataTrans-Earth-Explorer-GeoJson/sed_80Ma.geojson`,
     myddeUrl:
       "https://mydde.deep-time.org/org-portal/MyDDE/project/65a8ecf2aa024cfb07802255",
     method: "geojson",
