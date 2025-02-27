@@ -18,6 +18,7 @@ import TemplateSkeleton from "@/components/TemplateSkeleton";
 import { Input } from "@/components/ui/input";
 import { reporterAtom } from "@/globals/reporter";
 import useT from "@/hooks/use-t";
+import { africaGeologicMap } from "@/services/mock/africa";
 import { getDataAtoms, getDataSets } from "@/services/search";
 import { getAtomDetail, getDataSetDetail } from "@/services/search";
 import { cn } from "@/utils/shadcn";
@@ -55,7 +56,7 @@ const ActiveSubject = ({
     manual: true,
     onSuccess: (result, params) => {
       // console.log('atom', result, params);
-
+      // console.log(result.data);
       setAtomData(result.data);
     },
     loadingDelay: 300,
@@ -183,10 +184,10 @@ const ActiveSubject = ({
     setShowDetail(true);
     if (type === "dataSet") {
       const setDetail = await getDataSetDetail(id).catch((cat) => {});
-      setDataDetail(setDetail.data.data);
+      setDataDetail(setDetail?.data?.data);
     } else {
       const atomDetail = await getAtomDetail(id).catch((cat) => {});
-      setDataDetail(atomDetail.data.data);
+      setDataDetail(atomDetail?.data?.data);
     }
   };
 
@@ -294,14 +295,24 @@ const ActiveSubject = ({
                   loading={atomLoading}
                 >
                   {(atomData?.rows?.length ?? 0) > 0 ? (
-                    atomData?.rows?.map((item: any, index: number) => (
-                      <AtomLi
-                        type="dataAtom"
-                        data={item}
-                        showDetail={toShowDetail}
-                        key={`${item.title}-${index}`}
-                      />
-                    ))
+                    <>
+                      {atomData?.rows?.map((item: any, index: number) => (
+                        <AtomLi
+                          type="dataAtom"
+                          data={item}
+                          showDetail={toShowDetail}
+                          key={`${item.title}-${index}`}
+                        />
+                      ))}
+                      {currentSubject.name === "Geological Mapping" && (
+                        <AtomLi
+                          type="dataAtom"
+                          data={africaGeologicMap}
+                          showDetail={toShowDetail}
+                          key={`${africaGeologicMap.title}-${360000}`}
+                        />
+                      )}
+                    </>
                   ) : (
                     <NoData />
                   )}
