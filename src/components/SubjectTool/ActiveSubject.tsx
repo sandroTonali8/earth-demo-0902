@@ -55,8 +55,12 @@ const ActiveSubject = ({
   } = useRequest((param, paramData) => getDataAtoms(param, paramData), {
     manual: true,
     onSuccess: (result, params) => {
-      // console.log('atom', result, params);
-      // console.log(result.data);
+      //console.log("atom", result, params);
+
+      if (params[1]?.subjectId === 78 || params[1]?.subjectId === "") {
+        result.data.total++;
+        result.data.rows.push(africaGeologicMap);
+      }
       setAtomData(result.data);
     },
     loadingDelay: 300,
@@ -96,7 +100,7 @@ const ActiveSubject = ({
     const base = !params.top && !params.base ? "" : params.base;
     const paramData = {
       keywords: keyword,
-      subjectId: currentSubject?.id,
+      subjectId: currentSubject ? currentSubject.id : "",
       spatial: params.spatialWkt,
       top,
       base,
@@ -113,7 +117,7 @@ const ActiveSubject = ({
   };
 
   useEffect(() => {
-    if (currentSubject && showPanel === "discipline") {
+    if (showPanel === "discipline") {
       requestData();
     }
   }, [params]);
@@ -125,7 +129,7 @@ const ActiveSubject = ({
         keyword,
       });
     }, 300);
-    if (currentSubject && showPanel === "discipline") {
+    if (showPanel === "discipline") {
       searchDebounce();
     }
     return () => {
@@ -139,7 +143,7 @@ const ActiveSubject = ({
     } else {
       setAtomData({ rows: [], total: 0 });
     }
-    if (currentSubject && showPanel === "discipline") {
+    if (showPanel === "discipline") {
       if (params.page !== 1) {
         setParams((old) => ({ ...old, page: 1 }));
       } else {
@@ -149,7 +153,10 @@ const ActiveSubject = ({
   }, [currentTab]);
 
   useEffect(() => {
-    if (currentSubject?.showTabType !== currentTab) {
+    //console.log(currentSubject, params);
+    if (currentSubject === null) {
+      requestData();
+    } else if (currentSubject?.showTabType !== currentTab) {
       setCurrentTab(currentSubject?.showTabType ?? "dataAtom");
     } else if (params.page !== 1) {
       setParams((old) => ({ ...old, page: 1 }));
@@ -177,9 +184,9 @@ const ActiveSubject = ({
     }
   };
 
-  if (!currentSubject) {
+  /*   if (!currentSubject) {
     return <></>;
-  }
+  } */
   const toShowDetail = async (id: any, type: any) => {
     setShowDetail(true);
     if (type === "dataSet") {
@@ -193,7 +200,9 @@ const ActiveSubject = ({
 
   return (
     <>
-      <div className="text-sm text-white">{currentSubject.name}</div>
+      <div className="text-sm text-white">
+        {currentSubject ? currentSubject.name : "All Data"}
+      </div>
       <Input
         type="search"
         placeholder={t("searchData")}
@@ -304,14 +313,6 @@ const ActiveSubject = ({
                           key={`${item.title}-${index}`}
                         />
                       ))}
-                      {currentSubject.name === "Geological Mapping" && (
-                        <AtomLi
-                          type="dataAtom"
-                          data={africaGeologicMap}
-                          showDetail={toShowDetail}
-                          key={`${africaGeologicMap.title}-${360000}`}
-                        />
-                      )}
                     </>
                   ) : (
                     <NoData />

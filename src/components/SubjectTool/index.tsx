@@ -30,7 +30,7 @@ export interface SubjectLiType {
 type CardType = "discipline" | "cases" | "";
 
 export interface SubjectTolProps {
-  tabKey: string;
+  tabKey: "discipline" | "cases" | "account" | "scenarios" | "";
 }
 
 const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
@@ -39,7 +39,7 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
   const [currentSubject, setCurrentSubject] = useState<SubjectLiType | null>(
     null,
   );
-  const [showPanel, setShowPanel] = useState("discipline");
+  const [showPanel, setShowPanel] = useState<CardType>("");
   const [list, setList] = useState<SubjectLiType[]>(
     subjectList as SubjectLiType[],
   );
@@ -56,13 +56,18 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
 
   const panelWidth = useMemo(() => {
     if (tabKey === "account" || tabKey === "scenarios") return "w-[20rem]";
-    return tabKey ? (currentSubject ? "w-[32.375rem]" : "w-[12.5rem]") : "w-0";
-  }, [tabKey, currentSubject]);
+    return tabKey ? "w-[32.375rem]" : "w-0";
+  }, [tabKey]);
 
   const leftWidth = useMemo(() => {
     return tabKey === "account" || tabKey === "scenarios"
       ? "w-[20rem]"
       : "w-[12.5rem]";
+  }, [tabKey]);
+
+  useEffect(() => {
+    if (tabKey === "discipline" || tabKey === "cases" || tabKey === "")
+      setShowPanel(tabKey);
   }, [tabKey]);
 
   const reserch = () => {
@@ -108,9 +113,9 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
       name: item?.name === currentSubject?.name ? null : (item?.name ?? null),
     });
     setCurrentSubject(item?.id === currentSubject?.id ? null : item);
-    setShowPanel(tabKey);
+    if (tabKey === "discipline" || tabKey === "cases") setShowPanel(tabKey);
+    else setShowPanel("");
   };
-
   return (
     <div
       className={cn(
@@ -209,7 +214,7 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
       <div
         className={cn(
           "w-80 overflow-hidden  h-full flex flex-col border-r border-[#384A54] p-3 bg-[#1C2B34] transition-width duration-200 ease-in-out z-10 absolute right-0 top-0",
-          currentSubject ? "translate-x-[0%]" : "translate-x-[-100%]",
+          "translate-x-[0%]",
         )}
       >
         {showPanel === "discipline" ? (
@@ -217,8 +222,10 @@ const SubjectTool = ({ tabKey }: PropsWithChildren<SubjectTolProps>) => {
             showPanel={showPanel}
             currentSubject={currentSubject}
           />
-        ) : (
+        ) : showPanel === "cases" ? (
           <ActiveCase showPanel={showPanel} currentSubject={currentSubject} />
+        ) : (
+          <></>
         )}
       </div>
     </div>
