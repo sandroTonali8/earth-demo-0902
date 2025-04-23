@@ -55,12 +55,6 @@ const ActiveSubject = ({
   } = useRequest((param, paramData) => getDataAtoms(param, paramData), {
     manual: true,
     onSuccess: (result, params) => {
-      //console.log("atom", result, params);
-
-      if (params[1]?.subjectId === 78 || params[1]?.subjectId === "") {
-        result.data.total++;
-        result.data.rows.push(africaGeologicMap);
-      }
       setAtomData(result.data);
     },
     loadingDelay: 300,

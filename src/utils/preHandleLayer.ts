@@ -114,20 +114,6 @@ export function preHandleAtom(detailData: API.DataAtomDetailType): Layer.Layer {
     LayerLegend: ext.legend,
   };
 
-  /* 
-  =================================================
-  恢复1:5M地质图的临时方案。之后需删除。
-  =================================================
-   */
-  if (detailData.id === 360) {
-    console.log("1:5M-special-loader");
-    register.mapProtocol = "TMS".toLowerCase();
-    //register.mapOtherParameters = "";
-    layerData.method = "TMS".toLowerCase();
-    layerData.url =
-      "https://carto.deep-time.org/user/globallayer_ddeworld/api/v1/map/named/tpl_9ec88ad3_02d1_4d34_9db4_932f1e8e4480/mapnik/{z}/{x}/{y}.png?version=2";
-  }
-
   const ruleWmtsParams = () => {
     const otherParameters = JSON.parse(register.mapOtherParameters);
     const arr = Object.keys(otherParameters.requestList[1]).map(
