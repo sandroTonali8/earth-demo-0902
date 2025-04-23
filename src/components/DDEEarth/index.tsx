@@ -16,7 +16,7 @@ import { addEarth, doubleEarth, earth, removeEarth } from "@/globals/earth";
 import { geotimeAtom } from "@/globals/geotime";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { splitLayersAtom } from "@/globals/splitLayers";
-import { doubleViewerAtom, viewerAtom } from "@/globals/viewer";
+import { doubleViewerAtom, earthAtom, viewerAtom } from "@/globals/viewer";
 import { useDataSet } from "@/hooks/use-dataset";
 import { useLayer } from "@/hooks/use-layer";
 import useShowDoubleEarth from "@/hooks/use-show-double-earth";
@@ -42,6 +42,7 @@ import type { Layer } from "@/typings/layer";
 
 export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const [viewer, setViewer] = useAtom(viewerAtom);
+  const [myEarth, setMyEarth] = useAtom(earthAtom);
   const [doubleViewer] = useAtom(doubleViewerAtom);
   const [geotime] = useAtom(geotimeAtom);
   const { addLayer, allLayers, resetLayerState } = useLayer();
@@ -76,6 +77,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     earth.layerManager.changeBaseLayer(earthConfig.baseMap as any);
 
     setViewer(earth.viewer);
+    setMyEarth(earth);
 
     return () => {
       resetLayerState();

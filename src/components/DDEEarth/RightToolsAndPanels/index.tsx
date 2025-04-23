@@ -26,6 +26,7 @@ import RotateTimeLine from "../RotateTimeLine";
 import TimeSeries from "../TimeSeries";
 import DeeptimeGeoBtn from "./DeeptimeGeoBtn";
 import DigitalOutcropBtn from "./DigitalOutcropBtn";
+import GeoJSONRenderBtn from "./GeoJSONRenderBtn";
 import Panel from "./Panel";
 import ProfileMapBtn from "./ProfileMapBtn";
 
@@ -190,6 +191,11 @@ export default function RightToolsAndPanels() {
         name: t("digitalOutcrop"),
         key: "digitalOutcrop",
         component: <DigitalOutcropBtn />,
+      },
+      {
+        name: t("geojsonRender"),
+        key: "geojsonRender",
+        component: <GeoJSONRenderBtn />,
       },
     ];
   }, [t]);

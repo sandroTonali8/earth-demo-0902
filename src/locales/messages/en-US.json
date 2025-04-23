@@ -142,6 +142,7 @@
       "rotation": "Spin the Earth",
       "stopRotation": "Stop Rotation",
       "digitalOutcrop": "Digital Outcrop",
+      "geojsonRender": "External Geological Database",
       "showCase": "Scenario",
       "legend": "Legend",
       "loadCase": "Load scenario",

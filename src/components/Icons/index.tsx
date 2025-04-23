@@ -28,6 +28,7 @@ import EyeClose from "./EyeClose.svg?react";
 import EyeOpen from "./EyeOpen.svg?react";
 import FastForward from "./FastForward.svg?react";
 import FoldBtn from "./FoldBtn.svg?react";
+import GeojsonBtn from "./GeojsonBtn.svg?react";
 import Geology from "./Geology.svg?react";
 import Globe from "./Globe.svg?react";
 import IconMode from "./IconMode.svg?react";
@@ -196,4 +197,5 @@ export default {
   FastForward,
   Switch,
   Private,
+  GeojsonBtn,
 };
