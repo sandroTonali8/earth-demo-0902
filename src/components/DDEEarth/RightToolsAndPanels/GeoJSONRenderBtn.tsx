@@ -71,7 +71,6 @@ const initHandler = (
   handler.setInputAction((e: { position: Cartesian2 }) => {
     const pickedObj = earth?.viewer.scene.pick(e.position);
     if (pickedObj) {
-      // console.log(pickedObj.id)
       switch (pickedObj.id.name) {
         case "Nigeria":
           window.open("https://nigerialex.geolex.org/index.php");
@@ -205,7 +204,6 @@ export default function GeojsonRenderBtn() {
   const [earth] = useAtom(earthAtom);
   const handler = useRef<ScreenSpaceEventHandler | null>(null);
   const geojsonDataSource = useRef<DataSource | null>(null);
-  console.log(queryParams);
   const highlightedEntityRef = useRef<Entity | null>(null);
   const needGeojsonRender = useMemo(() => {
     return queryParams.geojsonRender === "true" ? true : false;
