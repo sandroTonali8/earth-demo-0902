@@ -12,7 +12,7 @@ import { useDataSet } from "@/hooks/use-dataset";
 import { useLayer } from "@/hooks/use-layer";
 import useShowDoubleEarth from "@/hooks/use-show-double-earth";
 import useT from "@/hooks/use-t";
-import { africalLayerData } from "@/services/mock/africa";
+import { paleoLayerData } from "@/services/mock/africa";
 import {
   batchAtomDetail,
   getAtomDetail,
@@ -177,20 +177,11 @@ const AtomLi = ({
       if (type === "dataAtom") {
         if (ballIndex === "first") {
           if (!isAdded) {
-            /* 警告：这是在数据网络挂掉的情况下临时添加Africa地质图的逻辑，日后需要删除！！ */
-            if (data.id === 360000) {
-              const layerData = africalLayerData;
-              await addLayer(layerData as Layer.Layer, {
-                autoOpenLegend: true,
-              });
-            } else {
-              const layerData = await getAtomLayer(data.id);
-              console.log(layerData);
-              await addLayer(layerData as Layer.Layer, {
-                autoOpenLegend: true,
-              });
-            }
-
+            const layerData = await getAtomLayer(data.id);
+            console.log(layerData);
+            await addLayer(layerData as Layer.Layer, {
+              autoOpenLegend: true,
+            });
             openLayerManage();
           } else {
             await removeLayer("" + data?.id);
@@ -198,19 +189,11 @@ const AtomLi = ({
         }
         if (ballIndex === "double") {
           if (!isDoubleAdded) {
-            /* 警告：这是在数据网络挂掉的情况下临时添加Africa地质图的逻辑，日后需要删除！！ */
-            if (data.id === 360000) {
-              const layerData = africalLayerData;
-              await addLayer(layerData as Layer.Layer, {
-                autoOpenLegend: true,
-              });
-            } else {
-              const layerData = await getAtomLayer(data.id);
-              await addDoubleLayer(layerData as Layer.Layer, {
-                zoom: false,
-                autoOpenLegend: true,
-              });
-            }
+            const layerData = await getAtomLayer(data.id);
+            await addDoubleLayer(layerData as Layer.Layer, {
+              zoom: false,
+              autoOpenLegend: true,
+            });
             openDoubleLayerManage();
           } else {
             await removeDoubleLayer("" + data?.id);
