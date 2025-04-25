@@ -1,12 +1,12 @@
 import Icons from "@/components/Icons";
 
 export const subjectList = [
-  {
+  /* {
     name: "Paleogeography",
     number: 218,
     icon: (props: any) => <Icons.SubjectPal {...props} />,
     id: 30,
-  },
+  }, */
 
   // {
   //   name: "Paleoclimate",
@@ -14,12 +14,12 @@ export const subjectList = [
   //   icon: (props: any) => <Icons.SubjectPaleoclimate {...props} />,
   // },
 
-  {
+  /* {
     name: "Sedimentology",
     number: 0,
     icon: (props: any) => <Icons.SubjectSedimentology {...props} />,
     id: 25,
-  },
+  }, */
   {
     name: "Paleontology",
     number: 0,
@@ -32,12 +32,12 @@ export const subjectList = [
     icon: (props: any) => <Icons.SubjectMin {...props} />,
     id: 35,
   },
-  {
+  /* {
     name: "Igneous petrology",
     number: 0,
     icon: (props: any) => <Icons.SubjectLgne {...props} />,
     id: 41,
-  },
+  }, */
   {
     name: "Metamorphic Petrology",
     number: 0,
@@ -92,24 +92,24 @@ export const subjectList = [
     icon: (props: any) => <Icons.SubjectGeophysic {...props} />,
     id: 94,
   },
-  {
+  /* {
     name: "Geomorphology",
     number: 0,
     icon: (props: any) => <Icons.SubjectGeomorphology {...props} />,
     id: 104,
-  },
+  }, */
   {
     name: "Petroleum geology",
     number: 0,
     icon: (props: any) => <Icons.SubjectPetroleum {...props} />,
     id: 112,
   },
-  {
+  /* {
     name: "Stratigraphy",
     number: 0,
     id: 15,
     icon: (props: any) => <Icons.SubjectPaleoclimate {...props} />,
-  },
+  }, */
   {
     name: "Mathematical Geosciences",
     number: 0,

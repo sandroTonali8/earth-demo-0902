@@ -18,7 +18,7 @@ import TemplateSkeleton from "@/components/TemplateSkeleton";
 import { Input } from "@/components/ui/input";
 import { reporterAtom } from "@/globals/reporter";
 import useT from "@/hooks/use-t";
-import { africaGeologicMap } from "@/services/mock/africa";
+import { paleoMap } from "@/services/mock/africa";
 import { getDataAtoms, getDataSets } from "@/services/search";
 import { getAtomDetail, getDataSetDetail } from "@/services/search";
 import { cn } from "@/utils/shadcn";
@@ -55,6 +55,33 @@ const ActiveSubject = ({
   } = useRequest((param, paramData) => getDataAtoms(param, paramData), {
     manual: true,
     onSuccess: (result, params) => {
+      //console.log(result, params);
+      /* if (params[1]?.subjectId === 78) {
+        result.data.total++;
+        result.data.rows.push(paleoMap);
+      } */
+      /* 临时处理学科筛选逻辑 */
+      if (params[1]?.subjectId === "") {
+        const ActiveSubjectList = [142, 94, 2, 35, 78, 65];
+        result.data.rows = result.data.rows.filter((row: any) => {
+          // 初始化标志变量
+          let containsAtLeastOne = false;
+          const subjectLi = JSON.parse(row.subjects as string) as Array<
+            Array<number>
+          >;
+          //console.log(subjectLi[0]);
+          // 遍历数组
+          if (!subjectLi[0]) return false;
+          containsAtLeastOne = subjectLi[0].some((item) =>
+            ActiveSubjectList.includes(item),
+          );
+          return containsAtLeastOne;
+        });
+        result.data.total = result.data.rows.length;
+      }
+      result.data.rows.forEach((row: any) => {
+        row.cover = null;
+      });
       setAtomData(result.data);
     },
     loadingDelay: 300,
@@ -67,6 +94,28 @@ const ActiveSubject = ({
     manual: true,
     onSuccess: (result, params) => {
       // console.log('set', result, params);
+      /* 临时处理学科筛选逻辑 */
+      if (params[1]?.subjectId === "") {
+        const ActiveSubjectList = [142, 94, 2, 35, 78, 65];
+        result.data.rows = result.data.rows.filter((row: any) => {
+          // 初始化标志变量
+          let containsAtLeastOne = false;
+          const subjectLi = JSON.parse(row.subjects as string) as Array<
+            Array<number>
+          >;
+          //console.log(subjectLi[0]);
+          // 遍历数组
+          if (!subjectLi[0]) return false;
+          containsAtLeastOne = subjectLi[0].some((item) =>
+            ActiveSubjectList.includes(item),
+          );
+          return containsAtLeastOne;
+        });
+        result.data.total = result.data.rows.length;
+      }
+      result.data.rows.forEach((row: any) => {
+        row.cover = null;
+      });
       setDataSetData(result.data);
     },
     loadingDelay: 300,
@@ -100,7 +149,7 @@ const ActiveSubject = ({
       base,
     };
     const param = {
-      pageSize: 10,
+      pageSize: currentSubject ? 10 : 500,
       pageNum: params.page,
     };
     if (currentTab === "dataAtom") {
@@ -322,7 +371,7 @@ const ActiveSubject = ({
             total={
               currentTab === "dataSet" ? dataSetData.total : atomData.total
             }
-            pageSize={10}
+            pageSize={currentSubject ? 10 : 500}
             onPageChange={(page: number) => {
               setParams((old) => ({ ...old, page }));
               if (currentTab === "dataAtom" && atomRef.current) {
