@@ -57,7 +57,7 @@ export async function getProfileMap(points: number[][]) {
 
 // 新接口，请求两次
 export async function getStaticStat(points: number[][]) {
-  const p1 = request<API.Template<API.ProfileMap>>(
+  /* const p1 = request<API.Template<API.ProfileMap>>(
     "/platform-open/dataAtom/section/staticStat",
     {
       method: "POST",
@@ -66,7 +66,7 @@ export async function getStaticStat(points: number[][]) {
         divideNum: 99,
       },
     },
-  );
+  ); */
   const p2 = request<API.Template<API.ProfileMap>>(
     "/platform-open/dataAtom/section/dynamicStat",
     {
@@ -78,16 +78,23 @@ export async function getStaticStat(points: number[][]) {
     },
   );
 
-  const res = await p1;
-  if (!res.data) return undefined;
-
-  const { altitude, isostatic_gravity, crustal, magnetism } = res.data.source; // 1
-  const urls = [altitude, isostatic_gravity, crustal, magnetism];
-  const positions = res.data.points; // 1
-  const result = await getTifValueByPos({ urls, positions });
-
   const dynamicRes = await p2;
+  console.log(dynamicRes);
   if (!dynamicRes.data) return undefined;
+  /* const res = await p1;
+  if (!res.data) return undefined; */
+  const altitude = "/dem/0.tif";
+  const isostatic_gravity =
+    "https://zjugis-data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/COG%E5%85%A8%E7%90%83%E5%9D%87%E8%A1%A1%E9%87%8D%E5%8A%9B.tif";
+  const crustal =
+    "https://zjugis-data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/crsthk.tif";
+  const magnetism =
+    "https://zjugis-data-for-ee.oss-cn-hongkong.aliyuncs.com/DataTrans-Earth-Explorer-CogTiff/COGEMAG2.tif";
+
+  /* const { altitude, isostatic_gravity, crustal, magnetism } = res.data.source; // 1 */
+  const urls = [altitude, isostatic_gravity, crustal, magnetism];
+  const positions = dynamicRes.data.points; // 1
+  const result = await getTifValueByPos({ urls, positions });
 
   const list = dynamicRes.data.list;
   const newResult: API.ProfileMapResult = {
