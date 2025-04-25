@@ -43,10 +43,10 @@ const geoJsonConfig: GeoJsonRenderConfig = {
   style: {
     type: "single",
     config: {
-      color: "rgba(255,255,255,0)",
+      color: "rgba(255,165,0,0.3)",
       "outline-color": "black",
-      "outline-width": 1,
-      opacity: 0.4,
+      "outline-width": 2,
+      opacity: 0.8,
     },
   },
 };
