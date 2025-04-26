@@ -154,7 +154,7 @@ const initHandler = (
           break;
       }
     }
-  }, ScreenSpaceEventType.LEFT_CLICK);
+  }, ScreenSpaceEventType.RIGHT_CLICK);
 
   /*   handler.setInputAction((e: { endPosition: Cartesian2 }) => {
     const pickedObj = earth?.viewer.scene.pick(e.endPosition);
@@ -210,7 +210,7 @@ const removeHanlder = (
   handler: ScreenSpaceEventHandler,
   /*   highlightedEntityRef: React.MutableRefObject<Entity | null>, */
 ) => {
-  handler.removeInputAction(ScreenSpaceEventType.LEFT_CLICK);
+  handler.removeInputAction(ScreenSpaceEventType.RIGHT_CLICK);
   /*   handler.removeInputAction(ScreenSpaceEventType.MOUSE_MOVE); */
   /*   highlightedEntityRef.current = null; */
 };

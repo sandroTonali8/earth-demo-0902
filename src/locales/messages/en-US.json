@@ -143,7 +143,7 @@
       "stopRotation": "Stop Rotation",
       "digitalOutcrop": "Digital Outcrop",
       "geojsonRender": "Geolexicon Database",
-      "visitGeoLex": "Click To Visit Geolexicon Database!",
+      "visitGeoLex": "Right Click To Visit Geolexicon!",
       "showCase": "Scenario",
       "legend": "Legend",
       "loadCase": "Load scenario",
