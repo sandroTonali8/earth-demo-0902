@@ -82,7 +82,7 @@ const initHandler = (
 ) => {
   handler.setInputAction((e: { position: Cartesian2 }) => {
     const pickedObj = earth?.viewer.scene.pick(e.position);
-    console.log(e, pickedObj);
+    //console.log(e, pickedObj);
     if (pickedObj) {
       switch (pickedObj.id.name) {
         case "Nigeria":
