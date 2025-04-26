@@ -1,4 +1,5 @@
 import useUrlState from "@ahooksjs/use-url-state";
+import { Popover } from "@douyinfe/semi-ui";
 import {
   Color,
   ConstantProperty,
@@ -17,6 +18,7 @@ import { useEffect, useMemo, useRef } from "react";
 import Icon from "@/components/Icons";
 import { getEarth } from "@/globals/earth";
 import { earthAtom } from "@/globals/viewer";
+import useT from "@/hooks/use-t";
 
 import BigToolBtn from "./BigToolBtn";
 
@@ -84,6 +86,7 @@ const initHandler = (
     const pickedObj = earth?.viewer.scene.pick(e.position);
     //console.log(e, pickedObj);
     if (pickedObj) {
+      // 添加一个跟随鼠标的提示框：
       switch (pickedObj.id.name) {
         case "Nigeria":
           window.open("https://nigerialex.geolex.org/index.php");
@@ -213,6 +216,7 @@ const removeHanlder = (
 };
 
 export default function GeojsonRenderBtn() {
+  const t = useT("map.menu");
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const [earth] = useAtom(earthAtom);
   const handler = useRef<ScreenSpaceEventHandler | null>(null);
@@ -255,22 +259,29 @@ export default function GeojsonRenderBtn() {
   }, [needGeojsonRender, earth]);
 
   return (
-    <BigToolBtn
-      active={needGeojsonRender}
-      icon={<Icon.GeojsonBtn />}
-      hideTitle={true}
-      title={""}
-      onClick={() => {
-        if (needGeojsonRender) {
-          setQueryParams({
-            geojsonRender: undefined,
-          });
-        } else {
-          setQueryParams({
-            geojsonRender: true,
-          });
-        }
-      }}
-    />
+    <>
+      <BigToolBtn
+        active={needGeojsonRender}
+        icon={<Icon.GeojsonBtn />}
+        hideTitle={true}
+        title={""}
+        onClick={() => {
+          if (needGeojsonRender) {
+            setQueryParams({
+              geojsonRender: undefined,
+            });
+          } else {
+            setQueryParams({
+              geojsonRender: true,
+            });
+          }
+        }}
+      />
+      {needGeojsonRender && (
+        <div className="absolute left-[-230px] w-[270px] bottom-[-50px] p-[10px] text-white bg-primary rounded-lg select-none flex justify-center">
+          {t("visitGeoLex")}
+        </div>
+      )}
+    </>
   );
 }
