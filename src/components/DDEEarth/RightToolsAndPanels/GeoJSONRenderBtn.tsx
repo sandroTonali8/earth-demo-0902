@@ -6,7 +6,6 @@ import {
   ScreenSpaceEventHandler,
   ScreenSpaceEventType,
 } from "cesium";
-import { Entity } from "cesium";
 import {
   type GeoJsonRenderConfig,
   renderGeoJson,
@@ -22,6 +21,7 @@ import { earthAtom } from "@/globals/viewer";
 import BigToolBtn from "./BigToolBtn";
 
 import type { Earth } from "@/utils/dde-earth";
+import type { Entity } from "cesium";
 import type { Cartesian2, DataSource } from "cesium";
 
 async function addGeojsonByDataSource(
@@ -46,7 +46,19 @@ const geoJsonConfig: GeoJsonRenderConfig = {
       color: "rgba(255,165,0,0.3)",
       "outline-color": "black",
       "outline-width": 2,
-      opacity: 0.8,
+      opacity: 1,
+    },
+  },
+};
+const ChinaGeoJsonConfig: GeoJsonRenderConfig = {
+  type: "polygon",
+  style: {
+    type: "single",
+    config: {
+      color: "rgb(176, 176, 176)",
+      "outline-color": "rgb(195, 23, 23)",
+      "outline-width": 3,
+      opacity: 1.0,
     },
   },
 };
@@ -66,10 +78,11 @@ function resetHighlight(
 const initHandler = (
   earth: Earth,
   handler: ScreenSpaceEventHandler,
-  highlightedEntityRef: React.MutableRefObject<Entity | null>,
+  /* highlightedEntityRef: React.MutableRefObject<Entity | null>, */
 ) => {
   handler.setInputAction((e: { position: Cartesian2 }) => {
     const pickedObj = earth?.viewer.scene.pick(e.position);
+    console.log(e, pickedObj);
     if (pickedObj) {
       switch (pickedObj.id.name) {
         case "Nigeria":
@@ -83,7 +96,7 @@ const initHandler = (
             "https://africalex.geolex.org/index.php?search=&lithoSearch=&fossilSearch=&searchtype=Period&filterperiod=All&agefilterstart=&agefilterend=&filterprovince%5B%5D=Senegal+Basin",
           );
           break;
-        case "Karoo basin (simplified)":
+        case "Karoo basin":
           window.open(
             "https://africalex.geolex.org/index.php?search=&lithoSearch=&fossilSearch=&searchtype=Period&filterperiod=All&agefilterstart=&agefilterend=&filterprovince%5B%5D=Karoo+Basin",
           );
@@ -131,7 +144,7 @@ const initHandler = (
         case "VNM":
           window.open("https://vietlex.geolex.org/");
           break;
-        case "People's Republic of China":
+        case "CN":
           window.open("https://chinalex.geolex.org/");
           break;
         default:
@@ -140,7 +153,7 @@ const initHandler = (
     }
   }, ScreenSpaceEventType.LEFT_CLICK);
 
-  handler.setInputAction((e: { endPosition: Cartesian2 }) => {
+  /*   handler.setInputAction((e: { endPosition: Cartesian2 }) => {
     const pickedObj = earth?.viewer.scene.pick(e.endPosition);
     if (pickedObj && pickedObj.id instanceof Entity) {
       const entity = pickedObj.id as Entity;
@@ -149,7 +162,7 @@ const initHandler = (
         entity.name === "Nigeria" ||
         entity.name === "Niger" ||
         entity.name === "Senegal basin" ||
-        entity.name === "Karoo basin (simplified)" ||
+        entity.name === "Karoo basin" ||
         entity.name === "Congo basin" ||
         entity.name === "Upper Egypt basin" ||
         entity.name === "Trias/Ghadames Basin" ||
@@ -161,7 +174,7 @@ const initHandler = (
         entity.name === "India Plate" ||
         entity.name === "Thai" ||
         entity.name === "VNM" ||
-        entity.name === "People's Republic of China"
+        entity.name === "CN"
       ) {
         if (
           highlightedEntityRef.current &&
@@ -187,16 +200,16 @@ const initHandler = (
     } else {
       resetHighlight(highlightedEntityRef);
     }
-  }, ScreenSpaceEventType.MOUSE_MOVE);
+  }, ScreenSpaceEventType.MOUSE_MOVE); */
 };
 const removeHanlder = (
   earth: Earth,
   handler: ScreenSpaceEventHandler,
-  highlightedEntityRef: React.MutableRefObject<Entity | null>,
+  /*   highlightedEntityRef: React.MutableRefObject<Entity | null>, */
 ) => {
   handler.removeInputAction(ScreenSpaceEventType.LEFT_CLICK);
-  handler.removeInputAction(ScreenSpaceEventType.MOUSE_MOVE);
-  highlightedEntityRef.current = null;
+  /*   handler.removeInputAction(ScreenSpaceEventType.MOUSE_MOVE); */
+  /*   highlightedEntityRef.current = null; */
 };
 
 export default function GeojsonRenderBtn() {
@@ -216,16 +229,18 @@ export default function GeojsonRenderBtn() {
           earth,
           "/geojson/Africalex-inter-linking_V3_29mar2025.geojson",
           geoJsonConfig,
-        ).then((ds) => (geojsonDataSource.current = ds));
+        ).then((ds) => {
+          geojsonDataSource.current = ds;
+        });
         handler.current = new ScreenSpaceEventHandler(
           earth?.viewer.scene.canvas,
         );
-        initHandler(earth, handler.current, highlightedEntityRef);
+        initHandler(earth, handler.current);
       } else if (geojsonDataSource.current) {
         earth?.viewer.dataSources.remove(geojsonDataSource.current);
         geojsonDataSource.current = null;
         earth?.viewer.scene.requestRender();
-        removeHanlder(earth, handler.current!, highlightedEntityRef);
+        removeHanlder(earth, handler.current!);
       }
     }
 
@@ -235,8 +250,7 @@ export default function GeojsonRenderBtn() {
         geojsonDataSource.current = null;
         earth?.viewer.scene.requestRender();
       }
-      if (earth && handler.current)
-        removeHanlder(earth, handler.current!, highlightedEntityRef);
+      if (earth && handler.current) removeHanlder(earth, handler.current!);
     };
   }, [needGeojsonRender, earth]);
 
