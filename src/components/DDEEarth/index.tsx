@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { cn } from "@/utils/shadcn";
 
@@ -13,6 +13,7 @@ import { useAtom } from "jotai";
 import { eventEmitter } from "@/event";
 import { earthConfigAtom, rightEarthConfigAtom } from "@/globals/config";
 import { addEarth, doubleEarth, earth, removeEarth } from "@/globals/earth";
+import { lexPropertyAtom } from "@/globals/geolex";
 import { geotimeAtom } from "@/globals/geotime";
 import { doubleLayerItemsAtom } from "@/globals/layerItems";
 import { splitLayersAtom } from "@/globals/splitLayers";
@@ -35,6 +36,7 @@ import EntityPickQuery from "./EntityPickQuery";
 import LayerGetFeaturesInfo from "./LayerGetFeaturesInfo";
 import LayerSplit, { LayerCompareBtn } from "./LayerSplit";
 import LoopBar from "./LoopBar";
+import GeoLexPopup from "./RightToolsAndPanels/GeoLexPopup";
 import SelectionIndicator from "./SelectionIndicator";
 import ViewerModeSwitchBtn from "./ViewerModeSwitchBtn";
 
@@ -55,6 +57,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
   const [earthConfig, setEarthConfig] = useAtom(earthConfigAtom);
   const [, setDoubleEarthConfig] = useAtom(rightEarthConfigAtom);
   const [openRightPanel, setRightPanel] = useState<boolean>(false);
+  const [selectedProperty] = useAtom(lexPropertyAtom);
 
   const showDoubleEarth = useShowDoubleEarth();
 
@@ -140,6 +143,23 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
     }); */
   }, [geotime]);
 
+  const PopupChild = useMemo(() => {
+    if (selectedProperty) {
+      return (
+        <div>
+          <h3 className="text-lg font-bold">{selectedProperty.NAME._value}</h3>
+          <a
+            className="hover:text-primary underline"
+            href={selectedProperty.GEOLEX_URL._value}
+            target="_blank"
+          >
+            {selectedProperty.GEOLEX_URL._value}
+          </a>
+        </div>
+      );
+    }
+  }, [selectedProperty]);
+
   return (
     <div className="w-full h-full relative" id="earth">
       <div
@@ -160,6 +180,7 @@ export default function DDEEarth({ children }: PropsWithChildren<{}>) {
             />
           )}
           {viewer && <EntityPickQuery earth={earth} />}
+          {viewer && <GeoLexPopup>{PopupChild}</GeoLexPopup>}
           {viewer && <CesiumGraticule earth={earth} />}
           {splitLayers.length > 0 && <LayerSplit />}
         </div>

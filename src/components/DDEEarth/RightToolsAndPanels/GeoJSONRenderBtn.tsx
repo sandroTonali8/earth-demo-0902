@@ -1,30 +1,30 @@
 import useUrlState from "@ahooksjs/use-url-state";
-import { Popover } from "@douyinfe/semi-ui";
 import {
+  Cartographic,
+  Math as CesiumMath,
   Color,
   ConstantProperty,
+  Entity,
   GeoJsonDataSource,
-  ScreenSpaceEventHandler,
-  ScreenSpaceEventType,
+  JulianDate,
+  Property,
 } from "cesium";
-import {
-  type GeoJsonRenderConfig,
-  renderGeoJson,
-  updateDataSourcePosition,
-} from "cesium-extends";
+import { EntityCollection } from "cesium";
+import { type GeoJsonRenderConfig, renderGeoJson } from "cesium-extends";
 import { useAtom } from "jotai";
 import { useEffect, useMemo, useRef } from "react";
 
 import Icon from "@/components/Icons";
-import { getEarth } from "@/globals/earth";
+import { lexPositionAtom, lexPropertyAtom } from "@/globals/geolex";
 import { earthAtom } from "@/globals/viewer";
 import useT from "@/hooks/use-t";
 
 import BigToolBtn from "./BigToolBtn";
 
+import type { Subscriber } from "@/utils/EarthPlugins/recommend-plugins";
 import type { Earth } from "@/utils/dde-earth";
-import type { Entity } from "cesium";
-import type { Cartesian2, DataSource } from "cesium";
+import type { DataSource, PropertyBag } from "cesium";
+import type { MoveResult } from "../EntityPickQuery";
 
 async function addGeojsonByDataSource(
   earth: Earth,
@@ -34,7 +34,7 @@ async function addGeojsonByDataSource(
   const dataSource: DataSource = await GeoJsonDataSource.load(url, {
     clampToGround: false,
   });
-  updateDataSourcePosition(dataSource);
+  // updateDataSourcePosition(dataSource);
   await renderGeoJson(dataSource, config);
   await earth.viewer.dataSources.add(dataSource);
   return dataSource;
@@ -45,186 +45,77 @@ const geoJsonConfig: GeoJsonRenderConfig = {
   style: {
     type: "single",
     config: {
-      color: "rgba(255,165,0,0.3)",
+      color: "rgb(234, 234, 234)",
       "outline-color": "black",
       "outline-width": 2,
-      opacity: 1,
+      opacity: 0.4,
     },
   },
-};
-const ChinaGeoJsonConfig: GeoJsonRenderConfig = {
-  type: "polygon",
-  style: {
-    type: "single",
-    config: {
-      color: "rgb(176, 176, 176)",
-      "outline-color": "rgb(195, 23, 23)",
-      "outline-width": 3,
-      opacity: 1.0,
-    },
-  },
-};
-
-function resetHighlight(
-  highlightedEntityRef: React.MutableRefObject<Entity | null>,
-) {
-  if (highlightedEntityRef.current && highlightedEntityRef.current.polygon) {
-    highlightedEntityRef.current.polygon.outlineWidth = new ConstantProperty(1);
-    highlightedEntityRef.current.polygon.outlineColor = new ConstantProperty(
-      Color.BLACK,
-    );
-    highlightedEntityRef.current = null;
-  }
-}
-
-const initHandler = (
-  earth: Earth,
-  handler: ScreenSpaceEventHandler,
-  /* highlightedEntityRef: React.MutableRefObject<Entity | null>, */
-) => {
-  handler.setInputAction((e: { position: Cartesian2 }) => {
-    const pickedObj = earth?.viewer.scene.pick(e.position);
-    //console.log(e, pickedObj);
-    if (pickedObj) {
-      // 添加一个跟随鼠标的提示框：
-      switch (pickedObj.id.name) {
-        case "Nigeria":
-          window.open("https://nigerialex.geolex.org/index.php");
-          break;
-        case "Niger":
-          window.open("https://nigerlex.geolex.org/");
-          break;
-        case "Senegal basin":
-          window.open(
-            "https://africalex.geolex.org/index.php?search=&lithoSearch=&fossilSearch=&searchtype=Period&filterperiod=All&agefilterstart=&agefilterend=&filterprovince%5B%5D=Senegal+Basin",
-          );
-          break;
-        case "Karoo basin":
-          window.open(
-            "https://africalex.geolex.org/index.php?search=&lithoSearch=&fossilSearch=&searchtype=Period&filterperiod=All&agefilterstart=&agefilterend=&filterprovince%5B%5D=Karoo+Basin",
-          );
-          break;
-        case "Congo basin":
-          window.open(
-            "https://africalex.geolex.org/index.php?search=&lithoSearch=&fossilSearch=&searchtype=Period&filterperiod=All&agefilterstart=&agefilterend=&filterprovince%5B%5D=Central+Africa%3A+Congo+basin+General",
-          );
-          break;
-        case "Upper Egypt basin":
-          window.open(
-            "https://africalex.geolex.org/index.php?search=&lithoSearch=&fossilSearch=&searchtype=Period&filterperiod=All&agefilterstart=&agefilterend=&filterprovince%5B%5D=Northern+Africa%3A+Upper+Egypt+basin",
-          );
-          break;
-        case "Trias/Ghadames Basin":
-          window.open(
-            "https://africalex.geolex.org/index.php?search=&lithoSearch=&fossilSearch=&searchtype=Period&filterperiod=All&agefilterstart=&agefilterend=&filterprovince%5B%5D=Northern+Africa%3A+Trias%2FGhadames+basin",
-          );
-          break;
-        case "Tunisia":
-          window.open(
-            "https://africalex.geolex.org/index.php?search=&lithoSearch=&fossilSearch=&searchtype=Period&filterperiod=All&agefilterstart=&agefilterend=&filterprovince%5B%5D=Northern+Africa%3A+Tunisia",
-          );
-          break;
-        case "Panama":
-          window.open("https://panamalex.geolex.org/");
-          break;
-        case "Belgium":
-          window.open(
-            "https://belgiumlex.geolex.org/index.php?search=&lithoSearch=&fossilSearch=&searchtype=Period&filterperiod=All&agefilterstart=&agefilterend=&filterprovince%5B%5D=All",
-          );
-          break;
-        case "Qatar":
-          window.open("https://qatarlex.geolex.org/");
-          break;
-        case "Middle East Simplified":
-          window.open("https://mideastlex.geolex.org/");
-          break;
-        case "India Plate":
-          window.open("https://indplex.geolex.org/");
-          break;
-        case "Thai":
-          window.open("https://thailex.geolex.org/");
-          break;
-        case "VNM":
-          window.open("https://vietlex.geolex.org/");
-          break;
-        case "CN":
-          window.open("https://chinalex.geolex.org/");
-          break;
-        default:
-          break;
-      }
-    }
-  }, ScreenSpaceEventType.RIGHT_CLICK);
-
-  /*   handler.setInputAction((e: { endPosition: Cartesian2 }) => {
-    const pickedObj = earth?.viewer.scene.pick(e.endPosition);
-    if (pickedObj && pickedObj.id instanceof Entity) {
-      const entity = pickedObj.id as Entity;
-      // 仅处理特定实体（如"Nigeria"或"Niger"）
-      if (
-        entity.name === "Nigeria" ||
-        entity.name === "Niger" ||
-        entity.name === "Senegal basin" ||
-        entity.name === "Karoo basin" ||
-        entity.name === "Congo basin" ||
-        entity.name === "Upper Egypt basin" ||
-        entity.name === "Trias/Ghadames Basin" ||
-        entity.name === "Tunisia" ||
-        entity.name === "Panama" ||
-        entity.name === "Belgium" ||
-        entity.name === "Qatar" ||
-        entity.name === "Middle East Simplified" ||
-        entity.name === "India Plate" ||
-        entity.name === "Thai" ||
-        entity.name === "VNM" ||
-        entity.name === "CN"
-      ) {
-        if (
-          highlightedEntityRef.current &&
-          highlightedEntityRef.current.name !== entity.name
-        ) {
-          resetHighlight(highlightedEntityRef); // 恢复之前高亮
-          highlightedEntityRef.current = entity;
-          // 设置高亮样式
-          if (highlightedEntityRef.current.polygon) {
-            highlightedEntityRef.current.polygon.height = new ConstantProperty(
-              0,
-            );
-            highlightedEntityRef.current.polygon.outline = new ConstantProperty(
-              true,
-            );
-            highlightedEntityRef.current.polygon.outlineWidth =
-              new ConstantProperty(10);
-            highlightedEntityRef.current.polygon.outlineColor =
-              new ConstantProperty(Color.YELLOW);
-          }
-        }
-      }
-    } else {
-      resetHighlight(highlightedEntityRef);
-    }
-  }, ScreenSpaceEventType.MOUSE_MOVE); */
-};
-const removeHanlder = (
-  earth: Earth,
-  handler: ScreenSpaceEventHandler,
-  /*   highlightedEntityRef: React.MutableRefObject<Entity | null>, */
-) => {
-  handler.removeInputAction(ScreenSpaceEventType.RIGHT_CLICK);
-  /*   handler.removeInputAction(ScreenSpaceEventType.MOUSE_MOVE); */
-  /*   highlightedEntityRef.current = null; */
 };
 
 export default function GeojsonRenderBtn() {
   const t = useT("map.menu");
   const [queryParams, setQueryParams] = useUrlState<Record<string, any>>({});
   const [earth] = useAtom(earthAtom);
-  const handler = useRef<ScreenSpaceEventHandler | null>(null);
   const geojsonDataSource = useRef<DataSource | null>(null);
-  const highlightedEntityRef = useRef<Entity | null>(null);
+  const [selectedProperty, setSelectedProperty] = useAtom(lexPropertyAtom);
+  const outlineEntities = useRef<EntityCollection | null>(null);
+  const [position, setPosition] = useAtom(lexPositionAtom);
+  const eventOn = useRef<boolean>(false);
   const needGeojsonRender = useMemo(() => {
     return queryParams.geojsonRender === "true" ? true : false;
   }, [queryParams]);
+
+  const onGeoLexMapClick = (move: Subscriber.EventArgs, result: MoveResult) => {
+    //console.log(move, result);
+    if (earth && result && move.position) {
+      const pick = earth?.viewer.camera.pickEllipsoid(
+        move.position,
+        earth.viewer.scene.globe.ellipsoid,
+      );
+      if (pick) {
+        const lonlatCopy = Cartographic.fromCartesian(
+          pick,
+          earth.viewer.scene.globe.ellipsoid,
+        );
+        //console.log(lonlatCopy);
+        setPosition([
+          CesiumMath.toDegrees(lonlatCopy.longitude),
+          CesiumMath.toDegrees(lonlatCopy.latitude),
+          lonlatCopy.height,
+        ]);
+      }
+      const feature = result.id;
+      if (feature instanceof Entity) {
+        /* console.log(
+          feature.properties!.NAME._value,
+          feature.properties!.GEOLEX_URL._value,
+          result,
+        ); */
+        const name = feature.properties!.NAME._value;
+        outlineEntities.current?.values.forEach((entity) => {
+          if (entity.properties!.NAME._value === name) entity.show = true;
+          else entity.show = false;
+        });
+        earth.viewer.scene.requestRender();
+        setSelectedProperty(feature.properties!);
+      }
+      return;
+    }
+    setPosition(null);
+    setSelectedProperty(null);
+  };
+
+  useEffect(() => {
+    if (selectedProperty === null) {
+      if (outlineEntities.current) {
+        outlineEntities.current?.values.forEach((entity) => {
+          entity.show = false;
+        });
+        earth!.viewer.scene.requestRender();
+      }
+    }
+  }, [selectedProperty]);
 
   useEffect(() => {
     if (earth) {
@@ -235,16 +126,39 @@ export default function GeojsonRenderBtn() {
           geoJsonConfig,
         ).then((ds) => {
           geojsonDataSource.current = ds;
+          outlineEntities.current = new EntityCollection();
+          geojsonDataSource.current.entities.values.forEach((entity) => {
+            const outlineEntity = new Entity({
+              show: false,
+              polyline: {
+                positions: entity.polygon!.hierarchy!.getValue(new JulianDate())
+                  .positions,
+                material: Color.fromCssColorString("#ba2525"),
+                width: 3,
+                clampToGround: false,
+              },
+              properties: entity.properties!,
+            });
+            outlineEntities.current!.add(
+              earth!.viewer.entities.add(outlineEntity),
+            );
+          });
+          //console.log(outlineEntities.current);
         });
-        handler.current = new ScreenSpaceEventHandler(
-          earth?.viewer.scene.canvas,
-        );
-        initHandler(earth, handler.current);
+        if (!eventOn.current) {
+          earth?.on("LEFT_CLICK", onGeoLexMapClick);
+          eventOn.current = true;
+        }
       } else if (geojsonDataSource.current) {
         earth?.viewer.dataSources.remove(geojsonDataSource.current);
         geojsonDataSource.current = null;
+        outlineEntities.current!.values.forEach((entity) => {
+          earth!.viewer.entities.remove(entity);
+        });
+        outlineEntities.current = null;
         earth?.viewer.scene.requestRender();
-        removeHanlder(earth, handler.current!);
+        earth?.off("LEFT_CLICK", onGeoLexMapClick);
+        eventOn.current = false;
       }
     }
 
@@ -252,9 +166,14 @@ export default function GeojsonRenderBtn() {
       if (geojsonDataSource.current) {
         earth?.viewer.dataSources.remove(geojsonDataSource.current);
         geojsonDataSource.current = null;
+        outlineEntities.current!.values.forEach((entity) => {
+          earth!.viewer.entities.remove(entity);
+        });
+        outlineEntities.current = null;
         earth?.viewer.scene.requestRender();
       }
-      if (earth && handler.current) removeHanlder(earth, handler.current!);
+      setPosition(null);
+      setSelectedProperty(null);
     };
   }, [needGeojsonRender, earth]);
 
@@ -278,7 +197,7 @@ export default function GeojsonRenderBtn() {
         }}
       />
       {needGeojsonRender && (
-        <div className="absolute left-[-230px] w-[270px] bottom-[-50px] p-[10px] text-white bg-primary rounded-lg select-none flex justify-center">
+        <div className="absolute right-[50px] min-w-[200px] bottom-[-5px] p-[10px] text-white bg-primary rounded-lg select-none flex justify-center">
           {t("visitGeoLex")}
         </div>
       )}
