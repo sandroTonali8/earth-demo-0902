@@ -151,6 +151,13 @@ export const getAtomDetail = (
   return request({
     method: "GET",
     url: `/platform-open/resource/detail/${resId}`,
+  }).then((res) => {
+    // 临时处理古降水单位：后续数据更新后需要删除！
+    console.log(res);
+    if (res.data?.data?.title?.includes("Modeling precipitation")) {
+      res.data.data.ext.legend.tip = "Unit: mm/day";
+    }
+    return res;
   });
 };
 
@@ -161,6 +168,16 @@ export const batchAtomDetail = (idList: number[]) => {
     data: {
       idList,
     },
+  }).then((res) => {
+    if (res.data?.data) {
+      // 临时处理古降水单位：后续数据更新后需要删除！
+      res.data.data.forEach((item: any) => {
+        if (item.title?.includes("Modeling precipitation")) {
+          item.ext.legend.tip = "Unit: mm/day";
+        }
+      });
+    }
+    return res;
   });
 };
 

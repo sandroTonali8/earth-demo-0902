@@ -178,7 +178,6 @@ const AtomLi = ({
         if (ballIndex === "first") {
           if (!isAdded) {
             const layerData = await getAtomLayer(data.id);
-            console.log(layerData);
             await addLayer(layerData as Layer.Layer, {
               autoOpenLegend: true,
             });
